@@ -1,0 +1,48 @@
+import React from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Layout from "../Layout/Layout";
+import Home from "../pages/Home";
+import Explore from "../pages/Explore";
+import About from "../pages/About";
+import List_Your_Events from "../pages/List_Your_Events";
+import Blog from "../pages/Blog";
+import { Navigate } from "react-router-dom";
+export default function AppRoutes() {
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: <Layout />,
+      children: [
+        {
+          index: true,
+          element: <Navigate to="home" />,
+        },
+        {
+          path: "home",
+          element: <Home />,
+        },
+        {
+          path: "explore",
+          element: <Explore />,
+        },
+        {
+          path: "about",
+          element: <About />,
+        },
+        {
+          path: "blog",
+          element: <Blog />,
+        },
+        {
+          path: "list_Your_Events",
+          element: <List_Your_Events />,
+        },
+      ],
+    },
+    {
+      path: "*",
+      element: <Navigate to="/home" />,
+    },
+  ]);
+  return <RouterProvider router={router} />;
+}
