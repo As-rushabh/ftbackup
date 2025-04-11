@@ -1,25 +1,24 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import { Box, Typography } from "@mui/material";
-import { Link } from "react-router-dom";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import TravelExploreOutlinedIcon from "@mui/icons-material/TravelExploreOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import EventNoteOutlinedIcon from "@mui/icons-material/EventNoteOutlined";
-import Container from "@mui/material/Container";
+
 export default function Navbar() {
-  // Common style for links
-  const navItemStyle = {
+  const baseStyle = {
     display: "flex",
     alignItems: "center",
     gap: 0.5,
     position: "relative",
-    family: "DM Sans, sans-serif",
+    fontFamily: "DM Sans, sans-serif",
     fontSize: "16px",
     fontWeight: 900,
-    color: "#000000",
     textDecoration: "none",
+    color: "#000000",
+    transition: "color 0.3s",
     "&::after": {
       content: '""',
       position: "absolute",
@@ -38,6 +37,13 @@ export default function Navbar() {
     },
   };
 
+  const activeStyle = {
+    color: "#9c27b0",
+    "&::after": {
+      width: "80%",
+    },
+  };
+
   return (
     <Box
       sx={{
@@ -50,50 +56,47 @@ export default function Navbar() {
         flexWrap: "wrap",
       }}
     >
-      <Link to="/home" style={{ textDecoration: "none" }}>
-        <Box sx={navItemStyle}>
-          <HomeOutlinedIcon fontSize="small" />
-          <Typography variant="body2" sx={{ fontSize: "16px" }}>
-            Home
-          </Typography>
-        </Box>
-      </Link>
-
-      <Link to="/explore" style={{ textDecoration: "none" }}>
-        <Box sx={navItemStyle}>
-          <TravelExploreOutlinedIcon fontSize="small" />
-          <Typography variant="body2" sx={{ fontSize: "16px" }}>
-            Explore
-          </Typography>
-        </Box>
-      </Link>
-
-      <Link to="/about" style={{ textDecoration: "none" }}>
-        <Box sx={navItemStyle}>
-          <InfoOutlinedIcon fontSize="small" />
-          <Typography variant="body2" sx={{ fontSize: "16px" }}>
-            About Us
-          </Typography>
-        </Box>
-      </Link>
-
-      <Link to="/blog" style={{ textDecoration: "none" }}>
-        <Box sx={navItemStyle}>
-          <ArticleOutlinedIcon fontSize="small" />
-          <Typography variant="body2" sx={{ fontSize: "16px" }}>
-            Blog
-          </Typography>
-        </Box>
-      </Link>
-
-      <Link to="/list_Your_Events" style={{ textDecoration: "none" }}>
-        <Box sx={navItemStyle}>
-          <EventNoteOutlinedIcon fontSize="small" />
-          <Typography variant="body2" sx={{ fontSize: "16px" }}>
-            List Your Events
-          </Typography>
-        </Box>
-      </Link>
+      {[
+        {
+          to: "/home",
+          label: "Home",
+          icon: <HomeOutlinedIcon fontSize="small" />,
+        },
+        {
+          to: "/explore",
+          label: "Explore",
+          icon: <TravelExploreOutlinedIcon fontSize="small" />,
+        },
+        {
+          to: "/about",
+          label: "About Us",
+          icon: <InfoOutlinedIcon fontSize="small" />,
+        },
+        {
+          to: "/blog",
+          label: "Blog",
+          icon: <ArticleOutlinedIcon fontSize="small" />,
+        },
+        {
+          to: "/list_Your_Events",
+          label: "List Your Events",
+          icon: <EventNoteOutlinedIcon fontSize="small" />,
+        },
+      ].map((item) => (
+        <NavLink
+          key={item.to}
+          to={item.to}
+          style={{ textDecoration: "none" }}
+          children={({ isActive }) => (
+            <Box sx={{ ...baseStyle, ...(isActive ? activeStyle : {}) }}>
+              {item.icon}
+              <Typography variant="body2" sx={{ fontSize: "16px" }}>
+                {item.label}
+              </Typography>
+            </Box>
+          )}
+        />
+      ))}
     </Box>
   );
 }

@@ -3,9 +3,19 @@ import slide2 from "../images/Events/slide2.webp";
 import slide3 from "../images/Events/slide3.webp";
 import slide4 from "../images/Events/slide4.webp";
 import logo from "../images/Logo/Logo.png";
+import logoabt from "../images/Logo/Group_1000003215_small.avif";
 import backwave from "../images/wavebootom.webp";
 import chatonline from "../images/chatonline.png";
 import backwav1 from "../images/Mask_group_1920x.png";
+
+import vactor2 from "../images/Vector_2_small.png";
+import vactor1 from "../images/Vector_60_small.png";
+import vactor3 from "../images/vector1.avif";
+
+import service1 from "../images/About/1.png";
+import service2 from "../images/About/2.png";
+import service3 from "../images/About/3.png";
+import service4 from "../images/About/4.png";
 export const images = {
   slide1,
   slide2,
@@ -15,4 +25,12 @@ export const images = {
   backwave,
   chatonline,
   backwav1,
+  vactor1,
+  vactor2,
+  vactor3,
+  logoabt,
+  service1,
+  service2,
+  service3,
+  service4,
 };

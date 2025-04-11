@@ -7,13 +7,11 @@ export default function EventCard({ data }) {
       sx={{
         borderRadius: 2,
         boxShadow: 2,
-        mb: 3,
+        mb: 2,
 
         display: "flex",
         flexDirection: "column",
-        justifyContent: "center",
 
-        alignItems: "center",
         backgroundColor: "#fff",
 
         width: "100%",
@@ -42,7 +40,7 @@ export default function EventCard({ data }) {
           },
         }}
       />
-      <CardContent>
+      <CardContent sx={{ padding: "0px 15px", mt: 0.5 }}>
         <Typography
           variant="subtitle1"
           noWrap
