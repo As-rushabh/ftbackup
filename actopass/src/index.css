@@ -5,3 +5,461 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+/*  */
+
+.assection {
+  padding-bottom: 50px;
+}
+.as_360body {
+  margin: 0% 0 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  height: 78vh;
+  background-color: #ffffff;
+  position: relative;
+}
+
+.circle-container {
+  position: relative;
+  width: 1000px;
+  height: 1000px;
+  transform: perspective(1200px) translateX(0) translateY(-140px) scale(1.1)
+    rotate(0) rotateX(60deg) rotateY(0) translateZ(0);
+}
+
+.circle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #007bff;
+  /* animation: rotate 10s linear infinite; */
+  overflow: hidden;
+}
+
+.circle:nth-child(1) {
+  border-width: 2px;
+}
+
+.circle:nth-child(2) {
+  width: 80%;
+  height: 80%;
+  top: 10%;
+  left: 10%;
+  border-width: 2px;
+  /* animation: rotate-reverse 10s linear infinite; */
+}
+
+.circle:nth-child(3) {
+  width: 60%;
+  height: 60%;
+  top: 20%;
+  left: 20%;
+  border-width: 2px;
+}
+.circle:nth-child(4) {
+  width: 40%;
+  height: 40%;
+  top: 30%;
+  left: 30%;
+  border-width: 2px;
+}
+
+.triangle {
+  position: absolute;
+  width: 8%;
+  height: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-53%, -50%);
+  border-left: 100px solid #0000;
+  border-right: 100px solid #0000;
+  border-bottom: 300px solid #0000;
+  animation: rotate-triangle 5s linear infinite;
+}
+.triangle::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: -50%;
+  width: 500px;
+  height: 550px;
+  background: linear-gradient(to bottom, #e2f0f7, #d4a5f2);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  transform: translate(-50%, 35%);
+}
+
+/* @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes rotate-reverse {
+            from {
+                transform: rotate(360deg);
+            }
+            to {
+                transform: rotate(0deg);
+            }
+        } */
+
+@keyframes rotate-triangle {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.center-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 130px;
+  height: 130px;
+  /* background: linear-gradient(to bottom, #d091f7, #9ed5f0); */
+  background-color: #faf5ff;
+  border: 2px solid #007bff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.center-logo img {
+  width: 85px;
+  height: 110px;
+}
+.asbuss_need {
+  border: 1px solid;
+  padding: 0px 25px;
+  border-radius: 35px;
+  z-index: 999999999999999 !important;
+  background: white;
+  text-align: center;
+}
+.asbuss_need h3 {
+  font-size: 15px;
+  line-height: 1;
+}
+.google_posin {
+  position: absolute;
+  left: 46%;
+  top: 30%;
+}
+.newslett_posin {
+  position: absolute;
+  left: 24%;
+  top: 44%;
+}
+.smm_posin {
+  position: absolute;
+  left: 33%;
+  top: 58%;
+}
+.insta_posin {
+  position: absolute;
+  left: 60%;
+  top: 88%;
+}
+.refer_posin {
+  position: absolute;
+  left: 64%;
+  top: 35%;
+}
+.acton_posin {
+  position: absolute;
+  left: 77%;
+  top: 55%;
+}
+.specil_posin {
+  position: absolute;
+  left: 25%;
+  top: 85%;
+}
+.unlock_posin {
+  position: absolute;
+  left: 52%;
+  top: 63%;
+}
+.but_d-flex {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+}
+.as-textformet {
+  text-align: center;
+  position: relative;
+  z-index: 99;
+  margin-bottom: -100px;
+}
+.as-textformet h3 {
+  font-size: 30px;
+  margin-top: 10px;
+}
+.as-textformet p {
+  font-size: 20px;
+  color: #827e7e;
+}
+@media screen and (max-width: 1023px) {
+  .as-textformet {
+    z-index: 9;
+  }
+  .as_360body {
+    z-index: 1;
+  }
+  /* .assection {
+    padding-bottom: 50px;
+    overflow: hidden !important;
+  } */
+  .as_360body {
+    height: 100vh;
+    width: 100%;
+  }
+  /* .as-textformet {
+    margin-bottom: -80px;
+  } */
+  .google_posin {
+    position: absolute;
+    left: 40%;
+    top: 25%;
+  }
+  .asbuss_need {
+    padding: 10px;
+  }
+  .insta_posin {
+    position: absolute;
+    left: 60%;
+    top: 90%;
+  }
+  .newslett_posin {
+    position: absolute;
+    left: 1%;
+    top: 37%;
+  }
+  .specil_posin {
+    position: absolute;
+    left: 5%;
+    top: 82%;
+  }
+  .refer_posin {
+    position: absolute;
+    left: 72%;
+    top: 35%;
+  }
+  .unlock_posin {
+    position: absolute;
+    left: 45%;
+    top: 65%;
+  }
+  .smm_posin {
+    position: absolute;
+    left: 16%;
+    top: 58%;
+  }
+  .acton_posin {
+    position: absolute;
+    left: 82%;
+    top: 50%;
+  }
+}
+@media screen and (max-width: 767px) {
+  .as-textformet {
+    z-index: 9;
+  }
+  .as_360body {
+    z-index: 1;
+  }
+  .assection {
+    padding-bottom: 50px;
+    overflow: hidden !important;
+  }
+  .circle-container {
+    position: relative;
+    width: 900px;
+    height: 800px;
+    transform: perspective(1200px) translateX(0) translateY(-145px) scale(1.1)
+      rotate(0) rotateX(60deg) rotateY(0) translateZ(0);
+  }
+  .asbuss_need h3 {
+    font-size: 10px;
+    line-height: 1;
+  }
+  .google_posin {
+    position: absolute;
+    left: 40%;
+    top: 25%;
+  }
+  .asbuss_need {
+    padding: 5px 10px;
+  }
+  .insta_posin {
+    position: absolute;
+    left: 60%;
+    top: 80%;
+  }
+  .newslett_posin {
+    position: absolute;
+    left: 1%;
+    top: 37%;
+  }
+  .specil_posin {
+    position: absolute;
+    left: 2%;
+    top: 78%;
+  }
+  .refer_posin {
+    position: absolute;
+    left: 72%;
+    top: 35%;
+  }
+  .unlock_posin {
+    position: absolute;
+    left: 45%;
+    top: 65%;
+  }
+  .smm_posin {
+    position: absolute;
+    left: 16%;
+    top: 58%;
+  }
+  .acton_posin {
+    position: absolute;
+    left: 82%;
+    top: 50%;
+  }
+  .center-logo {
+    width: 85px;
+    height: 100px;
+    background-color: #faf5ff;
+    border: 2px solid #007bff;
+  }
+  .center-logo img {
+    width: 60px;
+    height: 80px;
+  }
+  .as-textformet p {
+    font-size: 16px;
+    color: #827e7e;
+  }
+  .as-textformet h3 {
+    font-size: 24px;
+    margin-top: 3px;
+  }
+  .bnt-format {
+    font-size: 15px !important;
+  }
+  .as_360body {
+    height: 66vh;
+  }
+  .as-textformet {
+    margin-bottom: -80px;
+  }
+}
+@media screen and (max-width: 480px) {
+  .circle-container {
+    width: 650px;
+    height: 600px;
+    transform: perspective(1000px) translateY(-120px) scale(0.9) rotateX(60deg);
+  }
+}
+@media screen and (max-width: 391px) {
+  .as-textformet {
+    z-index: 9;
+  }
+  .as_360body {
+    z-index: 1;
+  }
+  .assection {
+    padding-bottom: 50px;
+    overflow: hidden !important;
+  }
+  .circle-container {
+    position: relative;
+    width: 900px;
+    height: 800px;
+    transform: perspective(1200px) translateX(0) translateY(-145px) scale(1.1)
+      rotate(0) rotateX(60deg) rotateY(0) translateZ(0);
+  }
+  .asbuss_need h3 {
+    font-size: 10px;
+    line-height: 1;
+  }
+  .google_posin {
+    position: absolute;
+    left: 40%;
+    top: 25%;
+  }
+  .asbuss_need {
+    padding: 5px 10px;
+  }
+  .insta_posin {
+    position: absolute;
+    left: 60%;
+    top: 80%;
+  }
+  .newslett_posin {
+    position: absolute;
+    left: 1%;
+    top: 37%;
+  }
+  .specil_posin {
+    position: absolute;
+    left: 2%;
+    top: 78%;
+  }
+  .refer_posin {
+    position: absolute;
+    left: 72%;
+    top: 35%;
+  }
+  .unlock_posin {
+    position: absolute;
+    left: 45%;
+    top: 65%;
+  }
+  .smm_posin {
+    position: absolute;
+    left: 16%;
+    top: 58%;
+  }
+  .acton_posin {
+    position: absolute;
+    left: 82%;
+    top: 50%;
+  }
+  .center-logo {
+    width: 85px;
+    height: 100px;
+    background-color: #faf5ff;
+    border: 2px solid #007bff;
+  }
+  .center-logo img {
+    width: 60px;
+    height: 80px;
+  }
+  .as-textformet p {
+    font-size: 16px;
+    color: #827e7e;
+  }
+  .as-textformet h3 {
+    font-size: 24px;
+    margin-top: 3px;
+  }
+  .bnt-format {
+    font-size: 15px !important;
+  }
+  .as_360body {
+    height: 74vh;
+  }
+  .as-textformet {
+    margin-bottom: -70px;
+  }
+}

@@ -1,24 +1,33 @@
 import * as React from "react";
 import { useState } from "react";
-import { Box, FormControl, Select, MenuItem, Typography } from "@mui/material";
+import {
+  Box,
+  FormControl,
+  Select,
+  MenuItem,
+  Typography,
+  Container,
+  Paper,
+  TextField,
+  Autocomplete,
+  IconButton,
+  Menu,
+} from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { useNavigate } from "react-router-dom";
-import Container from "@mui/material/Container";
+import { useNavigate, Outlet } from "react-router-dom";
+
 import { styled } from "@mui/material/styles";
-import Paper from "@mui/material/Paper";
 import Grid from "@mui/material/GridLegacy";
 import Logoimg from "../images/Logo/Logo.png";
-import TextField from "@mui/material/TextField";
+
 import Stack from "@mui/material/Stack";
-import Autocomplete from "@mui/material/Autocomplete";
-import IconButton from "@mui/material/IconButton";
-import Menu from "@mui/material/Menu";
+
 import AccountCircle from "@mui/icons-material/AccountCircle";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { countries, top100Films } from "../utils/Function";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
-import { Outlet } from "react-router-dom";
+import ScrollToTop from "../Routes/ScrollToTop";
 
 export default function Layout() {
   const navigate = useNavigate();
@@ -37,6 +46,7 @@ export default function Layout() {
   };
   return (
     <>
+      <ScrollToTop />
       {/* HEADER */}
       <Container maxWidth="lg">
         <Grid container spacing={2} padding={3} alignItems="center">

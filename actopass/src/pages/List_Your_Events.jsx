@@ -1,6 +1,25 @@
 import React from "react";
 import EventsForm from "../component/FormAbout/EventsForm";
+import GrowWithActopass from "../component/ListOurEvents/GrowWithActopass";
+import GrowthFeaturesSection from "../component/ListOurEvents/GrowthFeaturesSection";
+import FAQSection from "../component/ListOurEvents/FAQSection";
+import MarqueeBanner from "../component/ListOurEvents/MarqueeBanner";
+import FounderSection from "../component/ListOurEvents/FounderSection";
+import PartnerSlider from "../component/Slider/PartnerSlider";
+
+import PolarPoint from "../component/ListOurEvents/PolarPoint";
 
 export default function List_Your_Events() {
-  return <EventsForm />;
+  return (
+    <>
+      <EventsForm />
+      <PartnerSlider />
+      <PolarPoint />
+      <GrowWithActopass />
+      <GrowthFeaturesSection />
+      <FounderSection />
+      <MarqueeBanner />
+      <FAQSection />
+    </>
+  );
 }

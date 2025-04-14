@@ -7,6 +7,9 @@ import About from "../pages/About";
 import List_Your_Events from "../pages/List_Your_Events";
 import Blog from "../pages/Blog";
 import { Navigate } from "react-router-dom";
+import ContactUs from "../pages/ContactUs";
+import FaQs from "../pages/FaQs";
+import LogoCenter from "../pages/LogoCenter";
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
@@ -36,6 +39,18 @@ export default function AppRoutes() {
         {
           path: "list_Your_Events",
           element: <List_Your_Events />,
+        },
+        {
+          path: "contact_us",
+          element: <ContactUs />,
+        },
+        {
+          path: "faQs",
+          element: <FaQs />,
+        },
+        {
+          path: "logo-center",
+          element: <LogoCenter />,
         },
       ],
     },

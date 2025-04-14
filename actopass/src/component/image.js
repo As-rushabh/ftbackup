@@ -16,6 +16,30 @@ import service1 from "../images/About/1.png";
 import service2 from "../images/About/2.png";
 import service3 from "../images/About/3.png";
 import service4 from "../images/About/4.png";
+
+import arrowround from "../images/ListOurEvents/ARROW.webp";
+import ASSETS from "../images/ListOurEvents/ASSETS.png";
+import GROW from "../images/ListOurEvents/GROW.png";
+import girl from "../images/ListOurEvents/girl.png";
+import founder from "../images/ListOurEvents/00KISHAN_VAGHASIYA.webp";
+import Companys from "../images/ListOurEvents/ACTO_ACTOPASSLOGO.avif";
+
+import faviconct from "../images/ListOurEvents/03_bf34356f-04ae-4d10-92f8-093ba873b12d.webp";
+
+import logocenter from "../images/Logocenter/1.webp";
+import logocenter1 from "../images/Logocenter/2.webp";
+import logocenter2 from "../images/Logocenter/3.avif";
+import logocenter3 from "../images/Logocenter/4.avif";
+import logocenter4 from "../images/Logocenter/5.avif";
+import logocenter5 from "../images/Logocenter/6.avif";
+import logocenter6 from "../images/Logocenter/7.avif";
+import logocenter7 from "../images/Logocenter/8.avif";
+import logocenter8 from "../images/Logocenter/1.1.avif";
+import logocenter9 from "../images/Logocenter/1.2.avif";
+import logocenter10 from "../images/Logocenter/1.3.avif";
+import logocenter11 from "../images/Logocenter/1.4.avif";
+import logocenter12 from "../images/Logocenter/2.1.webp";
+
 export const images = {
   slide1,
   slide2,
@@ -33,4 +57,25 @@ export const images = {
   service2,
   service3,
   service4,
+  girl,
+  GROW,
+  ASSETS,
+  arrowround,
+  founder,
+  Companys,
+  faviconct,
+
+  logocenter,
+  logocenter1,
+  logocenter2,
+  logocenter3,
+  logocenter4,
+  logocenter5,
+  logocenter6,
+  logocenter7,
+  logocenter8,
+  logocenter9,
+  logocenter10,
+  logocenter11,
+  logocenter12,
 };

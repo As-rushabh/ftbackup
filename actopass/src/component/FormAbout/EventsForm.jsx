@@ -86,10 +86,10 @@ export default function EventsForm() {
             textTransform: "none",
             borderRadius: 1,
             boxShadow: "7px 7px 0px #aaa",
-            transition: "all 0.3s ease", // smooth animation
+            transition: "all 0.3s ease", 
             "&:hover": {
               bgcolor: "#111",
-              boxShadow: "5px 5px 0px #888", // slightly lifted shadow
+              boxShadow: "5px 5px 0px #888",
             },
           }}
         >
