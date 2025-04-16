@@ -20,6 +20,7 @@ export default function About() {
       desc: "We make event management seamless and attending events effortless. Our app–only perks, cutting–edge features, and premium marketing support ensure organizers and attendees get the best value every step of the way.",
     },
   ];
+  
   const services = [
     {
       title: "Tailored Event Consultation Services",
