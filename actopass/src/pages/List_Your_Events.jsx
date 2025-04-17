@@ -8,10 +8,12 @@ import FounderSection from "../component/ListOurEvents/FounderSection";
 import PartnerSlider from "../component/Slider/PartnerSlider";
 
 import PolarPoint from "../component/ListOurEvents/PolarPoint";
+import MainSection from "../component/ListOurEvents/MainSection";
 
 export default function List_Your_Events() {
   return (
     <>
+      <MainSection />
       <EventsForm />
       <PartnerSlider />
       <PolarPoint />

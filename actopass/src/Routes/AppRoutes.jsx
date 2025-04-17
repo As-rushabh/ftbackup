@@ -11,6 +11,9 @@ import ContactUs from "../pages/ContactUs";
 import FaQs from "../pages/FaQs";
 import LogoCenter from "../pages/LogoCenter";
 import TermsandCondition from "../pages/TermsandCondition";
+import PrivacyPolicy from "../pages/PrivacyPolicy";
+import ReturnPolicy from "../pages/ReturnPolicy";
+import OrganisersTerms from "../pages/OrganisersTerms";
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
@@ -38,7 +41,7 @@ export default function AppRoutes() {
           element: <Blog />,
         },
         {
-          path: "list_Your_Events",
+          path: "list-your-events",
           element: <List_Your_Events />,
         },
         {
@@ -57,6 +60,18 @@ export default function AppRoutes() {
           path: "terms",
           element: <TermsandCondition />,
         },
+        {
+          path: "privacy-policy",
+          element: <PrivacyPolicy />
+        },
+        {
+          path: "return-policy",
+          element: <ReturnPolicy />
+        },
+        {
+          path: "organisers-terms",
+          element: <OrganisersTerms />
+        }
       ],
     },
     {
