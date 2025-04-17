@@ -26,19 +26,25 @@ import Companys from "../images/ListOurEvents/ACTO_ACTOPASSLOGO.avif";
 
 import faviconct from "../images/ListOurEvents/03_bf34356f-04ae-4d10-92f8-093ba873b12d.webp";
 
-import logocenter from "../images/Logocenter/1.webp";
-import logocenter1 from "../images/Logocenter/2.webp";
-import logocenter2 from "../images/Logocenter/3.avif";
-import logocenter3 from "../images/Logocenter/4.avif";
-import logocenter4 from "../images/Logocenter/5.avif";
-import logocenter5 from "../images/Logocenter/6.avif";
-import logocenter6 from "../images/Logocenter/7.avif";
-import logocenter7 from "../images/Logocenter/8.avif";
-import logocenter8 from "../images/Logocenter/1.1.avif";
-import logocenter9 from "../images/Logocenter/1.2.avif";
-import logocenter10 from "../images/Logocenter/1.3.avif";
-import logocenter11 from "../images/Logocenter/1.4.avif";
-import logocenter12 from "../images/Logocenter/2.1.webp";
+import logocenter from "../images/Logocenter/0101.png";
+import logocenter1 from "../images/Logocenter/0102.png";
+import logocenter2 from "../images/Logocenter/0201.png";
+import logocenter3 from "../images/Logocenter/0202.png";
+import logocenter4 from "../images/Logocenter/0203.png";
+import logocenter5 from "../images/Logocenter/0301.png";
+import logocenter6 from "../images/Logocenter/0302.png";
+import logocenter7 from "../images/Logocenter/0401.png";
+import logocenter8 from "../images/Logocenter/0402.png";
+import logocenter9 from "../images/Logocenter/0403.png";
+import logocenter10 from "../images/Logocenter/0501.png";
+import logocenter11 from "../images/Logocenter/0502.png";
+import logocenter12 from "../images/Logocenter/0503.png";
+import logocenter13 from "../images/Logocenter/0504.png";
+import logocenter14 from "../images/Logocenter/0601.png";
+
+
+
+
 
 export const images = {
   slide1,
@@ -78,4 +84,6 @@ export const images = {
   logocenter10,
   logocenter11,
   logocenter12,
+  logocenter13,
+  logocenter14
 };
