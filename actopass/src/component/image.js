@@ -42,9 +42,18 @@ import logocenter12 from "../images/Logocenter/0503.png";
 import logocenter13 from "../images/Logocenter/0504.png";
 import logocenter14 from "../images/Logocenter/0601.png";
 
-
-
-
+import surat from "../images/City/surat.png";
+import Ahmedabad from "../images/City/ahmedabad.png";
+import Pune from "../images/City/pune.png";
+import Delhi from "../images/City/delhi.png";
+import Mumbai from "../images/City/mumbai.png";
+import Bangalore from "../images/City/bangalore.png";
+import Hyderabad from "../images/City/hyderabad.png";
+import Chandigarh from "../images/City/chandigarh.png";
+import Chennai from "../images/City/chennai.png";
+import Kochin from "../images/City/kochi.png";
+import kolkata from "../images/City/kolkata.png";
+import Goa from "../images/City/goa.png";
 
 export const images = {
   slide1,
@@ -85,5 +94,18 @@ export const images = {
   logocenter11,
   logocenter12,
   logocenter13,
-  logocenter14
+  logocenter14,
+
+  surat,
+  Ahmedabad,
+  Pune,
+  Delhi,
+  Mumbai,
+  Bangalore,
+  Hyderabad,
+  Chandigarh,
+  Chennai,
+  Kochin,
+  kolkata,
+  Goa,
 };
