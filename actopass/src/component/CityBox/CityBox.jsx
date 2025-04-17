@@ -3,32 +3,33 @@ import {
   Dialog,
   DialogTitle,
   DialogContent,
-  Grid,
   Typography,
   Box,
   Button,
   TextField,
   InputAdornment,
 } from "@mui/material";
+import Grid from "@mui/material/GridLegacy";
 import SearchIcon from "@mui/icons-material/Search";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
+import { TbCurrentLocation } from "react-icons/tb";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import CityGrid from "./CityGrid";
+import { images } from "../image";
 
 // Assume this is coming from an API
 const allCities = [
-  { name: "Surat", image: "/actopass/src/images/City/surat.png" },
-  { name: "Ahmedabad", image: "/assets/cities/delhi.svg" },
-  { name: "Pune", image: "/assets/cities/bengaluru.svg" },
-  { name: "Delhi", image: "/assets/cities/hyderabad.svg" },
-  { name: "Mumbai", image: "/assets/cities/chandigarh.svg" },
-  { name: "Bangalore", image: "/assets/cities/ahmedabad.svg" },
-  { name: "Hyderabad", image: "/assets/cities/pune.svg" },
-  { name: "Chandigarh", image: "/assets/cities/chennai.svg" },
-  { name: "Chennai", image: "/assets/cities/kolkata.svg" },
-  { name: "Kochin", image: "/assets/cities/kochi.svg" },
-  { name: "kolkata", image: "/assets/cities/kochi.svg" },
-  { name: "Goa", image: "/assets/cities/kochi.svg" },
+  { name: "Surat", image: images.surat },
+  { name: "Ahmedabad", image: images.Ahmedabad },
+  { name: "Pune", image: images.Pune },
+  { name: "Delhi", image: images.Delhi },
+  { name: "Mumbai", image: images.Mumbai },
+  { name: "Bangalore", image: images.Bangalore },
+  { name: "Hyderabad", image: images.Hyderabad },
+  { name: "Chandigarh", image: images.Chandigarh },
+  { name: "Chennai", image: images.Chennai },
+  { name: "Kolkata", image: images.kolkata },
+  { name: "Kochin", image: images.Kochin },
+  { name: "Goa", image: images.Goa },
 ];
 
 const otherCities = [
@@ -74,6 +75,8 @@ export default function CitySelector() {
   const [search, setSearch] = useState("");
   const [filteredCities, setFilteredCities] = useState(allCities);
   const [showAllCities, setShowAllCities] = useState(false);
+  const [location, setLocation] = useState(null);
+  const [error, setError] = useState(null);
   // Filter logic (can be used after API too)
   useEffect(() => {
     const filtered = allCities.filter((c) =>
@@ -89,7 +92,21 @@ export default function CitySelector() {
     setSearch("");
     setShowAllCities(false);
   };
-
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          setLocation(`Lat: ${latitude}, Lon: ${longitude}`);
+        },
+        (err) => {
+          setError("Unable to retrieve location");
+        }
+      );
+    } else {
+      setError("Geolocation is not supported by this browser");
+    }
+  }, []);
   return (
     <>
       {/* Custom display */}
@@ -116,8 +133,19 @@ export default function CitySelector() {
         fullWidth
         maxWidth="md"
       >
-        <DialogTitle>Select Your City</DialogTitle>
-        <DialogContent>
+        <DialogTitle
+          sx={{
+            fontWeight: 600,
+            fontSize: "20px",
+            fontFamily: "'Poppins', sans-serif",
+            px: 3,
+            pt: 3,
+          }}
+        >
+          Select Your City
+        </DialogTitle>
+
+        <DialogContent sx={{ px: 3, pb: 3 }}>
           {/* Search bar */}
           <TextField
             fullWidth
@@ -126,62 +154,86 @@ export default function CitySelector() {
             onChange={(e) => setSearch(e.target.value)}
             variant="outlined"
             size="small"
-            sx={{ mb: 3 }}
+            sx={{
+              mb: 2,
+              "& .MuiOutlinedInput-root": {
+                borderRadius: "10px",
+                backgroundColor: "#f5f5f5",
+                fontFamily: "'Poppins', sans-serif",
+                "&:hover .MuiOutlinedInput-notchedOutline": {
+                  borderColor: "#d0d0d0",
+                },
+                "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                  borderColor: "#8466f1",
+                },
+              },
+              "& .MuiOutlinedInput-notchedOutline": {
+                borderColor: "#e0e0e0",
+              },
+            }}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
                   <SearchIcon color="action" />
                 </InputAdornment>
               ),
-              sx: {
-                borderRadius: "10px",
-                backgroundColor: "#f5f5f5",
-                fontFamily: "'Poppins', sans-serif",
-              },
             }}
           />
 
           {/* Detect location */}
-          <Box display="flex" alignItems="center" mb={2}>
-            <LocationOnIcon color="error" sx={{ mr: 1 }} />
+          {/* <Box
+            display="flex"
+            alignItems="center"
+            gap={1}
+            mb={3}
+            sx={{ cursor: "pointer" }}
+          >
+            <TbCurrentLocation color="#8466f1" size={20} />
             <Typography
-              color="error"
+              color="#8466f1"
               fontWeight={500}
-              sx={{ cursor: "pointer" }}
+              fontSize="14px"
+              onClick={() => {
+                // Optional: trigger manual location fetch
+              }}
             >
-              Detect my location
+              {error ? error : location ? location : "Detect my location"}
             </Typography>
-          </Box>
+          </Box> */}
 
           {/* City Grid */}
-          <CityGrid
-            allCities={filteredCities}
-            onSelect={(city) => handleSelectCity(city)}
-          />
+          <CityGrid allCities={filteredCities} onSelect={handleSelectCity} />
 
           {/* Other Cities List */}
           {showAllCities && (
-            <Box mt={3}>
+            <Box mt={4}>
               <Typography
                 variant="subtitle1"
                 align="center"
                 gutterBottom
-                sx={{ color: "#333", fontWeight: 500, marginbottom: "10px" }}
+                sx={{
+                  color: "#333",
+                  fontWeight: 600,
+                  fontSize: "16px",
+                  fontFamily: "'Poppins', sans-serif",
+                }}
               >
                 Other Cities
               </Typography>
 
-              <Grid container spacing={1}>
+              <Grid container spacing={2} justifyContent="center">
                 {otherCities.map((city, index) => (
-                  <Grid item size={{ xs: 6, sm: 2, md: 2 }} key={index}>
+                  <Grid item xs={6} sm={3} md={2} key={index}>
                     <Typography
+                      onClick={() => handleSelectCity(city)}
                       sx={{
-                        fontSize: "13px",
+                        fontSize: "14px",
                         color: "#666",
                         cursor: "pointer",
-                        "&:hover": { color: "#000" },
+                        fontFamily: "'Poppins', sans-serif",
+                        textAlign: "center",
+                        "&:hover": { color: "#000", fontWeight: 500 },
                       }}
-                      onClick={() => handleSelectCity(city)}
                     >
                       {city}
                     </Typography>
@@ -190,6 +242,7 @@ export default function CitySelector() {
               </Grid>
             </Box>
           )}
+
           {/* Toggle Other Cities */}
           <Box mt={3} textAlign="center">
             <Button
@@ -197,12 +250,11 @@ export default function CitySelector() {
               variant="text"
               disableRipple
               sx={{
-                color: "#0f8ff2",
+                color: "#8466f1",
                 textTransform: "none",
                 fontWeight: 500,
                 fontSize: "14px",
-                minWidth: 0,
-                p: 0,
+                fontFamily: "'Poppins', sans-serif",
                 "&:hover": {
                   backgroundColor: "transparent",
                   textDecoration: "underline",

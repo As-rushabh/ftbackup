@@ -28,6 +28,7 @@ import { countries, top100Films } from "../utils/Function";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import ScrollToTop from "../Routes/ScrollToTop";
+import CitySelector from "../component/CityBox/CityBox";
 
 export default function Layout() {
   const navigate = useNavigate();
@@ -38,18 +39,24 @@ export default function Layout() {
   const handleClose = () => setAnchorEl(null);
   const handleLogoClick = () => navigate("/home");
 
-  const cities = ["Surat", "Ahmedabad", "Mumbai", "Delhi", "Bangalore"];
-  const [city, setCity] = useState("Surat");
+  // const cities = ["Surat", "Ahmedabad", "Mumbai", "Delhi", "Bangalore"];
+  // const [city, setCity] = useState("Surat");
 
-  const handleChange = (event) => {
-    setCity(event.target.value);
-  };
+  // const handleChange = (event) => {
+  //   setCity(event.target.value);
+  // };
   return (
     <>
       <ScrollToTop />
       {/* HEADER */}
       <Container maxWidth="lg">
-        <Grid container spacing={2} padding={3} alignItems="center">
+        <Grid
+          container
+          spacing={2}
+          paddingTop={3}
+          paddingBottom={3}
+          alignItems="center"
+        >
           <Grid item md={2}>
             <img
               onClick={handleLogoClick}
@@ -90,39 +97,24 @@ export default function Layout() {
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <LocationOnIcon
                 sx={{
-                  color: "#0f8ff2",
+                  color: "#8466f1",
                   mr: 1,
                   fontSize: "20px",
                 }}
               />
-              <FormControl variant="standard" sx={{ minWidth: 100 }}>
-                <Select
-                  value={city}
-                  onChange={handleChange}
-                  disableUnderline
-                  IconComponent={ExpandMoreIcon}
-                  sx={{
-                    fontWeight: 500,
-                    fontSize: "16px",
-                    color: "#000",
-                    fontFamily: "'Poppins', sans-serif", // Optional: font styling
-                    "& .MuiSelect-select": {
-                      paddingRight: "24px",
-                      paddingY: "2px",
-                    },
-                  }}
-                >
-                  {cities.map((cityName) => (
-                    <MenuItem key={cityName} value={cityName}>
-                      {cityName}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+              <CitySelector />
             </Box>
           </Grid>
 
-          <Grid item md={1}>
+          <Grid
+            item
+            md={1}
+            sx={{
+              display: "flex",
+              justifyContent: "flex-end",
+              alignItems: "center",
+            }}
+          >
             <IconButton
               size="large"
               onClick={handleMenu}
@@ -136,11 +128,17 @@ export default function Layout() {
             <Menu
               id="menu-appbar"
               anchorEl={anchorEl}
-              anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-              transformOrigin={{ vertical: "bottom", horizontal: "right" }}
+              anchorOrigin={{ vertical: "top", horizontal: "right" }}
+              transformOrigin={{ vertical: "top", horizontal: "right" }}
               keepMounted
               open={open}
               onClose={handleClose}
+              PaperProps={{
+                sx: {
+                  mt: 0,
+                  top: "70px !important",
+                },
+              }}
             >
               <MenuItem onClick={handleClose}>Login</MenuItem>
               <MenuItem onClick={handleClose}>My account</MenuItem>
