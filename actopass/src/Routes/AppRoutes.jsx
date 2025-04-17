@@ -10,6 +10,7 @@ import { Navigate } from "react-router-dom";
 import ContactUs from "../pages/ContactUs";
 import FaQs from "../pages/FaQs";
 import LogoCenter from "../pages/LogoCenter";
+import TermsandCondition from "../pages/TermsandCondition";
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
@@ -51,6 +52,10 @@ export default function AppRoutes() {
         {
           path: "logo-center",
           element: <LogoCenter />,
+        },
+        {
+          path: "terms",
+          element: <TermsandCondition />,
         },
       ],
     },
