@@ -2,7 +2,7 @@ import { Grid, Box, Typography } from "@mui/material";
 
 const CityGrid = ({ allCities, onSelect }) => {
   return (
-    <Grid container spacing={3} justifyContent="center">
+    <Grid container spacing={3} justifyContent="space-between">
       {allCities.map((city) => (
         <Grid
           item
@@ -16,6 +16,8 @@ const CityGrid = ({ allCities, onSelect }) => {
               cursor: "pointer",
               transition: "0.3s",
               "&:hover img": { transform: "scale(1.1)" },
+              "&:hover .namecity": { color: "#8466f1" },
+              marginTop: "10px",
             }}
           >
             <img
@@ -38,6 +40,7 @@ const CityGrid = ({ allCities, onSelect }) => {
                 fontWeight: 500,
                 color: "#333",
               }}
+              className="namecity"
             >
               {city.name}
             </Typography>

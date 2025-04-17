@@ -8,6 +8,10 @@ import {
   Button,
   TextField,
   InputAdornment,
+  Snackbar,
+  Alert,
+  CircularProgress,
+  Popper,
 } from "@mui/material";
 import Grid from "@mui/material/GridLegacy";
 import SearchIcon from "@mui/icons-material/Search";
@@ -15,6 +19,10 @@ import { TbCurrentLocation } from "react-icons/tb";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import CityGrid from "./CityGrid";
 import { images } from "../image";
+import { useGetCityQuery } from "../../Redux/Apislice/City";
+import Autocomplete from "@mui/material/Autocomplete";
+import { useDispatch, useSelector } from "react-redux";
+import { setCity } from "../../Redux/Slice/citySlice";
 
 // Assume this is coming from an API
 const allCities = [
@@ -32,62 +40,31 @@ const allCities = [
   { name: "Goa", image: images.Goa },
 ];
 
-const otherCities = [
-  "Aalo",
-  "Abohar",
-  "Abu Road",
-  "Achampet",
-  "Acharapakkam",
-  "Addanki",
-  "Adilabad",
-  "Adimali",
-  "Adipur",
-  "Adoni",
-  "Agar Malwa",
-  "Agartala",
-  "Agripalli",
-  "Agra",
-  "Ahmednagar",
-  "Ahmedgarh",
-  "Ahore",
-  "Aizawl",
-  "Ajmer",
-  "Akaltara",
-  "Akbarpur",
-  "Akividu",
-  "Akluj",
-  "Akola",
-  "Akot",
-  "Alakode",
-  "Alangudi",
-  "Alangulam",
-  "Alapuzha",
-  "Alathur",
-  "Alibaug",
-  "Aligarh",
-  "Alipurduar",
-  "Almora",
-  "Alsisar (Rajasthan)",
-];
 export default function CitySelector() {
-  const [city, setCity] = useState("Mumbai");
+  const dispatch = useDispatch();
+  const selectedCity = useSelector((state) => state.city.selectedCity);
+  const city = useSelector((state) => state.city.selectedCity);
+
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredCities, setFilteredCities] = useState(allCities);
   const [showAllCities, setShowAllCities] = useState(false);
   const [location, setLocation] = useState(null);
-  const [error, setError] = useState(null);
-  // Filter logic (can be used after API too)
-  useEffect(() => {
-    const filtered = allCities.filter((c) =>
-      c.name.toLowerCase().includes(search.toLowerCase())
-    );
+  const [Error, setError] = useState(null);
+  const [showErrorToast, setShowErrorToast] = useState(false);
+  const { data: otherCities, error, isLoading } = useGetCityQuery();
 
-    setFilteredCities(filtered);
-  }, [search]);
+  useEffect(() => {
+    if (otherCities) {
+      const filtered = otherCities.filter((c) =>
+        c.CityName.toLowerCase().includes(search.toLowerCase())
+      );
+      setFilteredCities(filtered);
+    }
+  }, [search, otherCities]);
 
   const handleSelectCity = (cityName) => {
-    setCity(cityName);
+    dispatch(setCity(cityName));
     setOpen(false);
     setSearch("");
     setShowAllCities(false);
@@ -107,6 +84,19 @@ export default function CitySelector() {
       setError("Geolocation is not supported by this browser");
     }
   }, []);
+  useEffect(() => {
+    if (error) {
+      setShowErrorToast(true);
+    }
+  }, [error]);
+
+  if (isLoading)
+    return (
+      <Box textAlign="center" mt={4}>
+        <CircularProgress />
+      </Box>
+    );
+
   return (
     <>
       {/* Custom display */}
@@ -132,6 +122,12 @@ export default function CitySelector() {
         onClose={() => setOpen(false)}
         fullWidth
         maxWidth="md"
+        PaperProps={{
+          sx: {
+            mt: 1, // move from top
+            borderRadius: "12px",
+          },
+        }}
       >
         <DialogTitle
           sx={{
@@ -147,37 +143,63 @@ export default function CitySelector() {
 
         <DialogContent sx={{ px: 3, pb: 3 }}>
           {/* Search bar */}
-          <TextField
-            fullWidth
-            placeholder="Search for your city"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            variant="outlined"
-            size="small"
+          <Autocomplete
+            freeSolo
+            options={otherCities?.map((city) => city.CityName) || []}
+            inputValue={search}
+            onInputChange={(event, newInputValue) => {
+              setSearch(newInputValue.toLowerCase());
+            }}
+            onChange={(event, value) => {
+              if (value) handleSelectCity(value.toLowerCase());
+            }}
             sx={{
-              mb: 2,
-              "& .MuiOutlinedInput-root": {
+              "& .MuiAutocomplete-inputRoot": {
+                padding: "8px 8px !important",
+                fontSize: "13px",
+                fontFamily: "'Poppins', sans-serif",
                 borderRadius: "10px",
                 backgroundColor: "#f5f5f5",
-                fontFamily: "'Poppins', sans-serif",
+                "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                  borderColor: "#dddd",
+                },
                 "&:hover .MuiOutlinedInput-notchedOutline": {
                   borderColor: "#d0d0d0",
-                },
-                "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-                  borderColor: "#8466f1",
                 },
               },
               "& .MuiOutlinedInput-notchedOutline": {
                 borderColor: "#e0e0e0",
               },
+              "& input": {
+                fontSize: "13px",
+                padding: "8px 0",
+              },
             }}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon color="action" />
-                </InputAdornment>
-              ),
-            }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                placeholder="Search for your city"
+                variant="outlined"
+                size="small"
+                InputProps={{
+                  ...params.InputProps,
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchIcon color="action" />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            )}
+            ListboxComponent={(props) => (
+              <ul
+                {...props}
+                style={{
+                  fontSize: "13px",
+                  fontFamily: "'Poppins', sans-serif",
+                }}
+              />
+            )}
           />
 
           {/* Detect location */}
@@ -197,12 +219,12 @@ export default function CitySelector() {
                 // Optional: trigger manual location fetch
               }}
             >
-              {error ? error : location ? location : "Detect my location"}
+              {Error ? Error : location ? location : "Detect my location"}
             </Typography>
           </Box> */}
 
           {/* City Grid */}
-          <CityGrid allCities={filteredCities} onSelect={handleSelectCity} />
+          <CityGrid allCities={allCities} onSelect={handleSelectCity} />
 
           {/* Other Cities List */}
           {showAllCities && (
@@ -220,22 +242,31 @@ export default function CitySelector() {
               >
                 Other Cities
               </Typography>
+              <hr
+                style={{
+                  border: "none",
+                  borderTop: "1px solid #e0e0e0", // light gray
+                  margin: "3px 0  20px",
+                }}
+              />
 
-              <Grid container spacing={2} justifyContent="center">
-                {otherCities.map((city, index) => (
-                  <Grid item xs={6} sm={3} md={2} key={index}>
+              <Grid container spacing={2} justifyContent="left">
+                {otherCities.slice(0, 30).map((city) => (
+                  <Grid item xs={6} sm={3} md={2} key={city.CityId}>
                     <Typography
-                      onClick={() => handleSelectCity(city)}
+                      onClick={() =>
+                        handleSelectCity(city.CityName.toLowerCase())
+                      }
                       sx={{
-                        fontSize: "14px",
+                        fontSize: "12px",
                         color: "#666",
                         cursor: "pointer",
                         fontFamily: "'Poppins', sans-serif",
-                        textAlign: "center",
-                        "&:hover": { color: "#000", fontWeight: 500 },
+                        textAlign: "left",
+                        "&:hover": { color: "#8466f1", fontWeight: 500 },
                       }}
                     >
-                      {city}
+                      {city.CityName}
                     </Typography>
                   </Grid>
                 ))}
@@ -266,6 +297,20 @@ export default function CitySelector() {
           </Box>
         </DialogContent>
       </Dialog>
+      <Snackbar
+        open={showErrorToast}
+        autoHideDuration={4000}
+        onClose={() => setShowErrorToast(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert
+          onClose={() => setShowErrorToast(false)}
+          severity="error"
+          sx={{ width: "100%" }}
+        >
+          Failed to load city list!
+        </Alert>
+      </Snackbar>
     </>
   );
 }

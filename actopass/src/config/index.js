@@ -1,0 +1,13 @@
+// config.js
+
+// const CONFIG = {
+//   API_URL: import.meta.env.VITE_API_URL,
+//   GUID: import.meta.env.VITE_GUID,
+// };
+
+const CONFIG = {
+  API_URL: "https://actopassapidev1.actoscript.com/",
+  GUID: "123e4567-e89b-12d3-a456-426614174000",
+};
+
+export default CONFIG;
