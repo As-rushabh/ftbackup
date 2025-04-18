@@ -1,77 +1,54 @@
-import React from "react";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import React, { Suspense, lazy } from "react";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Navigate,
+} from "react-router-dom";
 import Layout from "../Layout/Layout";
-import Home from "../pages/Home";
-import Explore from "../pages/Explore";
-import About from "../pages/About";
-import List_Your_Events from "../pages/List_Your_Events";
-import Blog from "../pages/Blog";
-import { Navigate } from "react-router-dom";
-import ContactUs from "../pages/ContactUs";
-import FaQs from "../pages/FaQs";
-import LogoCenter from "../pages/LogoCenter";
-import TermsandCondition from "../pages/TermsandCondition";
-import PrivacyPolicy from "../pages/PrivacyPolicy";
-import ReturnPolicy from "../pages/ReturnPolicy";
-import OrganisersTerms from "../pages/OrganisersTerms";
+import Loadable from "../component/Loader/Loadable";
+
+const Home = Loadable(lazy(() => import("../pages/Home")));
+const Explore = Loadable(lazy(() => import("../pages/Explore")));
+const About = Loadable(lazy(() => import("../pages/About")));
+const Blog = Loadable(lazy(() => import("../pages/Blog")));
+const ListYourEvents = Loadable(
+  lazy(() => import("../pages/List_Your_Events"))
+);
+const ContactUs = Loadable(lazy(() => import("../pages/ContactUs")));
+const FaQs = Loadable(lazy(() => import("../pages/FaQs")));
+const LogoCenter = Loadable(lazy(() => import("../pages/LogoCenter")));
+const TermsAndCondition = Loadable(
+  lazy(() => import("../pages/TermsandCondition"))
+);
+const PrivacyPolicy = Loadable(lazy(() => import("../pages/PrivacyPolicy")));
+const ReturnPolicy = Loadable(lazy(() => import("../pages/ReturnPolicy")));
+const OrganisersTerms = Loadable(
+  lazy(() => import("../pages/OrganisersTerms"))
+);
+const BlogDetails = Loadable(lazy(() => import("../pages/BlogDetails")));
+const EventDetails = Loadable(lazy(() => import("../pages/EventDetails")));
+
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
       path: "/",
       element: <Layout />,
       children: [
-        {
-          index: true,
-          element: <Navigate to="home" />,
-        },
-        {
-          path: "home",
-          element: <Home />,
-        },
-        {
-          path: "explore",
-          element: <Explore />,
-        },
-        {
-          path: "about",
-          element: <About />,
-        },
-        {
-          path: "blog",
-          element: <Blog />,
-        },
-        {
-          path: "list-your-events",
-          element: <List_Your_Events />,
-        },
-        {
-          path: "contact_us",
-          element: <ContactUs />,
-        },
-        {
-          path: "faQs",
-          element: <FaQs />,
-        },
-        {
-          path: "logo-center",
-          element: <LogoCenter />,
-        },
-        {
-          path: "terms",
-          element: <TermsandCondition />,
-        },
-        {
-          path: "privacy-policy",
-          element: <PrivacyPolicy />
-        },
-        {
-          path: "return-policy",
-          element: <ReturnPolicy />
-        },
-        {
-          path: "organisers-terms",
-          element: <OrganisersTerms />
-        }
+        { index: true, element: <Navigate to="home" /> },
+        { path: "home", element: <Home /> },
+        { path: "explore", element: <Explore /> },
+        { path: "about", element: <About /> },
+        { path: "blog", element: <Blog /> },
+        { path: "list-your-events", element: <ListYourEvents /> },
+        { path: "contact_us", element: <ContactUs /> },
+        { path: "faQs", element: <FaQs /> },
+        { path: "logo-center", element: <LogoCenter /> },
+        { path: "terms", element: <TermsAndCondition /> },
+        { path: "privacy-policy", element: <PrivacyPolicy /> },
+        { path: "return-policy", element: <ReturnPolicy /> },
+        { path: "organisers-terms", element: <OrganisersTerms /> },
+        { path: "blog/:slug", element: <BlogDetails /> },
+        { path: "event/:id", element: <EventDetails /> },
       ],
     },
     {
@@ -79,5 +56,6 @@ export default function AppRoutes() {
       element: <Navigate to="/home" />,
     },
   ]);
+
   return <RouterProvider router={router} />;
 }

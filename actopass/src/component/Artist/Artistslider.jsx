@@ -5,7 +5,7 @@ import { Navigation, Autoplay } from "swiper/modules";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "swiper/css";
 import "swiper/css/navigation";
-import EventHeading from "../Eventsection.jsx/EventHeading";
+import EventHeading from "../Eventsection/EventHeading";
 const artist1 = "Meet the Popular Artists You Love";
 const artist2 = "Popular";
 const artist3 = "Artists";

@@ -2,7 +2,7 @@ import { Grid, Box, Typography } from "@mui/material";
 
 const CityGrid = ({ allCities, onSelect }) => {
   return (
-    <Grid container spacing={3} justifyContent="space-between">
+    <Grid container spacing={3} sx={{ mt: 3 }} justifyContent="space-between">
       {allCities.map((city) => (
         <Grid
           item
