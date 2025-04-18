@@ -1,54 +1,99 @@
 import React from 'react';
-import { Box, Typography, Button } from '@mui/material';
-// importing images
+import { Box, Typography, Button, useMediaQuery, useTheme } from '@mui/material';
 import listbg from "/src/images/ListOurEvents/back.png";
+import listbgMobile from "/src/images/ListOurEvents/back_mobile.png";
 import leftimage from "/src/images/ListOurEvents/left_asset.png";
-import rightimage from "/src/images/ListOurEvents/right_assets.png";
+import rightimage from "/src/images/ListOurEvents/right_asset.png";
+import { Link } from 'react-router-dom';
+import ArrowAnimation from '/src/component/ListOurEvents/ArrowAnimation.jsx';
 
 export default function MainSection() {
+  const theme = useTheme();
+  const isMobile = useMediaQuery('(max-width:768px)');
+
   return (
     <Box
       sx={{
         pt: 0,
         position: 'relative',
-        height: '80vh',
+        height: isMobile ? '70vh' : '85vh',
         width: '100%',
-        backgroundImage: `url(${listbg})`,
+        backgroundImage: `url(${isMobile ? listbgMobile : listbg})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        display: 'flex',
         backgroundRepeat: 'no-repeat',
+        display: 'flex',
         justifyContent: 'center',
-        alignItems: 'center',
         textAlign: 'center',
         color: '#fff',
-
-        // px: 2,
       }}
     >
       {/* Center Content */}
-      <Box>
-        <Typography variant="h2" sx={{ fontWeight: 'bold', mb: 1, color: 'black' }}>
+      <Box sx={{ mt: isMobile ? 5 : 10, px: 2 }}>
+        <Typography
+          variant={isMobile ? "h5" : "h2"}
+          sx={{
+            fontWeight: 'bold',
+            mb: 1,
+            color: '#952cfd',
+          }}
+        >
           SIMPLIFYING EVENTS, <br />MAXIMIZING GROWTH 
         </Typography>
-        <Typography variant="h5" sx={{ mb: 3, color: 'black'  }}>
-          Boost ticket sales and attendee engagement with Actopass,<br/>powered by smart AI & seamless UI, <br />designed for the india's fastest-growing event economy.
+        <Typography
+          variant={isMobile ? "body2" : "h5"}
+          sx={{
+            mb: isMobile ? 1 : 3,
+            color: 'black',
+          }}
+        >
+          Boost ticket sales and attendee engagement with Actopass,<br/>
+          powered by smart AI & seamless UI, <br />
+          designed for the india's fastest-growing event economy.
         </Typography>
-        <Button variant="contained" color="primary">
-          Click Me
+        <Button
+          variant="contained"
+          size="large"
+          sx={{
+            mt: isMobile ? 1 : 4,
+            bgcolor: "#000",
+            color: "#fff",
+            fontWeight: "bold",
+            px: 5,
+            py: 1.5,
+            textTransform: "none",
+            borderRadius: 1,
+            boxShadow: "7px 7px 0px #aaa",
+            transition: "all 0.3s ease",
+            "&:hover": {
+              bgcolor: "#111",
+              boxShadow: "5px 5px 0px #888",
+            },
+          }}
+        >
+          Get Started
         </Button>
+        <Link sx={{ position: 'absolute', bottom: 20 }}>
+          <ArrowAnimation />
+        </Link>
       </Box>
 
       {/* Bottom Left Image */}
       <Box
         component="img"
-        src={leftimage} // Change to your image path
+        src={leftimage}
         alt="Bottom Left"
         sx={{
           position: 'absolute',
-          bottom: 20,
-          left: 20,
-          width: 500,
+          bottom: isMobile ? 60 : 20,
+          left: isMobile ? -18 : 20,
+          width: {
+            xs: 150,
+            sm: 200,
+            md: 250,
+            lg: 320,
+            xl: 500
+          },
           height: 'auto',
         }}
       />
@@ -56,13 +101,19 @@ export default function MainSection() {
       {/* Bottom Right Image */}
       <Box
         component="img"
-        src={rightimage} // Change to your image path
+        src={rightimage}
         alt="Bottom Right"
         sx={{
           position: 'absolute',
-          bottom: 20,
-          right: 20,
-          width: 500,
+          bottom: isMobile ? 60 : 20,
+          right: isMobile ? 20 : 20,
+          width:  {
+            xs: 150,
+            sm: 200,
+            md: 250,
+            lg: 320,
+            xl: 500
+          },
           height: 'auto',
         }}
       />
