@@ -1,0 +1,225 @@
+.wrap {
+  display: flex;
+  flex-flow: column;
+  min-height: 500px;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader {
+  width: 120px;
+  height: 170px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.loader::before {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99;
+  width: 15px;
+  height: 80px;
+  background: #f25272;
+  align-self: center;
+  border-top: 5px solid #ad324a;
+}
+
+.loader::after {
+  content: "";
+  width: 100%;
+  height: 80px;
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #8466f1;
+  border-top: 5px solid #5a44c9;
+  z-index: 1;
+  transform: scale(0);
+  transition: all 0.2s ease;
+}
+
+.open {
+  position: absolute;
+  width: 15px;
+  height: 100px;
+  background: #8466f1;
+  display: block;
+  left: -30px;
+  bottom: -10px;
+  transform: rotate(30deg);
+  z-index: 100;
+}
+
+.open::before {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  content: "";
+  top: -10px;
+  left: 0;
+  z-index: -1;
+  width: 15px;
+  height: 18px;
+  background: #5a44c9;
+}
+
+.deal {
+  width: 100%;
+  height: 170px;
+  display: block;
+  color: white;
+  position: absolute;
+  top: -70px;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.deal::before,
+.deal::after {
+  font-family: "Lato";
+  font-size: 18px;
+  font-weight: 700;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  width: 50px;
+  height: 30px;
+  background: #8466f1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.deal:nth-child(1)::before {
+  content: "10%";
+  animation: a 1.1s linear infinite;
+}
+.deal:nth-child(1)::after {
+  content: "20%";
+  animation: b 1.3s linear infinite;
+}
+.deal:nth-child(2)::before {
+  content: "30%";
+  animation: c 0.9s linear infinite;
+}
+.deal:nth-child(2)::after {
+  content: "50%";
+  animation: d 0.7s linear infinite;
+}
+
+.loader.active::before,
+.loader.active::after {
+  transform: scale(1) translateX(-50%);
+}
+
+@keyframes a {
+  0% {
+    transform: translate(30px, 0) rotate(30deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(30px, 150px) rotate(-50deg);
+    opacity: 1;
+  }
+}
+
+@keyframes b {
+  0% {
+    transform: translate(50px, 0) rotate(-40deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(40px, 150px) rotate(80deg);
+    opacity: 1;
+  }
+}
+
+@keyframes c {
+  0% {
+    transform: translate(70px, 0) rotate(10deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(60px, 150px) rotate(70deg);
+    opacity: 1;
+  }
+}
+
+@keyframes d {
+  0% {
+    transform: translate(30px, 0) rotate(-50deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(45px, 150px) rotate(30deg);
+    opacity: 1;
+  }
+}
+
+.state {
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+  text-align: center;
+  font-family: "Lato";
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: white;
+  text-transform: uppercase;
+  width: 300px;
+  position: relative;
+}
+
+.state::before,
+.state::after {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  position: absolute;
+}
+
+.state::before {
+  content: attr(data-before);
+  animation: fadeLeft 0.5s forwards ease;
+  animation-delay: 3.2s;
+}
+
+@keyframes fadeLeft {
+  0% {
+    text-indent: 0;
+    opacity: 1;
+  }
+  100% {
+    text-indent: -100px;
+    opacity: 0;
+  }
+}
+
+.state::after {
+  content: attr(data-after);
+  text-indent: 100px;
+  opacity: 0;
+  animation: fadeLeft2 0.5s forwards ease;
+  animation-delay: 3.2s;
+}
+
+@keyframes fadeLeft2 {
+  0% {
+    text-indent: 100px;
+    opacity: 0;
+  }
+  100% {
+    text-indent: 0;
+    opacity: 1;
+  }
+}

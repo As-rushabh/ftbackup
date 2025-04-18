@@ -5,7 +5,7 @@ import { Navigation, Autoplay } from "swiper/modules";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "swiper/css";
 import "swiper/css/navigation";
-import EventHeading from "../Eventsection.jsx/EventHeading";
+import EventHeading from "../Eventsection/EventHeading";
 import { images } from "../image";
 const place1 = "Experience the Joy of Festivals No Matter Where You Are";
 const place2 = "Festive Vibes, Anytime,";
