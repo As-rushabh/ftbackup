@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Slider from "../component/Slider/Slider";
-import Events from "../component/Eventsection.jsx/Events";
+import Events from "../component/Eventsection/Events";
 import PromoBanner from "../component/Promobanner/PromoBanner";
 import Container from "@mui/material/Container";
 import Artistslider from "../component/Artist/Artistslider";

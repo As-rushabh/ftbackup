@@ -5,7 +5,7 @@ import { Navigation, Autoplay } from "swiper/modules";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "swiper/css";
 import "swiper/css/navigation";
-import EventHeading from "../Eventsection.jsx/EventHeading";
+import EventHeading from "../Eventsection/EventHeading";
 
 const planner1 = "Bringing Your Vision to Life";
 const planner2 = "Event";

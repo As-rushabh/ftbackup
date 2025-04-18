@@ -14,7 +14,7 @@ import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
 export default function Slider() {
   const swiperRef = useRef(null);
   const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
-  const { data, error, isLoading } = useGetAlldataQuery(cityName);
+  const { data } = useGetAlldataQuery(cityName);
 
   const [announcementImages, setAnnouncementImages] = useState([]);
 
@@ -27,10 +27,13 @@ export default function Slider() {
         .map((section) =>
           section.SubDetails?.map((detail) => detail.AnnounceBannerImage)
         )
-        .flat();
+        .flat()
+        .filter(Boolean);
       setAnnouncementImages(images);
     }
   }, [data]);
+
+  if (announcementImages.length === 0) return null;
 
   return (
     <Box className={styles.sliderWrapper} position="relative">
@@ -55,7 +58,7 @@ export default function Slider() {
         onSwiper={(swiper) => (swiperRef.current = swiper)}
         slidesPerView={1}
         spaceBetween={30}
-        loop={true}
+        loop={announcementImages.length > 1}
         autoplay={{
           delay: 4000,
           disableOnInteraction: false,
@@ -67,21 +70,15 @@ export default function Slider() {
         className={`mySwiper ${styles.sliderContainer}`}
         style={{ width: "100%", height: "430px", borderRadius: "20px" }}
       >
-        {announcementImages.length > 0
-          ? announcementImages.map((image, index) => (
-              <SwiperSlide key={index}>
-                <img
-                  src={image}
-                  alt={`Announcement Banner ${index + 1}`}
-                  style={{ width: "100%", height: "100%" }}
-                />
-              </SwiperSlide>
-            ))
-          : // <SwiperSlide>
-            //   <p>No announcement images available.</p>
-            // </SwiperSlide>
-
-            null}
+        {announcementImages.map((image, index) => (
+          <SwiperSlide key={index}>
+            <img
+              src={image}
+              alt={`Announcement Banner ${index + 1}`}
+              style={{ width: "100%", height: "100%" }}
+            />
+          </SwiperSlide>
+        ))}
       </Swiper>
     </Box>
   );

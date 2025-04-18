@@ -166,7 +166,7 @@ const FAQpageSection = () => {
   return (
     <Box
       sx={{
-        maxWidth: "900px",
+        maxWidth: "1200px",
         mx: "auto",
         py: 6,
         px: 2,

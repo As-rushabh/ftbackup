@@ -78,7 +78,7 @@ export default function Navbar() {
           icon: <ArticleOutlinedIcon fontSize="small" />,
         },
         {
-          to: "/list_Your_Events",
+          to: "/list-your-events",
           label: "List Your Events",
           icon: <EventNoteOutlinedIcon fontSize="small" />,
         },

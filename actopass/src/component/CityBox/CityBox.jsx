@@ -13,6 +13,7 @@ import {
   CircularProgress,
   Popper,
 } from "@mui/material";
+
 import Grid from "@mui/material/GridLegacy";
 import SearchIcon from "@mui/icons-material/Search";
 import { TbCurrentLocation } from "react-icons/tb";
@@ -41,25 +42,37 @@ const allCities = [
 ];
 
 export default function CitySelector() {
-  const dispatch = useDispatch();
-  const selectedCity = useSelector((state) => state.city.selectedCity);
-  const city = useSelector((state) => state.city.selectedCity);
-
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const [filteredCities, setFilteredCities] = useState(allCities);
+  const [filteredCities, setFilteredCities] = useState(allCities || []);
   const [showAllCities, setShowAllCities] = useState(false);
   const [location, setLocation] = useState(null);
   const [Error, setError] = useState(null);
   const [showErrorToast, setShowErrorToast] = useState(false);
   const { data: otherCities, error, isLoading } = useGetCityQuery();
+  const dispatch = useDispatch();
+  const selectedCity = useSelector((state) => state.city.selectedCity);
+  const city = useSelector((state) => state.city.selectedCity);
+  const formatCityName = (value) => {
+    if (!value) return "";
+    return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
+  };
 
   useEffect(() => {
+    if (otherCities?.length) {
+      dispatch(setCity(otherCities[0].CityName.toLowerCase()));
+    }
+  }, [otherCities]);
+  useEffect(() => {
     if (otherCities) {
-      const filtered = otherCities.filter((c) =>
-        c.CityName.toLowerCase().includes(search.toLowerCase())
-      );
-      setFilteredCities(filtered);
+      if (search === "") {
+        setFilteredCities(otherCities);
+      } else {
+        const filtered = otherCities.filter((c) =>
+          c.CityName.toLowerCase().includes(search.toLowerCase())
+        );
+        setFilteredCities(filtered);
+      }
     }
   }, [search, otherCities]);
 
@@ -90,12 +103,12 @@ export default function CitySelector() {
     }
   }, [error]);
 
-  if (isLoading)
-    return (
-      <Box textAlign="center" mt={4}>
-        <CircularProgress />
-      </Box>
-    );
+  // if (isLoading)
+  //   return (
+  //     <Box textAlign="center" mt={4}>
+  //       <CircularProgress />
+  //     </Box>
+  //   );
 
   return (
     <>
@@ -112,7 +125,7 @@ export default function CitySelector() {
           color: "#000",
         }}
       >
-        {city}
+        {formatCityName(city)}
         <ExpandMoreIcon sx={{ fontSize: 20, ml: 0.5 }} />
       </Box>
 
@@ -124,8 +137,14 @@ export default function CitySelector() {
         maxWidth="md"
         PaperProps={{
           sx: {
-            mt: 1, // move from top
+            mt: 2,
             borderRadius: "12px",
+            border: "2px solid #ddd",
+          },
+        }}
+        sx={{
+          "& .MuiDialog-container": {
+            alignItems: "flex-start",
           },
         }}
       >
@@ -145,8 +164,10 @@ export default function CitySelector() {
           {/* Search bar */}
           <Autocomplete
             freeSolo
-            options={otherCities?.map((city) => city.CityName) || []}
-            inputValue={search}
+            options={
+              otherCities?.map((city) => formatCityName(city.CityName)) || []
+            }
+            inputValue={formatCityName(search)}
             onInputChange={(event, newInputValue) => {
               setSearch(newInputValue.toLowerCase());
             }}
@@ -156,7 +177,7 @@ export default function CitySelector() {
             sx={{
               "& .MuiAutocomplete-inputRoot": {
                 padding: "8px 8px !important",
-                fontSize: "13px",
+
                 fontFamily: "'Poppins', sans-serif",
                 borderRadius: "10px",
                 backgroundColor: "#f5f5f5",
@@ -171,7 +192,6 @@ export default function CitySelector() {
                 borderColor: "#e0e0e0",
               },
               "& input": {
-                fontSize: "13px",
                 padding: "8px 0",
               },
             }}
@@ -195,7 +215,6 @@ export default function CitySelector() {
               <ul
                 {...props}
                 style={{
-                  fontSize: "13px",
                   fontFamily: "'Poppins', sans-serif",
                 }}
               />
@@ -297,7 +316,7 @@ export default function CitySelector() {
           </Box>
         </DialogContent>
       </Dialog>
-      <Snackbar
+      {/* <Snackbar
         open={showErrorToast}
         autoHideDuration={4000}
         onClose={() => setShowErrorToast(false)}
@@ -310,7 +329,7 @@ export default function CitySelector() {
         >
           Failed to load city list!
         </Alert>
-      </Snackbar>
+      </Snackbar> */}
     </>
   );
 }
