@@ -159,7 +159,7 @@ export default function Layout() {
       </Box>
 
       {/* PAGE OUTLET */}
-      <Box sx={{ backgroundColor: "#fff", pt: 3 }}>
+      <Box sx={{ backgroundColor: "#fff" }}>
         <Grid container>
           <Grid item xs={12}>
             <Outlet />

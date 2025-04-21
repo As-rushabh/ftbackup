@@ -463,3 +463,60 @@
     margin-bottom: -70px;
   }
 }
+
+
+
+/* ARROW ANIMATION CSS - LIST YOUR EVENTS */
+
+.arrows {
+  width: 100px;
+  height: 72px;
+  position: absolute;
+  left: 50%;
+  margin-left: -30px;
+  bottom: 50px;
+}
+
+.arrows path {
+  stroke: #952cfd;
+  fill: transparent;
+  stroke-width: 2px;
+  animation: arrow 2s infinite;
+}
+
+@keyframes arrow {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.arrows path.a1 {
+  animation-delay: -1s;
+}
+.arrows path.a2 {
+  animation-delay: -0.5s;
+}
+.arrows path.a3 {
+  animation-delay: 0s;
+}
+
+
+@media screen and (max-width: 480px){
+  .arrows {
+    width: 60px !important;
+    height: 72px;
+    position: absolute;
+    left: 50%;
+    margin-left: -30px;
+    bottom: 0px;
+  }
+}
