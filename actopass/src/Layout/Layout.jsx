@@ -14,7 +14,7 @@ import {
   Menu,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { useNavigate, Outlet } from "react-router-dom";
+import { useNavigate, Outlet, useLocation } from "react-router-dom";
 
 import { styled } from "@mui/material/styles";
 import Grid from "@mui/material/GridLegacy";
@@ -32,12 +32,14 @@ import CitySelector from "../component/CityBox/CityBox";
 
 export default function Layout() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
 
   const handleMenu = (event) => setAnchorEl(event.currentTarget);
   const handleClose = () => setAnchorEl(null);
   const handleLogoClick = () => navigate("/home");
+  const hideLayout = location.pathname.includes("/booking-flow");
 
   // const cities = ["Surat", "Ahmedabad", "Mumbai", "Delhi", "Bangalore"];
   // const [city, setCity] = useState("Surat");
@@ -48,116 +50,119 @@ export default function Layout() {
   return (
     <>
       <ScrollToTop />
+
       {/* HEADER */}
-      <Container maxWidth="lg">
-        <Grid
-          container
-          spacing={2}
-          paddingTop={3}
-          paddingBottom={3}
-          alignItems="center"
-        >
-          <Grid item md={2}>
-            <img
-              onClick={handleLogoClick}
-              src={Logoimg}
-              alt="Logo"
-              style={{ maxWidth: "100%", height: "auto", cursor: "pointer" }}
-            />
-          </Grid>
-          <Grid item md={7}>
-            <Autocomplete
-              freeSolo
-              disableClearable
-              options={top100Films.map((option) => option.title)}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Search For Events, parties, and live shows....."
-                  type="search"
-                  sx={{
-                    boxShadow: 1,
-                    borderRadius: 2,
-                    backgroundColor: "#fff",
-                  }}
-                />
-              )}
-            />
-          </Grid>
-
+      {!hideLayout && (
+        <Container maxWidth="lg">
           <Grid
-            item
-            md={2}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-end",
-            }}
+            container
+            spacing={2}
+            paddingTop={3}
+            paddingBottom={3}
+            alignItems="center"
           >
-            <Box sx={{ display: "flex", alignItems: "center" }}>
-              <LocationOnIcon
-                sx={{
-                  color: "#8466f1",
-                  mr: 1,
-                  fontSize: "20px",
-                }}
+            <Grid item md={2}>
+              <img
+                onClick={handleLogoClick}
+                src={Logoimg}
+                alt="Logo"
+                style={{ maxWidth: "100%", height: "auto", cursor: "pointer" }}
               />
-              <CitySelector />
-            </Box>
-          </Grid>
+            </Grid>
+            <Grid item md={7}>
+              <Autocomplete
+                freeSolo
+                disableClearable
+                options={top100Films.map((option) => option.title)}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Search For Events, parties, and live shows....."
+                    type="search"
+                    sx={{
+                      boxShadow: 1,
+                      borderRadius: 2,
+                      backgroundColor: "#fff",
+                    }}
+                  />
+                )}
+              />
+            </Grid>
 
-          <Grid
-            item
-            md={1}
-            sx={{
-              display: "flex",
-              justifyContent: "flex-end",
-              alignItems: "center",
-            }}
-          >
-            <IconButton
-              size="large"
-              onClick={handleMenu}
-              color="inherit"
-              aria-label="account"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
-            >
-              <AccountCircle />
-            </IconButton>
-            <Menu
-              id="menu-appbar"
-              anchorEl={anchorEl}
-              anchorOrigin={{ vertical: "top", horizontal: "right" }}
-              transformOrigin={{ vertical: "top", horizontal: "right" }}
-              keepMounted
-              open={open}
-              onClose={handleClose}
-              PaperProps={{
-                sx: {
-                  mt: 0,
-                  top: "70px !important",
-                },
+            <Grid
+              item
+              md={2}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-end",
               }}
             >
-              <MenuItem onClick={handleClose}>Login</MenuItem>
-              <MenuItem onClick={handleClose}>My account</MenuItem>
-            </Menu>
-          </Grid>
-        </Grid>
-      </Container>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <LocationOnIcon
+                  sx={{
+                    color: "#8466f1",
+                    mr: 1,
+                    fontSize: "20px",
+                  }}
+                />
+                <CitySelector />
+              </Box>
+            </Grid>
 
-      {/* NAVBAR */}
-      <Box sx={{ width: "100%", backgroundColor: "#f2f2f2" }}>
-        <Container maxWidth="lg">
-          <Grid container>
-            <Grid item xs={12}>
-              <Navbar />
+            <Grid
+              item
+              md={1}
+              sx={{
+                display: "flex",
+                justifyContent: "flex-end",
+                alignItems: "center",
+              }}
+            >
+              <IconButton
+                size="large"
+                onClick={handleMenu}
+                color="inherit"
+                aria-label="account"
+                aria-controls="menu-appbar"
+                aria-haspopup="true"
+              >
+                <AccountCircle />
+              </IconButton>
+              <Menu
+                id="menu-appbar"
+                anchorEl={anchorEl}
+                anchorOrigin={{ vertical: "top", horizontal: "right" }}
+                transformOrigin={{ vertical: "top", horizontal: "right" }}
+                keepMounted
+                open={open}
+                onClose={handleClose}
+                PaperProps={{
+                  sx: {
+                    mt: 0,
+                    top: "70px !important",
+                  },
+                }}
+              >
+                <MenuItem onClick={handleClose}>Login</MenuItem>
+                <MenuItem onClick={handleClose}>My account</MenuItem>
+              </Menu>
             </Grid>
           </Grid>
         </Container>
-      </Box>
-
+      )}
+      {/* NAVBAR */}
+      {!hideLayout && (
+        <Box sx={{ width: "100%", backgroundColor: "#f2f2f2" }}>
+          <Container maxWidth="lg">
+            <Grid container>
+              <Grid item xs={12}>
+                <Navbar />
+              </Grid>
+            </Grid>
+          </Container>
+        </Box>
+      )}
       {/* PAGE OUTLET */}
       <Box sx={{ backgroundColor: "#fff" }}>
         <Grid container>
@@ -168,15 +173,17 @@ export default function Layout() {
       </Box>
 
       {/* FOOTER */}
-      <Box sx={{ backgroundColor: "#fff" }}>
-        <Container-fluid>
-          <Grid container>
-            <Grid item xs={12}>
-              <Footer />
+      {!hideLayout && (
+        <Box sx={{ backgroundColor: "#fff" }}>
+          <Container-fluid>
+            <Grid container>
+              <Grid item xs={12}>
+                <Footer />
+              </Grid>
             </Grid>
-          </Grid>
-        </Container-fluid>
-      </Box>
+          </Container-fluid>
+        </Box>
+      )}
     </>
   );
 }

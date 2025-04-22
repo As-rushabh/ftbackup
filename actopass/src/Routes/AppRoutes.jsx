@@ -27,7 +27,9 @@ const OrganisersTerms = Loadable(
 );
 const BlogDetails = Loadable(lazy(() => import("../pages/BlogDetails")));
 const EventDetails = Loadable(lazy(() => import("../pages/EventDetails")));
-
+const BookingFlow = Loadable(
+  lazy(() => import("../component/BookingPAge/BookingFlow"))
+);
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
@@ -49,6 +51,7 @@ export default function AppRoutes() {
         { path: "organisers-terms", element: <OrganisersTerms /> },
         { path: "blog/:slug", element: <BlogDetails /> },
         { path: "event/:id", element: <EventDetails /> },
+        { path: "event/:id/booking-flow", element: <BookingFlow /> },
       ],
     },
     {

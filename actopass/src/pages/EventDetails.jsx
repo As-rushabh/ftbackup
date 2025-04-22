@@ -1,214 +1,559 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Box,
-  Typography,
-  Grid,
   Button,
   Chip,
-  Divider,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  Card,
-  CardContent,
-  TextField,
-  IconButton,
   Container,
+  Grid,
+  Stack,
+  Typography,
+  IconButton,
+  Tooltip,
+  Link,
+  Paper,
+  Avatar,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  List,
+  ListItem,
+  ListItemText,
+  DialogContent,
+  DialogTitle,
+  Dialog,
 } from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
-import RemoveIcon from "@mui/icons-material/Remove";
+import {
+  CalendarMonth,
+  AccessTime,
+  Timelapse,
+  People,
+  Translate,
+  Theaters,
+  LocationOn,
+  ThumbUp,
+} from "@mui/icons-material";
+import ShareIcon from "@mui/icons-material/Share";
+import EmojiObjectsIcon from "@mui/icons-material/EmojiObjects";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
+import CloseIcon from "@mui/icons-material/Close";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import { useNavigate } from "react-router-dom";
 import { images } from "../component/image";
 
-const EventDetails = () => {
-  const [ticketType, setTicketType] = React.useState("");
-  const [quantity, setQuantity] = React.useState(1);
+export default function EventDetails() {
+  const navigate = useNavigate();
+  const id = "123";
+  const [isExpanded, setIsExpanded] = useState(false);
 
-  const handleQuantityChange = (type) => {
-    setQuantity((prev) =>
-      type === "inc" ? prev + 1 : prev > 1 ? prev - 1 : 1
-    );
+  const text =
+    "After the great success of his previous show Bas kar bassi, Anubhav Singh Bassi is coming back to perform live on stage. This time, he will bring a whole new set of funny stories and jokes that will keep you entertained. Get ready to enjoy an exciting and hilarious performance that will make you laugh uncontrollably and leave you in high spirits...";
+
+  const toggleReadMore = () => {
+    setIsExpanded(!isExpanded);
   };
+  const [open, setOpen] = useState(false);
 
+  const handleToggle = () => setOpen(!open);
+
+  const termsList = [
+    "Tickets once booked cannot be exchanged or refunded",
+    "An Internet handling fee per ticket may be levied. Please check the total amount before payment",
+    "We recommend that you arrive at-least 30 minutes prior at the venue for a seamless entry",
+    "It is mandatory to wear masks at all times and follow social distancing norms",
+    "Please do not purchase tickets if you feel sick",
+    "Unlawful resale (or attempted unlawful resale) of a ticket would lead to seizure or cancellation without refund or other compensation",
+    "Rights of admission reserved",
+    "These terms and conditions are subject to change from time to time at the discretion of the organizer",
+    "Entry in the auditorium will not be allowed after 30 minutes from show start timing",
+    "Getting seats together is not guaranteed",
+    "Use of mobile phone during the show is strictly prohibited",
+    "Seating is on first come first serve basis in all categories (unless seat numbers are mentioned)",
+  ];
   return (
-    <Container maxWidth="lg" sx={{ py: 0 }}>
-      <Box sx={{ fontFamily: "'Poppins', sans-serif" }}>
-        {/* Top Banner */}
-        <Box
-          component="img"
-          src="https://actopass.co.in/cdn/shop/files/1306x774_1024x1024.png?v=1739431676"
-          alt="Event Banner"
-          sx={{
-            width: "100%",
-            height: "auto",
-            objectFit: "cover",
-            borderRadius: "8px",
-          }}
-        />
-
-        {/* Event Content */}
-        <Grid container spacing={4} sx={{ py: 4 }}>
-          {/* Left Section */}
-          <Grid item xs={12} md={6}>
-            <Typography variant="h5" fontWeight={600}>
-              All Gujarat Fashion Show 2025 – Season 4
-            </Typography>
-            <Typography
-              variant="subtitle1"
-              sx={{ mb: 2 }}
-              color="text.secondary"
+    <Container sx={{ py: 4 }}>
+      <Grid container spacing={4}>
+        {/* Left side */}
+        <Grid item size={{ xs: 12, md: 8 }}>
+          {/* main section */}
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+            mb={2}
+          >
+            <Tooltip
+              title="Kisi Ko Batana Mat Ft. Anubhav Singh Bassi"
+              placement="top"
+              componentsProps={{
+                tooltip: {
+                  sx: {
+                    bgcolor: "#4a4a55",
+                    color: "#f5f5f5",
+                    fontSize: 14,
+                    px: 2,
+                    py: 1,
+                    borderRadius: 1,
+                  },
+                },
+              }}
             >
-              Organized by: AJ Dance Studio
-            </Typography>
+              <Typography
+                variant="h5"
+                fontWeight={600}
+                sx={{
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  maxWidth: "100%",
+                  cursor: "pointer",
+                }}
+              >
+                Kisi Ko Batana Mat Ft. Anubhav Singh Bassi
+              </Typography>
+            </Tooltip>
 
-            <Typography variant="body1" sx={{ mb: 2 }}>
-              <strong>Event Date:</strong> 11 May – 25 May 2025
-            </Typography>
+            <IconButton>
+              <ShareIcon />
+            </IconButton>
+          </Box>
+          <Box
+            component="img"
+            src={images.slide1}
+            alt="Event Poster"
+            sx={{ width: "100%", borderRadius: 2 }}
+          />
 
-            <Typography variant="subtitle2" fontWeight={600}>
-              Categories:
-            </Typography>
-            <ul>
-              <li>Super Kids (3–7 years)</li>
-              <li>Super Kid’s King (8–12 years)</li>
-              <li>Super Kid’s K-pop (13–17 years)</li>
-              <li>Mr. (18–60 years)</li>
-              <li>Miss (16+ years)</li>
-              <li>Mrs. (All Married Women)</li>
-            </ul>
+          <Box mt={2}>
+            <Box
+              display="flex"
+              justifyContent="space-between"
+              alignItems="center"
+              flexWrap="wrap"
+              gap={2}
+            >
+              {/* Tags */}
 
-            <Typography variant="subtitle2" fontWeight={600} sx={{ mt: 3 }}>
-              Key Points to Note:
-            </Typography>
-            <ul style={{ fontSize: "14px" }}>
-              <li>No exchange or refund once booked.</li>
-              <li>Internet handling fees may apply.</li>
-              <li>Arrive at least 30 minutes before the event.</li>
-              <li>Masks and social distancing mandatory.</li>
-              <li>Do not attend if unwell.</li>
-              <li>Unauthorized resale may lead to cancellation.</li>
-            </ul>
-
-            <Divider sx={{ my: 3 }} />
-            <Typography variant="subtitle1" fontWeight={600}>
-              Venue Location
-            </Typography>
-            <Typography color="text.secondary">
-              Vadodara confirmed, Surat & Ahmedabad to be announced.
-            </Typography>
-
-            <Box sx={{ mt: 2 }}>
-              <iframe
-                title="Venue Map"
-                width="100%"
-                height="250"
-                style={{ border: 0, borderRadius: "10px" }}
-                loading="lazy"
-                allowFullScreen
-                src="https://maps.google.com/maps?q=Reliance%20Mall,%20Vadodara&t=&z=13&ie=UTF8&iwloc=&output=embed"
-              ></iframe>
+              <Stack direction="row" spacing={1}>
+                <Chip label="Stand up Comedy" color="" />
+                <Chip label="Comedy Shows" color="" />
+                <Chip label="Live Event" color="" />
+              </Stack>
+              {/* Interested Section */}
+              <Stack direction="row" spacing={1} alignItems="center">
+                <ThumbUp color="success" />
+                <Typography>79.2k are interested</Typography>
+                <Button variant="outlined" size="small">
+                  I'm Interested
+                </Button>
+              </Stack>
             </Box>
-          </Grid>
+          </Box>
 
-          {/* Right Section */}
-          <Grid item xs={12} md={6}>
-            <Card size="100%" sx={{ p: 3, borderRadius: 3, boxShadow: 2 }}>
-              <Typography variant="h6" fontWeight={600}>
-                Rs. 499.00
+          {/* About section */}
+          <Box mt={4}>
+            <Typography variant="h6" fontWeight={600} gutterBottom>
+              About The Event
+            </Typography>
+            <Box>
+              <Typography variant="body1">
+                {isExpanded ? text : `${text.substring(0, 180)}... `}
+                <Link
+                  component="button"
+                  variant="body2"
+                  onClick={toggleReadMore}
+                  sx={{ color: "red", fontWeight: 500 }}
+                >
+                  {isExpanded ? "Read Less" : "Read More"}
+                </Link>
               </Typography>
-              <Typography variant="caption" color="text.secondary">
-                (Including handling fees)
+            </Box>
+          </Box>
+
+          {/* TIMING SECTION */}
+          <Box mt={4}>
+            <Typography variant="h6" fontWeight={600} mb={1}>
+              Timing
+            </Typography>
+
+            <Box display="flex" gap={1} flexWrap="wrap" mb={2}>
+              <Chip
+                icon={
+                  <Box sx={{ color: "#a84fff", display: "flex" }}>
+                    <CalendarMonthIcon />
+                  </Box>
+                }
+                label="11–05–2025"
+                sx={{
+                  backgroundColor: "#e9e9e9",
+                  fontWeight: 500,
+                }}
+              />
+
+              <Chip
+                icon={
+                  <Box sx={{ color: "#a84fff", display: "flex" }}>
+                    <CompareArrowsIcon />
+                  </Box>
+                }
+                label="25–05–2025"
+                sx={{
+                  backgroundColor: "#e9e9e9",
+                  fontWeight: 500,
+                }}
+              />
+
+              <Chip
+                icon={
+                  <Box sx={{ color: "#a84fff", display: "flex" }}>
+                    <AccessTimeIcon />
+                  </Box>
+                }
+                label="02:00 PM"
+                sx={{
+                  backgroundColor: "#e9e9e9",
+                  fontWeight: 500,
+                }}
+              />
+            </Box>
+          </Box>
+
+          <Box mt={4}>
+            {/* You Should Know */}
+            <Typography variant="h6" fontWeight={600} gutterBottom>
+              You Should Know
+            </Typography>
+            <Paper
+              elevation={0}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                bgcolor: "#fff5f0",
+                borderRadius: 2,
+                px: 2,
+                py: 1.5,
+                mb: 4,
+                maxWidth: 700,
+              }}
+            >
+              <EmojiObjectsIcon sx={{ color: "#ff6f00", mr: 2 }} />
+              <Typography>
+                Seating is on a first come first serve basis in that respective
+                section.
               </Typography>
+            </Paper>
 
-              <Box sx={{ mt: 2 }}>
-                <FormControl fullWidth size="100%" sx={{ mb: 2 }}>
-                  <InputLabel>Date</InputLabel>
-                  <Select defaultValue="11 May 2025 – Ahmedabad" label="Date">
-                    <MenuItem value="11 May 2025 – Ahmedabad">
-                      11 May – Ahmedabad
-                    </MenuItem>
-                    <MenuItem value="13 May 2025 – Vadodara">
-                      13 May – Vadodara
-                    </MenuItem>
-                    <MenuItem value="25 May 2025 – Surat">
-                      25 May – Surat
-                    </MenuItem>
-                  </Select>
-                </FormControl>
+            {/* Artists */}
+            <Typography variant="h6" fontWeight={600} gutterBottom>
+              Artists
+            </Typography>
+            <Stack direction="row" spacing={4}>
+              <Box textAlign="center">
+                <Avatar
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMm_ZWhNrKRaWo6VgNrKtTqNDlJX86_nEOrA&s"
+                  alt="Ankita Dave"
+                  sx={{ width: 100, height: 130, borderRadius: 2 }}
+                />
+                <Typography fontWeight={600} mt={1}>
+                  Ankita Dave
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Actor
+                </Typography>
+              </Box>
+            </Stack>
+          </Box>
 
-                <FormControl fullWidth size="small" sx={{ mb: 2 }}>
-                  <InputLabel>Time</InputLabel>
-                  <Select defaultValue="02:00 PM" label="Time">
-                    <MenuItem value="02:00 PM">02:00 PM</MenuItem>
-                  </Select>
-                </FormControl>
+          <Box
+            display="flex"
+            alignItems="center"
+            sx={{ cursor: "pointer" }}
+            onClick={handleToggle}
+            mt={4}
+            mb={2}
+          >
+            <Typography fontWeight={600}>Terms & Conditions</Typography>
+            <ChevronRightIcon />
+          </Box>
 
-                <FormControl fullWidth size="small" sx={{ mb: 2 }}>
-                  <InputLabel>Ticket Type</InputLabel>
-                  <Select
-                    value={ticketType}
-                    label="Ticket Type"
-                    onChange={(e) => setTicketType(e.target.value)}
-                  >
-                    <MenuItem value="Super Kids (3–7 years)">
-                      Super Kids (3–7 years)
-                    </MenuItem>
-                    <MenuItem value="Super Kid’s King (8–12 years)">
-                      Super Kid’s King
-                    </MenuItem>
-                    <MenuItem value="K-Pop (13–17 years)">
-                      K-Pop (13–17 years)
-                    </MenuItem>
-                    <MenuItem value="Mr.">Mr. (18–60 years)</MenuItem>
-                    <MenuItem value="Miss">Miss (16+ years)</MenuItem>
-                    <MenuItem value="Mrs.">Mrs. (All Married Women)</MenuItem>
-                  </Select>
-                </FormControl>
+          <Dialog
+            open={open}
+            onClose={handleToggle}
+            fullWidth
+            maxWidth="sm"
+            PaperProps={{
+              sx: {
+                borderRadius: 3,
+                p: 2,
+              },
+            }}
+            mt={2}
+          >
+            <DialogTitle
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <Typography variant="h6" fontWeight={700}>
+                Terms & Conditions
+              </Typography>
+              <IconButton onClick={handleToggle}>
+                <CloseIcon />
+              </IconButton>
+            </DialogTitle>
 
-                <Typography sx={{ mb: 1 }}>Quantity</Typography>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-                  <IconButton onClick={() => handleQuantityChange("dec")}>
-                    <RemoveIcon />
-                  </IconButton>
-                  <TextField
-                    value={quantity}
-                    size="small"
-                    inputProps={{
-                      readOnly: true,
-                      style: { textAlign: "center" },
-                    }}
-                    sx={{ width: "50px", mx: 1 }}
-                  />
-                  <IconButton onClick={() => handleQuantityChange("inc")}>
-                    <AddIcon />
-                  </IconButton>
+            <DialogContent dividers sx={{ maxHeight: 400 }}>
+              <List dense>
+                {termsList.map((item, index) => (
+                  <ListItem key={index} sx={{ pl: 0 }}>
+                    <ListItemText
+                      primary={
+                        <Typography variant="body2">
+                          <strong>{index + 1}.</strong> {item}
+                        </Typography>
+                      }
+                    />
+                  </ListItem>
+                ))}
+              </List>
+            </DialogContent>
+          </Dialog>
+          <Box>
+            {/* MORE INFORMATION ACCORDION */}
+            <Accordion
+              defaultExpanded
+              elevation={0}
+              square
+              sx={{
+                border: "none",
+                boxShadow: "0",
+                borderRadius: 2,
+                "&::before": {
+                  display: "none",
+                },
+                px: 0,
+              }}
+            >
+              <AccordionSummary
+                expandIcon={<ExpandMoreIcon />}
+                sx={{
+                  border: "none",
+                  boxShadow: "0",
+                  borderRadius: 2,
+                  "&::before": {
+                    display: "none",
+                  },
+                  px: 0,
+                }}
+              >
+                <Typography fontWeight={600}>More Information</Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                <Typography variant="body2" color="text.secondary" mb={1}>
+                  Key Points to Note
+                </Typography>
+                <List dense>
+                  {[
+                    "No Exchange or Refund: Once booked, tickets cannot be exchanged or refunded under any circumstances.",
+                    "Internet Handling Fee: An internet handling fee per ticket may apply. Kindly review the total amount before making the payment.",
+                    "Timely Arrival: We recommend arriving at least 30 minutes before the event for a smooth entry experience.",
+                    "Health & Safety Compliance: Wearing masks and maintaining social distancing at all times is mandatory during the event.",
+                    "Health Advisory: Please refrain from purchasing tickets if you are feeling unwell.",
+                    "Prohibition on Resale: Any unlawful resale or attempted resale of tickets may result in their cancellation without refund or compensation.",
+                    "Admission Rights: The organizer reserves the right of admission, even after a ticket has been purchased.",
+                    "Terms Modifications: These terms and conditions are subject to change at the discretion of the event organizer.",
+                    "By purchasing tickets, you agree to abide by these terms and conditions for a safe and enjoyable event experience.",
+                  ].map((text, index) => (
+                    <ListItem key={index} disablePadding sx={{ mb: 1 }}>
+                      <ListItemText primary={`• ${text}`} />
+                    </ListItem>
+                  ))}
+                </List>
+              </AccordionDetails>
+            </Accordion>
+          </Box>
+          <Accordion
+            defaultExpanded
+            sx={{
+              border: "none",
+              boxShadow: "0",
+              borderRadius: 2,
+              padding: 0,
+              "&::before": {
+                display: "none",
+              },
+            }}
+          >
+            <AccordionSummary
+              expandIcon={<ExpandMoreIcon />}
+              sx={{
+                border: "none",
+                boxShadow: "0",
+                borderRadius: 2,
+                "&::before": {
+                  display: "none",
+                },
+                px: 0,
+              }}
+            >
+              <Typography fontWeight={600}>Venue Location</Typography>
+            </AccordionSummary>
+
+            <AccordionDetails>
+              {/* Tag-style Venue Info */}
+              <Paper
+                elevation={0}
+                sx={{
+                  border: "1px solid #e0b3ff",
+                  backgroundColor: "#f7e8ff",
+                  borderRadius: 2,
+                  px: 2,
+                  py: 2,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 2,
+                }}
+              >
+                {/* Icon Column */}
+                <Box
+                  sx={{
+                    backgroundColor: "#e0b3ff",
+                    px: 2,
+                    py: 1,
+                    borderRadius: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    minWidth: 100,
+                  }}
+                >
+                  <LocationOnIcon color="secondary" />
+                  <Typography variant="body2" fontWeight={600}>
+                    Venue
+                  </Typography>
+                  <Typography variant="body2">Location</Typography>
                 </Box>
 
-                <Button
-                  variant="contained"
-                  fullWidth
-                  sx={{ backgroundColor: "#8466f1", borderRadius: 2 }}
-                >
-                  Add To Cart
-                </Button>
-              </Box>
-            </Card>
+                {/* Text + Link */}
+                <Box>
+                  <Tooltip
+                    title="Vadodara confirmed, Surat & Ahmedabad To Be Announced"
+                    placement="top"
+                    arrow
+                  >
+                    <Typography variant="body2" noWrap sx={{ maxWidth: 300 }}>
+                      Vadodara confirmed, Surat & Ahmedabad To Be Ann...
+                    </Typography>
+                  </Tooltip>
+                  <Typography
+                    variant="body2"
+                    color="primary"
+                    fontWeight={500}
+                    sx={{ mt: 0.5, cursor: "pointer" }}
+                  >
+                    Find Us on the Map
+                  </Typography>
+                </Box>
+              </Paper>
 
-            {/* Benefits */}
-            <Card sx={{ mt: 3, p: 2, borderRadius: 3 }}>
-              <Typography variant="subtitle1" fontWeight={600}>
-                Actopass Your Reliable Ticket Partner
-              </Typography>
-              <Typography variant="body2">✅ Secure Checkout</Typography>
-              <Typography variant="body2">⚡ Instant Confirmation</Typography>
-              <Typography variant="body2">🎫 Official Ticket Seller</Typography>
-              <Typography variant="body2">📞 24/7 Customer Service</Typography>
-            </Card>
-          </Grid>
+              {/* Map Embed */}
+              <Box mt={3}>
+                <iframe
+                  title="Venue Map"
+                  width="100%"
+                  height="300"
+                  style={{ border: 0, borderRadius: 16 }}
+                  loading="lazy"
+                  allowFullScreen
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.790960177012!2d73.16449507504155!3d21.11806368054733!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04e046a6d93f3%3A0x3deef7c7ef2fda4f!2sReliance%20Mall!5e0!3m2!1sen!2sin!4v1713700446030!5m2!1sen!2sin"
+                ></iframe>
+              </Box>
+            </AccordionDetails>
+          </Accordion>
         </Grid>
-      </Box>
+
+        {/* Right side */}
+        <Grid item size={{ xs: 12, md: 4 }}>
+          <Box
+            sx={{
+              border: "1px solid #ddd",
+              borderRadius: 2,
+              p: 2,
+              position: "sticky",
+              top: 40,
+              boxShadow: 0,
+              backgroundColor: "#fff",
+              zIndex: 10,
+            }}
+          >
+            <Stack spacing={1}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <CalendarMonth fontSize="small" sx={{ color: "#a84fff" }} />
+                <Typography>Fri 9 May 2025 - Sat 10 May 2025</Typography>
+              </Stack>
+
+              <Stack direction="row" spacing={1} alignItems="center">
+                <AccessTime fontSize="small" sx={{ color: "#a84fff" }} />
+                <Typography>7:00 PM</Typography>
+              </Stack>
+
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Timelapse fontSize="small" sx={{ color: "#a84fff" }} />
+                <Typography>1 hour 30 minutes</Typography>
+              </Stack>
+
+              <Stack direction="row" spacing={1} alignItems="center">
+                <People fontSize="small" sx={{ color: "#a84fff" }} />
+                <Typography>Age Limit - 16yrs +</Typography>
+              </Stack>
+
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Translate fontSize="small" sx={{ color: "#a84fff" }} />
+                <Typography>Hindi</Typography>
+              </Stack>
+
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Theaters fontSize="small" sx={{ color: "#a84fff" }} />
+                <Typography>Comedy</Typography>
+              </Stack>
+
+              <Stack direction="row" spacing={1} alignItems="center">
+                <LocationOn fontSize="small" sx={{ color: "#a84fff" }} />
+                <Typography>
+                  Sri Shanmukhananda Fine Arts & Sangeetha: Mumbai
+                </Typography>
+              </Stack>
+            </Stack>
+
+            <Box
+              mt={2}
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <Box>
+                <Typography variant="h6">₹999 onwards</Typography>
+                <Typography color="green">Available</Typography>
+              </Box>
+              <Button
+                variant="contained"
+                color="error"
+                size="large"
+                onClick={() => navigate(`/event/${id}/booking-flow`)}
+              >
+                Book Now
+              </Button>
+            </Box>
+          </Box>
+        </Grid>
+      </Grid>
     </Container>
   );
-};
-
-export default EventDetails;
+}
