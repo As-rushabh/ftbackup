@@ -1,13 +1,25 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
-import { Box, Typography } from "@mui/material";
+import React, { useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { Box, Typography, Menu, MenuItem, IconButton } from "@mui/material";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import TravelExploreOutlinedIcon from "@mui/icons-material/TravelExploreOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import EventNoteOutlinedIcon from "@mui/icons-material/EventNoteOutlined";
-
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import MiscellaneousServicesIcon from "@mui/icons-material/MiscellaneousServices"; 
 export default function Navbar() {
+  const navigate = useNavigate();
+  const [anchorEl, setAnchorEl] = useState(null);
+  const open = Boolean(anchorEl);
+
+  const handleMenuOpen = (event) => setAnchorEl(event.currentTarget);
+  const handleMenuClose = () => setAnchorEl(null);
+  const handleMenuClick = (path) => {
+    navigate(path);
+    handleMenuClose();
+  };
+
   const baseStyle = {
     display: "flex",
     alignItems: "center",
@@ -19,6 +31,7 @@ export default function Navbar() {
     textDecoration: "none",
     color: "#000000",
     transition: "color 0.3s",
+    cursor: "pointer",
     "&::after": {
       content: '""',
       position: "absolute",
@@ -44,6 +57,30 @@ export default function Navbar() {
     },
   };
 
+  const navItems = [
+    { to: "/home", label: "Home", icon: <HomeOutlinedIcon fontSize="small" /> },
+    {
+      to: "/explore",
+      label: "Explore",
+      icon: <TravelExploreOutlinedIcon fontSize="small" />,
+    },
+    {
+      to: "/about",
+      label: "About Us",
+      icon: <InfoOutlinedIcon fontSize="small" />,
+    },
+    {
+      to: "/blog",
+      label: "Blog",
+      icon: <ArticleOutlinedIcon fontSize="small" />,
+    },
+    {
+      to: "/list-your-events",
+      label: "List Your Events",
+      icon: <EventNoteOutlinedIcon fontSize="small" />,
+    },
+  ];
+
   return (
     <Box
       sx={{
@@ -56,33 +93,7 @@ export default function Navbar() {
         flexWrap: "wrap",
       }}
     >
-      {[
-        {
-          to: "/home",
-          label: "Home",
-          icon: <HomeOutlinedIcon fontSize="small" />,
-        },
-        {
-          to: "/explore",
-          label: "Explore",
-          icon: <TravelExploreOutlinedIcon fontSize="small" />,
-        },
-        {
-          to: "/about",
-          label: "About Us",
-          icon: <InfoOutlinedIcon fontSize="small" />,
-        },
-        {
-          to: "/blog",
-          label: "Blog",
-          icon: <ArticleOutlinedIcon fontSize="small" />,
-        },
-        {
-          to: "/list-your-events",
-          label: "List Your Events",
-          icon: <EventNoteOutlinedIcon fontSize="small" />,
-        },
-      ].map((item) => (
+      {navItems.map((item) => (
         <NavLink
           key={item.to}
           to={item.to}
@@ -97,6 +108,32 @@ export default function Navbar() {
           )}
         />
       ))}
+
+      {/* Services Tab with Dropdown */}
+      <Box sx={baseStyle} onClick={handleMenuOpen}>
+        <MiscellaneousServicesIcon fontSize="small" />
+        <Typography variant="body2" sx={{ fontSize: "16px" }}>
+          Services
+        </Typography>
+        <ExpandMoreIcon fontSize="small" />
+      </Box>
+
+      <Menu
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleMenuClose}
+        MenuListProps={{ onMouseLeave: handleMenuClose }}
+      >
+        <MenuItem onClick={() => handleMenuClick("/services/design")}>
+          Design
+        </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/marketing")}>
+          Marketing
+        </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/consulting")}>
+          Consulting
+        </MenuItem>
+      </Menu>
     </Box>
   );
 }

@@ -1,31 +1,37 @@
-import React from 'react';
-import { Box, Typography, Button, useMediaQuery, useTheme } from '@mui/material';
+import React from "react";
+import {
+  Box,
+  Typography,
+  Button,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 import listbg from "/src/images/ListOurEvents/back.png";
 import listbgMobile from "/src/images/ListOurEvents/back_mobile.png";
 import leftimage from "/src/images/ListOurEvents/left_asset.png";
 import rightimage from "/src/images/ListOurEvents/right_asset.png";
-import { Link } from 'react-router-dom';
-import ArrowAnimation from '/src/component/ListOurEvents/ArrowAnimation.jsx';
+import { Link } from "react-router-dom";
+import ArrowAnimation from "/src/component/ListOurEvents/ArrowAnimation.jsx";
 
 export default function MainSection() {
   const theme = useTheme();
-  const isMobile = useMediaQuery('(max-width:768px)');
+  const isMobile = useMediaQuery("(max-width:768px)");
 
   return (
     <Box
       sx={{
         pt: 0,
-        position: 'relative',
-        height: isMobile ? '70vh' : '85vh',
-        width: '100%',
+        position: "relative",
+        height: isMobile ? "70vh" : "85vh",
+        width: "100%",
         backgroundImage: `url(${isMobile ? listbgMobile : listbg})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        display: 'flex',
-        justifyContent: 'center',
-        textAlign: 'center',
-        color: '#fff',
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        display: "flex",
+        justifyContent: "center",
+        textAlign: "center",
+        color: "#fff",
       }}
     >
       {/* Center Content */}
@@ -33,21 +39,23 @@ export default function MainSection() {
         <Typography
           variant={isMobile ? "h5" : "h2"}
           sx={{
-            fontWeight: 'bold',
+            fontWeight: "bold",
             mb: 1,
-            color: '#952cfd',
+            color: "#952cfd",
           }}
         >
-          SIMPLIFYING EVENTS, <br />MAXIMIZING GROWTH 
+          SIMPLIFYING EVENTS, <br />
+          MAXIMIZING GROWTH
         </Typography>
         <Typography
           variant={isMobile ? "body2" : "h5"}
           sx={{
             mb: isMobile ? 1 : 3,
-            color: 'black',
+            color: "black",
           }}
         >
-          Boost ticket sales and attendee engagement with Actopass,<br/>
+          Boost ticket sales and attendee engagement with Actopass,
+          <br />
           powered by smart AI & seamless UI, <br />
           designed for the india's fastest-growing event economy.
         </Typography>
@@ -71,9 +79,9 @@ export default function MainSection() {
             },
           }}
         >
-          Get Started
+          Get in Touch
         </Button>
-        <Link sx={{ position: 'absolute', bottom: 20 }}>
+        <Link sx={{ position: "absolute", bottom: 20 }}>
           <ArrowAnimation />
         </Link>
       </Box>
@@ -84,7 +92,7 @@ export default function MainSection() {
         src={leftimage}
         alt="Bottom Left"
         sx={{
-          position: 'absolute',
+          position: "absolute",
           bottom: isMobile ? 60 : 20,
           left: isMobile ? -18 : 20,
           width: {
@@ -92,9 +100,9 @@ export default function MainSection() {
             sm: 200,
             md: 250,
             lg: 320,
-            xl: 500
+            xl: 500,
           },
-          height: 'auto',
+          height: "auto",
         }}
       />
 
@@ -104,17 +112,17 @@ export default function MainSection() {
         src={rightimage}
         alt="Bottom Right"
         sx={{
-          position: 'absolute',
+          position: "absolute",
           bottom: isMobile ? 60 : 20,
           right: isMobile ? 20 : 20,
-          width:  {
+          width: {
             xs: 150,
             sm: 200,
             md: 250,
             lg: 320,
-            xl: 500
+            xl: 500,
           },
-          height: 'auto',
+          height: "auto",
         }}
       />
     </Box>

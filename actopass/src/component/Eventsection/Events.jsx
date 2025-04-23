@@ -5,7 +5,7 @@ import EventHeadingBTN from "./EventHeadingBTN";
 import EventCard from "../EventCard/EventCard";
 import { useSelector } from "react-redux";
 import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
-
+import Skeleton from "@mui/material/Skeleton";
 export default function Events({
   text1,
   text2,
@@ -17,7 +17,7 @@ export default function Events({
 }) {
   const [events, setEvents] = useState([]);
   const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
-  const { data } = useGetAlldataQuery(cityName);
+  const { data, isLoading } = useGetAlldataQuery(cityName);
 
   useEffect(() => {
     if (data) {
@@ -62,10 +62,11 @@ export default function Events({
         />
       )}
 
-      <Grid
+      {/* <Grid
         container
         spacing={2}
         mt={2}
+        mb={5}
         justifyContent="flex-start"
         sx={{ display: { xs: "none", md: "flex" } }}
       >
@@ -75,6 +76,33 @@ export default function Events({
               <EventCard data={event} />
             </Grid>
           ))}
+      </Grid> */}
+      <Grid
+        container
+        spacing={2}
+        mt={2}
+        mb={5}
+        justifyContent="flex-start"
+        sx={{ display: { xs: "none", md: "flex" } }}
+      >
+        {isLoading || events.length === 0
+          ? Array.from({ length: 4 }).map((_, idx) => (
+              <Grid item xs={12} md={3} lg={3} key={idx}>
+                <Skeleton
+                  variant="rectangular"
+                  animation="wave"
+                  height={320}
+                  sx={{ borderRadius: 2 }}
+                />
+                <Skeleton variant="text" width="80%" sx={{ mt: 1 }} />
+                <Skeleton variant="text" width="40%" />
+              </Grid>
+            ))
+          : events.map((event) => (
+              <Grid item xs={12} md={3} lg={3} key={event.id}>
+                <EventCard data={event} />
+              </Grid>
+            ))}
       </Grid>
     </>
   );

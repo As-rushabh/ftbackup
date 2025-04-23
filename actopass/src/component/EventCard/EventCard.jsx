@@ -1,72 +1,71 @@
 import React from "react";
-import { Card, CardContent, CardMedia, Typography } from "@mui/material";
-import { images } from "../image";
+import {
+  Card,
+  CardMedia,
+  CardContent,
+  Typography,
+  Box,
+  Tooltip,
+} from "@mui/material";
+import StarIcon from "@mui/icons-material/Star";
+import { MdCurrencyRupee } from "react-icons/md";
 export default function EventCard({ data }) {
   return (
     <Card
       sx={{
-        borderRadius: 2,
-        boxShadow: 2,
-        mb: 2,
-
-        display: "flex",
-        flexDirection: "column",
-
-        backgroundColor: "#fff",
-
         width: "100%",
+        borderRadius: 2,
+        overflow: "hidden",
+        boxShadow: 1,
+        marginBottom: 2,
+        backgroundColor: "#fff",
         cursor: "pointer",
+        transition: "transform 0.3s ease, box-shadow 0.3s ease",
         "&:hover": {
+          transform: "scale(1.02)",
           boxShadow: 4,
-          transition: "all 0.3s ease-in-out",
-          "& .priceText": {
-            color: "#0f8ff2",
-
-            transition: "all 0.3s ease-in-out",
-          },
         },
       }}
     >
-      <CardMedia
-        component="img"
-        height="140"
-        image={data.image}
-        alt={data.title}
-        sx={{
-          borderRadius: "8px 8px 0 0",
-          transition: "transform 0.3s ease-in-out",
-          "&:hover": {
-            transform: "scale(1.02)",
-          },
-        }}
-      />
-      <CardContent sx={{ padding: "0px 15px", mt: 0.5 }}>
-        <Typography
-          variant="subtitle1"
-          noWrap
+      {/* Poster Image */}
+      <Box sx={{ position: "relative", height: "350px" }}>
+        <CardMedia
+          component="img"
+          image={data.image}
+          alt={data.title}
           sx={{
-            fontFamily: "'Lexend Deca', sans-serif",
-            fontWeight: 700,
-            fontSize: "20px",
-            color: "#232323",
+            width: "100%",
+            height: "auto",
+            aspectRatio: "733 / 953",
+            objectFit: "fill",
           }}
-        >
-          {data.title.length > 20
-            ? `${data.title.slice(0, 20)}...`
-            : data.title}
-        </Typography>
-        <Typography
-          variant="body2"
-          sx={{
-            fontFamily: "'DM Sans', sans-serif",
-            color: "#232323",
-            fontWeight: 600,
-            mt: 0.5,
-          }}
-          className="priceText"
-        >
-          Rs. {data.price}
-        </Typography>
+        />
+      </Box>
+
+      <CardContent sx={{ px: 1.5, pt: 2, pb: 0 }}>
+        <Tooltip title={data.title}>
+          <Typography
+            variant="h1"
+            noWrap
+            sx={{
+              fontWeight: 600,
+              fontSize: "0.95rem",
+              color: "#121212",
+              cursor: "default",
+            }}
+          >
+            {data.title}
+          </Typography>
+        </Tooltip>
+        <Box sx={{ display: "flex", alignItems: "center" }}>
+          <MdCurrencyRupee style={{ fontSize: "1rem", marginRight: 2 }} />
+          <Typography
+            variant="caption"
+            sx={{ color: "#777", fontSize: "1rem" }}
+          >
+            {data.price}
+          </Typography>
+        </Box>
       </CardContent>
     </Card>
   );

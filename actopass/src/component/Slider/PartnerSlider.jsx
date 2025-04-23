@@ -1,6 +1,8 @@
 import { Box, Typography, Container } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/autoplay";
 
 const brandLogos = [
   {
@@ -55,7 +57,7 @@ export default function PartnerSlider() {
         spaceBetween={30}
         loop={true}
         autoplay={{
-          delay: 2000,
+          delay: 3000,
           disableOnInteraction: false,
         }}
         breakpoints={{
@@ -68,14 +70,21 @@ export default function PartnerSlider() {
           <SwiperSlide key={index}>
             <Box
               component="img"
+              loading="lazy"
               src={logo.src}
               alt={logo.alt}
               sx={{
-                maxHeight: "300px",
+                maxHeight: "215px",
                 width: "auto",
                 mx: "auto",
                 display: "block",
                 objectFit: "contain",
+                transition: "all 0.3s ease",
+                filter: "grayscale(100%)",
+                "&:hover": {
+                  filter: "grayscale(0%)",
+                  transform: "scale(1.05)",
+                },
               }}
             />
           </SwiperSlide>
