@@ -6,60 +6,18 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "swiper/css";
 import "swiper/css/navigation";
 import EventHeading from "../Eventsection/EventHeading";
+import { useGetOrganizerQuery } from "../../Redux/Apislice/Eventplanner";
 
 const planner1 = "Bringing Your Vision to Life";
 const planner2 = "Event";
 const planner3 = "Planners";
 
-const artists = [
-  {
-    id: 1,
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/06_c124a53d-4dba-4f9b-b992-54467780e7d8.png?v=1734068376",
-  },
-  {
-    id: 2,
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/03_85376b4f-dcf9-4710-957a-af3b889b9742.png?v=1734068376",
-  },
-  {
-    id: 3,
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/01_5794c1f2-25d2-489d-b193-e50b97d6a847.png?v=1734068376",
-  },
-  {
-    id: 4,
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/08_78c14f68-9c8a-4ebe-b663-62daef3f3cb0.png?v=1734068376",
-  },
-  {
-    id: 5,
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/17_06d7872a-5d21-4541-a990-41a0e7d4b6e0.png?v=1734068376",
-  },
-  {
-    id: 6,
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/16_bc18af21-bd03-47c8-8f6a-29f2eb2fec81.png?v=1734068376",
-  },
-  {
-    id: 7,
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/05_69b92559-80c0-4a82-b4c6-4831dafbaf89.png?v=1734068376",
-  },
-  {
-    id: 8,
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/02_087de7a5-cecc-4184-8b72-ff07fadb59ba.png?v=1734068376",
-  },
-];
-
 export default function EventPlanner() {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const swiperRef = useRef(null);
-
-  // Update swiper nav once refs are ready
+  const { data: organizers = [], isLoading } = useGetOrganizerQuery();
+  const organizersList = Array.isArray(organizers) ? organizers : [];
   useEffect(() => {
     if (
       swiperRef.current &&
@@ -74,6 +32,7 @@ export default function EventPlanner() {
     }
   }, []);
 
+  if (isLoading || organizersList.length === 0) return null;
   return (
     <>
       <EventHeading
@@ -81,7 +40,7 @@ export default function EventPlanner() {
         planner2={planner2}
         planner3={planner3}
       />
-      <Box position="relative" sx={{ mt: 5 }}>
+      <Box position="relative" sx={{ mt: 5, mb: 5 }}>
         {/* Custom Nav Arrows */}
         <IconButton
           ref={prevRef}
@@ -133,25 +92,32 @@ export default function EventPlanner() {
             1200: { slidesPerView: 5 },
           }}
         >
-          {artists.map((artist) => (
-            <SwiperSlide key={artist.id}>
+          {organizersList.map((organizer) => (
+            <SwiperSlide key={organizer.organizerId}>
               <Box
                 textAlign="center"
-                sx={{ backgroundColor: "#f0f0f0", borderRadius: "10px" }}
+                sx={{
+                  backgroundColor: "#f0f0f0",
+                  borderRadius: "10px",
+                  overflow: "hidden",
+                  height: 200,
+                }}
               >
                 <img
-                  src={artist.image}
-                  alt={`Artist ${artist.id}`}
+                  src={organizer.PHOTOPATH}
+                  alt={organizer.CompanyName}
                   style={{
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-
-                    margin: "0 auto",
                     transition: "transform 0.3s ease",
                     cursor: "pointer",
+                    display: "block",
                   }}
                 />
+                <Typography mt={1} fontSize="0.9rem">
+                  {organizer.CompanyName}
+                </Typography>
               </Box>
             </SwiperSlide>
           ))}

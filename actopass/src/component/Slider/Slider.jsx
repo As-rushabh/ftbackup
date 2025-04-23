@@ -36,7 +36,7 @@ export default function Slider() {
   if (announcementImages.length === 0) return null;
 
   return (
-    <Box className={styles.sliderWrapper} position="relative">
+    <Box className={styles.sliderWrapper} position="relative" mt={4}>
       <Box className={styles.customNav}>
         <IconButton
           onClick={() => swiperRef.current?.slidePrev()}
@@ -72,11 +72,27 @@ export default function Slider() {
       >
         {announcementImages.map((image, index) => (
           <SwiperSlide key={index}>
-            <img
-              src={image}
-              alt={`Announcement Banner ${index + 1}`}
-              style={{ width: "100%", height: "100%" }}
-            />
+            <Box
+              sx={{
+                width: "100%",
+                aspectRatio: "680 / 420",
+                overflow: "hidden",
+                borderRadius: 2,
+                backgroundColor: "#000", // fallback color
+              }}
+            >
+              <img
+                src={image}
+                alt={`Announcement Banner ${index + 1}`}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  opacity: 1,
+                  filter: "none",
+                }}
+              />
+            </Box>
           </SwiperSlide>
         ))}
       </Swiper>

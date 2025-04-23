@@ -43,6 +43,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { useNavigate } from "react-router-dom";
 import { images } from "../component/image";
+import TicketFeatureCard from "../component/EventDetails/TicketFeatureCard";
 
 export default function EventDetails() {
   const navigate = useNavigate();
@@ -481,9 +482,6 @@ export default function EventDetails() {
         <Grid item size={{ xs: 12, md: 4 }}>
           <Box
             sx={{
-              border: "1px solid #ddd",
-              borderRadius: 2,
-              p: 2,
               position: "sticky",
               top: 40,
               boxShadow: 0,
@@ -491,65 +489,80 @@ export default function EventDetails() {
               zIndex: 10,
             }}
           >
-            <Stack spacing={1}>
-              <Stack direction="row" spacing={1} alignItems="center">
-                <CalendarMonth fontSize="small" sx={{ color: "#a84fff" }} />
-                <Typography>Fri 9 May 2025 - Sat 10 May 2025</Typography>
-              </Stack>
-
-              <Stack direction="row" spacing={1} alignItems="center">
-                <AccessTime fontSize="small" sx={{ color: "#a84fff" }} />
-                <Typography>7:00 PM</Typography>
-              </Stack>
-
-              <Stack direction="row" spacing={1} alignItems="center">
-                <Timelapse fontSize="small" sx={{ color: "#a84fff" }} />
-                <Typography>1 hour 30 minutes</Typography>
-              </Stack>
-
-              <Stack direction="row" spacing={1} alignItems="center">
-                <People fontSize="small" sx={{ color: "#a84fff" }} />
-                <Typography>Age Limit - 16yrs +</Typography>
-              </Stack>
-
-              <Stack direction="row" spacing={1} alignItems="center">
-                <Translate fontSize="small" sx={{ color: "#a84fff" }} />
-                <Typography>Hindi</Typography>
-              </Stack>
-
-              <Stack direction="row" spacing={1} alignItems="center">
-                <Theaters fontSize="small" sx={{ color: "#a84fff" }} />
-                <Typography>Comedy</Typography>
-              </Stack>
-
-              <Stack direction="row" spacing={1} alignItems="center">
-                <LocationOn fontSize="small" sx={{ color: "#a84fff" }} />
-                <Typography>
-                  Sri Shanmukhananda Fine Arts & Sangeetha: Mumbai
-                </Typography>
-              </Stack>
-            </Stack>
-
-            <Box
-              mt={2}
+            <Paper
+              elevation={1}
               sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
+                borderRadius: "16px",
+                p: 2,
+                maxWidth: 600,
+                mx: "auto",
+                border: "1px solid  #ddd",
               }}
             >
-              <Box>
-                <Typography variant="h6">₹999 onwards</Typography>
-                <Typography color="green">Available</Typography>
-              </Box>
-              <Button
-                variant="contained"
-                color="error"
-                size="large"
-                onClick={() => navigate(`/event/${id}/booking-flow`)}
+              <Stack spacing={1}>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <CalendarMonth fontSize="small" sx={{ color: "#a84fff" }} />
+                  <Typography>Fri 9 May 2025 - Sat 10 May 2025</Typography>
+                </Stack>
+
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <AccessTime fontSize="small" sx={{ color: "#a84fff" }} />
+                  <Typography>7:00 PM</Typography>
+                </Stack>
+
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Timelapse fontSize="small" sx={{ color: "#a84fff" }} />
+                  <Typography>1 hour 30 minutes</Typography>
+                </Stack>
+
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <People fontSize="small" sx={{ color: "#a84fff" }} />
+                  <Typography>Age Limit - 16yrs +</Typography>
+                </Stack>
+
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Translate fontSize="small" sx={{ color: "#a84fff" }} />
+                  <Typography>Hindi</Typography>
+                </Stack>
+
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Theaters fontSize="small" sx={{ color: "#a84fff" }} />
+                  <Typography>Comedy</Typography>
+                </Stack>
+
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <LocationOn fontSize="small" sx={{ color: "#a84fff" }} />
+                  <Typography>
+                    Sri Shanmukhananda Fine Arts & Sangeetha: Mumbai
+                  </Typography>
+                </Stack>
+              </Stack>
+
+              <Box
+                mt={2}
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
-                Book Now
-              </Button>
+                <Box>
+                  <Typography variant="h6">₹999 onwards</Typography>
+                  <Typography color="green">Available</Typography>
+                </Box>
+                <Button
+                  variant="contained"
+                  color="error"
+                  size="large"
+                  onClick={() => navigate(`/event/${id}/booking-flow`)}
+                >
+                  Book Now
+                </Button>
+              </Box>
+            </Paper>
+
+            <Box mt={4}>
+              <TicketFeatureCard />
             </Box>
           </Box>
         </Grid>

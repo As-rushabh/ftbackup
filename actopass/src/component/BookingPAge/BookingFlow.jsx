@@ -8,10 +8,11 @@ import {
   StepLabel,
   Stepper,
   Typography,
+  Stack,
 } from "@mui/material";
 import { useParams } from "react-router-dom";
 import { useState } from "react";
-
+import { MdCurrencyRupee } from "react-icons/md";
 const steps = ["Venue", "Date & Time", "Tickets"];
 
 const venues = [
@@ -43,7 +44,14 @@ const venues = [
     Hours: "10:00 AM - 11:00 PM",
   },
 ];
-
+const tickets = [
+  { name: "Balcony 2nd Deck", price: 999, fastFilling: true },
+  { name: "Balcony 1st Deck", price: 1299 },
+  { name: "Silver", price: 1499, fastFilling: true },
+  { name: "Gold", price: 1999 },
+  { name: "Platinum", price: 2499 },
+  { name: "Diamond", price: 2999 },
+];
 export default function BookingFlow() {
   const { id } = useParams();
   const [activeStep, setActiveStep] = useState(0);
@@ -51,7 +59,11 @@ export default function BookingFlow() {
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
   const [selectedTicket, setSelectedTicket] = useState("");
-
+  const [selectedTickets, setSelectedTickets] = useState({});
+  const totalTickets = Object.values(selectedTickets).reduce(
+    (sum, qty) => sum + qty,
+    0
+  );
   const handleNext = () => {
     if (activeStep < steps.length - 1) {
       setActiveStep((prev) => prev + 1);
@@ -85,7 +97,19 @@ export default function BookingFlow() {
         Booking for Event ID: {id}
       </Typography>
 
-      <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 4 }}>
+      <Stepper
+        activeStep={activeStep}
+        alternativeLabel
+        sx={{
+          mb: 4,
+          ".MuiStepIcon-root.Mui-completed": {
+            color: "#a84fff",
+          },
+          ".MuiStepIcon-root.Mui-active": {
+            color: "#a84fff",
+          },
+        }}
+      >
         {steps.map((label) => (
           <Step key={label}>
             <StepLabel>{label}</StepLabel>
@@ -94,13 +118,14 @@ export default function BookingFlow() {
       </Stepper>
 
       <Card
-        elevation={3}
+        elevation={4}
         sx={{
           maxWidth: 600,
           mx: "auto",
           p: 3,
-          borderRadius: 3,
-          backgroundColor: "#f9f9f9",
+          borderRadius: 4,
+          backgroundColor: "#fff",
+          boxShadow: "0px 4px 20px rgba(0,0,0,0.05)",
         }}
       >
         {/* Step 1: Venue */}
@@ -145,6 +170,13 @@ export default function BookingFlow() {
                                 setSelectedDate("");
                                 setSelectedTime("");
                               }}
+                              sx={{
+                                "&.Mui-checked": { color: "#a84fff" }, // Updated color
+                                "&:hover": {
+                                  backgroundColor: "#fbe9e7",
+                                  borderRadius: 1,
+                                },
+                              }}
                             />
                           }
                           label={
@@ -153,30 +185,16 @@ export default function BookingFlow() {
                                 {venue.name}
                               </Typography>
                               <Typography
-                                variant="h6"
-                                fontWeight="bold"
+                                variant="subtitle2"
                                 color="text.secondary"
                               >
-                                {venue.heading || "Heading not available"}
+                                {venue.heading}
                               </Typography>
-
-                              {Object.keys(venue.dates).length > 0 && (
-                                <Box>
-                                  <Typography
-                                    variant="body2"
-                                    color="text.secondary"
-                                  >
-                                    <strong>
-                                      {Object.keys(venue.dates)[0]}
-                                    </strong>
-                                  </Typography>
-                                </Box>
-                              )}
                               <Typography
-                                variant="body2"
+                                variant="caption"
                                 color="text.secondary"
                               >
-                                {venue.venue || "Address not available"}
+                                {venue.venue}
                               </Typography>
                             </Box>
                           }
@@ -200,86 +218,203 @@ export default function BookingFlow() {
         {/* Step 2: Date & Time */}
         {activeStep === 1 && (
           <>
-            <Typography variant="h6" mb={2}>
+            <Typography variant="h6" fontWeight="bold" mb={2} color="#212121">
               Select Date
             </Typography>
-            {Object.keys(
-              venues.find((v) => v.name === selectedVenue)?.dates || {}
-            ).map((date) => (
-              <FormControlLabel
-                key={date}
-                control={
-                  <Checkbox
-                    checked={selectedDate === date}
-                    onChange={() => {
-                      setSelectedDate(date);
-                      setSelectedTime("");
-                    }}
-                    sx={{
-                      color: selectedDate === date ? "blue" : "initial",
-                    }}
-                  />
-                }
-                label={date}
-              />
-            ))}
+
+            <Box display="flex" gap={2} flexWrap="wrap" mb={3}>
+              {Object.keys(
+                venues.find((v) => v.name === selectedVenue)?.dates || {}
+              ).map((date) => (
+                <Button
+                  key={date}
+                  variant={selectedDate === date ? "contained" : "outlined"}
+                  onClick={() => {
+                    setSelectedDate(date);
+                    setSelectedTime("");
+                  }}
+                  sx={{
+                    backgroundColor:
+                      selectedDate === date ? "#32cd32" : "transparent",
+                    color: selectedDate === date ? "#fff" : "#333",
+                    borderColor: "#32cd32",
+                    borderRadius: 2,
+                    fontWeight: 500,
+                    textTransform: "none",
+                    px: 3,
+                    py: 1,
+                    "&:hover": {
+                      backgroundColor:
+                        selectedDate === date
+                          ? "#28a745"
+                          : "rgba(50, 205, 50, 0.1)",
+                    },
+                  }}
+                >
+                  {new Date(date).toLocaleDateString("en-GB", {
+                    weekday: "short",
+                    day: "2-digit",
+                    month: "short",
+                  })}
+                </Button>
+              ))}
+            </Box>
 
             {selectedDate && (
               <>
                 <Typography variant="h6" mt={3} mb={1}>
-                  Available Times
+                  Select Time
                 </Typography>
-                {venues
-                  .find((v) => v.name === selectedVenue)
-                  ?.dates[selectedDate]?.map((time) => (
-                    <FormControlLabel
-                      key={time}
-                      control={
-                        <Checkbox
-                          checked={selectedTime === time}
-                          onChange={() => setSelectedTime(time)}
-                          sx={{
-                            color: selectedTime === time ? "blue" : "initial",
-                          }}
-                        />
-                      }
-                      label={time}
-                    />
-                  ))}
+                <Box display="flex" gap={2} flexWrap="wrap">
+                  {venues
+                    .find((v) => v.name === selectedVenue)
+                    ?.dates[selectedDate]?.map((time) => (
+                      <Button
+                        key={time}
+                        variant={
+                          selectedTime === time ? "contained" : "outlined"
+                        }
+                        onClick={() => setSelectedTime(time)}
+                        sx={{
+                          backgroundColor:
+                            selectedTime === time ? "#32cd32" : "transparent",
+                          color: selectedTime === time ? "#fff" : "#333",
+                          borderColor: "#32cd32",
+                          borderRadius: 2,
+                          fontWeight: 500,
+                          textTransform: "none",
+                          px: 3,
+                          py: 1,
+                          "&:hover": {
+                            backgroundColor:
+                              selectedTime === time
+                                ? "#28a745"
+                                : "rgba(50, 205, 50, 0.1)",
+                          },
+                        }}
+                      >
+                        {time}
+                      </Button>
+                    ))}
+                </Box>
               </>
             )}
           </>
         )}
+
         {/* Step 3: Tickets */}
         {activeStep === 2 && (
           <>
-            <Typography variant="h6" mb={2}>
-              Select Your Ticket Type
+            <Typography variant="h6" fontWeight="bold" mb={1}>
+              Select Tickets
+            </Typography>
+            <Typography variant="body2" mb={2} color="textSecondary">
+              You can add up to 10 tickets only
             </Typography>
 
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={selectedTicket === "Silver"}
-                  onChange={() => setSelectedTicket("Silver")}
-                />
-              }
-              label="Silver - ₹300"
-            />
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={selectedTicket === "Gold"}
-                  onChange={() => setSelectedTicket("Gold")}
-                />
-              }
-              label="Gold - ₹500"
-            />
+            <Stack spacing={2}>
+              {tickets.map((ticket) => {
+                const quantity = selectedTickets[ticket.name] || 0;
+                const isAdded = quantity > 0;
+
+                return (
+                  <Box
+                    key={ticket.name}
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    px={2}
+                    py={1.5}
+                    borderRadius={2}
+                    boxShadow={2}
+                    bgcolor="#fff"
+                    border="1px solid #e0e0e0"
+                  >
+                    {/* Ticket Info */}
+                    <Box>
+                      <Typography fontWeight="bold">
+                        {ticket.name.toUpperCase()}
+                      </Typography>
+
+                      <Typography variant="body2" color="textSecondary">
+                        <Box
+                          component="span"
+                          display="flex"
+                          alignItems="center"
+                          fontWeight={500}
+                        >
+                          <MdCurrencyRupee
+                            style={{ fontSize: "1rem", marginRight: 2 }}
+                          />
+                          {ticket.price.toLocaleString("en-IN")}
+                          {ticket.fastFilling && (
+                            <span
+                              style={{
+                                color: "#d2691e",
+                                fontWeight: 500,
+                                marginLeft: 4,
+                              }}
+                            >
+                              | Fast Filling
+                            </span>
+                          )}
+                        </Box>
+                      </Typography>
+                    </Box>
+
+                    {/* Quantity Buttons or Add */}
+                    {!isAdded ? (
+                      <Button
+                        variant="outlined"
+                        color="error"
+                        onClick={() =>
+                          setSelectedTickets((prev) => ({
+                            ...prev,
+                            [ticket.name]: 1,
+                          }))
+                        }
+                      >
+                        Add
+                      </Button>
+                    ) : (
+                      <Box display="flex" alignItems="center" gap={1}>
+                        <Button
+                          variant="outlined"
+                          onClick={() =>
+                            setSelectedTickets((prev) => ({
+                              ...prev,
+                              [ticket.name]: quantity - 1,
+                            }))
+                          }
+                          sx={{ minWidth: 32, px: 1 }}
+                        >
+                          −
+                        </Button>
+                        <Typography>{quantity}</Typography>
+                        <Button
+                          variant="outlined"
+                          onClick={() =>
+                            setSelectedTickets((prev) => ({
+                              ...prev,
+                              [ticket.name]: quantity + 1,
+                            }))
+                          }
+                          disabled={totalTickets >= 10}
+                          sx={{ minWidth: 32, px: 1 }}
+                        >
+                          +
+                        </Button>
+                      </Box>
+                    )}
+                  </Box>
+                );
+              })}
+            </Stack>
           </>
         )}
 
         {/* Navigation Buttons */}
-        <Box sx={{ display: "flex", justifyContent: "space-between", mt: 4 }}>
+        <Box sx={{ display: "flex", justifyContent: "space-between", mt: 3 }}>
           <Button disabled={activeStep === 0} onClick={handleBack}>
             Back
           </Button>
@@ -288,6 +423,12 @@ export default function BookingFlow() {
               variant="contained"
               disabled={!isStepValid()}
               onClick={handleNext}
+              sx={{
+                backgroundColor: "#a84fff", // Updated color
+                "&:hover": { backgroundColor: "#9c4fff" },
+                px: 4,
+                borderRadius: 3,
+              }}
             >
               Next
             </Button>
@@ -297,6 +438,10 @@ export default function BookingFlow() {
               color="success"
               disabled={!isStepValid()}
               onClick={resetFlow}
+              sx={{
+                backgroundColor: "#a84fff", // Updated color
+                "&:hover": { backgroundColor: "#9c4fff" },
+              }}s
             >
               Confirm Booking
             </Button>

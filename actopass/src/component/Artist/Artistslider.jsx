@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { Link } from "react-router-dom";
 import { Avatar, Typography, Box, IconButton } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
@@ -6,76 +7,18 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "swiper/css";
 import "swiper/css/navigation";
 import EventHeading from "../Eventsection/EventHeading";
+import { useGetartistQuery } from "../../Redux/Apislice/Artist";
 const artist1 = "Meet the Popular Artists You Love";
 const artist2 = "Popular";
 const artist3 = "Artists";
-const artists = [
-  {
-    id: 1,
-    name: "Saumya Kamble",
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/c4fd66eb-1bb8-4f74-8434-3fc9abd61b91.jpg?v=1739179012",
-  },
-  {
-    id: 2,
-    name: "Gurnazar Chattha",
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/f226ef4a-571d-4f71-9138-989e7a7c70f4.jpg?v=1739178741",
-  },
-  {
-    id: 3,
-    name: "Savi Kahlon",
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/33594ad7-d8f3-4d4c-913b-43982157e840.jpg?v=1738136314",
-  },
-  {
-    id: 4,
-    name: "DJ Mesha",
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/1cce6a7e-6485-429e-bcf3-ca35552a51e7.jpg?v=1739179012",
-  },
-  {
-    id: 5,
-    name: "Rahul_astralix",
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/a8544ce0-7ddc-4fd6-aa11-3d21a5145865.jpg?v=1739178888",
-  },
-  {
-    id: 6,
-    name: "Saumya Kamble",
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/c4fd66eb-1bb8-4f74-8434-3fc9abd61b91.jpg?v=1739179012",
-  },
-  {
-    id: 7,
-    name: "Gurnazar Chattha",
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/f226ef4a-571d-4f71-9138-989e7a7c70f4.jpg?v=1739178741",
-  },
-  {
-    id: 8,
-    name: "Savi Kahlon",
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/33594ad7-d8f3-4d4c-913b-43982157e840.jpg?v=1738136314",
-  },
-  {
-    id: 9,
-    name: "DJ Mesha",
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/1cce6a7e-6485-429e-bcf3-ca35552a51e7.jpg?v=1739179012",
-  },
-  {
-    id: 10,
-    name: "Rahul_astralix",
-    image:
-      "https://cdn.shopify.com/s/files/1/0889/3576/0194/files/a8544ce0-7ddc-4fd6-aa11-3d21a5145865.jpg?v=1739178888",
-  },
-];
 
 export default function Artistslider() {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
-
+  const { data: artists, isLoading, error } = useGetartistQuery();
+  if (isLoading) return <Typography textAlign="center">Loading...</Typography>;
+  if (error)
+    return <Typography textAlign="center">Error loading artists</Typography>;
   return (
     <>
       <EventHeading artist1={artist1} artist2={artist2} artist3={artist3} />
@@ -121,12 +64,11 @@ export default function Artistslider() {
             nextEl: nextRef.current,
           }}
           onBeforeInit={(swiper) => {
-            // Assign refs to swiper navigation
             swiper.params.navigation.prevEl = prevRef.current;
             swiper.params.navigation.nextEl = nextRef.current;
           }}
           autoplay={{
-            delay: 800,
+            delay: 3000,
             disableOnInteraction: false,
           }}
           loop={true}
@@ -139,30 +81,42 @@ export default function Artistslider() {
             1200: { slidesPerView: 5 },
           }}
         >
-          {artists.map((artist) => (
-            <SwiperSlide key={artist.id}>
-              <Box textAlign="center">
-                <Avatar
-                  src={artist.image}
-                  alt={artist.name}
-                  sx={{
-                    width: 200,
-                    height: 200,
-                    margin: "0 auto",
-                    transition: "transform 0.3s ease",
-                    cursor: "pointer",
-                  }}
-                />
-                <Typography
-                  mt={1}
-                  fontSize="0.9rem"
-                  sx={{ textAlign: "center" }}
-                >
-                  {artist.name}
-                </Typography>
-              </Box>
-            </SwiperSlide>
-          ))}
+          {Array.isArray(artists) &&
+            artists.map((artist) => (
+              <SwiperSlide key={artist.ArtistMasterid}>
+                <Box textAlign="center">
+                  <Link to={`/artist/${artist.ArtistMasterid}`}>
+                    <Box
+                      sx={{
+                        width: 200,
+                        height: 200,
+                        margin: "0 auto",
+                        borderRadius: "50%",
+                        overflow: "hidden",
+                        cursor: "pointer",
+                        transition: "transform 0.3s ease",
+                        "&:hover": {
+                          transform: "scale(1.01)",
+                        },
+                      }}
+                    >
+                      <img
+                        src={artist.ArtistImage}
+                        alt={artist.ArtistName}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                        }}
+                      />
+                    </Box>
+                  </Link>
+                  <Typography mt={1} fontSize="0.9rem">
+                    {artist.ArtistName}
+                  </Typography>
+                </Box>
+              </SwiperSlide>
+            ))}
         </Swiper>
       </Box>
     </>
