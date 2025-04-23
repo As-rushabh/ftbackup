@@ -33,6 +33,10 @@ const BookingFlow = Loadable(
 const ArtistDetailsPage = Loadable(
   lazy(() => import("../component/Artist/ArtistDetailsPage"))
 );
+const ServicesLayout = Loadable(lazy(() => import("../Layout/ServicesLayout")));
+const Design = Loadable(lazy(() => import("../pages/Services/Design")));
+const Marketing = Loadable(lazy(() => import("../pages/Services/Marketing")));
+const Consulting = Loadable(lazy(() => import("../pages/Services/Consulting")));
 
 export default function AppRoutes() {
   const router = createBrowserRouter([
@@ -57,6 +61,16 @@ export default function AppRoutes() {
         { path: "event/:id", element: <EventDetails /> },
         { path: "event/:id/booking-flow", element: <BookingFlow /> },
         { path: "/artist/:id", element: <ArtistDetailsPage /> },
+        {
+          path: "services",
+          element: <ServicesLayout />,
+          children: [
+            { index: true, element: <Navigate to="design" /> },
+            { path: "design", element: <Design /> },
+            { path: "marketing", element: <Marketing /> },
+            { path: "consulting", element: <Consulting /> },
+          ],
+        },
       ],
     },
     {

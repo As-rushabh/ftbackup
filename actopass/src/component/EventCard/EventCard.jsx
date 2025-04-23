@@ -1,5 +1,12 @@
 import React from "react";
-import { Card, CardMedia, CardContent, Typography, Box } from "@mui/material";
+import {
+  Card,
+  CardMedia,
+  CardContent,
+  Typography,
+  Box,
+  Tooltip,
+} from "@mui/material";
 import StarIcon from "@mui/icons-material/Star";
 import { MdCurrencyRupee } from "react-icons/md";
 export default function EventCard({ data }) {
@@ -21,61 +28,40 @@ export default function EventCard({ data }) {
       }}
     >
       {/* Poster Image */}
-      <Box sx={{ position: "relative" }}>
+      <Box sx={{ position: "relative", height: "350px" }}>
         <CardMedia
           component="img"
           image={data.image}
           alt={data.title}
           sx={{
-            objectFit: "fill",
             width: "100%",
+            height: "auto",
+            aspectRatio: "733 / 953",
+            objectFit: "fill",
           }}
         />
-        {/* Rating Strip */}
-        {/* <Box
-          sx={{
-            position: "absolute",
-            bottom: 0,
-            width: "100%",
-            backgroundColor: "#000",
-            color: "#fff",
-            px: 1.5,
-            py: 0.5,
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-          }}
-        >
-          <StarIcon sx={{ fontSize: 16, color: "#f44336" }} />
-          <Typography variant="body2" sx={{ fontWeight: 600 }}>
-            {data.rating}/10
-          </Typography>
-          <Typography variant="caption" sx={{ color: "#aaa", fontWeight: 400 }}>
-            {data.votes} Votes
-          </Typography>
-        </Box> */}
       </Box>
 
-      {/* Title + Genre */}
-      <CardContent sx={{ px: 1.5, pt: 1, pb: 0 }}>
-        <Typography
-          variant="subtitle1"
-          noWrap
-          sx={{
-            fontWeight: 600,
-            fontSize: "0.95rem",
-            color: "#121212",
-          }}
-        >
-          {data.title}
-        </Typography>
+      <CardContent sx={{ px: 1.5, pt: 2, pb: 0 }}>
+        <Tooltip title={data.title}>
+          <Typography
+            variant="h1"
+            noWrap
+            sx={{
+              fontWeight: 600,
+              fontSize: "0.95rem",
+              color: "#121212",
+              cursor: "default",
+            }}
+          >
+            {data.title}
+          </Typography>
+        </Tooltip>
         <Box sx={{ display: "flex", alignItems: "center" }}>
-          <MdCurrencyRupee
-            style={{ color: "#777", fontSize: "1rem", marginRight: 2 }}
-          />
+          <MdCurrencyRupee style={{ fontSize: "1rem", marginRight: 2 }} />
           <Typography
             variant="caption"
-            sx={{ color: "#777", fontSize: "0.8rem" }}
+            sx={{ color: "#777", fontSize: "1rem" }}
           >
             {data.price}
           </Typography>

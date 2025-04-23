@@ -5,7 +5,7 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 
 import { Keyboard, Pagination, Navigation, Autoplay } from "swiper/modules";
-import { IconButton, Box } from "@mui/material";
+import { IconButton, Box, Skeleton } from "@mui/material";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import styles from "./Slider.module.css";
 import { useSelector } from "react-redux";
@@ -14,7 +14,7 @@ import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
 export default function Slider() {
   const swiperRef = useRef(null);
   const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
-  const { data } = useGetAlldataQuery(cityName);
+  const { data, isLoading } = useGetAlldataQuery(cityName);
 
   const [announcementImages, setAnnouncementImages] = useState([]);
 
@@ -33,7 +33,18 @@ export default function Slider() {
     }
   }, [data]);
 
-  if (announcementImages.length === 0) return null;
+
+  if (isLoading || announcementImages.length === 0) {
+    return (
+      <Box sx={{ width: "100%", height: "430px", mt: 4 }}>
+        <Skeleton
+          variant="rectangular"
+          animation="wave"
+          sx={{ width: "100%", height: "100%", borderRadius: 2 }}
+        />
+      </Box>
+    );
+  }
 
   return (
     <Box className={styles.sliderWrapper} position="relative" mt={4}>
@@ -78,7 +89,7 @@ export default function Slider() {
                 aspectRatio: "680 / 420",
                 overflow: "hidden",
                 borderRadius: 2,
-                backgroundColor: "#000", // fallback color
+                backgroundColor: "#000",
               }}
             >
               <img
