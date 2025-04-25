@@ -1,6 +1,6 @@
-import React, { useState, useRef } from "react";
-import { images } from "../component/image";
-import { ChevronLeft, ChevronRight } from "@mui/icons-material";
+import React, { useState, useEffect, useCallback } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Box,
   Typography,
@@ -10,194 +10,249 @@ import {
   CardMedia,
   CardContent,
   Container,
-  Stack,
-  IconButton,
-  TextField,
+  Tooltip,
+  Skeleton,
+  Chip,
 } from "@mui/material";
-
-const cities = [
-  "Kanpur",
-  "Prayagraj",
-  "Mumbai",
-  "Jaipur",
-  "Delhi",
-  "Goa",
-  "Rajkot",
-  "Lucknow",
-  "Manali",
-  "Pune",
-  "Udaipur",
-  "Ahmedabad",
-  "Online",
-  "Surat",
-  "Vadodara",
-];
-
-const events = [
-  {
-    title: "All Gujarat Fashion Show 2025 – Season 4",
-    image:
-      "https://actopass.co.in/cdn/shop/files/1306x774_1270x.png?v=1739431676",
-    city: "Ahmedabad",
-  },
-  {
-    title: "Arush Stories Of Peace",
-    image:
-      "https://actopass.co.in/cdn/shop/files/web_1306-774_1270x.jpg?v=1743051630",
-    city: "Rajkot",
-  },
-  {
-    title: "Labour Day Online Drawing Competition",
-    image: `${images.slide3}`,
-    city: "Online",
-  },
-  {
-    title: "All Gujarat Fashion Show 2025 – Season 4",
-    image:
-      "https://actopass.co.in/cdn/shop/files/1306x774_1270x.png?v=1739431676",
-    city: "Goa",
-  },
-  {
-    title: "Arush Stories Of Peace",
-    image:
-      "https://actopass.co.in/cdn/shop/files/web_1306-774_1270x.jpg?v=1743051630",
-    city: "Delhi",
-  },
-  {
-    title: "Labour Day Online Drawing Competition",
-    image: `${images.slide3}`,
-    city: "Udaipur",
-  },
-];
-
+import { useGetwiseCityQuery } from "../Redux/Apislice/CityWiseSearch";
+import { setCity } from "../Redux/Slice/citySlice";
+import { Search } from "@mui/icons-material";
+import CitySelector from "../component/CityBox/CityBox";
 export default function Explore() {
-  const [selectedCity, setSelectedCity] = useState("");
-  const [searchCity, setSearchCity] = useState(""); // <--- new state for search
-  const scrollRef = useRef(null);
+  const locations = useLocation();
+  const isExplorePage = locations.pathname === "/explore";
+  const [openCitySelector, setOpenCitySelector] = useState(false);
+  const location = useLocation();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const queryParams = new URLSearchParams(location.search);
+  const urlCity = queryParams.get("city");
 
-  const scroll = (direction) => {
-    const container = scrollRef.current;
-    const scrollAmount = 150;
-    if (container) {
-      container.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
+  const selectedCity = useSelector((state) => state.city.selectedCity);
+  const [page, setPage] = useState(1);
+  const pageSize = 12;
+  const [allEvents, setAllEvents] = useState([]);
+
+  useEffect(() => {
+    if (urlCity) {
+      dispatch(setCity(urlCity));
     }
-  };
+  }, [urlCity, dispatch]);
+  // useEffect(() => {
+  //   if (urlCity && selectedCity === urlCity) {
+  //     const newParams = new URLSearchParams(location.search);
+  //     newParams.delete("city");
 
-  const filteredCities = cities.filter((city) =>
-    city.toLowerCase().includes(searchCity.toLowerCase())
-  );
+  //     navigate(
+  //       {
+  //         pathname: location.pathname,
+  //         search: newParams.toString(),
+  //       },
+  //       { replace: true }
+  //     );
+  //   }
+  // }, [urlCity, selectedCity, location, navigate]);
+  const { data, isLoading, isFetching, isError, error } = useGetwiseCityQuery({
+    city: selectedCity?.toLowerCase(),
+    page,
+    size: pageSize,
+  });
 
-  const filteredEvents = selectedCity
-    ? events.filter((event) => event.city === selectedCity)
-    : events;
+  const events = data?.events || [];
+  const totalRecords = data?.totalRecords || 0;
+
+  useEffect(() => {
+    if (data && !isError) {
+      if (page === 1) {
+        setAllEvents(events);
+      } else {
+        setAllEvents((prev) => [...prev, ...events]);
+      }
+    } else if (isError && page === 1) {
+      setAllEvents([]);
+    }
+  }, [data, events, isError, page]);
+
+  const handleScroll = useCallback(() => {
+    const bottom =
+      window.innerHeight + window.scrollY >= document.body.offsetHeight - 200;
+
+    if (bottom && !isFetching && allEvents.length < totalRecords) {
+      setPage((prev) => prev + 1);
+    }
+  }, [isFetching, allEvents.length, totalRecords]);
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+
+  {
+    isError && allEvents.length === 0 && (
+      <Typography color="error" textAlign="center" mt={4}>
+        Failed to load events.{" "}
+        {error?.data?.message || "Please try again later."}
+      </Typography>
+    );
+  }
+
+  {
+    !isLoading && allEvents.length === 0 && !isError && (
+      <Typography color="text.secondary" textAlign="center" mt={4}>
+        No events found for city <strong>{selectedCity}</strong>.
+      </Typography>
+    );
+  }
 
   return (
     <Container>
-      <Box>
-        {/* City Filter */}
-        <Box>
-          <Typography variant="h5" fontWeight="bold" gutterBottom>
-            EVENTS IN YOUR CITY
+      <Box mt={3}>
+        <Box
+          display="flex"
+          justifyContent="space-between"
+          alignItems="center"
+          mb={2}
+        >
+          <Typography variant="h5" fontWeight="bold">
+            Events in Your City
           </Typography>
-
-          <Stack direction="row" alignItems="center" spacing={1} mt={2} mb={3}>
-            <IconButton
-              onClick={() => scroll("left")}
-              sx={{
-                backgroundColor: "#f0f0f0",
-                "&:hover": {
-                  backgroundColor: "#d9d9d9",
-                },
-                borderRadius: "50%",
-                boxShadow: 1,
-              }}
-            >
-              <ChevronLeft />
-            </IconButton>
-
-            <Box
-              ref={scrollRef}
-              onWheel={(e) => {
-                // Only activate horizontal scroll if deltaY (vertical wheel) is used
-                if (scrollRef.current && e.deltaY !== 0) {
-                  e.preventDefault(); // Prevent vertical scroll
-                  scrollRef.current.scrollLeft += e.deltaY; // Scroll horizontally
-                }
-              }}
-              sx={{
-                display: "flex",
-                gap: 1,
-                overflowX: "auto",
-                whiteSpace: "nowrap",
-                scrollbarWidth: "none",
-                "&::-webkit-scrollbar": {
-                  display: "none",
-                },
-                flex: 1,
-                py: 1,
-              }}
-            >
-              {cities.map((city) => (
-                <Button
-                  key={city}
-                  variant={selectedCity === city ? "contained" : "outlined"}
-                  onClick={() => setSelectedCity(city)}
-                  sx={{
-                    borderRadius: "30px",
-                    fontSize: "0.8rem",
-                    px: 2.5,
-                    minWidth: "max-content",
-                  }}
-                >
-                  {city}
-                </Button>
-              ))}
-            </Box>
-
-            <IconButton
-              onClick={() => scroll("right")}
-              sx={{
-                backgroundColor: "#f0f0f0",
-                "&:hover": {
-                  backgroundColor: "#d9d9d9",
-                },
-                borderRadius: "50%",
-                boxShadow: 1,
-              }}
-            >
-              <ChevronRight />
-            </IconButton>
-          </Stack>
+          <Button
+            variant="outlined"
+            startIcon={<Search />}
+            sx={{
+              textTransform: "none",
+              borderRadius: 5,
+              padding: "5px 40px 5px  30px",
+            }}
+            onClick={() => setOpenCitySelector(true)}
+          >
+            <CitySelector
+              open={openCitySelector}
+              setOpen={setOpenCitySelector}
+              selectedCity={selectedCity}
+              isExplorePage={isExplorePage}
+            />
+          </Button>
         </Box>
+        {/* Render CitySelector Dialog */}
 
-        {/* Event Cards */}
-        <Grid size={{ xs: 12 }} container spacing={3} mb={5}>
-          {filteredEvents.map((event, index) => (
-            <Grid item size={{ xs: 6, md: 4 }} key={index}>
-              <Card sx={{ borderRadius: 3 }} sx={{ cursor: "pointer" }}>
-                <CardMedia
-                  component="img"
-                  height="180"
-                  image={event.image}
-                  alt={event.title}
-                  sx={{
-                    objectFit: "cover",
-                    transition: "transform 0.3s ease-in-out",
-                    "&:hover": {
-                      transform: "scale(1.05)",
-                    },
-                  }}
-                />
-                <CardContent>
-                  <Typography fontWeight="medium">{event.title}</Typography>
-                </CardContent>
-              </Card>
-            </Grid>
-          ))}
+        {/* Render CitySelector Dialog */}
+        <Typography variant="body2" color="text.secondary" mb={2}>
+          {selectedCity
+            ? `${totalRecords} events found in ${selectedCity}`
+            : "0 events found"}
+        </Typography>
+
+        {isError && (
+          <Typography color="error" textAlign="center" mt={4}>
+            Failed to load events.{" "}
+            {error?.data?.message || "Please try again later."}
+          </Typography>
+        )}
+
+        {!isLoading && allEvents.length === 0 && !isError && (
+          <Typography color="text.secondary" textAlign="center" mt={4}>
+            No events found for city <strong>{selectedCity}</strong>.
+          </Typography>
+        )}
+
+        <Grid container spacing={2} mb={5}>
+          {(isLoading ? Array.from({ length: pageSize }) : allEvents).map(
+            (event, index) => (
+              <Grid item size={{ xs: 12, md: 3 }} key={index}>
+                {isLoading ? (
+                  <>
+                    <Skeleton
+                      variant="rectangular"
+                      height={250}
+                      sx={{ borderRadius: 2 }}
+                    />
+                    <Skeleton width="80%" />
+                    <Skeleton width="60%" />
+                  </>
+                ) : (
+                  <Card
+                    sx={{
+                      width: "100%",
+                      borderRadius: 2,
+                      overflow: "hidden",
+                      boxShadow: 1,
+                      backgroundColor: "#fff",
+                      cursor: "pointer",
+                      transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                      "&:hover": {
+                        transform: "scale(1.02)",
+                        boxShadow: 4,
+                      },
+                    }}
+                  >
+                    <CardMedia
+                      component="img"
+                      image={event.EventMainImage}
+                      alt={event.EventName}
+                      sx={{
+                        width: "100%",
+                        height: "auto",
+                        aspectRatio: "533 / 653",
+                        objectFit: "fill",
+                      }}
+                    />
+                    <CardContent>
+                      <Tooltip title={event.EventName}>
+                        <Typography
+                          fontWeight="bold"
+                          noWrap
+                          sx={{
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                            maxWidth: "100%",
+                            cursor: "default",
+                          }}
+                        >
+                          {event.EventName}
+                        </Typography>
+                      </Tooltip>
+                      <Box display="flex" flexWrap="wrap" gap={1} mt={1} mb={1}>
+                        {event.TAGMASTERID?.split("/")?.map((tag, index) => (
+                          <Chip
+                            key={index}
+                            label={tag.trim()}
+                            variant="outlined"
+                            size="small"
+                            sx={{
+                              fontSize: "12px",
+                              fontWeight: 500,
+                              borderRadius: "8px",
+                              padding: "0 4px",
+                            }}
+                          />
+                        ))}
+                      </Box>
+                      <Typography variant="body2" color="text.secondary">
+                        {event.AddressLandMark}
+                      </Typography>
+                      {/* <Typography variant="body2" color="text.secondary">
+                        {event.AddressLandMark}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {new Date(event.UpcomingDate).toLocaleDateString()}
+                      </Typography> */}
+                    </CardContent>
+                  </Card>
+                )}
+              </Grid>
+            )
+          )}
         </Grid>
+
+        {isFetching && page > 1 && (
+          <Box textAlign="center" mb={4}>
+            <Skeleton height={250} sx={{ borderRadius: 2 }} />
+            <Skeleton width="40%" />
+            <Skeleton width="30%" />
+          </Box>
+        )}
       </Box>
     </Container>
   );

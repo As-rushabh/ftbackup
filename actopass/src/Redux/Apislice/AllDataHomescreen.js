@@ -1,9 +1,9 @@
 import { api } from "../Api";
-
 export const Alldataslice = api.injectEndpoints({
   endpoints: (builder) => ({
     getAlldata: builder.query({
-      query: (cityName) => `api/HomeScreen/AllData/${cityName}/1/12`,
+      query: ({ cityName, pageIndex = 1 }) =>
+        `api/HomeScreen/AllData/${cityName}/${pageIndex}/12`,
     }),
   }),
   overrideExisting: true,

@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from "react";
-import { Avatar, Typography, Box, IconButton } from "@mui/material";
+import { Avatar, Typography, Box, IconButton, Skeleton } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
@@ -16,8 +16,10 @@ export default function EventPlanner() {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const swiperRef = useRef(null);
+
   const { data: organizers = [], isLoading } = useGetOrganizerQuery();
   const organizersList = Array.isArray(organizers) ? organizers : [];
+
   useEffect(() => {
     if (
       swiperRef.current &&
@@ -32,7 +34,6 @@ export default function EventPlanner() {
     }
   }, []);
 
-  if (isLoading || organizersList.length === 0) return null;
   return (
     <>
       <EventHeading
@@ -74,7 +75,6 @@ export default function EventPlanner() {
           <FaChevronRight />
         </IconButton>
 
-        {/* Swiper */}
         <Swiper
           modules={[Navigation, Autoplay]}
           onSwiper={(swiper) => (swiperRef.current = swiper)}
@@ -92,35 +92,62 @@ export default function EventPlanner() {
             1200: { slidesPerView: 5 },
           }}
         >
-          {organizersList.map((organizer) => (
-            <SwiperSlide key={organizer.organizerId}>
-              <Box
-                textAlign="center"
-                sx={{
-                  backgroundColor: "#f0f0f0",
-                  borderRadius: "10px",
-                  overflow: "hidden",
-                  height: 200,
-                }}
-              >
-                <img
-                  src={organizer.PHOTOPATH}
-                  alt={organizer.CompanyName}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    transition: "transform 0.3s ease",
-                    cursor: "pointer",
-                    display: "block",
-                  }}
-                />
-                <Typography mt={1} fontSize="0.9rem">
-                  {organizer.CompanyName}
-                </Typography>
-              </Box>
-            </SwiperSlide>
-          ))}
+          {isLoading
+            ? Array.from({ length: 5 }).map((_, index) => (
+                <SwiperSlide key={index}>
+                  <Box
+                    textAlign="center"
+                    sx={{
+                      backgroundColor: "#f0f0f0",
+                      borderRadius: "10px",
+                      overflow: "hidden",
+                      height: 200,
+                      p: 1,
+                    }}
+                  >
+                    <Skeleton
+                      variant="rectangular"
+                      width="100%"
+                      height="100%"
+                      animation="wave"
+                    />
+                    <Skeleton
+                      width="60%"
+                      height={20}
+                      sx={{ margin: "8px auto" }}
+                    />
+                  </Box>
+                </SwiperSlide>
+              ))
+            : organizersList.map((organizer) => (
+                <SwiperSlide key={organizer.organizerId}>
+                  <Box
+                    textAlign="center"
+                    sx={{
+                      backgroundColor: "#f0f0f0",
+                      borderRadius: "10px",
+                      overflow: "hidden",
+                      height: 200,
+                    }}
+                  >
+                    <img
+                      src={organizer.PHOTOPATH}
+                      alt={organizer.CompanyName}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        transition: "transform 0.3s ease",
+                        cursor: "pointer",
+                        display: "block",
+                      }}
+                    />
+                    <Typography mt={1} fontSize="0.9rem">
+                      {organizer.CompanyName}
+                    </Typography>
+                  </Box>
+                </SwiperSlide>
+              ))}
         </Swiper>
       </Box>
     </>

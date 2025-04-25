@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import {
   Box,
   Button,
@@ -41,25 +42,51 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
 import CloseIcon from "@mui/icons-material/Close";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { useNavigate } from "react-router-dom";
 import { images } from "../component/image";
 import TicketFeatureCard from "../component/EventDetails/TicketFeatureCard";
+import { useGetEventsDetailsQuery } from "../Redux/Apislice/CityWiseSearch";
 
 export default function EventDetails() {
+  const { eventMasterId } = useParams();
   const navigate = useNavigate();
-  const id = "123";
   const [isExpanded, setIsExpanded] = useState(false);
+  const [open, setOpen] = useState(false);
+  const { data, isLoading } = useGetEventsDetailsQuery({
+    eventMasterId,
+  });
+  const Eventmaster = data?.[0];
+  console.log(Eventmaster);
 
-  const text =
-    "After the great success of his previous show Bas kar bassi, Anubhav Singh Bassi is coming back to perform live on stage. This time, he will bring a whole new set of funny stories and jokes that will keep you entertained. Get ready to enjoy an exciting and hilarious performance that will make you laugh uncontrollably and leave you in high spirits...";
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!Eventmaster) {
+    return <div>No event data found</div>;
+  }
+
+  const {
+    EventName,
+    EventMainImage,
+
+    EventDescription,
+    EventStartDate,
+    EventEndDate,
+    Event_Time_Duration,
+    EventAddress,
+    MapUrl,
+    Latitude,
+    Longitude,
+    EventMaster_multipleImage,
+    EventMaster_Venu_multipleImage,
+  } = Eventmaster;
+
+  const text = EventDescription || "Description not available";
 
   const toggleReadMore = () => {
     setIsExpanded(!isExpanded);
   };
-  const [open, setOpen] = useState(false);
-
   const handleToggle = () => setOpen(!open);
-
   const termsList = [
     "Tickets once booked cannot be exchanged or refunded",
     "An Internet handling fee per ticket may be levied. Please check the total amount before payment",
@@ -87,7 +114,7 @@ export default function EventDetails() {
             mb={2}
           >
             <Tooltip
-              title="Kisi Ko Batana Mat Ft. Anubhav Singh Bassi"
+              title={EventName}
               placement="top"
               componentsProps={{
                 tooltip: {
@@ -113,7 +140,7 @@ export default function EventDetails() {
                   cursor: "pointer",
                 }}
               >
-                Kisi Ko Batana Mat Ft. Anubhav Singh Bassi
+                {EventName || "Event Name Not Available"}
               </Typography>
             </Tooltip>
 
@@ -121,9 +148,10 @@ export default function EventDetails() {
               <ShareIcon />
             </IconButton>
           </Box>
+
           <Box
             component="img"
-            src={images.slide1}
+            src={EventMainImage || images.defaultEventImage}
             alt="Event Poster"
             sx={{ width: "100%", borderRadius: 2 }}
           />
@@ -187,7 +215,7 @@ export default function EventDetails() {
                     <CalendarMonthIcon />
                   </Box>
                 }
-                label="11–05–2025"
+                label={EventStartDate}
                 sx={{
                   backgroundColor: "#e9e9e9",
                   fontWeight: 500,
@@ -200,7 +228,7 @@ export default function EventDetails() {
                     <CompareArrowsIcon />
                   </Box>
                 }
-                label="25–05–2025"
+                label={EventEndDate}
                 sx={{
                   backgroundColor: "#e9e9e9",
                   fontWeight: 500,
@@ -213,7 +241,7 @@ export default function EventDetails() {
                     <AccessTimeIcon />
                   </Box>
                 }
-                label="02:00 PM"
+                label={Event_Time_Duration}
                 sx={{
                   backgroundColor: "#e9e9e9",
                   fontWeight: 500,
@@ -442,13 +470,9 @@ export default function EventDetails() {
 
                 {/* Text + Link */}
                 <Box>
-                  <Tooltip
-                    title="Vadodara confirmed, Surat & Ahmedabad To Be Announced"
-                    placement="top"
-                    arrow
-                  >
+                  <Tooltip title={EventAddress} placement="top" arrow>
                     <Typography variant="body2" noWrap sx={{ maxWidth: 300 }}>
-                      Vadodara confirmed, Surat & Ahmedabad To Be Ann...
+                      {EventAddress}
                     </Typography>
                   </Tooltip>
                   <Typography
@@ -465,13 +489,13 @@ export default function EventDetails() {
               {/* Map Embed */}
               <Box mt={3}>
                 <iframe
-                  title="Venue Map"
+                  title={EventAddress}
                   width="100%"
                   height="300"
                   style={{ border: 0, borderRadius: 16 }}
                   loading="lazy"
                   allowFullScreen
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.790960177012!2d73.16449507504155!3d21.11806368054733!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04e046a6d93f3%3A0x3deef7c7ef2fda4f!2sReliance%20Mall!5e0!3m2!1sen!2sin!4v1713700446030!5m2!1sen!2sin"
+                  src={MapUrl}
                 ></iframe>
               </Box>
             </AccordionDetails>
@@ -502,12 +526,14 @@ export default function EventDetails() {
               <Stack spacing={1}>
                 <Stack direction="row" spacing={1} alignItems="center">
                   <CalendarMonth fontSize="small" sx={{ color: "#a84fff" }} />
-                  <Typography>Fri 9 May 2025 - Sat 10 May 2025</Typography>
+                  <Typography>
+                    {EventStartDate} - {EventEndDate}
+                  </Typography>
                 </Stack>
 
                 <Stack direction="row" spacing={1} alignItems="center">
                   <AccessTime fontSize="small" sx={{ color: "#a84fff" }} />
-                  <Typography>7:00 PM</Typography>
+                  <Typography>{Event_Time_Duration}</Typography>
                 </Stack>
 
                 <Stack direction="row" spacing={1} alignItems="center">
@@ -532,9 +558,7 @@ export default function EventDetails() {
 
                 <Stack direction="row" spacing={1} alignItems="center">
                   <LocationOn fontSize="small" sx={{ color: "#a84fff" }} />
-                  <Typography>
-                    Sri Shanmukhananda Fine Arts & Sangeetha: Mumbai
-                  </Typography>
+                  <Typography>{EventAddress}</Typography>
                 </Stack>
               </Stack>
 
@@ -547,14 +571,22 @@ export default function EventDetails() {
                 }}
               >
                 <Box>
-                  <Typography variant="h6">₹999 onwards</Typography>
+                  <Typography variant="h6">
+                    ₹{parseInt(Eventmaster?.MinumPrice) || 0} onwards
+                  </Typography>
+
                   <Typography color="green">Available</Typography>
                 </Box>
                 <Button
                   variant="contained"
-                  color="error"
                   size="large"
-                  onClick={() => navigate(`/event/${id}/booking-flow`)}
+                  sx={{
+                    backgroundColor: "#942FFA",
+                    "&:hover": {
+                      backgroundColor: "#7c27d3",
+                    },
+                  }}
+                  // onClick={() => navigate(`/event/${id}/booking-flow`)}
                 >
                   Book Now
                 </Button>

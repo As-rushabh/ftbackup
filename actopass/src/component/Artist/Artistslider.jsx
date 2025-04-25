@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Typography, Box, IconButton } from "@mui/material";
+import { Typography, Box, IconButton, Skeleton } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
@@ -58,21 +58,13 @@ export default function Artistslider() {
   };
 
   const handlePrev = () => {
-    const swiper = swiperRef.current?.swiper;
-    if (!swiper) return;
-
-    swiper.slidePrev();
+    swiperRef.current?.swiper?.slidePrev();
   };
-
-  if (isLoading) return <Typography textAlign="center">Loading...</Typography>;
-  if (error)
-    return <Typography textAlign="center">Error loading artists</Typography>;
 
   return (
     <>
       <EventHeading artist1={artist1} artist2={artist2} artist3={artist3} />
       <Box position="relative" sx={{ mt: 5 }}>
-        {/* Navigation Buttons */}
         <IconButton
           onClick={handlePrev}
           sx={{
@@ -105,7 +97,6 @@ export default function Artistslider() {
           <FaChevronRight />
         </IconButton>
 
-        {/* Swiper */}
         <Swiper
           ref={swiperRef}
           modules={[Navigation, Autoplay]}
@@ -135,43 +126,74 @@ export default function Artistslider() {
             }
           }}
         >
-          {artistList.map((artist) => (
-            <SwiperSlide key={artist.ArtistMasterid}>
-              <Box textAlign="center">
-                <Link
-                  to={`/artist/${
-                    artist.ArtistMasterid
-                  }-${artist.ArtistName.replace(/\s+/g, "-").toLowerCase()}`}
-                >
-                  <Box
-                    sx={{
-                      width: 200,
-                      height: 200,
-                      margin: "0 auto",
-                      borderRadius: "50%",
-                      overflow: "hidden",
-                      cursor: "pointer",
-                      transition: "transform 0.3s ease",
-                      "&:hover": { transform: "scale(1.01)" },
-                    }}
-                  >
-                    <img
-                      src={artist.ArtistImage}
-                      alt={artist.ArtistName}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
+          {isLoading
+            ? Array.from({ length: 5 }).map((_, index) => (
+                <SwiperSlide key={index}>
+                  <Box textAlign="center">
+                    <Box
+                      sx={{
+                        width: 200,
+                        height: 200,
+                        margin: "0 auto",
+                        borderRadius: "50%",
+                        overflow: "hidden",
                       }}
+                    >
+                      <Skeleton
+                        variant="circular"
+                        width={200}
+                        height={200}
+                        animation="wave"
+                      />
+                    </Box>
+                    <Skeleton
+                      width="60%"
+                      height={24}
+                      sx={{ margin: "8px auto" }}
                     />
                   </Box>
-                </Link>
-                <Typography mt={1} fontSize="0.9rem">
-                  {artist.ArtistName}
-                </Typography>
-              </Box>
-            </SwiperSlide>
-          ))}
+                </SwiperSlide>
+              ))
+            : artistList.map((artist) => (
+                <SwiperSlide key={artist.ArtistMasterid}>
+                  <Box textAlign="center">
+                    <Link
+                      to={`/artist/${
+                        artist.ArtistMasterid
+                      }-${artist.ArtistName.replace(
+                        /\s+/g,
+                        "-"
+                      ).toLowerCase()}`}
+                    >
+                      <Box
+                        sx={{
+                          width: 200,
+                          height: 200,
+                          margin: "0 auto",
+                          borderRadius: "50%",
+                          overflow: "hidden",
+                          cursor: "pointer",
+                          transition: "transform 0.3s ease",
+                          "&:hover": { transform: "scale(1.01)" },
+                        }}
+                      >
+                        <img
+                          src={artist.ArtistImage}
+                          alt={artist.ArtistName}
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                          }}
+                        />
+                      </Box>
+                    </Link>
+                    <Typography mt={1} fontSize="0.9rem">
+                      {artist.ArtistName}
+                    </Typography>
+                  </Box>
+                </SwiperSlide>
+              ))}
         </Swiper>
       </Box>
     </>

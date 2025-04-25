@@ -58,8 +58,8 @@ export default function AppRoutes() {
         { path: "return-policy", element: <ReturnPolicy /> },
         { path: "organisers-terms", element: <OrganisersTerms /> },
         { path: "blog/:slug", element: <BlogDetails /> },
-        { path: "event/:id", element: <EventDetails /> },
-        { path: "event/:id/booking-flow", element: <BookingFlow /> },
+        { path: "event/:eventMasterId", element: <EventDetails /> },
+        { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
         { path: "/artist/:id", element: <ArtistDetailsPage /> },
         {
           path: "services",

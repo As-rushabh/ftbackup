@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Slider from "../component/Slider/Slider";
 import Events from "../component/Eventsection/Events";
 import PromoBanner from "../component/Promobanner/PromoBanner";
+import { useSelector } from "react-redux";
 import Container from "@mui/material/Container";
 import Artistslider from "../component/Artist/Artistslider";
 import EventPlanner from "../component/Planners/EventPlanner";
@@ -15,8 +16,12 @@ export default function Home() {
   const text3 = "Tickets Made Easy, Moments Made Unforgettable.";
   const text4 = "Surat’s Stage Is Set—Get Your Tickets";
   const text5 = "Live It.";
-  const text6 = " Now!";
+  const text6 = "Now!";
+  const text7 = "Simple Booking, Endless Fun.";
+  const text8 = "Ahmedabad Live—Get Your Tickets";
+  const text9 = "Now!";
   const [showEvents, setShowEvents] = useState(true);
+  const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
   return (
     <>
       <Container>
@@ -26,6 +31,7 @@ export default function Home() {
           text2={text2}
           text5={text5}
           showEvents={showEvents}
+          cityName={cityName}
         />
       </Container>
 
@@ -37,10 +43,21 @@ export default function Home() {
           text4={text4}
           text6={text6}
           showEvents={!showEvents}
+          cityName="Surat"
+          limit={4}
         />
         <Artistslider />
         <EventPlanner />
+        <Events
+          text7={text7}
+          text8={text8}
+          text9={text9}
+          showEvents={!showEvents}
+          cityName="Ahmedabad"
+          limit={4}
+        />
       </Container>
+
       <DestinationSlider />
       <Container maxWidth="lg">
         <AppDownloadBanner />
