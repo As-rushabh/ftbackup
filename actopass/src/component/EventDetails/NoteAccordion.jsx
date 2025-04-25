@@ -1,0 +1,66 @@
+import React from "react";
+import {
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  Typography,
+  Box,
+} from "@mui/material";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+
+export const NoteAccordion = ({ Note }) => {
+  return (
+    <Box>
+      <Accordion
+        defaultExpanded
+        elevation={0}
+        square
+        sx={{
+          border: "none",
+          boxShadow: "0",
+          borderRadius: 2,
+          "&::before": {
+            display: "none",
+          },
+          px: 0,
+        }}
+      >
+        <AccordionSummary
+          expandIcon={<ExpandMoreIcon />}
+          sx={{
+            border: "none",
+            boxShadow: "0",
+            borderRadius: 2,
+            "&::before": {
+              display: "none",
+            },
+            px: 0,
+            py: 0,
+          }}
+        >
+          <Typography fontWeight={600}>Note</Typography>
+        </AccordionSummary>
+        <AccordionDetails>
+          {Note ? (
+            <Box
+              sx={{
+                whiteSpace: "pre-wrap",
+                fontFamily: "DM Sans, sans-serif",
+                fontSize: "1rem",
+                letterSpacing: "normal",
+                lineHeight: 1.5,
+                backgroundRepeat: "no-repeat",
+                boxSizing: "inherit",
+              }}
+              dangerouslySetInnerHTML={{ __html: Note }}
+            />
+          ) : (
+            <Typography variant="body2" color="text.secondary">
+              No additional information available.
+            </Typography>
+          )}
+        </AccordionDetails>
+      </Accordion>
+    </Box>
+  );
+};

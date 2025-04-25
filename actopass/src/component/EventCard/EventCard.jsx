@@ -17,6 +17,12 @@ export default function EventCard({ data }) {
       navigate(`/event/${data.eventMasterId}`);
     }
   };
+
+  // Format price (you can customize this to your needs)
+  const formattedPrice = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+  }).format(data.price);
   return (
     <Card
       onClick={handleClick}
@@ -72,7 +78,7 @@ export default function EventCard({ data }) {
             variant="caption"
             sx={{ color: "#777", fontSize: "1rem" }}
           >
-            {data.price}
+            {formattedPrice}
           </Typography>
         </Box>
       </CardContent>

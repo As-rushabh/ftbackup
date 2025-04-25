@@ -18,6 +18,8 @@
     "@reduxjs/toolkit": "^2.7.0",
     "axios": "^1.8.4",
     "dotenv": "^16.5.0",
+    "html-react-parser": "^5.2.3",
+    "html-to-text": "^9.0.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hot-toast": "^2.5.2",

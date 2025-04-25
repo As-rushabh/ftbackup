@@ -270,7 +270,7 @@ export default function CitySelector({ isExplorePage }) {
 
               <Grid container spacing={2} justifyContent="left">
                 {otherCities.slice(0, 30).map((city) => (
-                  <Grid item xs={6} sm={3} md={2} key={city.CityId}>
+                  <Grid item size={{ xs: 6, sm: 3, md: 2 }} key={city.CityId}>
                     <Typography
                       onClick={() =>
                         handleSelectCity(city.CityName.toLowerCase())

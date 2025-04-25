@@ -4,7 +4,7 @@ export const CityWiseslice = api.injectEndpoints({
   endpoints: (builder) => ({
     getwiseCity: builder.query({
       query: ({ city = "", page = 1, size = 12 }) =>
-        `api/Search/SearchData-EventWise/${page}/${size}?searchBy=${encodeURIComponent(
+        `api/Search/SearchData-CityWise/${page}/${size}?searchBy=${encodeURIComponent(
           city
         )}`,
       invalidatesTags: ["City"],
