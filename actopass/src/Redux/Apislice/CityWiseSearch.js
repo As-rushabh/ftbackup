@@ -18,8 +18,14 @@ export const CityWiseslice = api.injectEndpoints({
         };
       },
     }),
+
+    getEventsDetails: builder.query({
+      query: ({ eventMasterId }) =>
+        `api/HomeScreen/get_eventmasterbyid/${eventMasterId}`,
+    }),
   }),
+
   overrideExisting: true,
 });
 
-export const { useGetwiseCityQuery } = CityWiseslice;
+export const { useGetwiseCityQuery, useGetEventsDetailsQuery } = CityWiseslice;

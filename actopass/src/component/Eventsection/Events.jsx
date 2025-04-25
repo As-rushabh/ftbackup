@@ -42,7 +42,7 @@ export default function Events({
       let extractedEvents = eventSections
         .flatMap((section) =>
           section.Events?.map((detail) => ({
-            id: detail.EventMasterid || detail.SrNo || Math.random(),
+            eventMasterId: detail.EventMasterid,
             title: detail.EventName || "Untitled Event",
             price: detail.MIN_Price || "Free",
             image: detail.EventMainImage,
@@ -131,7 +131,7 @@ export default function Events({
           </Box>
         ) : (
           events.map((event) => (
-            <Grid item xs={12} md={3} lg={3} key={event.id}>
+            <Grid item xs={12} md={3} lg={3} key={event.eventMasterId}>
               <EventCard data={event} />
             </Grid>
           ))

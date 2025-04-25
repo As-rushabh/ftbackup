@@ -9,9 +9,17 @@ import {
 } from "@mui/material";
 import StarIcon from "@mui/icons-material/Star";
 import { MdCurrencyRupee } from "react-icons/md";
+import { useNavigate } from "react-router-dom";
 export default function EventCard({ data }) {
+  const navigate = useNavigate();
+  const handleClick = () => {
+    if (data.eventMasterId) {
+      navigate(`/event/${data.eventMasterId}`);
+    }
+  };
   return (
     <Card
+      onClick={handleClick}
       sx={{
         width: "100%",
         borderRadius: 2,
