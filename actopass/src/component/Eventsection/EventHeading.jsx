@@ -17,6 +17,7 @@ export default function EventHeading({
   place1,
   place2,
   place3,
+  text7,
 }) {
   return (
     <>
@@ -42,9 +43,11 @@ export default function EventHeading({
             {/* Events You Love, Booked Your Way */}
             {text1}
             {text3}
+
             {artist1}
             {planner1}
             {place1}
+
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="20"
@@ -140,6 +143,7 @@ export default function EventHeading({
               {artist2}
               {planner2}
               {place2}
+              {text7}
             </span>
 
             <span style={{ position: "relative", zIndex: 1 }}>

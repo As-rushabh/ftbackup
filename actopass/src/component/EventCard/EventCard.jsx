@@ -46,6 +46,7 @@ export default function EventCard({ data }) {
         <Tooltip title={data.title}>
           <Typography
             variant="h1"
+            fontWeight="bold"
             noWrap
             sx={{
               fontWeight: 600,

@@ -33,7 +33,6 @@ export default function Slider() {
     }
   }, [data]);
 
-
   if (isLoading || announcementImages.length === 0) {
     return (
       <Box sx={{ width: "100%", height: "430px", mt: 4 }}>
