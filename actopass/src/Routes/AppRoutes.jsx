@@ -37,6 +37,7 @@ const ServicesLayout = Loadable(lazy(() => import("../Layout/ServicesLayout")));
 const Design = Loadable(lazy(() => import("../pages/Services/Design")));
 const Marketing = Loadable(lazy(() => import("../pages/Services/Marketing")));
 const Consulting = Loadable(lazy(() => import("../pages/Services/Consulting")));
+const PrintingService = Loadable(lazy(() => import("../pages/Services/PrintingService")));
 
 export default function AppRoutes() {
   const router = createBrowserRouter([
@@ -69,6 +70,7 @@ export default function AppRoutes() {
             { path: "design", element: <Design /> },
             { path: "marketing", element: <Marketing /> },
             { path: "consulting", element: <Consulting /> },
+            { path: "printing-service", element: <PrintingService />}
           ],
         },
       ],

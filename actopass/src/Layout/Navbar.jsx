@@ -133,6 +133,9 @@ export default function Navbar() {
         <MenuItem onClick={() => handleMenuClick("/services/consulting")}>
           Consulting
         </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/printing-service")}>
+          Printing Service
+        </MenuItem>
       </Menu>
     </Box>
   );
