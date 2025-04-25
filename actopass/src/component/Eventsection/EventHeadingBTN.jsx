@@ -1,6 +1,8 @@
 import React from "react";
 import { Box, Typography, Button } from "@mui/material";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import { useNavigate } from "react-router-dom";
+
 export default function EventHeadingBTN({
   text1,
   text2,
@@ -8,7 +10,16 @@ export default function EventHeadingBTN({
   text4,
   text5,
   text6,
+  text7,
+  text8,
+  text9,
+  cityName,
 }) {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate(`/explore?city=${cityName}`);
+  };
   return (
     <>
       <Box
@@ -33,6 +44,7 @@ export default function EventHeadingBTN({
             {/* Events You Love, Booked Your Way */}
             {text1}
             {text3}
+            {text7}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="20"
@@ -125,11 +137,13 @@ export default function EventHeadingBTN({
               {/* Book It. */}
               {text2}
               {text4}
+              {text8}
             </span>
 
             <span style={{ position: "relative", zIndex: 1 }}>
               {text5}
               {text6}
+              {text9}
               <span
                 style={{
                   position: "absolute",
@@ -186,6 +200,7 @@ export default function EventHeadingBTN({
               backgroundColor: "transparent",
             },
           }}
+          onClick={handleClick}
         >
           Show All
         </Button>

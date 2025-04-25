@@ -25,7 +25,6 @@ import Autocomplete from "@mui/material/Autocomplete";
 import { useDispatch, useSelector } from "react-redux";
 import { setCity } from "../../Redux/Slice/citySlice";
 
-// Assume this is coming from an API
 const allCities = [
   { name: "Surat", image: images.surat },
   { name: "Ahmedabad", image: images.Ahmedabad },
@@ -41,7 +40,7 @@ const allCities = [
   { name: "Goa", image: images.Goa },
 ];
 
-export default function CitySelector() {
+export default function CitySelector({ isExplorePage }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredCities, setFilteredCities] = useState(allCities || []);
@@ -126,7 +125,7 @@ export default function CitySelector() {
         }}
       >
         {formatCityName(city)}
-        <ExpandMoreIcon sx={{ fontSize: 20, ml: 0.5 }} />
+        {!isExplorePage && <ExpandMoreIcon sx={{ fontSize: 20, ml: 0.5 }} />}
       </Box>
 
       {/* Dialog Popup */}
@@ -264,7 +263,7 @@ export default function CitySelector() {
               <hr
                 style={{
                   border: "none",
-                  borderTop: "1px solid #e0e0e0", // light gray
+                  borderTop: "1px solid #e0e0e0",
                   margin: "3px 0  20px",
                 }}
               />
@@ -316,20 +315,6 @@ export default function CitySelector() {
           </Box>
         </DialogContent>
       </Dialog>
-      {/* <Snackbar
-        open={showErrorToast}
-        autoHideDuration={4000}
-        onClose={() => setShowErrorToast(false)}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      >
-        <Alert
-          onClose={() => setShowErrorToast(false)}
-          severity="error"
-          sx={{ width: "100%" }}
-        >
-          Failed to load city list!
-        </Alert>
-      </Snackbar> */}
     </>
   );
 }

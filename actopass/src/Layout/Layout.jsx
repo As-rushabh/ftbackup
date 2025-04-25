@@ -41,12 +41,6 @@ export default function Layout() {
   const handleLogoClick = () => navigate("/home");
   const hideLayout = location.pathname.includes("/booking-flow");
 
-  // const cities = ["Surat", "Ahmedabad", "Mumbai", "Delhi", "Bangalore"];
-  // const [city, setCity] = useState("Surat");
-
-  // const handleChange = (event) => {
-  //   setCity(event.target.value);
-  // };
   return (
     <>
       <ScrollToTop />
