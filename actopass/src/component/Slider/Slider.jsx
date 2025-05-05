@@ -32,8 +32,7 @@ export default function Slider() {
       setAnnouncementImages(images);
     }
   }, [data]);
-
-  if (isLoading || announcementImages.length === 0) {
+  if (isLoading) {
     return (
       <Box sx={{ width: "100%", height: "430px", mt: 4 }}>
         <Skeleton
@@ -43,6 +42,10 @@ export default function Slider() {
         />
       </Box>
     );
+  }
+
+  if (!isLoading && announcementImages.length === 0) {
+    return null;
   }
 
   return (

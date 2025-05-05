@@ -15,7 +15,7 @@ import {
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useNavigate, Outlet, useLocation } from "react-router-dom";
-
+import { useSelector, useDispatch } from "react-redux";
 import { styled } from "@mui/material/styles";
 import Grid from "@mui/material/GridLegacy";
 import Logoimg from "../images/Logo/Logo.png";
@@ -29,6 +29,7 @@ import Footer from "./Footer";
 import Navbar from "./Navbar";
 import ScrollToTop from "../Routes/ScrollToTop";
 import CitySelector from "../component/CityBox/CityBox";
+import { logout, openLoginModal } from "../Redux/Slice/Authslice";
 
 export default function Layout() {
   const navigate = useNavigate();
@@ -41,6 +42,12 @@ export default function Layout() {
   const handleLogoClick = () => navigate("/home");
   const hideLayout = location.pathname.includes("/booking-flow");
 
+  const dispatch = useDispatch();
+  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+
+  const handleLogin = () => {
+    dispatch(openLoginModal());
+  };
   return (
     <>
       <ScrollToTop />
@@ -138,8 +145,35 @@ export default function Layout() {
                   },
                 }}
               >
-                <MenuItem onClick={handleClose}>Login</MenuItem>
-                <MenuItem onClick={handleClose}>My account</MenuItem>
+                {isAuthenticated ? (
+                  <>
+                    <MenuItem
+                      onClick={() => {
+                        handleClose();
+                        navigate("/Profile");
+                      }}
+                    >
+                      My Account
+                    </MenuItem>
+                    <MenuItem
+                      onClick={() => {
+                        handleClose();
+                        dispatch(logout());
+                      }}
+                    >
+                      Logout
+                    </MenuItem>
+                  </>
+                ) : (
+                  <MenuItem
+                    onClick={() => {
+                      handleClose();
+                      handleLogin();
+                    }}
+                  >
+                    Login
+                  </MenuItem>
+                )}
               </Menu>
             </Grid>
           </Grid>

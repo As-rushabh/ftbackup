@@ -23,9 +23,26 @@ export const CityWiseslice = api.injectEndpoints({
       query: ({ eventMasterId }) =>
         `api/HomeScreen/get_eventmasterbyid/${eventMasterId}`,
     }),
+    getListofVenues: builder.query({
+      query: ({ eventMasterId, OrganizerLoginid }) =>
+        `api/ListofVenues/Venues/${OrganizerLoginid}/${eventMasterId}`,
+    }),
+    getEventsDateTime: builder.query({
+      query: ({ eventMasterId }) =>
+        `api/EventDateTime/get_eventmasterbyid/${eventMasterId}`,
+    }),
+    getTicketType: builder.query({
+      query: ({ eventMasterId }) => `api/TicketType/${eventMasterId}`,
+    }),
   }),
 
   overrideExisting: true,
 });
 
-export const { useGetwiseCityQuery, useGetEventsDetailsQuery } = CityWiseslice;
+export const {
+  useGetwiseCityQuery,
+  useGetEventsDetailsQuery,
+  useGetListofVenuesQuery,
+  useGetEventsDateTimeQuery,
+  useGetTicketTypeQuery,
+} = CityWiseslice;

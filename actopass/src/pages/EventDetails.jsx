@@ -337,7 +337,29 @@ export default function EventDetails() {
               MoreInformation={MoreInformation}
               EventDaysType={EventDaysType}
               onBookNowClick={() =>
-                navigate(`/event/${event?.id}/booking-flow`)
+                navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
+                  state: {
+                    eventData: {
+                      OrganizerLoginid: Eventmaster?.OrganizerLoginid,
+                      EventId: Eventmaster?.EventMasterid,
+                      EventMasterid: Eventmaster?.EventMasterid,
+                      EventName: Eventmaster?.EventName,
+                      EventAddress: Eventmaster?.EventAddress,
+                      paymentObj: {
+                        paymentData: Eventmaster?.paymentData?.razorpay
+                          ? Eventmaster?.paymentData?.razorpay
+                          : Eventmaster?.paymentData?.phonepe,
+                      },
+                      questionForm: Eventmaster?.EventMasterQuestionShow,
+                      EventImage: Eventmaster?.EventMaster_multipleImage?.[0],
+                      ticketDayType: {
+                        IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+                        IsComoboBook: Eventmaster?.IsComoboBook,
+                        IsSessionPass: Eventmaster?.IsSessionPass,
+                      },
+                    },
+                  },
+                })
               }
             />
 
