@@ -54,11 +54,154 @@ import Chennai from "../images/City/chennai.png";
 import Kochin from "../images/City/kochi.png";
 import kolkata from "../images/City/kolkata.png";
 import Goa from "../images/City/goa.png";
+import mainbannerprintservice from "../images/Services/printingservice/mainbannerprintservice.png";
+import mainbannerprintservicemobile from "../images/Services/printingservice/mainbannerprintservice.png";
+import belt from "../images/Services/printingservice/belt.png";
+import cap from "../images/Services/printingservice/cap.png";
+import invitationboxprinting from "../images/Services/printingservice/invitationboxprinting.png";
+import printoftickets from "../images/Services/printingservice/printoftickets.png";
+import marketing from "../images/Services/printingservice/marketing.png";
+import hoardings from "../images/Services/printingservice/holdings.png";
+import magazineandnewspaper from "../images/Services/printingservice/magazineandnewspaper.png";
+import stationary from "../images/Services/printingservice/stationary.png";
+import brouchre from "../images/Services/printingservice/brouchre.png";
 
+
+import mainbannerrfid from "../images/Services/rfid/mainbannerrfid.png";
+import mainbannerrfidmobile from "../images/Services/rfid/mainbannerrfid.png";
+import rfidcashlesssolutions from "../images/Services/rfid/rfidcashlesssolutions.png";
+import powerfuleventmarketingservices from "../images/Services/rfid/powerfuleventmarketingservices.png"
+import comprehensiverfidscansolutions from "../images/Services/rfid/comprehensiverfidscansolutions.png"
+
+import mainbannervenue from "../images/Services/venue/mainbannervenue.png";
+import mainbannermobilevenue from "../images/Services/venue/mainbannervenue.png"; 
+import eventvenue from "../images/Services/venue/eventvenue.png";
+import rightvenue from "../images/Services/venue/rightvenue.png";
+import venuelayout from "../images/Services/venue/venuelayout.png";
+import venuelocation from "../images/Services/venue/venuelocation.png";
+import venuecapacity from "../images/Services/venue/venuecapacity.png";
+import venuebudget from "../images/Services/venue/venuebudget.png";
+import venuetechnicalamenities from "../images/Services/venue/venuetechnicalamenities.png";
+import venueambianceandstyle from "../images/Services/venue/venueambianceandstyle.png"
+
+import mainbannerfood from "../images/Services/food/mainbannerfood.png";
+import mainbannerfoodmobile from "../images/Services/food/mainbannerfood.png";
+import massivefooddaily from "../images/Services/food/massivefooddaily.png";
+import premiumacdomesetup from "../images/Services/food/premiumacdomesetup.png";
+import cleanmanagedfoodzone from "../images/Services/food/cleanmanagedfoodzone.png";
+
+import mainbannerparking from "../images/Services/parking/mainbannerparking.png";
+import mainbannerparkingmobile from "../images/Services/parking/mainbannerparking.png";
+
+import mainbannersponsor from "../images/Services/sponsor/mainbannersponsor.png";
+import mainbannersponsormobile from "../images/Services/sponsor/mainbannersponsor.png";
+import eventsponsors from "../images/Services/sponsor/eventsponsors.png";
+import getsponsors from "../images/Services/sponsor/getsponsors.png";
+import needsponsorships from "../images/Services/sponsor/needsponsorships.png";
+import targetsponsors from "../images/Services/sponsor/targetsponsors.png";
+
+import mainbannervendor from "../images/Services/Vendor/mainbannervendor.png";
+import mainbannervendormobile from "../images/Services/Vendor/mainbannervendor.png";
+import decorators from "../images/Services/Vendor/decorators.png";
+import cateringcompanies from "../images/Services/Vendor/cateringcompanies.png";
+import photographersandvideographers from "../images/Services/Vendor/photographer.png";
+import florists from "../images/Services/Vendor/florists.png";
+import soundandav from "../images/Services/Vendor/sound.png";
+import bartenders from "../images/Services/Vendor/bartendors.png";
+import sanitationservice from "../images/Services/Vendor/sonitation.png";
+import securityagencies from "../images/Services/Vendor/security.png";
+import marketingagencies from "../images/Services/Vendor/marketing.png";
+
+import exhibitions from "../images/Services/testimonial/exhibitions.png";
+import banneradvertising from "../images/Services/testimonial/banneradvertising.png";
+import concerts from "../images/Services/testimonial/concerts.png";
+import digitalmarketingsmm from "../images/Services/testimonial/digitalmarketingsmm.png";
+import emailmarketing from "../images/Services/testimonial/emailmarketing.png";
+import instoermarketing from "../images/Services/testimonial/instoermarketing.png";
+import smsmarketing from "../images/Services/testimonial/smsmarketing.png";
+
+import rfidpass from "../images/Services/rfid/rfidpass.png";
+import rfidbg from "../images/Services/rfid/rfidbackground.png";
+import rfidmachine from "../images/Services/rfid/rfidmachine.png";
+import rfidone from "../images/Services/rfid/rfidonenew.png";
+import rfidtwo from "../images/Services/rfid/rfidtwonew.png";
+import rfidthree from "../images/Services/rfid/rfidthreenew.png";
+import rfidarrow from "../images/Services/rfid/rfidarrow.png";
 
 export const images = {
 
+  mainbannerprintservice,
+  mainbannerprintservicemobile,
+  belt,
+  cap,
+  invitationboxprinting,
+  printoftickets,
+  marketing,
+  hoardings,
+  magazineandnewspaper,
+  stationary,
+  brouchre,
+  
+  mainbannerrfid,
+  mainbannerrfidmobile,
+  rfidcashlesssolutions,
+  powerfuleventmarketingservices,
+  comprehensiverfidscansolutions,
 
+  mainbannervenue,
+  mainbannermobilevenue,
+  eventvenue,
+  rightvenue,
+  venuelayout,
+  venuelocation,
+  venuecapacity,
+  venuebudget,
+  venuetechnicalamenities,
+  venueambianceandstyle,
+
+  mainbannerfood,
+  mainbannerfoodmobile,
+  massivefooddaily,
+  premiumacdomesetup,
+  cleanmanagedfoodzone,
+
+  mainbannerparking,
+  mainbannerparkingmobile,
+
+  mainbannersponsor,
+  mainbannersponsormobile,
+  eventsponsors,
+  getsponsors,
+  needsponsorships,
+  targetsponsors,
+
+  mainbannervendor,
+  mainbannervendormobile,
+  decorators,
+  cateringcompanies,
+  photographersandvideographers,
+  florists,
+  soundandav,
+  bartenders,
+  sanitationservice,
+  securityagencies,
+  marketingagencies,
+
+  exhibitions,
+  banneradvertising,
+  concerts,
+  digitalmarketingsmm,
+  emailmarketing,
+  instoermarketing,
+  smsmarketing,
+
+  rfidpass,
+  rfidbg,
+  rfidmachine,
+  rfidthree,
+  rfidtwo,
+  rfidone,
+  rfidarrow,
 
   slide1,
   slide2,
@@ -113,6 +256,6 @@ export const images = {
   kolkata,
   Goa,
 
-  defaultEventImage,
+  // defaultEventImage,
   // listbg,
 };

@@ -36,9 +36,21 @@ const ArtistDetailsPage = Loadable(
   lazy(() => import("../component/Artist/ArtistDetailsPage"))
 );
 const ServicesLayout = Loadable(lazy(() => import("../Layout/ServicesLayout")));
-const Design = Loadable(lazy(() => import("../pages/Services/Design")));
-const Marketing = Loadable(lazy(() => import("../pages/Services/Marketing")));
-const Consulting = Loadable(lazy(() => import("../pages/Services/Consulting")));
+// const Design = Loadable(lazy(() => import("../pages/Services/Design")));
+// const Marketing = Loadable(lazy(() => import("../pages/Services/Marketing")));
+// const Consulting = Loadable(lazy(() => import("../pages/Services/Consulting")));
+
+const RFID = Loadable(lazy(() => import("../pages/Services/RFID")));
+const PrintingService = Loadable(lazy(() => import("../pages/Services/PrintingService")));
+const Venue = Loadable(lazy(() => import("../pages/Services/Venue")));
+const Food = Loadable(lazy(() => import("../pages/Services/Food")));
+const Parking = Loadable(lazy(() => import("../pages/Services/Parking")));
+const Sponsor = Loadable(lazy(() => import("../pages/Services/Sponsor")));
+const ArtistInquiry = Loadable(lazy(() => import("../pages/Services/ArtistInquiry")));
+const ArtistInfo = Loadable(lazy(() => import("../pages/Services/ArtistInfo")));
+const VendorRegestration = Loadable(lazy(() => import("../pages/Services/VendorRegestration")));
+const TestimonialPerformance = Loadable(lazy(() => import("../pages/Services/TestimonialPerformance")));
+
 const BookingSummary = Loadable(
   lazy(() => import("../component/BookingPAge/BookingSummary"))
 );
