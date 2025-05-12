@@ -6,6 +6,7 @@ import FAQsection from '../../images/Services/CommonFaq/FAQsection';
 import FoodRight from '../../component/Services/Food/FoodRight';
 import FoodLeft from '../../component/Services/Food/FoodLeft';
 import InquiryForm from '../../component/Services/InquiryForm';
+import EventsForm from '../../component/FormAbout/EventsForm';
 
 // const formFields = [
 //   { label: "Name", name: "name" },
@@ -100,7 +101,7 @@ export default function Venue() {
 
       
       <InquiryForm/>
-
+      
       <FoodLeft
         title="Massive Crowd Daily"
         description="Lorem ipsum is a dummy or placeholder text commonly used in graphic design, publishing, and web development. Its purpose is to permit a page layout to be ..."
