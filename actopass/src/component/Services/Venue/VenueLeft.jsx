@@ -3,7 +3,7 @@ import { Container, Box, Typography, Button, useTheme, useMediaQuery } from '@mu
 
 import { images } from '../../image';
 
-export default function Belt() {
+export default function VenueLeft({ title, description, listItems, buttonText, image, onButtonClick }) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -21,32 +21,38 @@ export default function Belt() {
         {/* Left Content */}
         <Box
           sx={{
-            width: { xs: '100%', md: '55%' },
+            width: { xs: '100%', md: '45%' },
             textAlign: 'left',
             mb: isMobile ? 0 : 0, // no margin on mobile
           }}
         >
-          <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
-            Print Of Tickets
-          </Typography>
-          <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
-            Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an
-            unknown printer took a galley of type and scrambled it to make a type.
-          </Typography>
-          <Button variant="outlined">Chat with Us</Button>
+            <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
+                {title}
+            </Typography>
+            <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
+                {description}
+            </Typography>
+            <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
+                <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem' }}>
+                    {(listItems || []).map((item, index) => (
+                        <li key={index}>{item}</li>
+                    ))}
+                </ul>
+            </Typography>
+          <Button variant="outlined">{buttonText}</Button>
         </Box>
 
         {/* Right Image */}
         <Box
           sx={{
-            width: { xs: '100%', md: '30%' },
+            width: { xs: '100%', md: '45%' },
             textAlign: isMobile ? 'center' : 'right',
             mt: isMobile ? 2 : 0, // optional spacing below text only for mobile
           }}
         >
           <Box
             component="img"
-            src={images.printoftickets}
+            src={image}
             alt="Ticket Sample"
             sx={{
               maxWidth: '100%',

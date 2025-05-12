@@ -3,7 +3,7 @@ import { Container, Box, Typography, Button, useTheme, useMediaQuery } from '@mu
 
 import { images } from '../../image';
 
-export default function RFIDCashlessSolutions() {
+export default function RFIDleft({ title, description, buttonText, image, onButtonClick }) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -27,12 +27,12 @@ export default function RFIDCashlessSolutions() {
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
-          RFID Cashless Solutions
+          {title}
           </Typography>
           <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
-          Enable cashless transactions during your event using RFID Technology. Event goers will be provided RFID wristbands that are scannable by our Access Control App. This can be used for purchases, redeeming vouchers and access control accreditation.
+            {description}
           </Typography>
-          <Button variant="outlined">Chat with Us</Button>
+          <Button variant="outlined">{buttonText}</Button>
         </Box>
 
         {/* Right Image */}
@@ -45,7 +45,7 @@ export default function RFIDCashlessSolutions() {
         >
           <Box
             component="img"
-            src={images.comprehensiverfidscansolutions}
+            src={image}
             alt="Ticket Sample"
             sx={{
               maxWidth: '100%',

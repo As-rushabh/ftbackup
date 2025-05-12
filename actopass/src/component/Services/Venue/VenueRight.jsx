@@ -2,7 +2,7 @@ import React from 'react';
 import { Container, Box, Typography, Button, useTheme, useMediaQuery } from '@mui/material';
 import { images } from '../../image';
 
-export default function PowerfulEventMarketingServices() {
+export default function VenueRight({ title, description, listItems, buttonText, image, onButtonClick }) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -27,7 +27,7 @@ export default function PowerfulEventMarketingServices() {
         >
           <Box
             component="img"
-            src={images.powerfuleventmarketingservices}
+            src={image}
             alt="Invitation Box"
             sx={{
               width: '100%',
@@ -44,12 +44,19 @@ export default function PowerfulEventMarketingServices() {
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
-            Powerful Event Marketing Services
+            {title}
           </Typography>
           <Typography variant="body1" sx={{ mb: 3, color: '#555' }}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+            {description}
           </Typography>
-          <Button variant="outlined" >Chat with Us</Button>
+                      <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
+                          <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem' }}>
+                              {(listItems || []).map((item, index) => (
+                                  <li key={index}>{item}</li>
+                              ))}
+                          </ul>
+                      </Typography>
+          <Button variant="outlined" >{buttonText}</Button>
         </Box>
       </Box>
     </Container>

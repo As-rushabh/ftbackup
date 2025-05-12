@@ -1,20 +1,45 @@
 import React from 'react';
 import { Container, Box, Typography, useMediaQuery, useTheme } from '@mui/material';
-import listbgprint from "/src/images/Services/printingservice/firstbannersection.png";
-import listbgMobileprint from "/src/images/Services/printingservice/firstbannersection.png";
-import Belt from '../../component/Services/Printingservices/Belt';
-import InvitationBoxPrinting from '../../component/Services/Printingservices/InvitationBoxPrinting';
-import PrintOfTickets from '../../component/Services/Printingservices/PrintOfTickets';
-import Marketing from '../../component/Services/Printingservices/Marketing';
-import Cap from '../../component/Services/Printingservices/Cap.JSX';
-import Brochures from '../../component/Services/Printingservices/Brochures';
-import Hoardings from '../../component/Services/Printingservices/Hoardings';
-import MagazinesAndNewspapers from '../../component/Services/Printingservices/MagazinesAndNewspapers';
-import Stationary from '../../component/Services/Printingservices/Stationary';
+import { images } from '../../component/image';
+import FAQsection from '../../images/Services/CommonFaq/FAQsection';
+import FooterBanner from '../../component/FooterBanner/FooterBanner';
+import PrintingLeft from '../../component/Services/Printingservices/PrintingLeft';
+import PrintingRight from '../../component/Services/Printingservices/PrintingRight';
 
 export default function PrintingService() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
+  const Printingfaqs = [
+    {
+      question: 'What does your company do?',
+      answer: 'We provide innovative tech solutions for businesses.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+  ];
 
   return (
     <div>
@@ -24,7 +49,7 @@ export default function PrintingService() {
             display: 'flex',
             flexDirection: isMobile ? 'column' : 'row',
             minHeight: 'auto',
-            backgroundImage: `url(${isMobile ? listbgMobileprint : listbgprint})`, // You can change this
+            backgroundImage: `url(${isMobile ? images.mainbannerprintservicemobile : images.mainbannerprintservice})`, // You can change this
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             overflow: 'hidden',
@@ -57,41 +82,88 @@ export default function PrintingService() {
       </Container>
 
 
-      {/* Belt Section Start */}
-        <Belt />
-      {/* Belt Section End */}
+      <PrintingRight
+        title="Belt"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an
+            unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.belt}
+      />
+      
+      {/* <Belt /> */}
 
-      {/* Invitation Box Printing Section Start */}
-        <InvitationBoxPrinting />
-      {/* Invitation Box Printing Section End */}
+      <PrintingLeft
+        title="Invitation Box Printing"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.invitationboxprinting}
+      />
 
-      {/* Print of tickets Section Start */}
-        <PrintOfTickets />
-      {/* Print of tickets Section End */}
+      {/* <InvitationBoxPrinting /> */}
 
-      {/* Marketing Section Start */}
-        <Marketing />
-      {/* Marketing Section End */}
+      <PrintingRight
+          title="Print Of Tickets"
+          description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+          buttonText="Chat with Us"
+          image={images.printoftickets}
+      /> 
 
-      {/* Cap Section Start */}
-        <Cap />
-      {/* Cap Section End */}
+      {/* <PrintOfTickets /> */}
 
-      {/* Brochures Section Start */}
-        <Brochures />
-      {/* Brochures Section End */}
+      <PrintingLeft
+        title="Marketing"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.marketing}
+      />
+        {/* <Marketing /> */}
 
-      {/* Brochures Section Start */}
-        <Hoardings />
-      {/* Brochures Section End */}
+        <PrintingRight
+          title="Cap"
+          description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+          buttonText="Chat with Us"
+          image={images.cap}
+      />
+        {/* <Cap /> */}
 
-      {/* Magazines And Newspapers Section Start */}
-        <MagazinesAndNewspapers />
-      {/* Magazines And Newspapers Section End */}
+        <PrintingLeft
+        title="Brochures"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.brouchre}
+      />
 
-      {/* Stationary Section Start */}
-        <Stationary />
-      {/* Stationary Section End */}
+        {/* <Brochures /> */}
+
+        <PrintingRight
+          title="Hoardings"
+          description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+          buttonText="Chat with Us"
+          image={images.hoardings}
+        />
+        {/* <Hoardings /> */}
+
+        <PrintingLeft
+          title="Magazines And Newspapers"
+          description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+          buttonText="Chat with Us"
+          image={images.magazineandnewspaper}
+        />
+        {/* <MagazinesAndNewspapers /> */}
+
+
+        <PrintingRight
+          title="Stationary"
+          description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+          buttonText="Chat with Us"
+          image={images.stationary}
+        />
+        {/* <Stationary /> */}
+
+
+      <FAQsection faqs={Printingfaqs} />
+
+      <FooterBanner/>
     </div>
   );
 }

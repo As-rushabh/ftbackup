@@ -2,7 +2,7 @@ import React from 'react';
 import { Container, Box, Typography, Button, useTheme, useMediaQuery } from '@mui/material';
 import { images } from '../../image';
 
-export default function InvitationBoxPrinting() {
+export default function RFIDright({ title, description, buttonText, image, onButtonClick }) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -20,14 +20,14 @@ export default function InvitationBoxPrinting() {
         {/* Image Section */}
         <Box
           sx={{
-            width: { xs: '100%', md: '30%' },
+            width: { xs: '100%', md: '45%' },
             textAlign: isMobile ? 'center' : 'left',
             mt: isMobile ? 2 : 0,
           }}
         >
           <Box
             component="img"
-            src={images.invitationboxprinting}
+            src={image}
             alt="Invitation Box"
             sx={{
               width: '100%',
@@ -39,18 +39,17 @@ export default function InvitationBoxPrinting() {
         {/* Text Section */}
         <Box
           sx={{
-            width: { xs: '100%', md: '55%' },
+            width: { xs: '100%', md: '45%' },
             textAlign: 'left',
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
-          Marketing
+            {title}
           </Typography>
           <Typography variant="body1" sx={{ mb: 3, color: '#555' }}>
-            Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an
-            unknown printer took a galley of type and scrambled it to make a type.
+            {description}
           </Typography>
-          <Button variant="outlined">Chat with Us</Button>
+          <Button variant="outlined" >{buttonText}</Button>
         </Box>
       </Box>
     </Container>

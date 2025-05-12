@@ -1,16 +1,49 @@
 import React from 'react';
 import { Container, Box, Typography, useMediaQuery, useTheme } from '@mui/material';
-import listbgprint from "/src/images/Services/printingservice/firstbannersection.png";
-import listbgMobileprint from "/src/images/Services/printingservice/firstbannersection.png";
-import RFIDCashlessSolutions from '../../component/Services/RFID/RFIDCashlessSolutions.JSX';
-import ComprehensiveRFIDScanSolutions from '../../component/Services/RFID/ComprehensiveRFIDScanSolutions';
-import PowerfulEventMarketingServices from '../../component/Services/RFID/PowerfulEventMarketingServices';
 // import RFIDFaq from '../../component/Services/RFID/RFIDFaq';
 import FooterBanner from '../../component/FooterBanner/FooterBanner';
+import { images } from '../../component/image';
+import Rfidimage from '../../component/Services/RFID/rfidimage';
+import FAQsection from '../../images/Services/CommonFaq/FAQsection';
+import RFIDleft from '../../component/Services/RFID/RFIDleft';
+import RFIDright from '../../component/Services/RFID/RFIDright';
 
 export default function RFID() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
+
+  const RFIDfaqs = [
+    {
+      question: 'What does your company do?',
+      answer: 'We provide innovative tech solutions for businesses.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+  ];
+
 
   return (
     <>
@@ -20,7 +53,7 @@ export default function RFID() {
             display: 'flex',
             flexDirection: isMobile ? 'column' : 'row',
             minHeight: 'auto',
-            backgroundImage: `url(${isMobile ? listbgMobileprint : listbgprint})`, // You can change this
+            backgroundImage: `url(${isMobile ? images.mainbannerrfidmobile : images.mainbannerrfidmobile})`, // You can change this
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             overflow: 'hidden',
@@ -50,9 +83,33 @@ export default function RFID() {
         </Box>
       </Container>
 
-      <RFIDCashlessSolutions />
-      <PowerfulEventMarketingServices />
-      <ComprehensiveRFIDScanSolutions />
+      <RFIDleft
+        title="RFID Cashless Solutions"
+        description="Enable cashless transactions during your event using RFID Technology. Event goers will be provided RFID wristbands that are scannable by our Access Control App. This can be used for purchases, redeeming vouchers and access control accreditation."
+        buttonText="Chat with Us"
+        image={images.rfidcashlesssolutions}
+      />
+      <RFIDright
+        title="Powerful Event Marketing Services"
+        description="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        buttonText="Chat with Us"
+        image={images.powerfuleventmarketingservices}
+      />
+      <RFIDleft
+        title="Comprehensive RFID Scan Solutions"
+        description="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        buttonText="Chat with Us"
+        image={images.comprehensiverfidscansolutions}
+      />
+
+      
+      {/* <RFIDCashlessSolutions /> */}
+      {/* <PowerfulEventMarketingServices /> */}
+      {/* <ComprehensiveRFIDScanSolutions /> */}
+
+
+      <Rfidimage />
+      <FAQsection faqs={RFIDfaqs} />
       {/* <RFIDFaq /> */}
 
       <FooterBanner/>
