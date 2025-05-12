@@ -16,6 +16,10 @@ import {
   Tooltip,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import LogoutIcon from "@mui/icons-material/Logout";
+import LoginIcon from "@mui/icons-material/Login";
+import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
 import { useNavigate, Outlet, useLocation } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { styled } from "@mui/material/styles";
@@ -64,6 +68,24 @@ export default function Layout() {
   };
   const handleLoginModalClose = () => {
     dispatch(closeLoginModal());
+  };
+  const menuItemStyles = {
+    color: "#333",
+    fontWeight: 500,
+    fontSize: "14px",
+    "&:hover": {
+      backgroundColor: "#f0f0f0",
+      color: "#1976d2",
+      "& svg": {
+        color: "#1976d2",
+      },
+    },
+  };
+
+  const iconStyles = {
+    mr: 1,
+    fontSize: "18px",
+    color: "#555",
   };
 
   return (
@@ -202,39 +224,59 @@ export default function Layout() {
                   },
                 }}
               >
-                {isAuthenticated ? (
-                  [
-                    <MenuItem
-                      key="account"
-                      onClick={() => {
-                        handleClose();
-                        navigate("/Profile");
-                      }}
-                    >
-                      My Account
-                    </MenuItem>,
-                    <MenuItem
-                      key="logout"
-                      onClick={() => {
-                        handleClose();
-                        localStorage.removeItem("user");
-                        dispatch(logout());
-                        dispatch(openLoginModal());
-                      }}
-                    >
-                      Logout
-                    </MenuItem>,
-                  ]
-                ) : (
-                  <MenuItem
-                    onClick={() => {
-                      handleClose();
-                      handleLogin();
-                    }}
-                  >
-                    Login
-                  </MenuItem>
-                )}
+                {isAuthenticated
+                  ? [
+                      <MenuItem
+                        key="account"
+                        onClick={() => {
+                          handleClose();
+                          navigate("/Profile");
+                        }}
+                        sx={menuItemStyles}
+                      >
+                        <AccountCircleIcon sx={iconStyles} />
+                        My Account
+                      </MenuItem>,
+
+                      <MenuItem
+                        key="orders"
+                        onClick={() => {
+                          handleClose();
+                          navigate("/your-orders");
+                        }}
+                        sx={menuItemStyles}
+                      >
+                        <ReceiptLongIcon sx={iconStyles} />
+                        Your Order
+                      </MenuItem>,
+
+                      <MenuItem
+                        key="logout"
+                        onClick={() => {
+                          handleClose();
+                          localStorage.removeItem("user");
+                          dispatch(logout());
+                          dispatch(openLoginModal());
+                        }}
+                        sx={menuItemStyles}
+                      >
+                        <LogoutIcon sx={iconStyles} />
+                        Logout
+                      </MenuItem>,
+                    ]
+                  : [
+                      <MenuItem
+                        key="login"
+                        onClick={() => {
+                          handleClose();
+                          handleLogin();
+                        }}
+                        sx={menuItemStyles}
+                      >
+                        <LoginIcon sx={iconStyles} />
+                        Login
+                      </MenuItem>,
+                    ]}
               </Menu>
             </Grid>
           </Grid>
