@@ -4,7 +4,7 @@ import { Box, Typography } from "@mui/material";
 
 export default function ServicesLayout() {
   return (
-    <Box p={2}>
+    <Box>
       <Typography variant="h4" mb={2}>
         Our Services
       </Typography>

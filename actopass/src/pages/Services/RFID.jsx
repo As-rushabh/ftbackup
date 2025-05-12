@@ -1,0 +1,118 @@
+import React from 'react';
+import { Container, Box, Typography, useMediaQuery, useTheme } from '@mui/material';
+// import RFIDFaq from '../../component/Services/RFID/RFIDFaq';
+import FooterBanner from '../../component/FooterBanner/FooterBanner';
+import { images } from '../../component/image';
+import Rfidimage from '../../component/Services/RFID/rfidimage';
+import FAQsection from '../../images/Services/CommonFaq/FAQsection';
+import RFIDleft from '../../component/Services/RFID/RFIDleft';
+import RFIDright from '../../component/Services/RFID/RFIDright';
+
+export default function RFID() {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
+
+  const RFIDfaqs = [
+    {
+      question: 'What does your company do?',
+      answer: 'We provide innovative tech solutions for businesses.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+    {
+      question: 'Where are you located?',
+      answer: 'We’re based in San Francisco, CA.',
+    },
+  ];
+
+
+  return (
+    <>
+      <Container maxWidth="lg">
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: isMobile ? 'column' : 'row',
+            minHeight: 'auto',
+            backgroundImage: `url(${isMobile ? images.mainbannerrfidmobile : images.mainbannerrfidmobile})`, // You can change this
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            overflow: 'hidden',
+            boxShadow: 3,
+            my: 4,
+            px: 2,
+            py: 11
+          }}
+        >
+          <Box
+            sx={{
+              flex: 1,
+              // bgcolor: 'rgba(0, 0, 0, 0.7)',
+              display: 'flex',
+              justifyContent: 'flexStart',
+              alignItems: 'center',
+              px: 4,
+              py: isMobile ? 4 : 0,
+            }}
+          >
+            <Typography variant="body1" sx={{ color: '#fff', maxWidth: 500 }}>
+              Welcome to our world-class event ticketing solution! At Actopass, we are the industry leaders in providing exceptional ticketing services and marketing solutions for events and attractions. With our comprehensive suite of tools and expertise, we ensure your events are set up for unparalleled success.
+            </Typography>
+          </Box>
+
+          
+        </Box>
+      </Container>
+
+      <RFIDleft
+        title="RFID Cashless Solutions"
+        description="Enable cashless transactions during your event using RFID Technology. Event goers will be provided RFID wristbands that are scannable by our Access Control App. This can be used for purchases, redeeming vouchers and access control accreditation."
+        buttonText="Chat with Us"
+        image={images.rfidcashlesssolutions}
+      />
+      <RFIDright
+        title="Powerful Event Marketing Services"
+        description="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        buttonText="Chat with Us"
+        image={images.powerfuleventmarketingservices}
+      />
+      <RFIDleft
+        title="Comprehensive RFID Scan Solutions"
+        description="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        buttonText="Chat with Us"
+        image={images.comprehensiverfidscansolutions}
+      />
+
+      
+      {/* <RFIDCashlessSolutions /> */}
+      {/* <PowerfulEventMarketingServices /> */}
+      {/* <ComprehensiveRFIDScanSolutions /> */}
+
+
+      <Rfidimage />
+      <FAQsection faqs={RFIDfaqs} />
+      {/* <RFIDFaq /> */}
+
+      <FooterBanner/>
+    </>
+  )
+}
