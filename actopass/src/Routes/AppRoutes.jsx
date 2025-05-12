@@ -6,6 +6,8 @@ import {
 } from "react-router-dom";
 import Layout from "../Layout/Layout";
 import Loadable from "../component/Loader/Loadable";
+import LoginModal from "../component/Auth/LoginModal";
+import ProtectedRoute from "./ProtectedRoute";
 
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
@@ -34,8 +36,13 @@ const ArtistDetailsPage = Loadable(
   lazy(() => import("../component/Artist/ArtistDetailsPage"))
 );
 const ServicesLayout = Loadable(lazy(() => import("../Layout/ServicesLayout")));
-
-
+const Design = Loadable(lazy(() => import("../pages/Services/Design")));
+const Marketing = Loadable(lazy(() => import("../pages/Services/Marketing")));
+const Consulting = Loadable(lazy(() => import("../pages/Services/Consulting")));
+const BookingSummary = Loadable(
+  lazy(() => import("../component/BookingPAge/BookingSummary"))
+);
+const Profile = Loadable(lazy(() => import("../component/Auth/Profile")));
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
@@ -60,6 +67,11 @@ export default function AppRoutes() {
         { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
         { path: "/artist/:id", element: <ArtistDetailsPage /> },
         {
+          path: "event/booking-summary/:eventMasterId",
+          element: <BookingSummary />,
+        },
+
+        {
           path: "services",
           element: <ServicesLayout />,
           children: [
@@ -76,6 +88,23 @@ export default function AppRoutes() {
             { path: "testimonial-performance", element: <TestimonialPerformance />},
           ],
         },
+        {
+          path: "profile",
+          element: (
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          ),
+        },
+        // {
+        //   path: "dashboard",
+        //   element: (
+        //     <ProtectedRoute>
+        //       <Dashboard /> {/* Protected Dashboard page */}
+        //     </ProtectedRoute>
+        //   ),
+        // },
+        { path: "login", element: <LoginModal /> },
       ],
     },
     {

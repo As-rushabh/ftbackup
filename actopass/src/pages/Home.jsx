@@ -42,7 +42,7 @@ export default function Home() {
           text3={text3}
           text4={text4}
           text6={text6}
-          showEvents={!showEvents}
+          showEvents={!showEvents}  
           cityName="Surat"
           limit={4}
         />

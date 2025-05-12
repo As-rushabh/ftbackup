@@ -27,6 +27,7 @@ export default function Footer() {
     { label: "Organisers Terms", path: "/organisers-terms" },
     { label: "List Your Events", path: "/list-your-events" },
   ];
+
   return (
     <Box
       sx={{ backgroundColor: "#f9f9f9", pt: 6, borderTop: "1px solid #eee" }}
@@ -34,7 +35,7 @@ export default function Footer() {
       <Container maxWidth="lg">
         <Grid container spacing={4} justifyContent="space-between">
           {/* Resources */}
-          <Grid md={3}>
+          <Grid xs={12} md={3}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -47,25 +48,6 @@ export default function Footer() {
             >
               RESOURCES
             </Typography>
-            {/* {["Logo Center", "About Us", "Contact Us", "FAQs", "Blog"].map(
-              (item) => (
-                <Link
-                  key={item}
-                  href="#"
-                  underline="none"
-                  display="block"
-                  sx={{
-                    my: 1.5,
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontSize: "16px",
-                    color: "#505050",
-                    "&:hover": { color: "#000" },
-                  }}
-                >
-                  {item}
-                </Link>
-              )
-            )} */}
             {resourceLinks.map(({ label, path }) => (
               <Link to={path} key={label} style={{ textDecoration: "none" }}>
                 <Typography
@@ -85,7 +67,7 @@ export default function Footer() {
           </Grid>
 
           {/* Legal */}
-          <Grid md={3}>
+          <Grid xs={12} md={3}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -117,7 +99,7 @@ export default function Footer() {
           </Grid>
 
           {/* Download & Payments */}
-          <Grid md={4}>
+          <Grid xs={12} md={4}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -181,11 +163,7 @@ export default function Footer() {
             sx={{ display: "inline", verticalAlign: "middle" }}
           >
             <FavoriteSharpIcon
-              sx={{
-                color: "#ff0000",
-                fontSize: 16,
-                verticalAlign: "middle",
-              }}
+              sx={{ color: "#ff0000", fontSize: 16, verticalAlign: "middle" }}
             />
           </Box>{" "}
           by Actoscript | A Right Click

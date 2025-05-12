@@ -34,7 +34,7 @@ const TicketFeatureCard = () => {
       elevation={1}
       sx={{
         borderRadius: "16px",
-        p: 2,
+        p: { xs: 2, sm: 3 },
         maxWidth: 600,
         mx: "auto",
       }}
@@ -43,18 +43,17 @@ const TicketFeatureCard = () => {
         Actopass Your Reliable Ticket Partner
       </Typography>
 
-      <Grid container spacing={1}>
+      <Grid container spacing={2}>
         {features.map((feature, idx) => (
-          <Grid item size={{ xs: 12, md: 6 }} key={idx}>
-            <Box
-              display="flex"
-              gap={1}
-              alignItems="flex-start"
-              flexDirection="column"
-            >
-              <Box mt={0.5}>{feature.icon}</Box>
+          <Grid item xs={12} sm={6} key={idx}>
+            <Box display="flex" gap={1.5}>
+              <Box mt={0.5} minWidth="32px">
+                {feature.icon}
+              </Box>
               <Box>
-                <Typography fontWeight="bold">{feature.title}</Typography>
+                <Typography fontWeight="bold" fontSize="0.95rem" gutterBottom>
+                  {feature.title}
+                </Typography>
                 <Typography variant="body2" color="text.secondary">
                   {feature.description}
                 </Typography>

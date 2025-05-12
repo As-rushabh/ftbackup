@@ -18,11 +18,11 @@ import { useGetwiseCityQuery } from "../Redux/Apislice/CityWiseSearch";
 import { setCity } from "../Redux/Slice/citySlice";
 import { Search } from "@mui/icons-material";
 import CitySelector from "../component/CityBox/CityBox";
+
 export default function Explore() {
   const locations = useLocation();
   const isExplorePage = locations.pathname === "/explore";
   const [openCitySelector, setOpenCitySelector] = useState(false);
-  const location = useLocation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const queryParams = new URLSearchParams(location.search);
@@ -34,24 +34,11 @@ export default function Explore() {
   const [allEvents, setAllEvents] = useState([]);
 
   useEffect(() => {
-    if (urlCity) {
+    if (urlCity && urlCity !== selectedCity) {
       dispatch(setCity(urlCity));
     }
-  }, [urlCity, dispatch]);
-  // useEffect(() => {
-  //   if (urlCity && selectedCity === urlCity) {
-  //     const newParams = new URLSearchParams(location.search);
-  //     newParams.delete("city");
+  }, [urlCity, selectedCity, dispatch]);
 
-  //     navigate(
-  //       {
-  //         pathname: location.pathname,
-  //         search: newParams.toString(),
-  //       },
-  //       { replace: true }
-  //     );
-  //   }
-  // }, [urlCity, selectedCity, location, navigate]);
   const { data, isLoading, isFetching, isError, error } = useGetwiseCityQuery({
     city: selectedCity?.toLowerCase(),
     page,
@@ -59,8 +46,14 @@ export default function Explore() {
   });
 
   const events = data?.events || [];
+
   const totalRecords = data?.totalRecords || 0;
 
+  const handleClick = (eventId) => {
+    navigate(`/event/${eventId}`);
+  };
+
+  // Update allEvents state on data change
   useEffect(() => {
     if (data && !isError) {
       if (page === 1) {
@@ -87,23 +80,6 @@ export default function Explore() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
-  {
-    isError && allEvents.length === 0 && (
-      <Typography color="error" textAlign="center" mt={4}>
-        Failed to load events.{" "}
-        {error?.data?.message || "Please try again later."}
-      </Typography>
-    );
-  }
-
-  {
-    !isLoading && allEvents.length === 0 && !isError && (
-      <Typography color="text.secondary" textAlign="center" mt={4}>
-        No events found for city <strong>{selectedCity}</strong>.
-      </Typography>
-    );
-  }
-
   return (
     <Container>
       <Box mt={3}>
@@ -122,7 +98,7 @@ export default function Explore() {
             sx={{
               textTransform: "none",
               borderRadius: 5,
-              padding: "5px 40px 5px  30px",
+              padding: "5px 40px 5px 30px",
             }}
             onClick={() => setOpenCitySelector(true)}
           >
@@ -134,9 +110,7 @@ export default function Explore() {
             />
           </Button>
         </Box>
-        {/* Render CitySelector Dialog */}
 
-        {/* Render CitySelector Dialog */}
         <Typography variant="body2" color="text.secondary" mb={2}>
           {selectedCity
             ? `${totalRecords} events found in ${selectedCity}`
@@ -172,6 +146,7 @@ export default function Explore() {
                   </>
                 ) : (
                   <Card
+                    onClick={() => handleClick(event.EventMasterid)}
                     sx={{
                       width: "100%",
                       borderRadius: 2,

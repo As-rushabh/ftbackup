@@ -11,12 +11,25 @@ import StarIcon from "@mui/icons-material/Star";
 import { MdCurrencyRupee } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 export default function EventCard({ data }) {
+
   const navigate = useNavigate();
   const handleClick = () => {
     if (data.eventMasterId) {
       navigate(`/event/${data.eventMasterId}`);
     }
   };
+
+  // Format price (you can customize this to your needs)
+  const price = Number(data?.price);
+
+  const formattedPrice = isNaN(price)
+    ? "0.00"
+    : new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+      }).format(price);
+
+  const priceWithoutSymbol = formattedPrice.slice(1);
   return (
     <Card
       onClick={handleClick}
@@ -67,12 +80,16 @@ export default function EventCard({ data }) {
           </Typography>
         </Tooltip>
         <Box sx={{ display: "flex", alignItems: "center" }}>
-          <MdCurrencyRupee style={{ fontSize: "1rem", marginRight: 2 }} />
+          <MdCurrencyRupee
+            style={{ fontSize: "1rem", marginRight: 0 , color: "#777" }}
+          />
           <Typography
             variant="caption"
             sx={{ color: "#777", fontSize: "1rem" }}
           >
-            {data.price}
+            {isNaN(price)
+              ? "0.00"
+              : price.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </Typography>
         </Box>
       </CardContent>

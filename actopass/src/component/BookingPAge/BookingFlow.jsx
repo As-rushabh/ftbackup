@@ -9,61 +9,94 @@ import {
   Stepper,
   Typography,
   Stack,
+  Grid,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
 } from "@mui/material";
-import { useParams } from "react-router-dom";
-import { useState } from "react";
+import IconButton from "@mui/material/IconButton";
+import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
+
+import { useLocation, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { MdCurrencyRupee } from "react-icons/md";
+import { skipToken } from "@reduxjs/toolkit/query";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import {
+  useGetEventsDateTimeQuery,
+  useGetListofVenuesQuery,
+  useGetTicketTypeQuery,
+} from "../../Redux/Apislice/CityWiseSearch";
+
 const steps = ["Venue", "Date & Time", "Tickets"];
 
-const venues = [
-  {
-    City: "Surat",
-    name: "City Hall",
-    heading: "Bharat Leading Startup",
-    venue: "Dumas Road ,Opp Airport,surat,dumas,gujarat,394550",
-    dates: {
-      "2025-05-01": ["6:00 PM", "8:00 PM"],
-      "2025-05-02": ["7:00 PM"],
-    },
-    capacity: 500,
-    type: "Concert Hall",
-    rating: 4.5,
-    Hours: "9:00 AM - 6:00 PM",
-  },
-  {
-    City: "Navsari",
-    name: "Grand Theater",
-    heading: "Bharat Leading Startup",
-    dates: {
-      "2025-05-03": ["5:00 PM", "9:00 PM"],
-      "2025-05-04": ["6:30 PM"],
-    },
-    capacity: 800,
-    type: "Movie Theater",
-    rating: 4.7,
-    Hours: "10:00 AM - 11:00 PM",
-  },
-];
-const tickets = [
-  { name: "Balcony 2nd Deck", price: 999, fastFilling: true },
-  { name: "Balcony 1st Deck", price: 1299 },
-  { name: "Silver", price: 1499, fastFilling: true },
-  { name: "Gold", price: 1999 },
-  { name: "Platinum", price: 2499 },
-  { name: "Diamond", price: 2999 },
-];
 export default function BookingFlow() {
-  const { id } = useParams();
   const [activeStep, setActiveStep] = useState(0);
   const [selectedVenue, setSelectedVenue] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
-  const [selectedTicket, setSelectedTicket] = useState("");
   const [selectedTickets, setSelectedTickets] = useState({});
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { eventData } = location.state || {};
+
+  const { data: venueData = [], isLoading: isVenuesLoading } =
+    useGetListofVenuesQuery({
+      eventMasterId: eventData?.EventMasterid,
+      OrganizerLoginid: eventData?.OrganizerLoginid,
+    });
+
+  const { data: dateTimeData = [], isLoading: isDateTimeLoading } =
+    useGetEventsDateTimeQuery(
+      selectedVenue ? { eventMasterId: selectedVenue } : skipToken
+    );
+
+  const { data: ticketTypeData = [], isLoading: isTicketTypeLoading } =
+    useGetTicketTypeQuery({
+      eventMasterId: eventData?.EventMasterid,
+    });
+
+  const ticketData = ticketTypeData.map((ticket) => ({
+    name: ticket.TicketType,
+    price: ticket.Price,
+    available: ticket.AvailableTicket,
+    fastFilling: ticket.AvailableTicket > 0 && ticket.AvailableTicket <= 10,
+    isSoldOut: ticket.AvailableTicket === 0,
+    SubDetails: ticket.SubDetails || [],
+    TicketTypeid: ticket.TicketTypeid,
+  }));
+
   const totalTickets = Object.values(selectedTickets).reduce(
     (sum, qty) => sum + qty,
     0
   );
+
+  const DEFAULT_EVENT_IMAGE = "https://example.com/default-event.png";
+  useEffect(() => {
+    if (
+      venueData.length > 0 &&
+      venueData[0].SubDetails?.length > 0 &&
+      !selectedVenue
+    ) {
+      setSelectedVenue(venueData[0].SubDetails[0].EventMasterid);
+    }
+  }, [venueData, selectedVenue]);
+  useEffect(() => {
+    if (selectedVenue && dateTimeData.length > 0 && !selectedDate) {
+      const filtered = dateTimeData.filter(
+        (d) => d.EventMasterid === selectedVenue
+      );
+
+      if (filtered.length > 0) {
+        const firstDate = filtered[0].EventDate;
+        const firstTime = filtered[0].EventTime?.[0]?.DisplayTime || "";
+
+        setSelectedDate(firstDate);
+        setSelectedTime(firstTime);
+      }
+    }
+  }, [selectedVenue, dateTimeData, selectedDate]);
+
   const handleNext = () => {
     if (activeStep < steps.length - 1) {
       setActiveStep((prev) => prev + 1);
@@ -79,37 +112,128 @@ export default function BookingFlow() {
   const isStepValid = () => {
     if (activeStep === 0) return !!selectedVenue;
     if (activeStep === 1) return !!selectedDate && !!selectedTime;
-    if (activeStep === 2) return !!selectedTicket;
+    if (activeStep === 2) return totalTickets > 0;
     return true;
   };
-
   const resetFlow = () => {
+    const totalAmount = Object.entries(selectedTickets).reduce(
+      (sum, [ticketName, qty]) => {
+        const ticket = ticketData.find((t) => t.name === ticketName);
+        return ticket ? sum + ticket.price * qty : sum;
+      },
+      0
+    );
+    // Convert "08:00 PM" => "20:00:00"
+    const convertTo24HourFormat = (time12h) => {
+      const [time, modifier] = time12h.split(" ");
+      let [hours, minutes] = time.split(":").map(Number);
+
+      if (modifier === "PM" && hours !== 12) hours += 12;
+      if (modifier === "AM" && hours === 12) hours = 0;
+
+      return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(
+        2,
+        "0"
+      )}:00`;
+    };
+
+    const formatToISO = (dateStr, timeStr) => {
+      const convertTo24HourFormat = (time12h) => {
+        const [time, modifier] = time12h.split(" ");
+        let [hours, minutes] = time.split(":").map(Number);
+        if (modifier === "PM" && hours !== 12) hours += 12;
+        if (modifier === "AM" && hours === 12) hours = 0;
+        return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(
+          2,
+          "0"
+        )}:00`;
+      };
+
+      try {
+        const parsedDate = new Date(dateStr);
+        const yyyy = parsedDate.getFullYear();
+        const mm = String(parsedDate.getMonth() + 1).padStart(2, "0");
+        const dd = String(parsedDate.getDate()).padStart(2, "0");
+        const isoDate = `${yyyy}-${mm}-${dd}`;
+        const time24 = convertTo24HourFormat(timeStr);
+
+        return `${isoDate}T${time24}`;
+      } catch (error) {
+        console.error("Invalid date/time:", error);
+        return new Date().toISOString().split(".")[0]; // fallback
+      }
+    };
+
+    const bookingData = {
+      EventMasterid: eventData?.EventMasterid,
+      OrganizerLoginId: eventData?.OrganizerLoginid || 0,
+      TotalTicketQty: totalTickets,
+      BookingDate: formatToISO(selectedDate, selectedTime),
+
+      SubDeatils: ticketData.map((ticket) => {
+        const quantity = selectedTickets[ticket.name] || 0;
+        return {
+          EventMasterid: eventData?.EventMasterid,
+          OrganizerLoginId: eventData?.OrganizerLoginId || 0,
+          BookingQty: quantity,
+          TicketTypeid: ticket.TicketTypeid,
+          EventMaster_Seatins: "",
+        };
+      }),
+
+      eventName: eventData?.EventName,
+      ticketPrice: totalAmount,
+      // bookingFee: 41.22,
+      // total: totalAmount + 41.22,
+      total: totalAmount,
+      ticketType: Object.keys(selectedTickets).join(", "),
+      ticketQty: totalTickets,
+      venue: venueData
+        .flatMap((city) => city.SubDetails)
+        .find((v) => v.EventMasterid === selectedVenue)?.EventAddress,
+      date: selectedDate,
+      time: selectedTime,
+      ticketDetails: ticketData.map((ticket) => {
+        const quantity = selectedTickets[ticket.name] || 0;
+        return {
+          ticketName: ticket.name,
+          ticketPrice: ticket.price,
+          quantity,
+          total: ticket.price * quantity,
+        };
+      }),
+      EventImage: {
+        Event_FilePath:
+          eventData?.EventImage?.Event_FilePath || DEFAULT_EVENT_IMAGE,
+      },
+    };
+
+    const eventMasterId = eventData?.EventMasterid;
+
+    if (eventMasterId) {
+      navigate(`/event/booking-summary/${eventMasterId}`, {
+        state: bookingData,
+      });
+    } else {
+      console.error("EventMasterId is missing.");
+    }
+
     setActiveStep(0);
     setSelectedVenue("");
     setSelectedDate("");
     setSelectedTime("");
-    setSelectedTicket("");
+    setSelectedTickets({});
   };
 
   return (
     <Box sx={{ p: 4 }}>
-      <Typography variant="h5" textAlign="center" mb={3}>
-        Booking for Event ID: {id}
-      </Typography>
+      {eventData?.EventName && (
+        <Typography variant="h5" textAlign="center" mb={3}>
+          {eventData.EventName}
+        </Typography>
+      )}
 
-      <Stepper
-        activeStep={activeStep}
-        alternativeLabel
-        sx={{
-          mb: 4,
-          ".MuiStepIcon-root.Mui-completed": {
-            color: "#a84fff",
-          },
-          ".MuiStepIcon-root.Mui-active": {
-            color: "#a84fff",
-          },
-        }}
-      >
+      <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 4 }}>
         {steps.map((label) => (
           <Step key={label}>
             <StepLabel>{label}</StepLabel>
@@ -120,144 +244,123 @@ export default function BookingFlow() {
       <Card
         elevation={4}
         sx={{
-          maxWidth: 600,
+          maxWidth: 610,
           mx: "auto",
           p: 3,
           borderRadius: 4,
           backgroundColor: "#fff",
-          boxShadow: "0px 4px 20px rgba(0,0,0,0.05)",
         }}
       >
         {/* Step 1: Venue */}
         {activeStep === 0 && (
           <>
-            <Typography variant="h6" mb={2}>
-              Choose a Venue
-            </Typography>
-
-            {Array.from(
-              new Map(venues.map((v) => [v.City || "Other", []])).keys()
-            ).map((city) => (
-              <Box key={city} sx={{ mb: 3 }}>
+            {venueData.map((cityData) => (
+              <Box key={cityData.CityId} sx={{ mb: 3 }}>
                 <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-                  {city}
+                  {cityData.CityName}
                 </Typography>
 
-                {venues
-                  .filter((v) => (v.City || "Other") === city)
-                  .map((venue) => (
-                    <Box
-                      key={venue.name}
-                      sx={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        border: "1px solid #ddd",
-                        borderRadius: 2,
-                        p: 2,
-                        mb: 1,
-                        backgroundColor:
-                          selectedVenue === venue.name ? "#e0f7fa" : "#fff",
-                      }}
-                    >
-                      <Box>
-                        <FormControlLabel
-                          control={
-                            <Checkbox
-                              checked={selectedVenue === venue.name}
-                              onChange={() => {
-                                setSelectedVenue(venue.name);
-                                setSelectedDate("");
-                                setSelectedTime("");
-                              }}
-                              sx={{
-                                "&.Mui-checked": { color: "#a84fff" }, // Updated color
-                                "&:hover": {
-                                  backgroundColor: "#fbe9e7",
-                                  borderRadius: 1,
-                                },
-                              }}
-                            />
-                          }
-                          label={
-                            <Box>
-                              <Typography fontWeight="bold">
-                                {venue.name}
-                              </Typography>
-                              <Typography
-                                variant="subtitle2"
-                                color="text.secondary"
-                              >
-                                {venue.heading}
-                              </Typography>
-                              <Typography
-                                variant="caption"
-                                color="text.secondary"
-                              >
-                                {venue.venue}
-                              </Typography>
-                            </Box>
-                          }
+                {cityData.SubDetails.map((venue) => (
+                  <Box
+                    key={venue.EventMasterid}
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      // border: "1px solid #ddd",
+                      borderRadius: 2,
+                      p: 2,
+                      mb: 1,
+                      backgroundColor:
+                        selectedVenue === venue.EventMasterid
+                          ? "#dbf0ff"
+                          : "#fff",
+                      border:
+                        selectedVenue === venue.EventMasterid
+                          ? "1px solid #1976d2"
+                          : "1px solid #ddd",
+                      transition: "all 0.2s",
+                      "&:hover": {
+                        boxShadow: "0 4px 20px rgba(0,0,0,0.1)",
+                        backgroundColor: "#f0faff",
+                      },
+                    }}
+                  >
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          checked={selectedVenue === venue.EventMasterid}
+                          onChange={() => {
+                            setSelectedVenue(venue.EventMasterid);
+                            setSelectedDate("");
+                            setSelectedTime("");
+                          }}
                         />
-                      </Box>
-
-                      {/* Arrow to proceed to the next step */}
-                      <Box sx={{ cursor: "pointer" }}>
-                        <Typography
-                          variant="body2"
-                          color="primary"
-                        ></Typography>
-                      </Box>
-                    </Box>
-                  ))}
+                      }
+                      label={
+                        <Box>
+                          <Typography fontWeight="bold">
+                            {venue.EventName}
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            color="text.secondary"
+                          >
+                            {venue.EventFromDate === venue.EventToDate
+                              ? venue.EventFromDate
+                              : `${venue.EventFromDate} to ${venue.EventToDate}`}{" "}
+                            | {venue.Event_Time_Duration}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {venue.EventAddress}
+                          </Typography>
+                        </Box>
+                      }
+                    />
+                  </Box>
+                ))}
               </Box>
             ))}
           </>
         )}
 
         {/* Step 2: Date & Time */}
-        {activeStep === 1 && (
+        {activeStep === 1 && selectedVenue && (
           <>
-            <Typography variant="h6" fontWeight="bold" mb={2} color="#212121">
+            <Typography variant="h6" fontWeight="bold" mb={2}>
               Select Date
             </Typography>
-
             <Box display="flex" gap={2} flexWrap="wrap" mb={3}>
-              {Object.keys(
-                venues.find((v) => v.name === selectedVenue)?.dates || {}
-              ).map((date) => (
-                <Button
-                  key={date}
-                  variant={selectedDate === date ? "contained" : "outlined"}
-                  onClick={() => {
-                    setSelectedDate(date);
-                    setSelectedTime("");
-                  }}
-                  sx={{
-                    backgroundColor:
-                      selectedDate === date ? "#32cd32" : "transparent",
-                    color: selectedDate === date ? "#fff" : "#333",
-                    borderColor: "#32cd32",
-                    borderRadius: 2,
-                    fontWeight: 500,
-                    textTransform: "none",
-                    px: 3,
-                    py: 1,
-                    "&:hover": {
-                      backgroundColor:
-                        selectedDate === date
-                          ? "#28a745"
-                          : "rgba(50, 205, 50, 0.1)",
-                    },
-                  }}
-                >
-                  {new Date(date).toLocaleDateString("en-GB", {
-                    weekday: "short",
-                    day: "2-digit",
-                    month: "short",
-                  })}
-                </Button>
-              ))}
+              {dateTimeData
+                .filter((event) => event.EventMasterid === selectedVenue)
+                .map((event) => (
+                  <Button
+                    key={`${event.EventMasterid}-${event.EventDate}`}
+                    variant={
+                      selectedDate === event.EventDate
+                        ? "contained"
+                        : "outlined"
+                    }
+                    onClick={() => {
+                      setSelectedDate(event.EventDate);
+
+                      const matchedEvent = dateTimeData.find(
+                        (d) =>
+                          d.EventMasterid === selectedVenue &&
+                          d.EventDate === event.EventDate
+                      );
+                      setSelectedTime(
+                        matchedEvent?.EventTime?.[0]?.DisplayTime || ""
+                      );
+                    }}
+                  >
+                    {new Date(event.EventDate).toLocaleDateString("en-GB", {
+                      weekday: "short",
+                      day: "2-digit",
+                      month: "short",
+                    })}
+                  </Button>
+                ))}
             </Box>
 
             {selectedDate && (
@@ -266,36 +369,27 @@ export default function BookingFlow() {
                   Select Time
                 </Typography>
                 <Box display="flex" gap={2} flexWrap="wrap">
-                  {venues
-                    .find((v) => v.name === selectedVenue)
-                    ?.dates[selectedDate]?.map((time) => (
-                      <Button
-                        key={time}
-                        variant={
-                          selectedTime === time ? "contained" : "outlined"
-                        }
-                        onClick={() => setSelectedTime(time)}
-                        sx={{
-                          backgroundColor:
-                            selectedTime === time ? "#32cd32" : "transparent",
-                          color: selectedTime === time ? "#fff" : "#333",
-                          borderColor: "#32cd32",
-                          borderRadius: 2,
-                          fontWeight: 500,
-                          textTransform: "none",
-                          px: 3,
-                          py: 1,
-                          "&:hover": {
-                            backgroundColor:
-                              selectedTime === time
-                                ? "#28a745"
-                                : "rgba(50, 205, 50, 0.1)",
-                          },
-                        }}
-                      >
-                        {time}
-                      </Button>
-                    ))}
+                  {dateTimeData
+                    .filter(
+                      (event) =>
+                        event.EventMasterid === selectedVenue &&
+                        event.EventDate === selectedDate
+                    )
+                    .flatMap((event) =>
+                      event.EventTime.map((timeObj) => (
+                        <Button
+                          key={timeObj.EventDate}
+                          variant={
+                            selectedTime === timeObj.DisplayTime
+                              ? "contained"
+                              : "outlined"
+                          }
+                          onClick={() => setSelectedTime(timeObj.DisplayTime)}
+                        >
+                          {timeObj.DisplayTime}
+                        </Button>
+                      ))
+                    )}
                 </Box>
               </>
             )}
@@ -305,7 +399,7 @@ export default function BookingFlow() {
         {/* Step 3: Tickets */}
         {activeStep === 2 && (
           <>
-            <Typography variant="h6" fontWeight="bold" mb={1}>
+            <Typography variant="h6" fontWeight="bold" mb={1} color="#333">
               Select Tickets
             </Typography>
             <Typography variant="body2" mb={2} color="textSecondary">
@@ -313,7 +407,7 @@ export default function BookingFlow() {
             </Typography>
 
             <Stack spacing={2}>
-              {tickets.map((ticket) => {
+              {ticketData.map((ticket) => {
                 const quantity = selectedTickets[ticket.name] || 0;
                 const isAdded = quantity > 0;
 
@@ -322,90 +416,270 @@ export default function BookingFlow() {
                     key={ticket.name}
                     display="flex"
                     justifyContent="space-between"
-                    alignItems="center"
+                    alignItems="flex-start"
                     px={2}
                     py={1.5}
                     borderRadius={2}
-                    boxShadow={2}
-                    bgcolor="#fff"
+                    boxShadow="0 2px 6px rgba(0, 0, 0, 0.06)"
+                    bgcolor="#fafafa"
                     border="1px solid #e0e0e0"
                   >
-                    {/* Ticket Info */}
-                    <Box>
-                      <Typography fontWeight="bold">
+                    {/* Left Section */}
+                    <Box flexGrow={1} pr={2}>
+                      <Typography fontWeight="bold" color="#212121">
                         {ticket.name.toUpperCase()}
                       </Typography>
 
-                      <Typography variant="body2" color="textSecondary">
-                        <Box
-                          component="span"
-                          display="flex"
-                          alignItems="center"
+                      {/* Ticket Price and Fast Filling */}
+                      <Box display="flex" alignItems="center" mt={0.5}>
+                        <Typography
+                          variant="body2"
                           fontWeight={500}
+                          color="text.secondary"
                         >
                           <MdCurrencyRupee
-                            style={{ fontSize: "1rem", marginRight: 2 }}
+                            style={{
+                              fontSize: "1rem",
+                              marginRight: 4,
+                              verticalAlign: "middle",
+                            }}
                           />
-                          {ticket.price.toLocaleString("en-IN")}
-                          {ticket.fastFilling && (
-                            <span
-                              style={{
-                                color: "#d2691e",
-                                fontWeight: 500,
-                                marginLeft: 4,
-                              }}
+                          {ticket.price.toLocaleString("en-IN")} / person
+                        </Typography>
+                        {ticket.fastFilling && (
+                          <Typography
+                            variant="body2"
+                            color="#ff5722"
+                            ml={1}
+                            fontWeight={500}
+                          >
+                            | Fast Filling
+                          </Typography>
+                        )}
+                      </Box>
+
+                      {/* Date and Time */}
+                      {(selectedDate || selectedTime) && (
+                        <Box mt={0.5}>
+                          {selectedDate && (
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
                             >
-                              | Fast Filling
-                            </span>
+                              📅{" "}
+                              {new Date(selectedDate).toLocaleDateString(
+                                "en-GB",
+                                {
+                                  weekday: "short",
+                                  day: "2-digit",
+                                  month: "short",
+                                }
+                              )}
+                            </Typography>
+                          )}
+                          {selectedTime && (
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                              ml={1}
+                            >
+                              🕒 {selectedTime}
+                            </Typography>
                           )}
                         </Box>
-                      </Typography>
+                      )}
+
+                      {/* Accordion for SubDetails */}
+                      {ticket.SubDetails?.length > 0 && (
+                        <Accordion
+                          elevation={0}
+                          sx={{
+                            mt: 0,
+                            bgcolor: "#f9f9f9",
+
+                            "&:before": { display: "none" },
+                            "& .MuiAccordionSummary-root": {
+                              minHeight: 40,
+                              px: 0,
+                            },
+                            "& .MuiAccordionDetails-root": {
+                              p: 0,
+                            },
+                          }}
+                        >
+                          <AccordionSummary
+                            expandIcon={false}
+                            sx={{
+                              px: 1,
+
+                              "& .MuiAccordionSummary-content": {
+                                margin: 0,
+                                fontSize: "0.85rem",
+                                fontWeight: 600,
+                                color: "#8e24aa",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 1,
+                              },
+                            }}
+                          >
+                            <Box display="flex" alignItems="center" gap={1}>
+                              <ConfirmationNumberIcon
+                                sx={{ fontSize: "1rem", color: "#d81b60" }}
+                              />
+                              <Typography
+                                component="span"
+                                sx={{
+                                  fontSize: "0.85rem",
+                                  fontWeight: 600,
+                                  color: "#8e24aa",
+                                }}
+                              >
+                                View Ticket Details
+                              </Typography>
+                              <ExpandMoreIcon
+                                sx={{ fontSize: "1rem", color: "#8e24aa" }}
+                              />
+                            </Box>
+                          </AccordionSummary>
+
+                          <AccordionDetails>
+                            <ul style={{ margin: 0, paddingLeft: 16 }}>
+                              {ticket.SubDetails.map((detail, idx) => (
+                                <li
+                                  key={idx}
+                                  style={{
+                                    fontSize: "0.85rem",
+                                    color: "#444",
+                                    marginBottom: 6,
+                                    lineHeight: 1.5,
+                                    listStyleType: "disc",
+                                  }}
+                                >
+                                  {detail.TicketTypeDeatils}
+                                </li>
+                              ))}
+                            </ul>
+                          </AccordionDetails>
+                        </Accordion>
+                      )}
+
+                      {/* Per-ticket total */}
+                      {quantity > 0 && (
+                        <Typography
+                          variant="body2"
+                          fontWeight={500}
+                          color="#a84fff"
+                          mt={0.5}
+                        >
+                          {quantity} Ticket{quantity > 1 ? "s" : ""} | Total:{" "}
+                          <MdCurrencyRupee
+                            style={{
+                              fontSize: "0.8rem",
+                              verticalAlign: "middle",
+                            }}
+                          />
+                          {(ticket.price * quantity).toLocaleString("en-IN")}
+                        </Typography>
+                      )}
                     </Box>
 
-                    {/* Quantity Buttons or Add */}
-                    {!isAdded ? (
-                      <Button
-                        variant="outlined"
-                        color="error"
-                        onClick={() =>
-                          setSelectedTickets((prev) => ({
-                            ...prev,
-                            [ticket.name]: 1,
-                          }))
-                        }
-                      >
-                        Add
-                      </Button>
-                    ) : (
-                      <Box display="flex" alignItems="center" gap={1}>
+                    {/* Right-side Buttons */}
+                    <Box display="flex" alignItems="center">
+                      {ticket.isSoldOut ? (
+                        <Typography color="error" fontWeight={600}>
+                          Sold Out
+                        </Typography>
+                      ) : !isAdded ? (
                         <Button
-                          variant="outlined"
+                          variant="contained"
                           onClick={() =>
                             setSelectedTickets((prev) => ({
                               ...prev,
-                              [ticket.name]: quantity - 1,
+                              [ticket.name]: 1,
                             }))
                           }
-                          sx={{ minWidth: 32, px: 1 }}
+                          sx={{
+                            backgroundColor: "#a84fff",
+                            color: "#fff",
+                            borderRadius: "20px",
+                            textTransform: "none",
+                            px: 3,
+                            py: 1,
+                            fontWeight: 600,
+                            "&:hover": {
+                              backgroundColor: "#922edf",
+                            },
+                          }}
                         >
-                          −
+                          Add
                         </Button>
-                        <Typography>{quantity}</Typography>
-                        <Button
-                          variant="outlined"
-                          onClick={() =>
-                            setSelectedTickets((prev) => ({
-                              ...prev,
-                              [ticket.name]: quantity + 1,
-                            }))
-                          }
-                          disabled={totalTickets >= 10}
-                          sx={{ minWidth: 32, px: 1 }}
-                        >
-                          +
-                        </Button>
-                      </Box>
-                    )}
+                      ) : (
+                        <Box display="flex" alignItems="center" gap={1}>
+                          <Button
+                            variant="outlined"
+                            onClick={() =>
+                              setSelectedTickets((prev) => ({
+                                ...prev,
+                                [ticket.name]: quantity - 1,
+                              }))
+                            }
+                            disabled={quantity <= 0}
+                            sx={{
+                              width: 28,
+                              height: 28,
+                              minWidth: 28,
+                              borderRadius: "50%",
+                              borderColor: "#a84fff",
+                              color: "#a84fff",
+                              fontWeight: "bold",
+                              padding: 0,
+                              lineHeight: 1,
+                              "&:hover": {
+                                borderColor: "#922edf",
+                                backgroundColor: "#f3e5f5",
+                              },
+                            }}
+                          >
+                            −
+                          </Button>
+
+                          <Typography fontWeight={600}>{quantity}</Typography>
+
+                          <Button
+                            variant="outlined"
+                            onClick={() =>
+                              setSelectedTickets((prev) => ({
+                                ...prev,
+                                [ticket.name]: quantity + 1,
+                              }))
+                            }
+                            disabled={
+                              quantity >= 10 ||
+                              totalTickets >= 10 ||
+                              quantity >= ticket.available
+                            }
+                            sx={{
+                              width: 28,
+                              height: 28,
+                              minWidth: 28,
+                              borderRadius: "50%",
+                              borderColor: "#a84fff",
+                              color: "#a84fff",
+                              fontWeight: "bold",
+                              padding: 0,
+                              lineHeight: 1,
+                              "&:hover": {
+                                borderColor: "#922edf",
+                                backgroundColor: "#f3e5f5",
+                              },
+                            }}
+                          >
+                            +
+                          </Button>
+                        </Box>
+                      )}
+                    </Box>
                   </Box>
                 );
               })}
@@ -414,38 +688,89 @@ export default function BookingFlow() {
         )}
 
         {/* Navigation Buttons */}
-        <Box sx={{ display: "flex", justifyContent: "space-between", mt: 3 }}>
-          <Button disabled={activeStep === 0} onClick={handleBack}>
-            Back
-          </Button>
-          {activeStep < steps.length - 1 ? (
-            <Button
-              variant="contained"
-              disabled={!isStepValid()}
-              onClick={handleNext}
-              sx={{
-                backgroundColor: "#a84fff", // Updated color
-                "&:hover": { backgroundColor: "#9c4fff" },
-                px: 4,
-                borderRadius: 3,
-              }}
-            >
-              Next
-            </Button>
-          ) : (
-            <Button
-              variant="contained"
-              color="success"
-              disabled={!isStepValid()}
-              onClick={resetFlow}
-              sx={{
-                backgroundColor: "#a84fff", // Updated color
-                "&:hover": { backgroundColor: "#9c4fff" },
-              }}s
-            >
-              Confirm Booking
-            </Button>
-          )}
+        <Box mt={4}>
+          <Grid container alignItems="center" justifyContent="space-between">
+            {/* Back Button */}
+            <Grid item>
+              <Button
+                disabled={activeStep === 0}
+                onClick={handleBack}
+                sx={{
+                  textTransform: "none",
+                  fontWeight: 600,
+                  px: 3,
+                  py: 1,
+                }}
+              >
+                Back
+              </Button>
+            </Grid>
+
+            {/* Next or Confirm Button */}
+            <Grid item>
+              {activeStep < steps.length - 1 ? (
+                // "Next" Button when not at the last step
+                <Button
+                  variant="contained"
+                  disabled={!isStepValid()}
+                  onClick={handleNext}
+                  sx={{
+                    backgroundColor: "#a84fff",
+                    color: "#fff",
+                    borderRadius: "8px",
+                    textTransform: "none",
+                    px: 4,
+                    py: 1,
+                    fontWeight: 600,
+                    "&:hover": {
+                      backgroundColor: "#922edf",
+                    },
+                  }}
+                >
+                  Next
+                </Button>
+              ) : (
+                <>
+                  {/* Show Total Amount only when booking confirmation is needed */}
+                  {totalTickets > 0 && (
+                    <Box display="flex" alignItems="center" gap={2}>
+                      <Typography fontWeight={600}>
+                        Total:{" "}
+                        <MdCurrencyRupee style={{ verticalAlign: "middle" }} />
+                        {Object.entries(selectedTickets)
+                          .reduce((sum, [ticketName, qty]) => {
+                            const ticket = ticketData.find(
+                              (t) => t.name === ticketName
+                            );
+                            return ticket ? sum + ticket.price * qty : sum;
+                          }, 0)
+                          .toLocaleString("en-IN")}
+                      </Typography>
+
+                      <Button
+                        variant="contained"
+                        onClick={resetFlow}
+                        sx={{
+                          backgroundColor: "#a84fff",
+                          color: "#fff",
+                          borderRadius: "8px",
+                          textTransform: "none",
+                          px: 4,
+                          py: 1,
+                          fontWeight: 600,
+                          "&:hover": {
+                            backgroundColor: "#922edf",
+                          },
+                        }}
+                      >
+                        Confirm & Proceed
+                      </Button>
+                    </Box>
+                  )}
+                </>
+              )}
+            </Grid>
+          </Grid>
         </Box>
       </Card>
     </Box>

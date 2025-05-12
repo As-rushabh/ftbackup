@@ -56,8 +56,6 @@ import kolkata from "../images/City/kolkata.png";
 import Goa from "../images/City/goa.png";
 
 
-
-
 export const images = {
 
 
@@ -115,76 +113,6 @@ export const images = {
   kolkata,
   Goa,
 
-  mainbannerprintservice,
-  mainbannerprintservicemobile,
-  belt,
-  cap,
-  invitationboxprinting,
-  printoftickets,
-  marketing,
-  hoardings,
-  magazineandnewspaper,
-  stationary,
-  brouchre,
-  
-  mainbannerrfid,
-  mainbannerrfidmobile,
-  rfidcashlesssolutions,
-  powerfuleventmarketingservices,
-  comprehensiverfidscansolutions,
-
-  mainbannervenue,
-  mainbannermobilevenue,
-  eventvenue,
-  rightvenue,
-  venuelayout,
-  venuelocation,
-  venuecapacity,
-  venuebudget,
-  venuetechnicalamenities,
-  venueambianceandstyle,
-
-  mainbannerfood,
-  mainbannerfoodmobile,
-  massivefooddaily,
-  premiumacdomesetup,
-  cleanmanagedfoodzone,
-
-  mainbannerparking,
-  mainbannerparkingmobile,
-
-  mainbannersponsor,
-  mainbannersponsormobile,
-  eventsponsors,
-  getsponsors,
-  needsponsorships,
-  targetsponsors,
-
-  mainbannervendor,
-  mainbannervendormobile,
-  decorators,
-  cateringcompanies,
-  photographersandvideographers,
-  florists,
-  soundandav,
-  bartenders,
-  sanitationservice,
-  securityagencies,
-  marketingagencies,
-
-  exhibitions,
-  banneradvertising,
-  concerts,
-  digitalmarketingsmm,
-  emailmarketing,
-  instoermarketing,
-  smsmarketing,
-
-  rfidpass,
-  rfidbg,
-  rfidmachine,
-  rfidthree,
-  rfidtwo,
-  rfidone,
-  rfidarrow,
+  defaultEventImage,
+  // listbg,
 };
