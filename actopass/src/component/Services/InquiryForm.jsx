@@ -24,6 +24,7 @@ export default function InquiryForm() {
                             fullWidth
                         />
                     </Box>
+                    
                     <Box >
                         <FormLabel>Email</FormLabel>
                         <TextField fullWidth id="outlined-basic"  variant="outlined" type="email"   />

@@ -105,9 +105,10 @@ export default function Venue() {
       <FoodLeft
         title="Massive Crowd Daily"
         description="Lorem ipsum is a dummy or placeholder text commonly used in graphic design, publishing, and web development. Its purpose is to permit a page layout to be ..."
-        buttonText="Chat with Us"
+        buttonText="Chat with Us nOW"
         image={images.massivefooddaily}
       />
+      
       
       <FoodRight
         title="Premium AC Dome Setup"
