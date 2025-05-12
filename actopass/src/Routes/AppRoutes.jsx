@@ -36,7 +36,6 @@ const ArtistDetailsPage = Loadable(
 const ServicesLayout = Loadable(lazy(() => import("../Layout/ServicesLayout")));
 
 
-
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
