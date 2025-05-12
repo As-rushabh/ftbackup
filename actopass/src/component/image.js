@@ -54,9 +54,20 @@ import Chennai from "../images/City/chennai.png";
 import Kochin from "../images/City/kochi.png";
 import kolkata from "../images/City/kolkata.png";
 import Goa from "../images/City/goa.png";
-import pritingservicefirstbanner from "../images/Services/printingservice/firstbannersection.png";
 
-// import listbg from "../images/ListOurEvents/bg.png";
+import belt from "../images/Services/printingservice/belt.png";
+import cap from "../images/Services/printingservice/cap.png";
+import invitationboxprinting from "../images/Services/printingservice/invitationboxprinting.png";
+import printoftickets from "../images/Services/printingservice/printoftickets.png";
+import marketing from "../images/Services/printingservice/marketing.png";
+import hoardings from "../images/Services/printingservice/holdings.png";
+import magazineandnewspaper from "../images/Services/printingservice/magazineandnewspaper.png";
+import stationary from "../images/Services/printingservice/stationary.png";
+import brouchre from "../images/Services/printingservice/brouchre.png";
+
+import rfidcashlesssolutions from "../images/Services/rfid/rfidcashlesssolutions.png";
+import powerfuleventmarketingservices from "../images/Services/rfid/powerfuleventmarketingservices.png"
+import comprehensiverfidscansolutions from "../images/Services/rfid/comprehensiverfidscansolutions.png"
 
 export const images = {
   slide1,
@@ -112,7 +123,18 @@ export const images = {
   kolkata,
   Goa,
 
-  pritingservicefirstbanner,
+  belt,
+  cap,
+  invitationboxprinting,
+  printoftickets,
+  marketing,
+  hoardings,
+  magazineandnewspaper,
+  stationary,
+  brouchre,
+  
+  rfidcashlesssolutions,
+  powerfuleventmarketingservices,
+  comprehensiverfidscansolutions,
 
-  // listbg,
 };

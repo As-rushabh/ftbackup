@@ -1,15 +1,20 @@
 import React from 'react';
-import Events from '../../component/Eventsection/Events';
 import { Container, Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import listbgprint from "/src/images/Services/printingservice/firstbannersection.png";
 import listbgMobileprint from "/src/images/Services/printingservice/firstbannersection.png";
+import Belt from '../../component/Services/Printingservices/Belt';
+import InvitationBoxPrinting from '../../component/Services/Printingservices/InvitationBoxPrinting';
+import PrintOfTickets from '../../component/Services/Printingservices/PrintOfTickets';
+import Marketing from '../../component/Services/Printingservices/Marketing';
+import Cap from '../../component/Services/Printingservices/Cap.JSX';
+import Brochures from '../../component/Services/Printingservices/Brochures';
+import Hoardings from '../../component/Services/Printingservices/Hoardings';
+import MagazinesAndNewspapers from '../../component/Services/Printingservices/MagazinesAndNewspapers';
+import Stationary from '../../component/Services/Printingservices/Stationary';
 
 export default function PrintingService() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-
-  // Printing page titles
-  const textone = "Event ticket printing services";
 
   return (
     <div>
@@ -50,12 +55,43 @@ export default function PrintingService() {
           
         </Box>
       </Container>
-            
-      <Container>
 
-        {textone}
 
-      </Container>
+      {/* Belt Section Start */}
+        <Belt />
+      {/* Belt Section End */}
+
+      {/* Invitation Box Printing Section Start */}
+        <InvitationBoxPrinting />
+      {/* Invitation Box Printing Section End */}
+
+      {/* Print of tickets Section Start */}
+        <PrintOfTickets />
+      {/* Print of tickets Section End */}
+
+      {/* Marketing Section Start */}
+        <Marketing />
+      {/* Marketing Section End */}
+
+      {/* Cap Section Start */}
+        <Cap />
+      {/* Cap Section End */}
+
+      {/* Brochures Section Start */}
+        <Brochures />
+      {/* Brochures Section End */}
+
+      {/* Brochures Section Start */}
+        <Hoardings />
+      {/* Brochures Section End */}
+
+      {/* Magazines And Newspapers Section Start */}
+        <MagazinesAndNewspapers />
+      {/* Magazines And Newspapers Section End */}
+
+      {/* Stationary Section Start */}
+        <Stationary />
+      {/* Stationary Section End */}
     </div>
   );
 }

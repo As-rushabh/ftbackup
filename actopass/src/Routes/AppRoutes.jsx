@@ -34,10 +34,17 @@ const ArtistDetailsPage = Loadable(
   lazy(() => import("../component/Artist/ArtistDetailsPage"))
 );
 const ServicesLayout = Loadable(lazy(() => import("../Layout/ServicesLayout")));
-const Design = Loadable(lazy(() => import("../pages/Services/Design")));
-const Marketing = Loadable(lazy(() => import("../pages/Services/Marketing")));
-const Consulting = Loadable(lazy(() => import("../pages/Services/Consulting")));
+
+const RFID = Loadable(lazy(() => import("../pages/Services/RFID")));
 const PrintingService = Loadable(lazy(() => import("../pages/Services/PrintingService")));
+const Venue = Loadable(lazy(() => import("../pages/Services/Venue")));
+const Food = Loadable(lazy(() => import("../pages/Services/Food")));
+const Parking = Loadable(lazy(() => import("../pages/Services/Parking")));
+const Sponsor = Loadable(lazy(() => import("../pages/Services/Sponsor")));
+const ArtistInquiry = Loadable(lazy(() => import("../pages/Services/ArtistInquiry")));
+const ArtistInfo = Loadable(lazy(() => import("../pages/Services/ArtistInfo")));
+const VendorRegestration = Loadable(lazy(() => import("../pages/Services/VendorRegestration")));
+const TestimonialPerformance = Loadable(lazy(() => import("../pages/Services/TestimonialPerformance")));
 
 export default function AppRoutes() {
   const router = createBrowserRouter([
@@ -67,10 +74,16 @@ export default function AppRoutes() {
           element: <ServicesLayout />,
           children: [
             { index: true, element: <Navigate to="design" /> },
-            { path: "design", element: <Design /> },
-            { path: "marketing", element: <Marketing /> },
-            { path: "consulting", element: <Consulting /> },
-            { path: "printing-service", element: <PrintingService />}
+            { path: "rfid", element: <RFID /> },
+            { path: "venue", element: <Venue />},
+            { path: "printing-service", element: <PrintingService />},
+            { path: "food", element: <Food />},
+            { path: "parking", element: <Parking />},
+            { path: "sponsor", element: <Sponsor />},
+            { path: "artist-inquiry", element: <ArtistInquiry />},
+            { path: "artist-info", element: <ArtistInfo />},
+            { path: "vendor-regestration", element: <VendorRegestration />},
+            { path: "testimonial-performance", element: <TestimonialPerformance />},
           ],
         },
       ],

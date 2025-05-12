@@ -124,17 +124,35 @@ export default function Navbar() {
         onClose={handleMenuClose}
         MenuListProps={{ onMouseLeave: handleMenuClose }}
       >
-        <MenuItem onClick={() => handleMenuClick("/services/design")}>
-          Design
-        </MenuItem>
-        <MenuItem onClick={() => handleMenuClick("/services/marketing")}>
-          Marketing
-        </MenuItem>
-        <MenuItem onClick={() => handleMenuClick("/services/consulting")}>
-          Consulting
+        <MenuItem onClick={() => handleMenuClick("/services/rfid")}>
+          RFID
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/printing-service")}>
           Printing Service
+        </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/venue")}>
+          Venue
+        </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/food")}>
+          Food
+        </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/parking")}>
+          Parking
+        </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/sponsor")}>
+          Sponsor
+        </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/artist-inquiry")}>
+          Artist Inquiry
+        </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/artist-info")}>
+          Artist Info
+        </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/vendor-regestration")}>
+          Vendor Regestration
+        </MenuItem>
+        <MenuItem onClick={() => handleMenuClick("/services/testimonial-performance")}>
+          Testimonial Performance
         </MenuItem>
       </Menu>
     </Box>
