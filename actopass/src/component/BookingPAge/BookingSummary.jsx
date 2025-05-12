@@ -150,9 +150,8 @@ const BookingSummary = () => {
           };
 
           const paymentResponse = await createPayment(paymentPayload).unwrap();
-          console.log("Payment Response:", paymentResponse);
 
-          navigate("/payment", { state: bookingData });
+          navigate("/your-orders", { state: bookingData });
         } else {
           alert(response.ResponseMessage || "Tickets not available.");
         }
