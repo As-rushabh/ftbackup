@@ -12,6 +12,8 @@ import {
   Autocomplete,
   IconButton,
   Menu,
+  Avatar,
+  Tooltip,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useNavigate, Outlet, useLocation } from "react-router-dom";
@@ -29,25 +31,41 @@ import Footer from "./Footer";
 import Navbar from "./Navbar";
 import ScrollToTop from "../Routes/ScrollToTop";
 import CitySelector from "../component/CityBox/CityBox";
-import { logout, openLoginModal } from "../Redux/Slice/Authslice";
+import {
+  closeLoginModal,
+  logout,
+  openLoginModal,
+} from "../Redux/Slice/Authslice";
+import LoginModal from "../component/Auth/LoginModal";
 
 export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
+  const dispatch = useDispatch();
+  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const showLoginModal = useSelector((state) => state.auth.showLoginModal);
 
   const handleMenu = (event) => setAnchorEl(event.currentTarget);
   const handleClose = () => setAnchorEl(null);
   const handleLogoClick = () => navigate("/home");
   const hideLayout = location.pathname.includes("/booking-flow");
-
-  const dispatch = useDispatch();
-  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const user = (() => {
+    try {
+      return JSON.parse(localStorage.getItem("user"));
+    } catch {
+      return null;
+    }
+  })();
 
   const handleLogin = () => {
     dispatch(openLoginModal());
   };
+  const handleLoginModalClose = () => {
+    dispatch(closeLoginModal());
+  };
+
   return (
     <>
       <ScrollToTop />
@@ -55,14 +73,9 @@ export default function Layout() {
       {/* HEADER */}
       {!hideLayout && (
         <Container maxWidth="lg">
-          <Grid
-            container
-            spacing={2}
-            paddingTop={3}
-            paddingBottom={3}
-            alignItems="center"
-          >
-            <Grid item md={2}>
+          <Grid container spacing={2} py={{ xs: 2, md: 3 }} alignItems="center">
+            {/* Logo */}
+            <Grid item xs={6} sm={4} md={2}>
               <img
                 onClick={handleLogoClick}
                 src={Logoimg}
@@ -70,7 +83,8 @@ export default function Layout() {
                 style={{ maxWidth: "100%", height: "auto", cursor: "pointer" }}
               />
             </Grid>
-            <Grid item md={7}>
+            {/* Search */}
+            <Grid item xs={12} sm={8} md={7}>
               <Autocomplete
                 freeSolo
                 disableClearable
@@ -92,44 +106,87 @@ export default function Layout() {
 
             <Grid
               item
-              md={2}
+              xs={12}
+              md={3}
               sx={{
                 display: "flex",
-                alignItems: "center",
                 justifyContent: "flex-end",
+                alignItems: "center",
+                gap: { xs: 2, md: 2 },
+                mt: { xs: 2, md: 0 },
+                flexWrap: "wrap",
               }}
             >
-              <Box sx={{ display: "flex", alignItems: "center" }}>
+              {/* City Selector */}
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  minWidth: 0,
+                  maxWidth: { xs: 120, sm: 160, md: 200, xl: 180 },
+                  overflow: "hidden",
+                }}
+              >
                 <LocationOnIcon
-                  sx={{
-                    color: "#8466f1",
-                    mr: 1,
-                    fontSize: "20px",
-                  }}
+                  sx={{ color: "#8466f1", mr: 1, fontSize: "20px" }}
                 />
                 <CitySelector />
               </Box>
-            </Grid>
 
-            <Grid
-              item
-              md={1}
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                alignItems: "center",
-              }}
-            >
-              <IconButton
-                size="large"
+              {/* User Avatar + Name */}
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  cursor: "pointer",
+                  gap: 1,
+                }}
                 onClick={handleMenu}
-                color="inherit"
-                aria-label="account"
-                aria-controls="menu-appbar"
-                aria-haspopup="true"
               >
-                <AccountCircle />
-              </IconButton>
+                <IconButton
+                  size="large"
+                  color="inherit"
+                  aria-label="account"
+                  aria-controls="menu-appbar"
+                  aria-haspopup="true"
+                  sx={{ p: 0 }}
+                >
+                  {user?.Profile_Image ? (
+                    <Avatar
+                      alt={user.FullName}
+                      src={user.Profile_Image}
+                      sx={{ width: 32, height: 32 }}
+                    />
+                  ) : (
+                    <Avatar sx={{ width: 32, height: 32 }}>
+                      {user?.FullName ? (
+                        user.FullName.charAt(0).toUpperCase()
+                      ) : (
+                        <AccountCircle />
+                      )}
+                    </Avatar>
+                  )}
+                </IconButton>
+
+                {user?.FullName && (
+                  <Tooltip title={user.FullName} arrow>
+                    <Typography
+                      variant="body2"
+                      noWrap
+                      sx={{
+                        maxWidth: 70,
+                        display: { xs: "none", sm: "block" },
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {user.FullName}
+                    </Typography>
+                  </Tooltip>
+                )}
+              </Box>
+
               <Menu
                 id="menu-appbar"
                 anchorEl={anchorEl}
@@ -146,24 +203,28 @@ export default function Layout() {
                 }}
               >
                 {isAuthenticated ? (
-                  <>
+                  [
                     <MenuItem
+                      key="account"
                       onClick={() => {
                         handleClose();
                         navigate("/Profile");
                       }}
                     >
                       My Account
-                    </MenuItem>
+                    </MenuItem>,
                     <MenuItem
+                      key="logout"
                       onClick={() => {
                         handleClose();
+                        localStorage.removeItem("user");
                         dispatch(logout());
+                        dispatch(openLoginModal());
                       }}
                     >
                       Logout
-                    </MenuItem>
-                  </>
+                    </MenuItem>,
+                  ]
                 ) : (
                   <MenuItem
                     onClick={() => {
@@ -202,16 +263,18 @@ export default function Layout() {
 
       {/* FOOTER */}
       {!hideLayout && (
-        <Box sx={{ backgroundColor: "#fff" }}>
-          <Container-fluid>
-            <Grid container>
+        <Box sx={{ backgroundColor: "#f9f9f9" }}>
+          <Container maxWidth="xl" disableGutters>
+            <Grid>
               <Grid item xs={12}>
                 <Footer />
               </Grid>
             </Grid>
-          </Container-fluid>
+          </Container>
         </Box>
       )}
+      {/* Login Modal */}
+      <LoginModal isOpen={showLoginModal} handleClose={handleLoginModalClose} />
     </>
   );
 }

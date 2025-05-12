@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   showLoginModal: false,
   isAuthenticated: false,
-  user: null,
+  user: JSON.parse(localStorage.getItem("user")) || null,
 };
 
 const authSlice = createSlice({
@@ -23,10 +23,15 @@ const authSlice = createSlice({
     logout: (state) => {
       state.isAuthenticated = false;
       state.user = null;
+      localStorage.removeItem("user");
+    },
+    setUser: (state, action) => {
+      state.user = action.payload;
+      localStorage.setItem("user", JSON.stringify(action.payload));
     },
   },
 });
 
-export const { openLoginModal, closeLoginModal, login, logout } =
+export const { openLoginModal, closeLoginModal, login, logout, setUser } =
   authSlice.actions;
 export default authSlice.reducer;

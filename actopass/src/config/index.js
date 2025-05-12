@@ -6,10 +6,11 @@
 // };
 
 const CONFIG = {
-  API_URL: "https://actopassapidev1.actoscript.com/",
+  // API_URL: "https://actopassapidev1.actoscript.com/",
+  API_URL: "https://actopassapidevcore.actoscript.com/",
 
   // API_URL: "https://actopassliveapi.actopass.co.in/",
-  GUID: "123e4567-e89b-12d3-a456-426614174000",
+  // GUID: "123e4567-e89b-12d3-a456-426614174000",
 };
 
 export default CONFIG;

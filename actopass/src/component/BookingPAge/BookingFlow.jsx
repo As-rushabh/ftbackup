@@ -10,12 +10,18 @@ import {
   Typography,
   Stack,
   Grid,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
 } from "@mui/material";
+import IconButton from "@mui/material/IconButton";
+import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
+
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { MdCurrencyRupee } from "react-icons/md";
 import { skipToken } from "@reduxjs/toolkit/query";
-
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {
   useGetEventsDateTimeQuery,
   useGetListofVenuesQuery,
@@ -33,7 +39,7 @@ export default function BookingFlow() {
   const navigate = useNavigate();
   const location = useLocation();
   const { eventData } = location.state || {};
-  console.log(eventData);
+
   const { data: venueData = [], isLoading: isVenuesLoading } =
     useGetListofVenuesQuery({
       eventMasterId: eventData?.EventMasterid,
@@ -49,16 +55,22 @@ export default function BookingFlow() {
     useGetTicketTypeQuery({
       eventMasterId: eventData?.EventMasterid,
     });
+
   const ticketData = ticketTypeData.map((ticket) => ({
     name: ticket.TicketType,
     price: ticket.Price,
-    fastFilling: ticket.AvailableTicket < 1,
+    available: ticket.AvailableTicket,
+    fastFilling: ticket.AvailableTicket > 0 && ticket.AvailableTicket <= 10,
+    isSoldOut: ticket.AvailableTicket === 0,
+    SubDetails: ticket.SubDetails || [],
+    TicketTypeid: ticket.TicketTypeid,
   }));
 
   const totalTickets = Object.values(selectedTickets).reduce(
     (sum, qty) => sum + qty,
     0
   );
+
   const DEFAULT_EVENT_IMAGE = "https://example.com/default-event.png";
   useEffect(() => {
     if (
@@ -76,8 +88,11 @@ export default function BookingFlow() {
       );
 
       if (filtered.length > 0) {
-        setSelectedDate(filtered[0].EventDate);
-        setSelectedTime(filtered[0].Time);
+        const firstDate = filtered[0].EventDate;
+        const firstTime = filtered[0].EventTime?.[0]?.DisplayTime || "";
+
+        setSelectedDate(firstDate);
+        setSelectedTime(firstTime);
       }
     }
   }, [selectedVenue, dateTimeData, selectedDate]);
@@ -108,12 +123,69 @@ export default function BookingFlow() {
       },
       0
     );
+    // Convert "08:00 PM" => "20:00:00"
+    const convertTo24HourFormat = (time12h) => {
+      const [time, modifier] = time12h.split(" ");
+      let [hours, minutes] = time.split(":").map(Number);
+
+      if (modifier === "PM" && hours !== 12) hours += 12;
+      if (modifier === "AM" && hours === 12) hours = 0;
+
+      return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(
+        2,
+        "0"
+      )}:00`;
+    };
+
+    const formatToISO = (dateStr, timeStr) => {
+      const convertTo24HourFormat = (time12h) => {
+        const [time, modifier] = time12h.split(" ");
+        let [hours, minutes] = time.split(":").map(Number);
+        if (modifier === "PM" && hours !== 12) hours += 12;
+        if (modifier === "AM" && hours === 12) hours = 0;
+        return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(
+          2,
+          "0"
+        )}:00`;
+      };
+
+      try {
+        const parsedDate = new Date(dateStr);
+        const yyyy = parsedDate.getFullYear();
+        const mm = String(parsedDate.getMonth() + 1).padStart(2, "0");
+        const dd = String(parsedDate.getDate()).padStart(2, "0");
+        const isoDate = `${yyyy}-${mm}-${dd}`;
+        const time24 = convertTo24HourFormat(timeStr);
+
+        return `${isoDate}T${time24}`;
+      } catch (error) {
+        console.error("Invalid date/time:", error);
+        return new Date().toISOString().split(".")[0]; // fallback
+      }
+    };
 
     const bookingData = {
+      EventMasterid: eventData?.EventMasterid,
+      OrganizerLoginId: eventData?.OrganizerLoginid || 0,
+      TotalTicketQty: totalTickets,
+      BookingDate: formatToISO(selectedDate, selectedTime),
+
+      SubDeatils: ticketData.map((ticket) => {
+        const quantity = selectedTickets[ticket.name] || 0;
+        return {
+          EventMasterid: eventData?.EventMasterid,
+          OrganizerLoginId: eventData?.OrganizerLoginId || 0,
+          BookingQty: quantity,
+          TicketTypeid: ticket.TicketTypeid,
+          EventMaster_Seatins: "",
+        };
+      }),
+
       eventName: eventData?.EventName,
       ticketPrice: totalAmount,
-      bookingFee: 41.22,
-      total: totalAmount + 41.22,
+      // bookingFee: 41.22,
+      // total: totalAmount + 41.22,
+      total: totalAmount,
       ticketType: Object.keys(selectedTickets).join(", "),
       ticketQty: totalTickets,
       venue: venueData
@@ -263,7 +335,7 @@ export default function BookingFlow() {
                 .filter((event) => event.EventMasterid === selectedVenue)
                 .map((event) => (
                   <Button
-                    key={event.EventMasterDeatilid}
+                    key={`${event.EventMasterid}-${event.EventDate}`}
                     variant={
                       selectedDate === event.EventDate
                         ? "contained"
@@ -271,7 +343,15 @@ export default function BookingFlow() {
                     }
                     onClick={() => {
                       setSelectedDate(event.EventDate);
-                      setSelectedTime("");
+
+                      const matchedEvent = dateTimeData.find(
+                        (d) =>
+                          d.EventMasterid === selectedVenue &&
+                          d.EventDate === event.EventDate
+                      );
+                      setSelectedTime(
+                        matchedEvent?.EventTime?.[0]?.DisplayTime || ""
+                      );
                     }}
                   >
                     {new Date(event.EventDate).toLocaleDateString("en-GB", {
@@ -295,17 +375,21 @@ export default function BookingFlow() {
                         event.EventMasterid === selectedVenue &&
                         event.EventDate === selectedDate
                     )
-                    .map((event) => (
-                      <Button
-                        key={event.Time}
-                        variant={
-                          selectedTime === event.Time ? "contained" : "outlined"
-                        }
-                        onClick={() => setSelectedTime(event.Time)}
-                      >
-                        {event.Time}
-                      </Button>
-                    ))}
+                    .flatMap((event) =>
+                      event.EventTime.map((timeObj) => (
+                        <Button
+                          key={timeObj.EventDate}
+                          variant={
+                            selectedTime === timeObj.DisplayTime
+                              ? "contained"
+                              : "outlined"
+                          }
+                          onClick={() => setSelectedTime(timeObj.DisplayTime)}
+                        >
+                          {timeObj.DisplayTime}
+                        </Button>
+                      ))
+                    )}
                 </Box>
               </>
             )}
@@ -332,7 +416,7 @@ export default function BookingFlow() {
                     key={ticket.name}
                     display="flex"
                     justifyContent="space-between"
-                    alignItems="center"
+                    alignItems="flex-start"
                     px={2}
                     py={1.5}
                     borderRadius={2}
@@ -340,7 +424,8 @@ export default function BookingFlow() {
                     bgcolor="#fafafa"
                     border="1px solid #e0e0e0"
                   >
-                    <Box>
+                    {/* Left Section */}
+                    <Box flexGrow={1} pr={2}>
                       <Typography fontWeight="bold" color="#212121">
                         {ticket.name.toUpperCase()}
                       </Typography>
@@ -404,6 +489,81 @@ export default function BookingFlow() {
                         </Box>
                       )}
 
+                      {/* Accordion for SubDetails */}
+                      {ticket.SubDetails?.length > 0 && (
+                        <Accordion
+                          elevation={0}
+                          sx={{
+                            mt: 0,
+                            bgcolor: "#f9f9f9",
+
+                            "&:before": { display: "none" },
+                            "& .MuiAccordionSummary-root": {
+                              minHeight: 40,
+                              px: 0,
+                            },
+                            "& .MuiAccordionDetails-root": {
+                              p: 0,
+                            },
+                          }}
+                        >
+                          <AccordionSummary
+                            expandIcon={false}
+                            sx={{
+                              px: 1,
+
+                              "& .MuiAccordionSummary-content": {
+                                margin: 0,
+                                fontSize: "0.85rem",
+                                fontWeight: 600,
+                                color: "#8e24aa",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 1,
+                              },
+                            }}
+                          >
+                            <Box display="flex" alignItems="center" gap={1}>
+                              <ConfirmationNumberIcon
+                                sx={{ fontSize: "1rem", color: "#d81b60" }}
+                              />
+                              <Typography
+                                component="span"
+                                sx={{
+                                  fontSize: "0.85rem",
+                                  fontWeight: 600,
+                                  color: "#8e24aa",
+                                }}
+                              >
+                                View Ticket Details
+                              </Typography>
+                              <ExpandMoreIcon
+                                sx={{ fontSize: "1rem", color: "#8e24aa" }}
+                              />
+                            </Box>
+                          </AccordionSummary>
+
+                          <AccordionDetails>
+                            <ul style={{ margin: 0, paddingLeft: 16 }}>
+                              {ticket.SubDetails.map((detail, idx) => (
+                                <li
+                                  key={idx}
+                                  style={{
+                                    fontSize: "0.85rem",
+                                    color: "#444",
+                                    marginBottom: 6,
+                                    lineHeight: 1.5,
+                                    listStyleType: "disc",
+                                  }}
+                                >
+                                  {detail.TicketTypeDeatils}
+                                </li>
+                              ))}
+                            </ul>
+                          </AccordionDetails>
+                        </Accordion>
+                      )}
+
                       {/* Per-ticket total */}
                       {quantity > 0 && (
                         <Typography
@@ -424,80 +584,102 @@ export default function BookingFlow() {
                       )}
                     </Box>
 
-                    {!isAdded ? (
-                      <Button
-                        variant="contained"
-                        onClick={() =>
-                          setSelectedTickets((prev) => ({
-                            ...prev,
-                            [ticket.name]: 1,
-                          }))
-                        }
-                        sx={{
-                          backgroundColor: "#a84fff",
-                          color: "#fff",
-                          borderRadius: "20px",
-                          textTransform: "none",
-                          px: 3,
-                          py: 1,
-                          fontWeight: 600,
-                          "&:hover": {
-                            backgroundColor: "#922edf",
-                          },
-                        }}
-                      >
-                        Add
-                      </Button>
-                    ) : (
-                      <Box display="flex" alignItems="center" gap={1}>
+                    {/* Right-side Buttons */}
+                    <Box display="flex" alignItems="center">
+                      {ticket.isSoldOut ? (
+                        <Typography color="error" fontWeight={600}>
+                          Sold Out
+                        </Typography>
+                      ) : !isAdded ? (
                         <Button
-                          variant="outlined"
+                          variant="contained"
                           onClick={() =>
                             setSelectedTickets((prev) => ({
                               ...prev,
-                              [ticket.name]: quantity - 1,
+                              [ticket.name]: 1,
                             }))
                           }
                           sx={{
-                            minWidth: 36,
-                            height: 36,
-                            borderRadius: "50%",
-                            borderColor: "#a84fff",
-                            color: "#a84fff",
+                            backgroundColor: "#a84fff",
+                            color: "#fff",
+                            borderRadius: "20px",
+                            textTransform: "none",
+                            px: 3,
+                            py: 1,
+                            fontWeight: 600,
                             "&:hover": {
-                              borderColor: "#922edf",
-                              backgroundColor: "#f3e5f5",
+                              backgroundColor: "#922edf",
                             },
                           }}
                         >
-                          −
+                          Add
                         </Button>
-                        <Typography fontWeight={600}>{quantity}</Typography>
-                        <Button
-                          variant="outlined"
-                          onClick={() =>
-                            setSelectedTickets((prev) => ({
-                              ...prev,
-                              [ticket.name]: quantity + 1,
-                            }))
-                          }
-                          disabled={quantity >= 10 || totalTickets >= 10}
-                          sx={{
-                            minWidth: 36,
-                            height: 36,
-                            borderRadius: "50%",
-                            borderColor: "#a84fff",
-                            color: "#a84fff",
-                            "&:hover": {
-                              borderColor: "#922edf",
-                              backgroundColor: "#f3e5f5",
-                            },
-                          }}
-                        >
-                          +
-                        </Button>
-                      </Box>
-                    )}
+                      ) : (
+                        <Box display="flex" alignItems="center" gap={1}>
+                          <Button
+                            variant="outlined"
+                            onClick={() =>
+                              setSelectedTickets((prev) => ({
+                                ...prev,
+                                [ticket.name]: quantity - 1,
+                              }))
+                            }
+                            disabled={quantity <= 0}
+                            sx={{
+                              width: 28,
+                              height: 28,
+                              minWidth: 28,
+                              borderRadius: "50%",
+                              borderColor: "#a84fff",
+                              color: "#a84fff",
+                              fontWeight: "bold",
+                              padding: 0,
+                              lineHeight: 1,
+                              "&:hover": {
+                                borderColor: "#922edf",
+                                backgroundColor: "#f3e5f5",
+                              },
+                            }}
+                          >
+                            −
+                          </Button>
+
+                          <Typography fontWeight={600}>{quantity}</Typography>
+
+                          <Button
+                            variant="outlined"
+                            onClick={() =>
+                              setSelectedTickets((prev) => ({
+                                ...prev,
+                                [ticket.name]: quantity + 1,
+                              }))
+                            }
+                            disabled={
+                              quantity >= 10 ||
+                              totalTickets >= 10 ||
+                              quantity >= ticket.available
+                            }
+                            sx={{
+                              width: 28,
+                              height: 28,
+                              minWidth: 28,
+                              borderRadius: "50%",
+                              borderColor: "#a84fff",
+                              color: "#a84fff",
+                              fontWeight: "bold",
+                              padding: 0,
+                              lineHeight: 1,
+                              "&:hover": {
+                                borderColor: "#922edf",
+                                backgroundColor: "#f3e5f5",
+                              },
+                            }}
+                          >
+                            +
+                          </Button>
+                        </Box>
+                      )}
+                    </Box>
                   </Box>
                 );
               })}

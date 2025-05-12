@@ -105,6 +105,7 @@ export default function EventDetails() {
   const navigate = useNavigate();
   const [isExpanded, setIsExpanded] = useState(false);
   const [open, setOpen] = useState(false);
+
   const { data, isLoading } = useGetEventsDetailsQuery({
     eventMasterId,
   });
@@ -203,8 +204,12 @@ export default function EventDetails() {
 
           <Box
             component="img"
-            src={EventMainImage || images.defaultEventImage}
-            alt="Event Poster"
+            src={
+              EventMainImage?.length > 0
+                ? EventMainImage[0]
+                : images.defaultEventImage
+            }
+            alt="Event Poster Image"
             sx={{
               width: "100%",
               aspectRatio: "16 / 9",

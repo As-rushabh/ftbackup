@@ -54,7 +54,7 @@ import Chennai from "../images/City/chennai.png";
 import Kochin from "../images/City/kochi.png";
 import kolkata from "../images/City/kolkata.png";
 import Goa from "../images/City/goa.png";
-
+import defaultEventImage from "../images/Events/no image.jpg";
 // import listbg from "../images/ListOurEvents/bg.png";
 
 export const images = {
@@ -110,6 +110,6 @@ export const images = {
   Kochin,
   kolkata,
   Goa,
-
+  defaultEventImage,
   // listbg,
 };

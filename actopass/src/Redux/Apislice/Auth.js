@@ -35,9 +35,32 @@ export const authslice = api.injectEndpoints({
         },
       }),
     }),
+
+    updateMobileNumber: builder.mutation({
+      query: (userData) => ({
+        url: "api/Mobile_Login/UpdateMobileNo",
+        method: "PUT",
+        body: {
+          Mobile_Loginid: userData.mobileLoginId,
+          FirstName: userData.firstName,
+          LastName: userData.lastName,
+          Profile_Image_Base64: userData.profileImageBase64,
+          Gender: userData.gender,
+          CityId: userData.cityId,
+          FullName: userData.fullName,
+          DOB: userData.dob,
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }),
+    }),
   }),
   overrideExisting: true,
 });
 
-export const { useCheckMobileExistsMutation, useCreateMobilenumberMutation } =
-  authslice;
+export const {
+  useCheckMobileExistsMutation,
+  useCreateMobilenumberMutation,
+  useUpdateMobileNumberMutation,
+} = authslice;
