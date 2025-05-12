@@ -1,134 +1,109 @@
+import React from 'react';
 import {
-  Box,
-  Card,
-  CardMedia,
-  Typography,
-  Grid,
-  Divider,
-  Button,
-  Container,
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
-import EventSeatIcon from "@mui/icons-material/EventSeat";
+  Container, Box, Button, Card, CardContent, CardMedia, Typography,
+  Divider, Grid
+} from '@mui/material';
+import ConfirmationNumberIcon from '@mui/icons-material/ConfirmationNumber';
 
-const TicketCard = ({ ticket }) => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-
+function App() {
   return (
-    <Container maxWidth="md">
-      <Card
-        sx={{
-          display: "flex",
-          flexDirection: isMobile ? "column" : "row",
-          p: 2,
-          mb: 3,
-          boxShadow: 3,
-          borderRadius: 2,
-          backgroundColor: "#fff",
-        }}
-      >
+    <Container sx={{ mt: 4, position: 'relative' }}>
+      {/* Top-right Button */}
+      <Box sx={{ width: '20%', position: 'absolute', top: 0, right: 0 }}>
+        <Button variant="outlined" color="error" sx={{ mt: 1, backgroundColor: 'white' }}>
+          View Booking Info
+        </Button>
+      </Box>
+
+      {/* Ticket Card */}
+      <Card sx={{ width: '80%', display: 'flex', borderRadius: 2, gap: '20px', p: 2, mt: 5 }}>
+        <Box sx={{width: '20px', height: '20px', backgroundColor: '#333333', position: 'absolute', top: 0,}}>
+          
+        </Box>
+
         <CardMedia
           component="img"
-          image={ticket.poster}
-          alt={ticket.title}
-          sx={{
-            width: isMobile ? "100%" : 100,
-            height: isMobile ? 200 : 140,
-            borderRadius: 1,
-            mb: isMobile ? 2 : 0,
-            mr: isMobile ? 0 : 2,
-            objectFit: "cover",
-          }}
+          sx={{ height: 250, width: 150, borderRadius: 2 }}
+          image="https://in.bmscdn.com/events/moviecard/ET00416952.jpg" // Replace with your poster if needed
+          alt="Movie Poster"
         />
-        <Box sx={{ flex: 1 }}>
-          <Grid container spacing={1}>
-            <Grid item xs={12}>
-              <Typography variant="h6" fontWeight="bold">
-                {ticket.title}{" "}
-                <Typography component="span" fontSize="14px">
-                  ({ticket.format})
+
+        <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, borderLeft: '3px dashed rgba(0, 0, 0, 0.25)'}}>
+          <CardContent sx={{ flex: '1 0 auto', px: 2, py: 0 }}>
+            <Box display="flex" justifyContent="space-between">
+              <Box>
+                <Typography variant="h6">Jaat</Typography>
+                <Typography variant="body2">2D</Typography>
+                <Typography variant="body2" mt={1}>
+                  Fri, 11 Apr 2025 | 10:15 PM
                 </Typography>
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                {ticket.dateTime}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                {ticket.venue}
-              </Typography>
-            </Grid>
-
-            <Grid item xs={12}>
-              <Box display="flex" alignItems="center" mt={1}>
-                <EventSeatIcon sx={{ fontSize: 18, mr: 1 }} />
-                <Typography fontSize="14px" fontWeight="500">
-                  {ticket.seats}
+                <Typography variant="body2" color="text.secondary">
+                  Cinezza Multiplex: Jahangirpura, Surat
                 </Typography>
+                <Typography variant="body2">Quantity : 2</Typography>
+                {/* <Typography variant="body2" mt={1}>
+                  <ConfirmationNumberIcon sx={{ fontSize: 18, mr: 1 }} />
+                  <strong>Executive: L-11, L-12</strong>
+                </Typography> */}
+                {/* <Typography variant="body2" mt={1}>
+                  Screen 3
+                </Typography> */}
               </Box>
-            </Grid>
+              <Box>
+                <Typography variant="subtitle2" align="right">M-Ticket</Typography>
+              </Box>
+            </Box>
 
-            <Grid item xs={12} mt={1}>
-              <Typography variant="body2">Screen: {ticket.screen}</Typography>
-              <Typography variant="body2">
-                Quantity: {ticket.quantity}
-              </Typography>
-            </Grid>
+            {/* Pricing Table */}
+            <Divider sx={{ my: 1 }} />
+            
+            <Box>
+              <Box display="flex" justifyContent="space-between" mb={0.5}>
+                <Typography variant="body2">Ticket price</Typography>
+                <Typography variant="body2">₹ 440.00</Typography>
+              </Box>
+              <Box display="flex" justifyContent="space-between" mb={0.5}>
+                <Typography variant="body2">Discount Amount</Typography>
+                <Typography variant="body2">₹ 200.00</Typography>
+              </Box>
+              <Box display="flex" justifyContent="space-between" mb={1}>
+                <Typography variant="body2">Convenience fees</Typography>
+                <Typography variant="body2">₹ 70.80</Typography>
+              </Box>
 
-            <Grid item xs={12}>
               <Divider sx={{ my: 1 }} />
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                flexWrap="wrap"
-              >
-                <Box>
-                  <Typography fontSize="14px">Ticket Price</Typography>
-                  <Typography fontSize="14px">Discount</Typography>
-                  <Typography fontSize="14px">Convenience Fee</Typography>
-                </Box>
-                <Box textAlign="right">
-                  <Typography fontSize="14px">₹ {ticket.price}</Typography>
-                  <Typography fontSize="14px">₹ {ticket.discount}</Typography>
-                  <Typography fontSize="14px">₹ {ticket.fee}</Typography>
-                </Box>
+              <Box display="flex" justifyContent="space-between">
+                <Typography variant="subtitle1">Amount Paid</Typography>
+                <Typography variant="subtitle1" fontWeight="bold">₹ 310.80</Typography>
               </Box>
-              <Divider sx={{ my: 1 }} />
-              <Typography variant="h6" fontWeight="bold">
-                Amount Paid: ₹ {ticket.total}
-              </Typography>
-            </Grid>
-
-            <Grid item xs={12}>
-              <Typography fontSize="13px" color="text.secondary">
-                Payment Method: {ticket.paymentMethod}
-              </Typography>
-              <Typography fontSize="13px" color="text.secondary">
-                Booking ID: {ticket.bookingId}
-              </Typography>
-            </Grid>
-
-            <Grid item xs={12}>
-              <Box
-                display="flex"
-                justifyContent={isMobile ? "center" : "flex-start"}
-                mt={2}
-              >
-                <Button
-                  variant="outlined"
-                  color="error"
-                  size="small"
-                  sx={{ borderRadius: 2 }}
-                >
-                  View Booking Info
-                </Button>
-              </Box>
-            </Grid>
-          </Grid>
+            </Box>
+            {/* <Divider sx={{ my: 2 }} /> */}
+          </CardContent>  
         </Box>
+        
       </Card>
+      <Grid container spacing={2} sx={{p: 2}}>
+              <Grid item xs={4} sx={{ color: '#333333'}}>
+                <Typography variant="caption" display="block" gutterBottom>
+                  BOOKING DATE & TIME
+                </Typography>
+                <Typography variant="body2">Apr 11 2025 09:45PM</Typography>
+              </Grid>
+              <Grid item xs={4} sx={{ color: '#333333'}}>
+                <Typography variant="caption" display="block" gutterBottom>
+                  PAYMENT METHOD
+                </Typography>
+                <Typography variant="body2">Credit/Debit Card</Typography>
+              </Grid>
+              <Grid item xs={4} sx={{ color: '#333333'}}>
+                <Typography variant="caption" display="block" gutterBottom>
+                  BOOKING ID
+                </Typography>
+                <Typography variant="body2">0091B6-0376EE</Typography>
+              </Grid>
+            </Grid>
     </Container>
   );
-};
+}
 
-export default TicketCard;
+export default App;
