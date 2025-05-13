@@ -206,7 +206,7 @@ export default function EventDetails() {
             component="img"
             src={
               EventMainImage?.length > 0
-                ? EventMainImage[0]
+                ? EventMainImage  || Eventmaster?.EventMaster_multipleImage?.[0]
                 : images.defaultEventImage
             }
             alt="Event Poster Image"

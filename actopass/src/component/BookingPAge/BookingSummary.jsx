@@ -125,21 +125,21 @@ const BookingSummary = () => {
               BookingQty: ticket.BookingQty,
               TicketTypeid: ticket.TicketTypeid,
               EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
-              TicketAmount: ticket.TicketAmount || 0,
+              TicketAmount: bookingData.ticketPrice || 0,
               GSTPercentage: ticket.GSTPercentage || 0,
               GstPrice: ticket.GstPrice || 0,
               WithoutGstPrice: ticket.WithoutGstPrice || 0,
               EventMaster_Seatins: ticket.EventMaster_Seatins,
             })),
-            TranscationId: "TXN_" + Date.now(),
-            Transcation_OrderId: "ORD_" + Date.now(),
+            TranscationId: "",
+            Transcation_OrderId: "",
             TranscationDate: new Date().toISOString(),
-            TotalBookingAmount: bookingData.TotalBookingAmount || 0,
+            TotalBookingAmount: bookingData.total || 0,
             CouponcodeMasterid: bookingData.CouponcodeMasterid || 0,
             DiscountAmount: bookingData.DiscountAmount || 0,
             ActoCoinAmount: bookingData.ActoCoinAmount || 0,
             EmailId: bookingData.EmailId || "",
-            FinalAmount: bookingData.FinalAmount || 0,
+            FinalAmount: bookingData.total || 0,
             Total_GstPrice: bookingData.Total_GstPrice || 0,
             TotalWithoutGstPrice: bookingData.TotalWithoutGstPrice || 0,
             DiscountMasterid: bookingData.DiscountMasterid || 0,
@@ -148,11 +148,11 @@ const BookingSummary = () => {
             Free_Buy_y_Qty: bookingData.Free_Buy_y_Qty || 0,
             PassCreate: true,
           };
+          console.log("Payment Payload:", paymentPayload);
 
           const paymentResponse = await createPayment(paymentPayload).unwrap();
-          console.log("Payment Response:", paymentResponse);
 
-          navigate("/payment", { state: bookingData });
+          navigate("/your-orders", { state: bookingData });
         } else {
           alert(response.ResponseMessage || "Tickets not available.");
         }
