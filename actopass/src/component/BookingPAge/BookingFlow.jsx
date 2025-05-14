@@ -170,16 +170,20 @@ export default function BookingFlow() {
       TotalTicketQty: totalTickets,
       BookingDate: formatToISO(selectedDate, selectedTime),
 
-      SubDeatils: ticketData.map((ticket) => {
-        const quantity = selectedTickets[ticket.name] || 0;
-        return {
-          EventMasterid: eventData?.EventMasterid,
-          OrganizerLoginId: eventData?.OrganizerLoginId || 0,
-          BookingQty: quantity,
-          TicketTypeid: ticket.TicketTypeid,
-          EventMaster_Seatins: "",
-        };
-      }),
+      SubDeatils: ticketData
+        .map((ticket) => {
+          const quantity = selectedTickets[ticket.name] || 0;
+          return {
+            EventMasterid: eventData?.EventMasterid,
+            OrganizerLoginId: eventData?.OrganizerLoginId || 0,
+            BookingQty: quantity,
+            TicketTypeid: ticket.TicketTypeid,
+            EventMaster_Seatins: "",
+            ticketPrice: ticket.price,
+            total: ticket.price * quantity,
+          };
+        })
+        .filter((ticket) => ticket.BookingQty > 0),
 
       eventName: eventData?.EventName,
       ticketPrice: totalAmount,

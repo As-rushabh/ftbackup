@@ -125,7 +125,7 @@ const BookingSummary = () => {
               BookingQty: ticket.BookingQty,
               TicketTypeid: ticket.TicketTypeid,
               EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
-              TicketAmount: bookingData.ticketPrice || 0,
+              TicketAmount: ticket.ticketPrice || 0,
               GSTPercentage: ticket.GSTPercentage || 0,
               GstPrice: ticket.GstPrice || 0,
               WithoutGstPrice: ticket.WithoutGstPrice || 0,
