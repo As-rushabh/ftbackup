@@ -25,7 +25,7 @@ export default function YourOrders() {
   const handleChange = (event, newValue) => {
     setTabValue(newValue);
   };
-  console.log("Mobile No:", mobile);
+
 
   const {
     data: tickets,

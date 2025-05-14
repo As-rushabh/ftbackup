@@ -24,15 +24,8 @@ function TicketCard({ ticket }) {
     BookingTicketQty,
     EventMainImage,
     FinalAmount,
-    price,
-    discount,
-    convenienceFee,
-    totalAmount,
-    bookingDateTime,
-    paymentMethod,
-    bookingId,
-
-    seatInfo,
+    BookTicketid,
+    TotalBookingAmount,
   } = ticket;
   return (
     <Container sx={{ mt: 4, position: "relative" }}>
@@ -98,16 +91,14 @@ function TicketCard({ ticket }) {
       >
         <CardMedia
           component="img"
-          sx={{
-            width: "100%",
-            maxWidth: 150,
-            height: "auto",
-            borderRadius: 2,
-            objectFit: "cover",
-            aspectRatio: "2 / 3",
-          }}
           image={EventMainImage}
           alt="Movie Poster"
+          sx={{
+            width: 150,
+            aspectRatio: "2 / 3",
+            objectFit: "cover",
+            borderRadius: 2,
+          }}
         />
 
         <Box
@@ -193,30 +184,36 @@ function TicketCard({ ticket }) {
                 </Typography>
               </Box> */}
               {ticket.SubDetails?.map((item, index) => (
-                <Box key={index}>
-                  <Box display="flex" justifyContent="space-between" mb={0.5}>
-                    <Typography variant="body2">{item.TicketType}</Typography>
-                    <Typography
-                      variant="body2"
-                      display="flex"
-                      alignItems="center"
-                    >
-                      <CurrencyRupeeIcon sx={{ fontSize: 16 }} />
-                      {item.BookingAmount.toFixed(2)}
+                <Box key={index} sx={{ mb: 1 }}>
+                  <Box
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                  >
+                    <Typography variant="body2" fontWeight="medium">
+                      {item.TicketType}
                     </Typography>
+                    <Box display="flex" alignItems="center">
+                      <CurrencyRupeeIcon sx={{ fontSize: 16 }} />
+                      <Typography variant="body2">
+                        {(item.BookingAmount * item.BookingTicketQty).toFixed(
+                          2
+                        )}
+                      </Typography>
+                    </Box>
                   </Box>
-
-                  <Box display="flex" justifyContent="space-between" mb={0.5}>
-                    <Typography variant="body2">Expired</Typography>
-                    <Typography
-                      variant="body2"
-                      color={item.Expired === "Yes" ? "error" : "success.main"}
-                    >
-                      {item.Expired}
+                  <Box display="flex" alignItems="center" ml={1}>
+                    <Typography variant="caption" color="text.secondary">
+                      Qty: {item.BookingTicketQty} ×
+                    </Typography>
+                    <CurrencyRupeeIcon sx={{ fontSize: 12 }} />
+                    <Typography variant="caption" color="text.secondary">
+                      {item.BookingAmount.toFixed(2)}
                     </Typography>
                   </Box>
                 </Box>
               ))}
+
               <Divider
                 sx={{
                   my: 1,
@@ -234,7 +231,7 @@ function TicketCard({ ticket }) {
                   sx={{ fontSize: "1.2rem" }}
                 >
                   <CurrencyRupeeIcon sx={{ fontSize: 18 }} />
-                  {FinalAmount}
+                  {FinalAmount.toFixed(2)}
                 </Typography>
               </Box>
             </Box>
@@ -280,7 +277,7 @@ function TicketCard({ ticket }) {
             BOOKING ID
           </Typography>
           <Typography variant="body2" sx={{ fontSize: "12px" }}>
-            0091B6-0376EE
+            {BookTicketid}
           </Typography>
         </Grid>
       </Grid>
