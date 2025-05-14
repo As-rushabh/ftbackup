@@ -128,7 +128,32 @@ import rfidtwo from "../images/Services/rfid/rfidtwonew.png";
 import rfidthree from "../images/Services/rfid/rfidthreenew.png";
 import rfidarrow from "../images/Services/rfid/rfidarrow.png";
 
+import mainbannerartistinquiry from "../images/Services/artistinquiry/mainbannerartistinquiry.png";
+
+import sparkleicon from "../images/Services/artistinquiry/Vector.png";
+import roundsparkleicon from "../images/Services/artistinquiry/RoundVector.png";
+import linevectoricon from "../images/Services/artistinquiry/LineVector.png";
+import hireartist from "../images/Services/artistinquiry/hireartist.png";
+
+import herosectionimage from "../images/Services/testimonial/herosectionimage.png";
+import pageview from "../images/Services/testimonial/pageview.png";
+import visitpermonth from "../images/Services/testimonial/visitpermonth.png";
+import registeredusers from "../images/Services/testimonial/registeredusers.png";
+
 export const images = {
+
+  pageview,
+  visitpermonth,
+  registeredusers,
+
+  herosectionimage,
+
+  sparkleicon,
+  roundsparkleicon,
+  linevectoricon,
+  hireartist,
+
+  mainbannerartistinquiry,
 
   mainbannerprintservice,
   mainbannerprintservicemobile,

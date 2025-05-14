@@ -5,6 +5,7 @@ import TestimonialLeft from '../../component/Services/Testimonial/TestimonialLef
 import { Box } from '@mui/material'
 import { images } from '../../component/image'
 import TestimonialRight from '../../component/Services/Testimonial/TestimonialRight'
+import MarketingSection from '../../component/Services/Testimonial/MarketingSection'
 
 export default function TestimonialPerformance() {
   const Testimonialfaqs = [
@@ -39,6 +40,7 @@ export default function TestimonialPerformance() {
   ];
   return (
     <div>
+              <MarketingSection />
               <Box sx={{ backgroundColor:"#fafafa", py: 2 }}>
                 <TestimonialLeft
                   title="Exhibitions and conventions"
