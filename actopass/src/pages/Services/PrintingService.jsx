@@ -5,6 +5,7 @@ import FAQsection from '../../images/Services/CommonFaq/FAQsection';
 import FooterBanner from '../../component/FooterBanner/FooterBanner';
 import PrintingLeft from '../../component/Services/Printingservices/PrintingLeft';
 import PrintingRight from '../../component/Services/Printingservices/PrintingRight';
+import FancyHeading from '../../component/Services/FancyHeading';
 
 export default function PrintingService() {
   const theme = useTheme();
@@ -80,8 +81,13 @@ export default function PrintingService() {
           
         </Box>
       </Container>
-
-
+      
+      <Container sx={{ textAlign: 'left'}}>
+        <FancyHeading sx={{ textAlign: 'left'}}
+          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          title="Event ticket printing services"
+        />
+      </Container>
       <PrintingRight
         title="Belt"
         description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an
