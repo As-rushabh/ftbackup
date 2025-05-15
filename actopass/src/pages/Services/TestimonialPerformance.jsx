@@ -7,6 +7,7 @@ import { images } from '../../component/image'
 import TestimonialRight from '../../component/Services/Testimonial/TestimonialRight'
 import MarketingSection from '../../component/Services/Testimonial/MarketingSection'
 
+
 export default function TestimonialPerformance() {
   const Testimonialfaqs = [
     {
@@ -46,7 +47,7 @@ export default function TestimonialPerformance() {
                   title="Exhibitions and conventions"
                   description="Undoubltedly, Platinumlist has the biggest number of active Desi clientele in the Middle East. Combining tools such as digital marketing via Facebook, Instagram, Twitter as well as....."
                   buttonText="Chat with Us"
-                  image={images.exhibitions}
+                  image={images.exhibitions}  
                 />
                 <TestimonialRight
                   title="Concerts"

@@ -6,6 +6,7 @@ import FooterBanner from '../../component/FooterBanner/FooterBanner';
 import PrintingLeft from '../../component/Services/Printingservices/PrintingLeft';
 import PrintingRight from '../../component/Services/Printingservices/PrintingRight';
 import FancyHeading from '../../component/Services/FancyHeading';
+import InquiryForm from '../../component/Services/InquiryForm';
 
 export default function PrintingService() {
   const theme = useTheme();
@@ -57,7 +58,7 @@ export default function PrintingService() {
             boxShadow: 3,
             my: 4,
             px: 2,
-            py: 11
+            py: 15
           }}
         >
           <Box
@@ -82,10 +83,11 @@ export default function PrintingService() {
         </Box>
       </Container>
       
-      <Container sx={{ textAlign: 'left'}}>
-        <FancyHeading sx={{ textAlign: 'left'}}
+      <Container sx={{ pt: 2, pb: 2}}>
+        <FancyHeading sx={{ textAlign: 'left' }}
           subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="Event ticket printing services"
+          textAlign="left" 
         />
       </Container>
       <PrintingRight
@@ -166,6 +168,12 @@ export default function PrintingService() {
         />
         {/* <Stationary /> */}
 
+
+        {/* <Container> */}
+          <Box sx={{ backgroundColor: '#f5f5f5', maxWidth: '100%'}}>
+            <InquiryForm />
+          </Box>
+        {/* </Container> */}
 
       <FAQsection faqs={Printingfaqs} />
 

@@ -7,6 +7,8 @@ import VenueLeft from '../../component/Services/Venue/VenueLeft';
 import VenueRight from '../../component/Services/Venue/VenueRight';
 import PrintingLeft from '../../component/Services/Printingservices/PrintingLeft';
 import PrintingRight from '../../component/Services/Printingservices/PrintingRight';
+import FancyHeading from '../../component/Services/FancyHeading';
+import InquiryForm from '../../component/Services/InquiryForm';
 
 export default function Venue() {
   const theme = useTheme();
@@ -60,7 +62,7 @@ export default function Venue() {
             boxShadow: 3,
             my: 4,
             px: 2,
-            py: 11
+            py: 15
           }}
         >
           <Box
@@ -80,6 +82,14 @@ export default function Venue() {
 
           
         </Box>
+      </Container>
+
+      <Container sx={{ pt: 2, pb: 2}}>
+        <FancyHeading sx={{ textAlign: 'left' }}
+          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          title="How to Choose the Right Event Venue"
+          textAlign="left" 
+        />
       </Container>
 
 
@@ -103,6 +113,12 @@ export default function Venue() {
         buttonText="Chat with Us" 
         image={images.eventvenue}
       />
+
+        {/* <Container> */}
+          <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
+            <InquiryForm />
+          </Box>
+        {/* </Container> */}
 
       <Box sx={{ backgroundColor:"#fafafa", pb: 2 }}>
         <PrintingRight
@@ -137,6 +153,16 @@ export default function Venue() {
                   image={images.hoardings}
         />
       </Box>
+
+
+
+        {/* <Container> */}
+          <Box sx={{ backgroundColor: '#f5f5f5', maxWidth: '100%'}}>
+            <InquiryForm />
+          </Box>
+        {/* </Container> */}
+
+
       {/* <Eventvenue /> */}
       {/* <Rightvenue /> */}
       {/* <Venuelayout /> */}
