@@ -18,7 +18,7 @@ import IconButton from "@mui/material/IconButton";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import Skeleton from "@mui/material/Skeleton";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { MdCurrencyRupee } from "react-icons/md";
 import { skipToken } from "@reduxjs/toolkit/query";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -65,10 +65,9 @@ export default function BookingFlow() {
     SubDetails: ticket.SubDetails || [],
     TicketTypeid: ticket.TicketTypeid,
   }));
-
-  const totalTickets = Object.values(selectedTickets).reduce(
-    (sum, qty) => sum + qty,
-    0
+  const totalTickets = useMemo(
+    () => Object.values(selectedTickets).reduce((sum, qty) => sum + qty, 0),
+    [selectedTickets]
   );
 
   const DEFAULT_EVENT_IMAGE = "https://example.com/default-event.png";
@@ -652,12 +651,22 @@ export default function BookingFlow() {
                         ) : !isAdded ? (
                           <Button
                             variant="contained"
-                            onClick={() =>
-                              setSelectedTickets((prev) => ({
-                                ...prev,
-                                [ticket.name]: 1,
-                              }))
-                            }
+                            onClick={() => {
+                              const total = Object.values(
+                                selectedTickets
+                              ).reduce((sum, qty) => sum + qty, 0);
+
+                              if (total < 10) {
+                                setSelectedTickets((prev) => ({
+                                  ...prev,
+                                  [ticket.name]: 1,
+                                }));
+                              } else {
+                                alert(
+                                  "You can select a maximum of 10 tickets."
+                                );
+                              }
+                            }}
                             sx={{
                               backgroundColor: "#a84fff",
                               color: "#fff",
@@ -670,6 +679,11 @@ export default function BookingFlow() {
                                 backgroundColor: "#922edf",
                               },
                             }}
+                            disabled={
+                              quantity >= 10 ||
+                              totalTickets >= 10 ||
+                              quantity >= ticket.available
+                            }
                           >
                             Add
                           </Button>
