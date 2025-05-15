@@ -7,7 +7,7 @@ import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import EventNoteOutlinedIcon from "@mui/icons-material/EventNoteOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-<<<<<<< HEAD
+
 import MiscellaneousServicesIcon from "@mui/icons-material/MiscellaneousServices"; 
 
 import RssFeedOutlinedIcon from "@mui/icons-material/RssFeedOutlined"; 
@@ -19,10 +19,7 @@ import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
 import PersonSearchOutlinedIcon from "@mui/icons-material/PersonSearchOutlined";  
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import StarHalfOutlinedIcon from "@mui/icons-material/StarHalfOutlined"; 
- 
-=======
-import MiscellaneousServicesIcon from "@mui/icons-material/MiscellaneousServices";
->>>>>>> bce01379ba3b3e4fa7b829a1ca085fa7018878c2
+
 export default function Navbar() {
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState(null);
@@ -167,11 +164,7 @@ anchorEl={anchorEl}
   }}
       >
         <MenuItem onClick={() => handleMenuClick("/services/rfid")}>
-<<<<<<< HEAD
-          <RssFeedOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
-=======
-          <MiscellaneousServicesIcon fontSize="small" />
->>>>>>> bce01379ba3b3e4fa7b829a1ca085fa7018878c2
+          <RssFeedOutlinedIcon fontSize="small" />
           RFID
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/printing-service")}>
@@ -202,23 +195,16 @@ anchorEl={anchorEl}
           <InfoOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Artist Info
         </MenuItem>
-<<<<<<< HEAD
-        <MenuItem onClick={() => handleMenuClick("/services/vendor-regestration")}>
-          <StorefrontOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
-          Vendor Registration
-        </MenuItem>
-        <MenuItem onClick={() => handleMenuClick("/services/testimonial-performance")}>
-          <StarHalfOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
-=======
         <MenuItem
           onClick={() => handleMenuClick("/services/vendor-regestration")}
         >
+          <StorefrontOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Vendor Regestration
         </MenuItem>
         <MenuItem
           onClick={() => handleMenuClick("/services/testimonial-performance")}
         >
->>>>>>> bce01379ba3b3e4fa7b829a1ca085fa7018878c2
+          <StarHalfOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Testimonial Performance
         </MenuItem>
       </Menu>
