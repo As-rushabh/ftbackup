@@ -125,7 +125,7 @@ const BookingSummary = () => {
               BookingQty: ticket.BookingQty,
               TicketTypeid: ticket.TicketTypeid,
               EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
-              TicketAmount: ticket.ticketPrice || 0,
+              TicketAmount: ticket.ticketPrice * ticket.BookingQty || 0,
               GSTPercentage: ticket.GSTPercentage || 0,
               GstPrice: ticket.GstPrice || 0,
               WithoutGstPrice: ticket.WithoutGstPrice || 0,
@@ -152,7 +152,7 @@ const BookingSummary = () => {
 
           const paymentResponse = await createPayment(paymentPayload).unwrap();
 
-          navigate("/your-orders", { state: bookingData });
+          navigate("/your-orders");
         } else {
           alert(response.ResponseMessage || "Tickets not available.");
         }
@@ -365,7 +365,7 @@ const BookingSummary = () => {
                 <Box display="flex" justifyContent="space-between">
                   <Typography variant="body2">Sub Total</Typography>
                   <Typography variant="body2" fontWeight="bold">
-                    <Rupee amount={bookingData.ticketPrice.toFixed(2)} />
+                    <Rupee amount={bookingData.ticketPrice} />
                   </Typography>
                 </Box>
                 {/* <Box display="flex" justifyContent="space-between">

@@ -1,4 +1,6 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
   Container,
   Box,
@@ -13,8 +15,10 @@ import {
 } from "@mui/material";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
-
+import { HiOutlineTicket } from "react-icons/hi";
 function TicketCard({ ticket }) {
+  const navigate = useNavigate();
+
   if (!ticket) return null;
   const {
     EventName,
@@ -27,6 +31,10 @@ function TicketCard({ ticket }) {
     BookTicketid,
     TotalBookingAmount,
   } = ticket;
+  const handleViewBooking = (BookTicketid) => {
+    navigate(`ticket-details/${BookTicketid}`);
+  };
+
   return (
     <Container sx={{ mt: 4, position: "relative" }}>
       {/* Top-right Button */}
@@ -48,7 +56,12 @@ function TicketCard({ ticket }) {
             marginBottom: "15px",
             background: "rgb(255, 255, 255)",
             border: "1px solid rgb(235, 78, 98)",
+            position: "absolute",
+            top: 0,
+            right: 0,
+            p: 1,
           }}
+          onClick={() => handleViewBooking(BookTicketid)}
         >
           <ConfirmationNumberIcon sx={{ color: "rgb(235, 78, 98)" }} />
           View Booking Info
@@ -64,6 +77,7 @@ function TicketCard({ ticket }) {
           boxShadow: "rgb(237, 234, 234) 0px 0px 0px 1px inset",
           gap: "20px",
           p: 2,
+
           mt: 5,
           position: "relative",
           "&::before, &::after": {
@@ -78,12 +92,12 @@ function TicketCard({ ticket }) {
             zIndex: 1,
           },
           "&::before": {
-            left: "21.5%",
+            left: "22.5%",
             top: 0,
             boxShadow: "rgb(204, 204, 204) 0px -2px 0px inset",
           },
           "&::after": {
-            left: "21.5%",
+            left: "22.5%",
             bottom: -25,
             boxShadow: "rgb(204, 204, 204) 0px 2px 0px inset",
           },
@@ -184,32 +198,69 @@ function TicketCard({ ticket }) {
                 </Typography>
               </Box> */}
               {ticket.SubDetails?.map((item, index) => (
-                <Box key={index} sx={{ mb: 1 }}>
+                <Box
+                  key={index}
+                  sx={{
+                    mb: 0.5,
+                  }}
+                >
                   <Box
                     display="flex"
                     justifyContent="space-between"
                     alignItems="center"
+                    flexWrap="wrap"
+                    gap={2}
                   >
-                    <Typography variant="body2" fontWeight="medium">
-                      {item.TicketType}
-                    </Typography>
-                    <Box display="flex" alignItems="center">
-                      <CurrencyRupeeIcon sx={{ fontSize: 16 }} />
-                      <Typography variant="body2">
-                        {(item.BookingAmount * item.BookingTicketQty).toFixed(
-                          2
-                        )}
-                      </Typography>
+                    <Box
+                      display="flex"
+                      alignItems="center"
+                      flexWrap="wrap"
+                      gap={1}
+                    >
+                      {/* Ticket Type with Icon */}
+                      <Box
+                        display="flex"
+                        alignItems="center"
+                        sx={{ flex: 1, minWidth: 100 }}
+                      >
+                        <HiOutlineTicket
+                          sx={{
+                            color: "#5555",
+                            fontSize: 20,
+                          }}
+                        />
+                        <Typography
+                          variant="subtitle1"
+                          fontWeight={600}
+                          sx={{
+                            color: "#333",
+                            wordBreak: "break-word",
+                            whiteSpace: "normal",
+                            ml: 0.5,
+                          }}
+                        >
+                          {item.TicketType}
+                        </Typography>
+                      </Box>
                     </Box>
-                  </Box>
-                  <Box display="flex" alignItems="center" ml={1}>
-                    <Typography variant="caption" color="text.secondary">
-                      Qty: {item.BookingTicketQty} ×
-                    </Typography>
-                    <CurrencyRupeeIcon sx={{ fontSize: 12 }} />
-                    <Typography variant="caption" color="text.secondary">
-                      {item.BookingAmount.toFixed(2)}
-                    </Typography>
+
+                    {/* Price */}
+                    <Box>
+                      {/* Quantity */}
+                      <Typography variant="body2" sx={{ color: "#555" }}>
+                        <strong>{item.BookingTicketQty} Tickets</strong>
+                      </Typography>
+                      {/* <CurrencyRupeeIcon
+                        sx={{ fontSize: 18, color: "#212121" }}
+                      />
+                      <Typography
+                        variant="body1"
+                        fontWeight={500}
+                        sx={{ color: "#212121" }}
+                      >
+                        {item.BookingAmount.toFixed(2)}
+                      </Typography> */}
+                    </Box>
                   </Box>
                 </Box>
               ))}
@@ -233,6 +284,22 @@ function TicketCard({ ticket }) {
                   <CurrencyRupeeIcon sx={{ fontSize: 18 }} />
                   {FinalAmount.toFixed(2)}
                 </Typography>
+              </Box>
+
+              {/* Total Available Ticket Quantity */}
+              <Box mt={1} sx={{ textAlign: "center" }}>
+                <Chip
+                  label={`Available ticket quantity: ${ticket.SubDetails?.reduce(
+                    (total, item) => total + (item.AvailableTicketQty || 0),
+                    0
+                  )}`}
+                  size="small"
+                  sx={{
+                    backgroundColor: "#e8f5e9",
+                    color: "#2e7d32",
+                    fontWeight: 500,
+                  }}
+                />
               </Box>
             </Box>
           </CardContent>

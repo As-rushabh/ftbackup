@@ -8,7 +8,7 @@ import Layout from "../Layout/Layout";
 import Loadable from "../component/Loader/Loadable";
 import LoginModal from "../component/Auth/LoginModal";
 import ProtectedRoute from "./ProtectedRoute";
-
+import Tickitlayout from "../Layout/Tickitlayout";
 
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
@@ -61,7 +61,9 @@ const BookingSummary = Loadable(
 );
 const Profile = Loadable(lazy(() => import("../component/Auth/Profile")));
 const YourOrders = Loadable(lazy(() => import("../component/Auth/YourOrders")));
-const TicketDetail = Loadable(lazy(() => import("../component/Tickit/TicketDetail")));
+const TicketDetail = Loadable(
+  lazy(() => import("../component/Tickit/TicketDetail"))
+);
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
@@ -89,10 +91,6 @@ export default function AppRoutes() {
           path: "event/booking-summary/:eventMasterId",
           element: <BookingSummary />,
         },
-        {
-          path: "ticket-details",
-          element: <TicketDetail />,
-        },
 
         {
           path: "services",
@@ -112,7 +110,6 @@ export default function AppRoutes() {
               path: "testimonial-performance",
               element: <TestimonialPerformance />,
             },
-
           ],
         },
         {
@@ -127,26 +124,21 @@ export default function AppRoutes() {
           path: "your-orders",
           element: (
             <ProtectedRoute>
-              <YourOrders />
+              <Tickitlayout />
             </ProtectedRoute>
           ),
+          children: [
+            {
+              index: true,
+              element: <YourOrders />,
+            },
+            {
+              path: "ticket-details/:BookTicketid",
+              element: <TicketDetail />,
+            },
+          ],
         },
-        // {
-        //   path: "ticket-details",
-        //   element: (
-        //     <ProtectedRoute>
-        //       <TicketDetail />
-        //     </ProtectedRoute>
-        //   ),
-        // },
-        // {
-        //   path: "dashboard",
-        //   element: (
-        //     <ProtectedRoute>
-        //       <Dashboard /> {/* Protected Dashboard page */}
-        //     </ProtectedRoute>
-        //   ),
-        // },
+
         { path: "login", element: <LoginModal /> },
       ],
     },

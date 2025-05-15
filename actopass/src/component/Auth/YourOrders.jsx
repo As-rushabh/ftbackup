@@ -7,18 +7,19 @@ import HistoryIcon from "@mui/icons-material/History";
 import { useGetUserTicketsQuery } from "../../Redux/Apislice/TickitSlice";
 import { setUser } from "../../Redux/Slice/Authslice";
 import { Skeleton } from "@mui/material";
-
+import { Outlet } from "react-router-dom";
 export default function YourOrders() {
   const [tabValue, setTabValue] = useState(0);
   const dispatch = useDispatch();
   const user = useSelector((state) => state.user);
+
   const [mobile, setMobile] = useState("");
+
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      const parsedUser = JSON.parse(storedUser);
-      setMobile(parsedUser.MobileNo);
-      dispatch(setUser(parsedUser));
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    if (storedUser?.MobileNo) {
+      setMobile(storedUser.MobileNo);
+      dispatch(setUser(storedUser));
     }
   }, [dispatch]);
 
@@ -26,17 +27,21 @@ export default function YourOrders() {
     setTabValue(newValue);
   };
 
-
   const {
     data: tickets,
     isLoading,
     error,
-  } = useGetUserTicketsQuery({
-    mobile,
-    type: tabValue === 0 ? "Upcoming" : "History",
-    pageIndex: 1,
-    pageCount: 10,
-  });
+  } = useGetUserTicketsQuery(
+    {
+      mobile,
+      type: tabValue === 0 ? "Upcoming" : "History",
+      pageIndex: 1,
+      pageCount: 10,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+    }
+  );
 
   return (
     <Container-fluid>
@@ -54,8 +59,16 @@ export default function YourOrders() {
               aria-label="Order Tabs"
               sx={{ backgroundColor: "#f3d5d9" }}
             >
-              <Tab label="Upcoming" />
-              <Tab label="History" />
+              <Tab
+                label="Upcoming"
+                id="order-tab-0"
+                aria-controls="order-tabpanel-0"
+              />
+              <Tab
+                label="History"
+                id="order-tab-1"
+                aria-controls="order-tabpanel-1"
+              />
             </Tabs>
           </Container>
         </Box>

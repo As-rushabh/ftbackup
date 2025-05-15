@@ -7,7 +7,7 @@ import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import EventNoteOutlinedIcon from "@mui/icons-material/EventNoteOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import MiscellaneousServicesIcon from "@mui/icons-material/MiscellaneousServices"; 
+import MiscellaneousServicesIcon from "@mui/icons-material/MiscellaneousServices";
 export default function Navbar() {
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState(null);
@@ -125,6 +125,7 @@ export default function Navbar() {
         MenuListProps={{ onMouseLeave: handleMenuClose }}
       >
         <MenuItem onClick={() => handleMenuClick("/services/rfid")}>
+          <MiscellaneousServicesIcon fontSize="small" />
           RFID
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/printing-service")}>
@@ -148,10 +149,14 @@ export default function Navbar() {
         <MenuItem onClick={() => handleMenuClick("/services/artist-info")}>
           Artist Info
         </MenuItem>
-        <MenuItem onClick={() => handleMenuClick("/services/vendor-regestration")}>
+        <MenuItem
+          onClick={() => handleMenuClick("/services/vendor-regestration")}
+        >
           Vendor Regestration
         </MenuItem>
-        <MenuItem onClick={() => handleMenuClick("/services/testimonial-performance")}>
+        <MenuItem
+          onClick={() => handleMenuClick("/services/testimonial-performance")}
+        >
           Testimonial Performance
         </MenuItem>
       </Menu>
