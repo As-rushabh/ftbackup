@@ -1,6 +1,8 @@
 import React from 'react'
 import FAQsection from '../../images/Services/CommonFaq/FAQsection';
 import FooterBanner from '../../component/FooterBanner/FooterBanner';
+import { Container } from '@mui/material';
+import FancyHeading from '../../component/Services/FancyHeading';
 
 export default function ArtistInfo() {
   const ArtistInfofaqs = [
@@ -36,6 +38,13 @@ export default function ArtistInfo() {
   return (
     
     <div>
+      {/* <Container sx={{ textAlign: 'left'}}>
+        <FancyHeading sx={{ textAlign: 'left'}}
+          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          title="Event ticket printing services"
+          textAlign="left" 
+        />
+      </Container> */}
       <FAQsection faqs={ArtistInfofaqs} />
 
       <FooterBanner/>

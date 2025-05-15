@@ -3,11 +3,19 @@ import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import { images } from '../image';
 
-const HeadingWrapper = styled(Box)(({ theme }) => ({
-  textAlign: 'center',
+// const HeadingWrapper = styled(Box)(({ theme }) => ({
+//   textAlign: 'center',
+//   position: 'relative',
+// //   padding: theme.spacing(4, 2),
+// }));
+
+const HeadingWrapper = styled(Box, {
+  shouldForwardProp: (prop) => prop !== 'textAlignProp',
+})(({ theme, textAlignProp }) => ({
+  textAlign: textAlignProp || 'center',
   position: 'relative',
-//   padding: theme.spacing(4, 2),
 }));
+
 
 const SubText = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'hasText',
@@ -65,9 +73,9 @@ const Title = styled(Typography, {
   }),
 }));
 
-const FancyHeading = ({ subtitle, title }) => {
+const FancyHeading = ({ subtitle, title, textAlign = 'center' }) => {
   return (
-    <HeadingWrapper>
+    <HeadingWrapper textAlignProp={textAlign}>
       {subtitle && <SubText variant="subtitle1" hasText={!!subtitle}>{subtitle}</SubText>}
       <br />
       {title && <Title variant="h4" hasText={!!title}>{title}</Title>}

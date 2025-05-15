@@ -1,8 +1,10 @@
 import React from 'react';
-import { Box, Typography, Button, Grid, Container } from '@mui/material';
+import { Box, Typography, Button, Grid, Container, useTheme, useMediaQuery } from '@mui/material';
 import { images } from '../../image';
 
 const Rfidimage = () => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm')); 
   return (
     <Box
       sx={{
@@ -11,11 +13,12 @@ const Rfidimage = () => {
         backgroundRepeat: 'no-repeat',
         backgroundPosition: 'center',
         py: 6,
+        my: 3
       }}
     >
       <Container maxWidth="lg">
         {/* Header Section */}
-        <Box textAlign="center" mb={6}>
+        <Box textAlign="center" mb={6} >
           <img src={images.rfidpass} alt="Logo" style={{ width: 60 }} />
           <Typography variant="h5" fontWeight="bold" mt={2}>
             RFID PASS System
@@ -29,7 +32,7 @@ const Rfidimage = () => {
         </Box>
 
         {/* RFID Image + Explanation */}
-        <Grid container spacing={4} alignItems="center" justifyContent="center" mb={6}>
+        <Grid container spacing={4} alignItems="center" justifyContent="center" mb={5}>
           <Grid item xs={12} md={6}>
             <img
               src={images.rfidmachine}
@@ -50,20 +53,24 @@ const Rfidimage = () => {
         </Grid>
 
         {/* Icons Section */}
-        <Grid container spacing={4} justifyContent="space-evenly" alignItems="center">
-          <Grid item xs={4} sm={2}>
+        <Grid container spacing={4} justifyContent="space-evenly" alignItems="center" flexWrap="wrap">
+          <Grid item xs={12} sm={2} sx={{ width: isMobile ? '100%' : 'auto', display: 'flex', justifyContent: 'center' }}>
             <img src={images.rfidone} alt="Step 1" style={{ width: "150px", height: "150px" }} />
           </Grid>
-          <Grid item xs={4} sm={2}>
-            <img src={images.rfidarrow} alt="Step 1" style={{ width: "40px", height: "20px" }} />
+
+          <Grid item xs={12} sm={2} sx={{ width: isMobile ? '100%' : 'auto', display: 'flex', justifyContent: 'center', transform: isMobile ? 'rotate(90deg)' : 'none' }}>
+            <img src={images.rfidarrow} alt="Arrow 1" style={{ width: "40px", height: "20px" }} />
           </Grid>
-          <Grid item xs={4} sm={2}>
+
+          <Grid item xs={12} sm={2} sx={{ width: isMobile ? '100%' : 'auto', display: 'flex', justifyContent: 'center' }}>
             <img src={images.rfidtwo} alt="Step 2" style={{ width: "150px", height: "150px" }} />
           </Grid>
-          <Grid item xs={4} sm={2}>
-            <img src={images.rfidarrow} alt="Step 1" style={{ width: "40px", height: "20px" }} />
+
+          <Grid item xs={12} sm={2} sx={{ width: isMobile ? '100%' : 'auto', display: 'flex', justifyContent: 'center', transform: isMobile ? 'rotate(90deg)' : 'none' }}>
+            <img src={images.rfidarrow} alt="Arrow 2" style={{ width: "40px", height: "20px" }} />
           </Grid>
-          <Grid item xs={4} sm={2}>
+
+          <Grid item xs={12} sm={2} sx={{ width: isMobile ? '100%' : 'auto', display: 'flex', justifyContent: 'center' }}>
             <img src={images.rfidthree} alt="Step 3" style={{ width: "150px", height: "150px" }} />
           </Grid>
         </Grid>

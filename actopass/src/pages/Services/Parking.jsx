@@ -3,6 +3,7 @@ import { Container, Box, Typography, useMediaQuery, useTheme } from '@mui/materi
 import FooterBanner from '../../component/FooterBanner/FooterBanner';
 import { images } from '../../component/image';
 import FAQsection from '../../images/Services/CommonFaq/FAQsection';
+import InquiryForm from '../../component/Services/InquiryForm';
 
 export default function RFID() {
   const theme = useTheme();
@@ -79,6 +80,13 @@ export default function RFID() {
           
         </Box>
       </Container>
+
+
+        {/* <Container> */}
+          <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
+            <InquiryForm />
+          </Box>
+        {/* </Container> */}
       <FAQsection faqs={Parkingfaqs} />
 
 

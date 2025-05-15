@@ -1,42 +1,67 @@
-import React from 'react';
-import { Container, Box, Typography, Button, useTheme, useMediaQuery } from '@mui/material';
+import React from "react";
+import {
+  Container,
+  Box,
+  Typography,
+  Button,
+  useTheme,
+  useMediaQuery,
+} from "@mui/material";
 
-export default function VendorRight({ title, description, listItems, buttonText, image, onButtonClick }) {
+export default function VendorRight({
+  title,
+  description,
+  listItems,
+  buttonText,
+  image,
+  onButtonClick,
+}) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
     <Container maxWidth="lg" sx={{ pt: 3, pb: 3 }}>
       <Box
         sx={{
-          display: 'flex',
-          flexDirection: isMobile ? 'column' : 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          width: '100%',
+          display: "flex",
+          flexDirection: isMobile ? "column" : "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          width: "100%",
+          columnGap: '20px',
         }}
       >
         {/* Left Content */}
         <Box
           sx={{
-            width: { xs: '100%', md: '55%' },
-            textAlign: 'left',
+            width: { xs: "100%", md: "55%" },
+            textAlign: "left",
             mb: isMobile ? 0 : 0,
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
             {title}
           </Typography>
-          <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
+          <Typography variant="body1" sx={{ mb: 2, color: "#555" }}>
             {description}
           </Typography>
-                                <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
+          {/* <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
                                     <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem' }}>
                                         {(listItems || []).map((item, index) => (
                                             <li key={index}>{item}</li>
                                         ))}
                                     </ul>
-                                </Typography>
+                                </Typography> */}
+          <Box
+            component="ul"
+            sx={{ listStyleType: "disc", pl: "1.5rem", mb: 2, color: "#555" }}
+          >
+            {(listItems || []).map((item, index) => (
+              <Box component="li" key={index} sx={{ mb: 1 }}>
+                {item}
+              </Box>
+            ))}
+          </Box>
           <Button variant="outlined" onClick={onButtonClick}>
             {buttonText}
           </Button>
@@ -45,8 +70,8 @@ export default function VendorRight({ title, description, listItems, buttonText,
         {/* Right Image */}
         <Box
           sx={{
-            width: { xs: '100%', md: '30%' },
-            textAlign: isMobile ? 'center' : 'right',
+            width: { xs: "100%", md: "30%" },
+            textAlign: isMobile ? "center" : "right",
             mt: isMobile ? 2 : 0,
           }}
         >
@@ -55,8 +80,8 @@ export default function VendorRight({ title, description, listItems, buttonText,
             src={image}
             alt={title}
             sx={{
-              maxWidth: '100%',
-              height: 'auto',
+              maxWidth: "100%",
+              height: "auto",
             }}
           />
         </Box>

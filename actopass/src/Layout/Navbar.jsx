@@ -8,6 +8,17 @@ import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import EventNoteOutlinedIcon from "@mui/icons-material/EventNoteOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import MiscellaneousServicesIcon from "@mui/icons-material/MiscellaneousServices"; 
+
+import RssFeedOutlinedIcon from "@mui/icons-material/RssFeedOutlined"; 
+import PrintOutlinedIcon from "@mui/icons-material/PrintOutlined"; 
+import LocationCityOutlinedIcon from "@mui/icons-material/LocationCityOutlined"; 
+import RestaurantOutlinedIcon from "@mui/icons-material/RestaurantOutlined"; 
+import LocalParkingOutlinedIcon from "@mui/icons-material/LocalParkingOutlined"; 
+import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined"; 
+import PersonSearchOutlinedIcon from "@mui/icons-material/PersonSearchOutlined";  
+import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
+import StarHalfOutlinedIcon from "@mui/icons-material/StarHalfOutlined"; 
+ 
 export default function Navbar() {
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState(null);
@@ -110,7 +121,10 @@ export default function Navbar() {
       ))}
 
       {/* Services Tab with Dropdown */}
-      <Box sx={baseStyle} onClick={handleMenuOpen}>
+      <Box sx={{
+    ...baseStyle,
+    ...(open ? activeStyle : {}),
+  }} onClick={handleMenuOpen}>
         <MiscellaneousServicesIcon fontSize="small" />
         <Typography variant="body2" sx={{ fontSize: "16px" }}>
           Services
@@ -119,39 +133,73 @@ export default function Navbar() {
       </Box>
 
       <Menu
-        anchorEl={anchorEl}
-        open={open}
-        onClose={handleMenuClose}
-        MenuListProps={{ onMouseLeave: handleMenuClose }}
+anchorEl={anchorEl}
+  open={open}
+  onClose={handleMenuClose}
+  MenuListProps={{ onMouseLeave: handleMenuClose }}
+  PaperProps={{
+    sx: {
+      "& .MuiMenuItem-root": {
+        display: "flex",
+        alignItems: "center",
+        gap: 1,
+        fontWeight: 500,
+        fontFamily: "DM Sans, sans-serif",
+        fontSize: "14px",
+        color: "#000",
+        transition: "color 0.3s",
+        "& svg": {
+          color: "#000",
+          transition: "color 0.3s",
+        },
+        "&:hover": {
+          color: "#9c27b0",
+        },
+        "&:hover svg": {
+          color: "#9c27b0",
+        },
+      },
+    },
+  }}
       >
         <MenuItem onClick={() => handleMenuClick("/services/rfid")}>
+          <RssFeedOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           RFID
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/printing-service")}>
+          <PrintOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Printing Service
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/venue")}>
+          <LocationCityOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Venue
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/food")}>
+          <RestaurantOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Food
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/parking")}>
+          <LocalParkingOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Parking
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/sponsor")}>
+          <EmojiEventsOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Sponsor
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/artist-inquiry")}>
+          <PersonSearchOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Artist Inquiry
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/artist-info")}>
+          <InfoOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Artist Info
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/vendor-regestration")}>
-          Vendor Regestration
+          <StorefrontOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
+          Vendor Registration
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/testimonial-performance")}>
+          <StarHalfOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           Testimonial Performance
         </MenuItem>
       </Menu>

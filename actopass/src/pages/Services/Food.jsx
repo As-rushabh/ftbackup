@@ -7,6 +7,7 @@ import FoodRight from '../../component/Services/Food/FoodRight';
 import FoodLeft from '../../component/Services/Food/FoodLeft';
 import InquiryForm from '../../component/Services/InquiryForm';
 import EventsForm from '../../component/FormAbout/EventsForm';
+import FancyHeading from '../../component/Services/FancyHeading';
 
 // const formFields = [
 //   { label: "Name", name: "name" },
@@ -73,7 +74,7 @@ export default function Venue() {
             boxShadow: 3,
             my: 4,
             px: 2,
-            py: 11
+            py: 15
           }}
         >
           <Box
@@ -99,8 +100,15 @@ export default function Venue() {
         </Box>
       </Container>
 
+      <Container sx={{ pt: 2, pb: 2}}>
+        <FancyHeading sx={{ textAlign: 'left' }}
+          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          title="How to Choose the Right Event Venue"
+          textAlign="left" 
+        />
+      </Container>
       
-      <InquiryForm/>
+      {/* <InquiryForm/> */}
       
       <FoodLeft
         title="Massive Crowd Daily"
@@ -134,6 +142,12 @@ export default function Venue() {
       {/* <Massivefooddaily />/ */}
       {/* <Premiumacdomesetup /> */}
       {/* <Cleanmanagedfoodzone /> */}
+
+        {/* <Container> */}
+          <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
+            <InquiryForm />
+          </Box>
+        {/* </Container> */}
 
       <FAQsection faqs={Foodfaqs} />
       {/* <RFIDFaq /> */}

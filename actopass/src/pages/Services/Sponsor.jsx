@@ -5,6 +5,8 @@ import { images } from '../../component/image';
 import FAQsection from '../../images/Services/CommonFaq/FAQsection';
 import SponsorRight from '../../component/Services/Sponsors/SponsorRight';
 import SponsorLeft from '../../component/Services/Sponsors/SponsorLeft';
+import InquiryForm from '../../component/Services/InquiryForm';
+import FancyHeading from '../../component/Services/FancyHeading';
 
 export default function Sponsor() {
   const theme = useTheme();
@@ -82,6 +84,14 @@ export default function Sponsor() {
         </Box>
       </Container>
 
+      <Container sx={{ pt: 2, pb: 2}}>
+        <FancyHeading sx={{ textAlign: 'left' }}
+          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          title="How To Choose The Right Sponsors For Your Event"
+          textAlign="left" 
+        />
+      </Container>
+
 
         <SponsorLeft
                   title="Why Do Events Need Sponsorships?"
@@ -115,6 +125,12 @@ export default function Sponsor() {
       <TypeEventSponsor />
       <GetSponsor />
       <TargetSponsor /> */}
+
+      {/* <Container> */}
+        <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
+          <InquiryForm />
+        </Box>
+      {/* </Container> */}
 
       <FAQsection faqs={Sponsorfaqs} />
 

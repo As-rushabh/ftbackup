@@ -10,6 +10,8 @@ import {
 import Grid from "@mui/material/GridLegacy";
 import React from 'react';
 import { images } from '../../image';
+// import { green } from '@mui/material/colors';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 
 export default function MarketingSection() {
   const theme = useTheme();
@@ -19,59 +21,7 @@ export default function MarketingSection() {
     <Box>
       <Container>
 
-        <Box sx={{ my: 4, display: 'flex' }}>
-            <Box sx={{ backgroundColor: 'black', p: 2, width: '100%', borderRadius: '10px', display: 'flex' }}>
-                <Box sx={{ width: '50%', color: 'white', px: 2 }}>   
-                    <Typography variant='h5' sx={{ my: 2 }}>
-                        What Makes the Services Industry Different?
-                    </Typography>
-                    <Typography variant='body1'  sx={{ my: 2 }}>
-                        The services industry sets itself apart by delivering value
-                        through expertise, experiences, and customized solutions
-                        instead of tangible products. Its success hinges on
-                        customer satisfaction, trust, and seamless interactions.
-                        In today's world, performance marketing plays a crucial
-                        role in amplifying visibility and driving results, making
-                        service delivery more efficient and measurable.
-                    </Typography>
-                </Box>
 
-                <Box sx={{ width: '50%', backgroundColor: 'white', px: 4, borderRadius: '5px' }}>
-                    <Typography variant='h5' sx={{ my: 2 }}>
-                        What Makes the Services Industry Different?
-                    </Typography>
-                    <Typography variant='body1'  sx={{ my: 2 }}>
-                        <ul sx={{ listStyleType: 'none', }}>
-                            <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-
-                        </ul>
-                    </Typography>
-                </Box>
-            </Box>
-        </Box>
 
         {/* Header Text Section */}
         <Box sx={{ textAlign: 'center', px: 2 }}>
@@ -114,91 +64,180 @@ export default function MarketingSection() {
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             overflow: 'hidden',
-            my: 4,
+            mt: 4,
             px: 2,
             py: { xs: 8, sm: 12, md: 18 },
             borderRadius: 3,
           }}
         />
 
-        {/* Statistics Section */}
-        <Grid
-          container
-          spacing={3}
-          justifyContent="space-evenly"
-          alignItems="center"
-          flexWrap='wrap'
+        {/* <Box sx={{ my: 4, display: 'flex' }}>
+            <Box sx={{ backgroundColor: 'black', p: 2, width: '100%', borderRadius: '10px', display: 'flex' }}>
+                <Box sx={{ width: '50%', color: 'white', px: 2 }}>   
+                    <Typography variant='h5' sx={{ my: 2 }}>
+                        What Makes the Services Industry Different?
+                    </Typography>
+                    <Typography variant='body1'  sx={{ my: 2 }}>
+                        The services industry sets itself apart by delivering value
+                        through expertise, experiences, and customized solutions
+                        instead of tangible products. Its success hinges on
+                        customer satisfaction, trust, and seamless interactions.
+                        In today's world, performance marketing plays a crucial
+                        role in amplifying visibility and driving results, making
+                        service delivery more efficient and measurable.
+                    </Typography>
+                </Box>
 
-          sx={{ my: 4, textAlign: 'center', width: '100%' }}
-        >
-          {/* Box 1 */}
-          <Grid item xs={12} sm={4} md={4}>
-            <img
-              src={images.pageview}
-              width={90}
-              height={90}
-              alt="Page Views"
-            />
-            <Typography
-              variant="body1"
-              sx={{ color: '#c1c1c1', fontSize: '18px', mt: 1 }}
+                <Box sx={{ width: '50%', backgroundColor: 'white', px: 4, borderRadius: '5px' }}>
+                    <Typography variant='h5' sx={{ my: 2 }}>
+                        What Makes the Services Industry Different?
+                    </Typography>
+                    <Typography variant='body1' sx={{ my: 2, pl: 2 }}>
+                        <ul sx={{ listStyleType: 'none' }}>
+                            <li>
+                                Integrated document management
+                            </li>
+                                                        <li>
+                                Integrated document management
+                            </li>
+                                                        <li>
+                                Integrated document management
+                            </li>
+                                                        <li>
+                                Integrated document management
+                            </li>
+                                                        <li>
+                                Integrated document management
+                            </li>
+                                                        <li>
+                                Integrated document management
+                            </li>
+                                                        <li>
+                                Integrated document management
+                            </li>
+                                                        <li>
+                                Integrated document management
+                            </li>
+
+                        </ul>
+                    </Typography>
+                </Box>
+            </Box>
+        </Box> */}
+
+        <Box sx={{ display: 'flex', mt: 0, mb: 4 }}>
+          <Box
+            sx={{
+              backgroundColor: 'black',
+              p: 2,
+              width: '100%',
+              borderRadius: '10px',
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' }, // Column on mobile/tablet, row on desktop
+            }}
+          >
+            <Box
+              sx={{
+                width: { xs: '100%', md: '50%' },
+                color: 'white',
+                px: 4,
+                mb: { xs: 3, md: 0 }, // Margin bottom on small screens
+              }}
             >
-              Page views per month
-            </Typography>
-            <Typography variant="h6">50,000</Typography>
-          </Grid>
+              <Typography variant='h5' sx={{ my: 2 }}>
+                What Makes the Services Industry Different?
+              </Typography>
+              <Typography variant='body1' sx={{ my: 2, color: '#F6F6F6' }}>
+                The services industry sets itself apart by delivering value through expertise, experiences, and customized solutions instead of tangible products. Its success hinges on customer satisfaction, trust, and seamless interactions. In today's world, performance marketing plays a crucial role in amplifying visibility and driving results, making service delivery more efficient and measurable.
+              </Typography>
+            </Box>
 
-          {/* Divider only on desktop */}
-          {!isMobile && (
-            <Divider
-              orientation="vertical"
-              flexItem
-              sx={{ border: '2px dashed #c1c1c1', mx: 2 }}
-            />
-          )}
-
-          {/* Box 2 */}
-          <Grid item xs={12} sm={4}>
-            <img
-              src={images.visitpermonth}
-              width={90}
-              height={90}
-              alt="Visits"
-            />
-            <Typography
-              variant="body1"
-              sx={{ color: '#c1c1c1', fontSize: '18px', mt: 1 }}
+            <Box
+              sx={{
+                width: { xs: '100%', md: '50%' },
+                backgroundColor: 'white',
+                px: 6,
+                
+                borderRadius: '5px',
+              }}
             >
-              Visits per month
-            </Typography>
-            <Typography variant="h6">30,000</Typography>
-          </Grid>
+              <Typography variant='h5' sx={{ my: 2 }}>
+                What are the key functionalities service industries should look for in a Actopass?
+              </Typography>
+              <Box component="ul" sx={{ listStyle: 'none', p: 0, mb: '20px' }}>
+                {[
+                  'Integrated document management',
+                  'Single system omnichannel communication',
+                  'Vendor and contractor management',
+                  'Sales order and purchasing order generation',
+                  'Billing and payments',
+                  'Marketing automation to generate leads',
+                  'Campaign management',
+                  
+                ].map((text, index) => (
+                  <Box component="li" key={index} sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
+                    <CheckRoundedIcon sx={{ color: 'green', pr: 1 }} />
+                    <Typography variant="body1" sx={{ color: '#121410' }}>{text}</Typography>
+                  </Box>
+                ))}
+              </Box>
+            </Box>
+          </Box>
+        </Box>
 
-          {!isMobile && (
-            <Divider
-              orientation="vertical"
-              flexItem
-              sx={{ border: '2px dashed #c1c1c1', mx: 2 }}
-            />
-          )}
+    <Grid
+      container
+      spacing={4}
+      justifyContent="center"
+      alignItems="center"
+      sx={{ my: 4, textAlign: 'center', width: '100%', margin: '0 auto !important' }}
+    >
+      {/* Box 1 */}
+      <Grid item xs={12} sm={3} sx={{ paddingLeft: '0px !important', paddingTop: '5px !important', paddingBottom: '5px !important'}}>
+        <img src={images.pageview} width={90} height={90} alt="Page Views" />
+        <Typography sx={{ color: '#c1c1c1', fontSize: '18px', mt: 1 }}>
+          Page views per month
+        </Typography>
+        <Typography variant="h6" sx={{ fontWeight: 600 }}>50,000</Typography>
+      </Grid>
 
-          {/* Box 3 */}
-          <Grid item xs={12} sm={4}>
-            <img
-              src={images.registeredusers}
-              width={90}
-              height={90}
-              alt="Registered Users"
-            />
-            <Typography
-              variant="body1"
-              sx={{ color: '#c1c1c1', fontSize: '18px', mt: 1 }}
-            >
-              Registered Users
-            </Typography>
-            <Typography variant="h6">10,000</Typography>
-          </Grid>
-        </Grid>
+      {!isMobile && (
+        <Divider
+          orientation="vertical"
+          flexItem
+          sx={{ border: '2px dashed #c1c1c1', mx: 1 }}
+        />
+      )}
+
+      {/* Box 2 */}
+      <Grid item xs={12} sm={3} sx={{ paddingLeft: '0px !important', paddingTop: '0px !important'}}>
+        <img src={images.visitpermonth} width={90} height={90} alt="Visits" />
+        <Typography sx={{ color: '#c1c1c1', fontSize: '18px', mt: 1 }}>
+          Visits per month
+        </Typography>
+        <Typography variant="h6" sx={{ fontWeight: 600 }}>10,000</Typography>
+      </Grid>
+
+      {!isMobile && (
+        <Divider
+          orientation="vertical"
+          flexItem
+          sx={{ border: '2px dashed #c1c1c1', mx: 1 }}
+        />
+      )}
+
+      {/* Box 3 */}
+      <Grid item xs={12} sm={3} sx={{ paddingLeft: '0px !important', paddingTop: '0px !important'}}>
+        <img src={images.registeredusers} width={90} height={90} alt="Registered Users" />
+        <Typography sx={{ color: '#c1c1c1', fontSize: '18px', mt: 1 }}>
+          Registered users
+        </Typography>
+        <Typography variant="h6" sx={{ fontWeight: 600 }}>900</Typography>
+      </Grid>
+    </Grid>
+
+        
+
 
         {/* Large Title */}
         <Box sx={{ my: 4 }}>

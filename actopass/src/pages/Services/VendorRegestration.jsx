@@ -5,6 +5,8 @@ import { images } from '../../component/image';
 import FAQsection from '../../images/Services/CommonFaq/FAQsection';
 import VendorLeft from '../../component/Services/Vendor/VendorLeft';
 import VendorRight from '../../component/Services/Vendor/VendorRight';
+import InquiryForm from '../../component/Services/InquiryForm';
+import FancyHeading from '../../component/Services/FancyHeading';
 
 export default function Vendor() {
   const theme = useTheme();
@@ -89,7 +91,15 @@ export default function Vendor() {
           
         </Box>
       </Container>
-      
+
+
+      <Container sx={{ pt: 2, pb: 2}}>
+        <FancyHeading sx={{ textAlign: 'left' }}
+          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          title="How to Choose the Right Event Venue"
+          textAlign="left" 
+        />
+      </Container>
 
       {/* Props Section Start */}
             <VendorRight
@@ -147,6 +157,12 @@ export default function Vendor() {
               image={images.marketingagencies}
             />
       {/* Props Section End */}
+
+      {/* <Container> */}
+        <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
+          <InquiryForm />
+        </Box>
+      {/* </Container> */}
 
       <FAQsection faqs={VendorRegistrationfaqs} />
 

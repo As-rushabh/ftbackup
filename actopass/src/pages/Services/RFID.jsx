@@ -7,6 +7,8 @@ import Rfidimage from '../../component/Services/RFID/rfidimage';
 import FAQsection from '../../images/Services/CommonFaq/FAQsection';
 import RFIDleft from '../../component/Services/RFID/RFIDleft';
 import RFIDright from '../../component/Services/RFID/RFIDright';
+import InquiryForm from '../../component/Services/InquiryForm';
+import FancyHeading from '../../component/Services/FancyHeading';
 
 export default function RFID() {
   const theme = useTheme();
@@ -83,6 +85,14 @@ export default function RFID() {
         </Box>
       </Container>
 
+      <Container sx={{ pt: 2, pb: 2}}>
+        <FancyHeading sx={{ textAlign: 'left' }}
+          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          title="Powerful ticketing technology that works hard as much as you do"
+          textAlign="center" 
+        />
+      </Container>
+
       <RFIDleft
         title="RFID Cashless Solutions"
         description="Enable cashless transactions during your event using RFID Technology. Event goers will be provided RFID wristbands that are scannable by our Access Control App. This can be used for purchases, redeeming vouchers and access control accreditation."
@@ -102,15 +112,15 @@ export default function RFID() {
         image={images.comprehensiverfidscansolutions}
       />
 
-      
-      {/* <RFIDCashlessSolutions /> */}
-      {/* <PowerfulEventMarketingServices /> */}
-      {/* <ComprehensiveRFIDScanSolutions /> */}
-
-
       <Rfidimage />
+
+        {/* <Container> */}
+          <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
+            <InquiryForm />
+          </Box>
+        {/* </Container> */}
+
       <FAQsection faqs={RFIDfaqs} />
-      {/* <RFIDFaq /> */}
 
       <FooterBanner/>
     </>
