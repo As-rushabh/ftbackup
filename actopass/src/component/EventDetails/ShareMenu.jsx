@@ -15,6 +15,7 @@ import TwitterIcon from "@mui/icons-material/X";
 export default function ShareMenu() {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
+  const currentUrl = window.location.href;
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -24,7 +25,23 @@ export default function ShareMenu() {
   };
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    navigator.clipboard.writeText(currentUrl);
+    handleClose();
+  };
+
+  const handleFacebookShare = () => {
+    const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+      currentUrl
+    )}`;
+    window.open(shareUrl, "_blank");
+    handleClose();
+  };
+
+  const handleTwitterShare = () => {
+    const shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(
+      currentUrl
+    )}`;
+    window.open(shareUrl, "_blank");
     handleClose();
   };
 
@@ -65,14 +82,14 @@ export default function ShareMenu() {
           Share
         </Typography>
 
-        <MenuItem onClick={handleClose}>
+        <MenuItem onClick={handleFacebookShare}>
           <ListItemIcon>
             <FacebookIcon fontSize="small" color="primary" />
           </ListItemIcon>
           <ListItemText>Facebook</ListItemText>
         </MenuItem>
 
-        <MenuItem onClick={handleClose}>
+        <MenuItem onClick={handleTwitterShare}>
           <ListItemIcon>
             <TwitterIcon fontSize="small" />
           </ListItemIcon>

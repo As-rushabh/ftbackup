@@ -18,6 +18,7 @@ export default function EventInfoCard({
   onBookNowClick,
   MoreInformation,
   EventDaysType,
+  BookingOptions,
 }) {
   return (
     <Paper
@@ -130,7 +131,7 @@ export default function EventInfoCard({
         <Button
           variant="contained"
           size="large"
-          onClick={onBookNowClick}
+          onClick={() => onBookNowClick(BookingOptions)}
           sx={{
             backgroundColor: "#942FFA",
             "&:hover": {
