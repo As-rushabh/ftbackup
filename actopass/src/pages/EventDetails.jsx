@@ -1,15 +1,15 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   Box,
   Button,
   Chip,
   Container,
-  Grid,
   Stack,
   Typography,
   IconButton,
   Tooltip,
+  Grid,
   Link,
   Paper,
   Avatar,
@@ -23,6 +23,7 @@ import {
   DialogTitle,
   Dialog,
   Skeleton,
+  Checkbox,
 } from "@mui/material";
 import {
   CalendarMonth,
@@ -34,6 +35,7 @@ import {
   LocationOn,
   ThumbUp,
 } from "@mui/icons-material";
+import ListItemButton from "@mui/material/ListItemButton";
 
 import EmojiObjectsIcon from "@mui/icons-material/EmojiObjects";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -54,7 +56,7 @@ import Artist_Organizer from "../component/EventDetails/Artist&Organizer";
 import EventAccordion from "../component/EventDetails/EventAccordion";
 import { TermsDialog } from "../component/EventDetails/TermsDialog";
 import { NoteAccordion } from "../component/EventDetails/NoteAccordion";
-
+import TicketOptionDialog from "../component/EventDetails/TicketOptionDialog";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -67,7 +69,6 @@ function EventChip({ icon, label }) {
     />
   );
 }
-
 function AboutEvent({ text }) {
   const plainText = convert(text || "", { wordwrap: false });
 
@@ -99,39 +100,109 @@ function AboutEvent({ text }) {
     </Box>
   );
 }
-
 export default function EventDetails() {
   const { eventMasterId } = useParams();
   const navigate = useNavigate();
   const [isExpanded, setIsExpanded] = useState(false);
   const [open, setOpen] = useState(false);
-
+  const [openOption, setOption] = useState(false);
   const { data, isLoading } = useGetEventsDetailsQuery({
     eventMasterId,
   });
   const Eventmaster = data?.[0];
-  // Early return if loading
-  if (isLoading) {
+  const handleBookClick = () => {
+    const { IsComoboBook, IsSessionPass, IsSingelDayBook } = Eventmaster || {};
+    const enabledOptions = [
+      IsSingelDayBook && "Single Day Pass",
+      IsComoboBook && "Combo Pass",
+      IsSessionPass && "Session Pass",
+    ].filter(Boolean);
+
+    // Show modal only if multiple options are enabled
+    if (enabledOptions.length === 1) {
+      // If only one option, proceed directly
+      handleSelect(enabledOptions[0]);
+    } else {
+      // If more than one (especially combo + session), show option modal
+      setOption(true);
+    }
+  };
+
+  // const handleSelect = (option) => {
+  //   navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
+  //     state: {
+  //       selectedPass: option,
+  //       eventData: buildEventData(),
+  //     },
+  //   });
+
+  //   setOption(false);
+  // };
+
+  const buildEventData = () => ({
+    OrganizerLoginid: Eventmaster?.OrganizerLoginid,
+    EventId: Eventmaster?.EventMasterid,
+    EventMasterid: Eventmaster?.EventMasterid,
+    EventName: Eventmaster?.EventName,
+    EventAddress: Eventmaster?.EventAddress,
+    paymentObj: {
+      paymentData: Eventmaster?.paymentData?.razorpay
+        ? Eventmaster?.paymentData?.razorpay
+        : Eventmaster?.paymentData?.phonepe,
+    },
+    questionForm: Eventmaster?.EventMasterQuestionShow,
+    EventImage: Eventmaster?.EventMaster_multipleImage?.[0],
+    ticketDayType: {
+      IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+      IsComoboBook: Eventmaster?.IsComoboBook,
+      IsSessionPass: Eventmaster?.IsSessionPass,
+    },
+  });
+  const eventData = buildEventData();
+
+  const handleSelect = (option) => {
+    navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
+      state: {
+        selectedPass: option,
+        eventData,
+      },
+    });
+    setOption(false);
+  };
+  if (isLoading || !Eventmaster) {
     return (
-      <Box>
-        <Skeleton variant="rectangular" width="100%" height={300} />
-      </Box>
+      <Container sx={{ py: 4 }}>
+        <Grid container spacing={4}>
+          <Grid item xs={12} md={8}>
+            <Skeleton variant="text" width="80%" height={40} />
+            <Skeleton
+              variant="rectangular"
+              width="100%"
+              height={360}
+              sx={{ my: 2 }}
+            />
+
+            <Box display="flex" gap={1} flexWrap="wrap">
+              {[1, 2, 3].map((i) => (
+                <Skeleton key={i} variant="rounded" width={100} height={32} />
+              ))}
+            </Box>
+
+            <Skeleton variant="text" width="60%" height={30} sx={{ mt: 3 }} />
+            <Skeleton variant="text" width="100%" height={100} />
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <Skeleton variant="rectangular" height={300} />
+            <Box mt={4}>
+              <Skeleton variant="rounded" height={120} />
+            </Box>
+          </Grid>
+        </Grid>
+      </Container>
     );
   }
 
-  // Early return if no event found
-  if (!Eventmaster) {
-    return (
-      <Box textAlign="center" mt={4}>
-        <Typography variant="h6" color="error">
-          No event data found
-        </Typography>
-        <Button onClick={() => navigate(-1)} variant="outlined">
-          Go Back
-        </Button>
-      </Box>
-    );
-  }
   const {
     EventName,
     EventMainImage,
@@ -160,7 +231,7 @@ export default function EventDetails() {
     <Container sx={{ py: 4 }}>
       <Grid container spacing={4}>
         {/* Left side */}
-        <Grid item size={{ xs: 12, md: 8 }}>
+        <Grid item size={{ xs: 12, md: 8, lg: 8 }}>
           {/* main section */}
           <Box
             display="flex"
@@ -195,7 +266,7 @@ export default function EventDetails() {
                   cursor: "pointer",
                 }}
               >
-                {EventName || "Event Name Not Available"}
+                {EventName || "Event Name"}
               </Typography>
             </Tooltip>
 
@@ -204,21 +275,21 @@ export default function EventDetails() {
 
           <Box
             component="img"
-            src={
-              EventMainImage?.length > 0
-                ? EventMainImage  || Eventmaster?.EventMaster_multipleImage?.[0]
-                : images.defaultEventImage
-            }
-            alt="Event Poster Image"
+            src={EventMainImage || images.defaultEventImage}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = images.defaultEventImage;
+            }}
+            alt={EventName || "Event Image"}
             sx={{
               width: "100%",
               aspectRatio: "16 / 9",
-              objectFit: "fill",
+              objectFit: "contain",
               borderRadius: 2,
             }}
           />
 
-          <Box mt={2}>
+          {/* <Box mt={2}>
             <Box
               display="flex"
               justifyContent="space-between"
@@ -226,14 +297,13 @@ export default function EventDetails() {
               flexWrap="wrap"
               gap={2}
             >
-              {/* Tags */}
-
+          
               <Stack direction={{ xs: "column", md: "row" }} spacing={1}>
                 <Chip label="Stand up Comedy" color="" />
                 <Chip label="Comedy Shows" color="" />
                 <Chip label="Live Event" color="" />
               </Stack>
-              {/* Interested Section */}
+            
               <Stack
                 direction={{ xs: "column", md: "row" }}
                 spacing={1}
@@ -246,7 +316,7 @@ export default function EventDetails() {
                 </Button>
               </Stack>
             </Box>
-          </Box>
+          </Box> */}
 
           {/* About section */}
           <AboutEvent
@@ -268,16 +338,12 @@ export default function EventDetails() {
           </Box>
 
           {/* You Should Know */}
-
-          {/* Render Artist_Organizer only if data exists */}
           {Organizer && ArtistMaster && (
             <Artist_Organizer
               Organizer={Organizer}
               ArtistMaster={ArtistMaster}
             />
           )}
-
-          {/* Render Terms & Conditions section only if data exists */}
           {TermsConditions && (
             <Box
               display="flex"
@@ -291,8 +357,6 @@ export default function EventDetails() {
               <ChevronRightIcon />
             </Box>
           )}
-
-          {/* Render the Dialog only if TermsConditions exists */}
           {TermsConditions && (
             <Dialog
               open={open}
@@ -313,17 +377,15 @@ export default function EventDetails() {
               />
             </Dialog>
           )}
-
-          {/* Render the NoteAccordion only if Note exists */}
           {Note && <NoteAccordion Note={Note} />}
 
-          {/* Render EventAccordion only if EventAddress and MapUrl exist */}
-
-          <EventAccordion EventAddress={EventAddress} MapUrl={MapUrl} />
+          {EventAddress && MapUrl && (
+            <EventAccordion EventAddress={EventAddress} MapUrl={MapUrl} />
+          )}
         </Grid>
 
         {/* Right side */}
-        <Grid item size={{ xs: 12, md: 4 }}>
+        <Grid item size={{ xs: 12, md: 4, lg: 4 }}>
           <Box
             sx={{
               position: "sticky",
@@ -341,31 +403,18 @@ export default function EventDetails() {
               Eventmaster={Eventmaster}
               MoreInformation={MoreInformation}
               EventDaysType={EventDaysType}
-              onBookNowClick={() =>
-                navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
-                  state: {
-                    eventData: {
-                      OrganizerLoginid: Eventmaster?.OrganizerLoginid,
-                      EventId: Eventmaster?.EventMasterid,
-                      EventMasterid: Eventmaster?.EventMasterid,
-                      EventName: Eventmaster?.EventName,
-                      EventAddress: Eventmaster?.EventAddress,
-                      paymentObj: {
-                        paymentData: Eventmaster?.paymentData?.razorpay
-                          ? Eventmaster?.paymentData?.razorpay
-                          : Eventmaster?.paymentData?.phonepe,
-                      },
-                      questionForm: Eventmaster?.EventMasterQuestionShow,
-                      EventImage: Eventmaster?.EventMaster_multipleImage?.[0],
-                      ticketDayType: {
-                        IsSingelDayBook: Eventmaster?.IsSingelDayBook,
-                        IsComoboBook: Eventmaster?.IsComoboBook,
-                        IsSessionPass: Eventmaster?.IsSessionPass,
-                      },
-                    },
-                  },
-                })
-              }
+              BookingOptions={{
+                IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+                IsComoboBook: Eventmaster?.IsComoboBook,
+                IsSessionPass: Eventmaster?.IsSessionPass,
+              }}
+              onBookNowClick={handleBookClick}
+            />
+            <TicketOptionDialog
+              open={openOption}
+              onClose={() => setOption(false)}
+              onSelect={handleSelect}
+              eventMaster={Eventmaster}
             />
 
             <Box mt={4}>

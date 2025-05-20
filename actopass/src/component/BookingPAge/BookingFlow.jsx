@@ -4,6 +4,7 @@ import {
   Card,
   Checkbox,
   FormControlLabel,
+  Divider,
   Step,
   StepLabel,
   Stepper,
@@ -12,10 +13,18 @@ import {
   Grid,
   Accordion,
   AccordionSummary,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Dialog,
   AccordionDetails,
 } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
+import CloseIcon from "@mui/icons-material/Close";
+import StepIcon from "@mui/material/StepIcon";
+
 import Skeleton from "@mui/material/Skeleton";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect, useMemo } from "react";
@@ -23,10 +32,14 @@ import { MdCurrencyRupee } from "react-icons/md";
 import { skipToken } from "@reduxjs/toolkit/query";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {
+  useGetComboQtyDetailsQuery,
+  useGetComboTypeDetailsQuery,
   useGetEventsDateTimeQuery,
   useGetListofVenuesQuery,
+  useGetSessionTypeDetailsQuery,
   useGetTicketTypeQuery,
 } from "../../Redux/Apislice/CityWiseSearch";
+import { images } from "../image";
 
 const steps = ["Venue", "Date & Time", "Tickets"];
 
@@ -35,10 +48,21 @@ export default function BookingFlow() {
   const [selectedVenue, setSelectedVenue] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
+  const [selectedDates, setSelectedDates] = useState([]); // Array of dates
+
   const [selectedTickets, setSelectedTickets] = useState({});
+  const [selectedCombo, setSelectedCombo] = useState(null);
+  const [selectedSession, setSelectedSession] = useState(null);
+  console.log(selectedCombo);
+
+  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+
   const location = useLocation();
-  const { eventData } = location.state || {};
+  const { selectedPass, eventData } = location.state || {};
+
+  console.log("Selected Pass:", selectedPass);
+  console.log("Event Data:", eventData);
 
   const { data: venueData = [], isLoading: isVenuesLoading } =
     useGetListofVenuesQuery({
@@ -46,15 +70,43 @@ export default function BookingFlow() {
       OrganizerLoginid: eventData?.OrganizerLoginid,
     });
 
+  //  Get DateTime Data (based on selected venue)
   const { data: dateTimeData = [], isLoading: isDateTimeLoading } =
     useGetEventsDateTimeQuery(
       selectedVenue ? { eventMasterId: selectedVenue } : skipToken
     );
 
+  // Get ComboQty Data only if Combo Pass is selected
+  const {
+    data: ComboQtyData = [],
+    isLoading: isComboQtyLoading,
+    error,
+  } = useGetComboQtyDetailsQuery(
+    selectedPass === "Combo Pass" && eventData?.EventMasterid
+      ? eventData?.EventMasterid
+      : skipToken
+  );
+
   const { data: ticketTypeData = [], isLoading: isTicketTypeLoading } =
     useGetTicketTypeQuery({
       eventMasterId: eventData?.EventMasterid,
     });
+
+  const { data: comboTypeDetails, isLoading: isComboTypeLoading } =
+    useGetComboTypeDetailsQuery(
+      selectedVenue && selectedCombo?.ComboQtyId
+        ? { eventMasterId: selectedVenue, comboQtyId: selectedCombo.TicketQty }
+        : skipToken
+    );
+
+  const { data: sessionTypeDetails, isLoading: isSessionTypeLoading } =
+    useGetSessionTypeDetailsQuery(selectedVenue ? selectedVenue : skipToken);
+  const ticketOptions =
+    selectedPass === "Combo Pass"
+      ? comboTypeDetails || []
+      : selectedPass === "Season Pass"
+      ? sessionTypeDetails || []
+      : ticketTypeData || [];
 
   const ticketData = ticketTypeData.map((ticket) => ({
     name: ticket.TicketType,
@@ -65,12 +117,26 @@ export default function BookingFlow() {
     SubDetails: ticket.SubDetails || [],
     TicketTypeid: ticket.TicketTypeid,
   }));
-  const totalTickets = useMemo(
-    () => Object.values(selectedTickets).reduce((sum, qty) => sum + qty, 0),
-    [selectedTickets]
+  // const totalTickets = useMemo(
+  //   () => Object.values(selectedTickets).reduce((sum, qty) => sum + qty, 0),
+  //   [selectedTickets]
+  // );
+
+  const totalTickets = Object.values(selectedTickets).reduce(
+    (sum, qty) => sum + qty,
+    0
+  );
+
+  const totalAmount = Object.entries(selectedTickets).reduce(
+    (sum, [ticketName, qty]) => {
+      const ticket = ticketData?.find((t) => t.name === ticketName);
+      return ticket ? sum + ticket.price * qty : sum;
+    },
+    0
   );
 
   const DEFAULT_EVENT_IMAGE = "https://example.com/default-event.png";
+  const isSeasonPass = selectedPass === "Season Pass";
   useEffect(() => {
     if (
       venueData.length > 0 &&
@@ -80,40 +146,89 @@ export default function BookingFlow() {
       setSelectedVenue(venueData[0].SubDetails[0].EventMasterid);
     }
   }, [venueData, selectedVenue]);
-  useEffect(() => {
-    if (selectedVenue && dateTimeData.length > 0 && !selectedDate) {
-      const filtered = dateTimeData.filter(
-        (d) => d.EventMasterid === selectedVenue
-      );
+  // useEffect(() => {
+  //   if (
+  //     selectedPass === "Combo Pass" &&
+  //     selectedCombo?.TicketQty &&
+  //     selectedVenue &&
+  //     dateTimeData.length > 0 &&
+  //     selectedDates.length === 0 &&
+  //     !selectedTime
+  //   ) {
+  //     const filteredDates = dateTimeData.filter(
+  //       (d) => d.EventMasterid === selectedVenue
+  //     );
 
-      if (filtered.length > 0) {
-        const firstDate = filtered[0].EventDate;
-        const firstTime = filtered[0].EventTime?.[0]?.DisplayTime || "";
+  //     const uniqueDates = [
+  //       ...new Map(
+  //         filteredDates.map((item) => [item.EventDate, item])
+  //       ).values(),
+  //     ];
 
-        setSelectedDate(firstDate);
-        setSelectedTime(firstTime);
-      }
-    }
-  }, [selectedVenue, dateTimeData, selectedDate]);
+  //     if (uniqueDates.length >= selectedCombo.TicketQty) {
+  //       const initialDates = uniqueDates
+  //         .slice(0, selectedCombo.TicketQty)
+  //         .map((d) => d.EventDate);
+  //       const firstTime = uniqueDates[0]?.EventTime?.[0]?.DisplayTime || "";
+
+  //       setSelectedDates(initialDates);
+  //       setSelectedTime(firstTime);
+  //     }
+  //   }
+  // }, [
+  //   selectedPass,
+  //   selectedCombo,
+  //   selectedVenue,
+  //   dateTimeData,
+  //   selectedDates,
+  //   selectedTime,
+  // ]);
 
   const handleNext = () => {
-    if (activeStep < steps.length - 1) {
-      setActiveStep((prev) => prev + 1);
+    if (activeStep === 0 && isSeasonPass) {
+      setActiveStep((prevStep) => prevStep + 2);
+    } else {
+      setActiveStep((prevStep) => prevStep + 1);
     }
   };
 
   const handleBack = () => {
-    if (activeStep > 0) {
-      setActiveStep((prev) => prev - 1);
+    if (activeStep === 2 && isSeasonPass) {
+      setActiveStep((prevStep) => prevStep - 2);
+    } else {
+      setActiveStep((prevStep) => prevStep - 1);
     }
   };
 
   const isStepValid = () => {
-    if (activeStep === 0) return !!selectedVenue;
-    if (activeStep === 1) return !!selectedDate && !!selectedTime;
-    if (activeStep === 2) return totalTickets > 0;
+    if (activeStep === 0) {
+      return !!selectedPass;
+    }
+
+    if (activeStep === 1) {
+      if (isSeasonPass) return true;
+
+      if (selectedPass === "Combo Pass") {
+        return (
+          !!selectedCombo && selectedDates.length === selectedCombo.TicketQty
+          // Removed `!!selectedTime`
+        );
+      }
+
+      if (selectedPass === "Single Day Pass") {
+        return selectedDates.length === 1 && !!selectedTime;
+      }
+
+      return false;
+    }
+
+    if (activeStep === 2) {
+      return totalTickets > 0;
+    }
+
     return true;
   };
+
   const resetFlow = () => {
     const totalAmount = Object.entries(selectedTickets).reduce(
       (sum, [ticketName, qty]) => {
@@ -167,7 +282,7 @@ export default function BookingFlow() {
       EventMasterid: eventData?.EventMasterid,
       OrganizerLoginId: eventData?.OrganizerLoginid || 0,
       TotalTicketQty: totalTickets,
-      BookingDate: formatToISO(selectedDate, selectedTime),
+      BookingDate: formatToISO(selectedDate || selectedDates[0], selectedTime),
 
       SubDeatils: ticketData
         .map((ticket) => {
@@ -194,8 +309,9 @@ export default function BookingFlow() {
       venue: venueData
         .flatMap((city) => city.SubDetails)
         .find((v) => v.EventMasterid === selectedVenue)?.EventAddress,
-      date: selectedDate,
+      date: selectedDates.length > 1 ? selectedDates.join(", ") : selectedDate,
       time: selectedTime,
+
       ticketDetails: ticketData.map((ticket) => {
         const quantity = selectedTickets[ticket.name] || 0;
         return {
@@ -227,19 +343,142 @@ export default function BookingFlow() {
     setSelectedTime("");
     setSelectedTickets({});
   };
+  const handleCloseClick = () => {
+    setOpen(true);
+  };
+  const handleCancelConfirm = () => {
+    setOpen(false);
+    // navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`);
+    navigate(-1);
+  };
+
+  const handleCancelDismiss = () => {
+    setOpen(false);
+  };
+
+  const toggleDateSelection = (date) => {
+    const isSelected = selectedDates.includes(date);
+    const limit = selectedCombo?.TicketQty || 1;
+
+    if (isSelected) {
+      setSelectedDates((prev) => prev.filter((d) => d !== date));
+    } else if (selectedDates.length < limit) {
+      setSelectedDates((prev) => [...prev, date]);
+    }
+  };
 
   return (
-    <Box sx={{ p: 4 }}>
-      {eventData?.EventName && (
-        <Typography variant="h5" textAlign="center" mb={3}>
-          {eventData.EventName}
-        </Typography>
-      )}
+    <Box sx={{ px: 0, py: 2 }}>
+      <Box
+        display="flex"
+        alignItems="center"
+        justifyContent="space-between"
+        mb={2}
+        px={2}
+      >
+        {/* Left: Logo */}
+        <Box display="flex" alignItems="center" gap={1}>
+          <Box
+            component="img"
+            src={images.logo}
+            alt="Logo"
+            sx={{ height: "auto", maxWidth: "100%", objectFit: "contain" }}
+          />
+        </Box>
 
-      <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 4 }}>
-        {steps.map((label) => (
+        {/* Center: Back + Title + Cancel */}
+        <Box display="flex" alignItems="center" gap={1}>
+          {/* Back Arrow */}
+          <IconButton onClick={() => navigate(-1)}>
+            <ArrowBackIosNewIcon />
+          </IconButton>
+
+          {/* Event Title */}
+          {eventData?.EventName && (
+            <Typography variant="h6" fontWeight="600" textAlign="center">
+              {eventData.EventName}
+            </Typography>
+          )}
+
+          {/* Cancel Button */}
+          <IconButton onClick={handleCloseClick}>
+            <CloseIcon />
+          </IconButton>
+          {/* Confirmation Dialog */}
+          <Dialog
+            open={open}
+            onClose={handleCancelDismiss}
+            maxWidth="xs"
+            fullWidth
+            PaperProps={{
+              sx: {
+                boxShadow: "0px 10px 40px rgba(25, 118, 210, 0.2)",
+                borderRadius: 2,
+              },
+            }}
+          >
+            <DialogTitle sx={{ textAlign: "center" }}>
+              <Typography fontWeight="bold">Cancel Transaction?</Typography>
+            </DialogTitle>
+            <DialogContent>
+              <Typography textAlign="center" color="text.secondary">
+                Upon canceling, you will be taken to the event detail page.
+              </Typography>
+            </DialogContent>
+            <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
+              <Button
+                variant="outlined"
+                color="primary"
+                onClick={handleCancelConfirm}
+              >
+                Yes, Cancel
+              </Button>
+              <Button
+                variant="contained"
+                color="primary"
+                onClick={handleCancelDismiss}
+              >
+                No
+              </Button>
+            </DialogActions>
+          </Dialog>
+        </Box>
+
+        {/* Right spacer to balance layout visually */}
+        <Box sx={{ width: 40 }} />
+      </Box>
+      <Divider
+        sx={{
+          borderColor: "#0000001f",
+          borderBottomWidth: 1,
+          marginBottom: 5,
+        }}
+      />
+
+      <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 5 }}>
+        {steps.map((label, index) => (
           <Step key={label}>
-            <StepLabel>{label}</StepLabel>
+            <StepLabel
+              StepIconComponent={(props) => (
+                <StepIcon
+                  {...props}
+                  style={{
+                    pointerEvents:
+                      isSeasonPass && index === 1 ? "none" : "auto",
+                    opacity: isSeasonPass && index === 1 ? 0.4 : 1,
+                  }}
+                />
+              )}
+              optional={
+                isSeasonPass && index === 1 ? (
+                  <Typography variant="caption" color="textSecondary">
+                    Skipped
+                  </Typography>
+                ) : null
+              }
+            >
+              {label}
+            </StepLabel>
           </Step>
         ))}
       </Stepper>
@@ -349,93 +588,146 @@ export default function BookingFlow() {
           </>
         )}
 
-        {/* Step 2: Date & Time */}
-        {activeStep === 1 && selectedVenue && (
+        {/* Step 2: Date & Time (Hidden if season pass) */}
+        {activeStep === 1 && !isSeasonPass && (
           <>
-            {isDateTimeLoading ? (
-              Array.from({ length: 3 }).map((_, i) => (
-                <Box key={i} sx={{ mb: 3 }}>
-                  <Skeleton variant="text" width={120} height={24} />
-                  <Skeleton
-                    variant="rectangular"
-                    height={60}
-                    sx={{ borderRadius: 2, mt: 1 }}
-                  />
-                  <Skeleton
-                    variant="rectangular"
-                    height={60}
-                    sx={{ borderRadius: 2, mt: 1 }}
-                  />
-                </Box>
-              ))
-            ) : (
+            {/* Combo Pass: Select combo quantity */}
+            {selectedPass === "Combo Pass" && (
               <>
                 <Typography variant="h6" fontWeight="bold" mb={2}>
-                  Select Date
+                  Select Combo Quantity
                 </Typography>
-                <Box display="flex" gap={2} flexWrap="wrap" mb={3}>
-                  {dateTimeData
-                    .filter((event) => event.EventMasterid === selectedVenue)
-                    .map((event) => (
+                <Box display="flex" flexWrap="wrap" gap={2}>
+                  {isComboQtyLoading ? (
+                    Array.from({ length: 2 }).map((_, i) => (
+                      <Skeleton
+                        key={i}
+                        variant="rectangular"
+                        width={120}
+                        height={60}
+                      />
+                    ))
+                  ) : ComboQtyData?.length ? (
+                    ComboQtyData.map((combo, index) => (
                       <Button
-                        key={`${event.EventMasterid}-${event.EventDate}`}
+                        key={index}
                         variant={
-                          selectedDate === event.EventDate
-                            ? "contained"
-                            : "outlined"
+                          selectedCombo === combo ? "contained" : "outlined"
                         }
-                        onClick={() => {
-                          setSelectedDate(event.EventDate);
+                        onClick={() => setSelectedCombo(combo)}
+                        sx={{ px: 4, py: 1, minWidth: 150 }}
+                      >
+                        {combo.TicketQty} Tickets
+                      </Button>
+                    ))
+                  ) : (
+                    <Typography>No combo data found</Typography>
+                  )}
+                </Box>
+              </>
+            )}
 
-                          const matchedEvent = dateTimeData.find(
-                            (d) =>
-                              d.EventMasterid === selectedVenue &&
-                              d.EventDate === event.EventDate
-                          );
-                          setSelectedTime(
-                            matchedEvent?.EventTime?.[0]?.DisplayTime || ""
-                          );
+            {/* Date/Time Selection: For Single Day Pass or Combo Pass with selected combo */}
+            {(selectedPass === "Single Day Pass" ||
+              (selectedPass === "Combo Pass" && selectedCombo)) && (
+              <>
+                {isDateTimeLoading ? (
+                  Array.from({ length: 3 }).map((_, i) => (
+                    <Box key={i} sx={{ mb: 3 }}>
+                      <Skeleton variant="text" width={120} height={24} />
+                      <Skeleton
+                        variant="rectangular"
+                        height={60}
+                        sx={{ borderRadius: 2, mt: 1 }}
+                      />
+                      <Skeleton
+                        variant="rectangular"
+                        height={60}
+                        sx={{ borderRadius: 2, mt: 1 }}
+                      />
+                    </Box>
+                  ))
+                ) : (
+                  <>
+                    <Typography variant="h6" fontWeight="bold" mb={2} mt={2}>
+                      Select Date
+                      {/* <Box
+                        component="span"
+                        sx={{
+                          color: "secondary.main",
+                          fontWeight: "bold",
+                          display: "inline",
                         }}
                       >
-                        {new Date(event.EventDate).toLocaleDateString("en-GB", {
-                          weekday: "short",
-                          day: "2-digit",
-                          month: "short",
-                        })}
-                      </Button>
-                    ))}
-                </Box>
-
-                {selectedDate && (
-                  <>
-                    <Typography variant="h6" mt={3} mb={1}>
-                      Select Time
+                        {selectedCombo?.TicketQty || 1} Dates
+                      </Box> */}
                     </Typography>
-                    <Box display="flex" gap={2} flexWrap="wrap">
+
+                    <Box display="flex" gap={2} flexWrap="wrap" mb={3}>
                       {dateTimeData
                         .filter(
-                          (event) =>
-                            event.EventMasterid === selectedVenue &&
-                            event.EventDate === selectedDate
+                          (event) => event.EventMasterid === selectedVenue
                         )
-                        .flatMap((event) =>
-                          event.EventTime.map((timeObj) => (
+                        .map((event) => {
+                          const date = event.EventDate;
+                          const isSelected = selectedDates.includes(date);
+                          return (
                             <Button
-                              key={timeObj.EventDate}
-                              variant={
-                                selectedTime === timeObj.DisplayTime
-                                  ? "contained"
-                                  : "outlined"
-                              }
-                              onClick={() =>
-                                setSelectedTime(timeObj.DisplayTime)
+                              key={date}
+                              variant={isSelected ? "contained" : "outlined"}
+                              onClick={() => toggleDateSelection(date)}
+                              disabled={
+                                !isSelected &&
+                                selectedDates.length >=
+                                  (selectedCombo?.TicketQty || 1)
                               }
                             >
-                              {timeObj.DisplayTime}
+                              {new Date(date).toLocaleDateString("en-GB", {
+                                weekday: "short",
+                                day: "2-digit",
+                                month: "short",
+                              })}
                             </Button>
-                          ))
-                        )}
+                          );
+                        })}
                     </Box>
+
+                    {/* Show Time options only after all dates selected */}
+                    {selectedDates.length ===
+                      (selectedCombo?.TicketQty || 1) && (
+                      <>
+                        <Typography
+                          variant="h6"
+                          fontWeight="bold"
+                          mt={3}
+                          mb={1}
+                        >
+                          Select Time
+                        </Typography>
+
+                        <Box display="flex" gap={2} flexWrap="wrap">
+                          {dateTimeData
+                            .find(
+                              (event) => event.EventMasterid === selectedVenue
+                            )
+                            ?.EventTime.map((timeObj) => (
+                              <Button
+                                key={timeObj.DisplayTime}
+                                variant={
+                                  selectedTime === timeObj.DisplayTime
+                                    ? "contained"
+                                    : "outlined"
+                                }
+                                onClick={() =>
+                                  setSelectedTime(timeObj.DisplayTime)
+                                }
+                              >
+                                {timeObj.DisplayTime}
+                              </Button>
+                            ))}
+                        </Box>
+                      </>
+                    )}
                   </>
                 )}
               </>
@@ -465,7 +757,7 @@ export default function BookingFlow() {
               </Stack>
             ) : (
               <Stack spacing={2}>
-                {ticketData.map((ticket) => {
+                {ticketOptions.toUpperCase?.map((ticket) => {
                   const quantity = selectedTickets[ticket.name] || 0;
                   const isAdded = quantity > 0;
 
@@ -692,10 +984,17 @@ export default function BookingFlow() {
                             <Button
                               variant="outlined"
                               onClick={() =>
-                                setSelectedTickets((prev) => ({
-                                  ...prev,
-                                  [ticket.name]: quantity - 1,
-                                }))
+                                setSelectedTickets((prev) => {
+                                  const newQty = quantity - 1;
+                                  if (newQty <= 0) {
+                                    const { [ticket.name]: _, ...rest } = prev;
+                                    return rest;
+                                  }
+                                  return {
+                                    ...prev,
+                                    [ticket.name]: newQty,
+                                  };
+                                })
                               }
                               disabled={quantity <= 0}
                               sx={{
@@ -776,7 +1075,7 @@ export default function BookingFlow() {
                   py: 1,
                 }}
               >
-                Back
+                Previous
               </Button>
             </Grid>
 
@@ -824,6 +1123,10 @@ export default function BookingFlow() {
                       <Button
                         variant="contained"
                         onClick={resetFlow}
+                        disabled={
+                          selectedPass !== "Season Pass" &&
+                          (!selectedDates.length || !selectedTime)
+                        }
                         sx={{
                           backgroundColor: "#a84fff",
                           color: "#fff",

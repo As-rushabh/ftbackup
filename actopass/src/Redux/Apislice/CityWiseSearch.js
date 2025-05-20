@@ -34,6 +34,21 @@ export const CityWiseslice = api.injectEndpoints({
     getTicketType: builder.query({
       query: ({ eventMasterId }) => `api/TicketType/${eventMasterId}`,
     }),
+
+    getComboQtyDetails: builder.query({
+      query: (eventMasterId) =>
+        `api/EventMaster_Session_ComoboType/GetComoboQty_Details/${eventMasterId}`,
+    }),
+    getComboTypeDetails: builder.query({
+      query: ({ eventMasterId, comboQtyId }) =>
+        `api/EventMaster_Session_ComoboType/GetComobo_Type_Details/${eventMasterId}/${comboQtyId}`,
+    }),
+
+    
+    getSessionTypeDetails: builder.query({
+      query: (eventMasterId) =>
+        `api/EventMaster_Session_ComoboType/GetSession_Type_Details/${eventMasterId}`,
+    }),
   }),
 
   overrideExisting: true,
@@ -45,4 +60,7 @@ export const {
   useGetListofVenuesQuery,
   useGetEventsDateTimeQuery,
   useGetTicketTypeQuery,
+  useGetComboQtyDetailsQuery,
+  useGetComboTypeDetailsQuery,
+  useGetSessionTypeDetailsQuery,
 } = CityWiseslice;
