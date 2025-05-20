@@ -1,0 +1,185 @@
+.sliderContainer{
+  padding: 20px 0px;
+}
+
+
+.flipCard {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  perspective: 1000px;
+  margin: auto;
+}
+
+.flipCardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  border-radius: 50%;
+}
+
+.flipCard:hover .flipCardInner {
+  transform: rotateY(180deg);
+}
+
+.flipCardFront,
+.flipCardBack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flipCardFront img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flipCardBack {
+  background-color: #9326b9cc;
+/* background: #ff6be4; */
+    /* background: radial-gradient(circle, rgba(255, 107, 228, 1) 25%, rgba(109, 173, 247, 1) 75%); */
+    /* background: #EEAECA; */
+    /* background: radial-gradient(circle, rgb(255 255 255) 11%, rgb(0 117 255) 95%); */
+    color: #fff;
+    transform: rotateY(180deg);
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+    /* border: 2px dashed #000000;*/
+}
+
+.flipCardBack h2 {
+  font-size: 18px;
+  margin: 0;
+  font-family: 'lexend deca';
+  color: rgb(255, 255, 255);
+}
+
+.flipCardBack h4 {
+  font-size: 14px;
+  margin: 5px 0;
+  color: rgb(255, 255, 255);
+  font-family: 'lexend deca';
+}
+
+.flipCardBack button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #ffffff;
+  color: #000000;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.flipCardBack button:hover {
+  background: #000000;
+  color: white;
+}
+
+/* ✅ Responsive Styles */
+
+@media (max-width: 1024px) {
+  .flipCard {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .flipCard {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+@media (max-width: 480px) {
+  .flipCard {
+    width: 160px;
+    height: 160px;
+  }
+
+  .flipCardBack h2 {
+    font-size: 14px;
+  }
+
+  .flipCardBack h4 {
+    font-size: 12px;
+  }
+
+  .flipCardBack button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+
+.sliderWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sliderWrapper .swiper {
+  flex: 1;
+}
+
+.navBtnLeft, .navBtnRight {
+    background-color: rgb(0 0 0 / 38%);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 10;
+    transition: background 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navBtnLeft{
+  position: absolute;
+  left: 0;
+}
+.navBtnRight{
+  position: absolute;
+  right: 0;
+}
+
+
+.navBtnLeft svg{
+  width: 1.5em;
+  height: 1.5em;
+}
+.navBtnRight svg{
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.navBtnLeft:hover, .navBtnRight:hover {
+  background-color: rgb(0 0 0 / 50%);
+}
+@media (max-width: 768px) {
+  .navBtnLeft, .navBtnRight {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+}
+

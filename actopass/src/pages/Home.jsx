@@ -10,6 +10,11 @@ import AppDownloadBanner from "../component/AppDownloadBanner/AppDownloadBanner"
 import TicketFeatureSection from "../component/TicketFeatureSection/TicketFeatureSection";
 import FooterBanner from "../component/FooterBanner/FooterBanner";
 import DestinationSlider from "../component/Slider/DestinationSlider";
+// import MainSliderhome from "../component/Slider/MainSliderhome";
+import Mainsliderduplicate from "../component/Slider/Mainsliderduplicate";
+// import ArtistSlider from "../component/Slider/ArtistSlider";
+import TopEventSlider from "../component/Slider/TopEventSlider";
+import ArtistSlider from "../component/Slider/ArtistSlider";
 export default function Home() {
   const text1 = "Events You Love, Booked Your Way";
   const text2 = "Book It. Love It. ";
@@ -24,7 +29,15 @@ export default function Home() {
   const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
   return (
     <>
-      <Container>
+
+      {/* <MainSliderhome/> */}
+      {/* <ArtistSlider /> */}
+      <Mainsliderduplicate />
+
+
+      {/* <Container>
+      
+        
         <Slider />
         <Events
           text1={text1}
@@ -33,7 +46,9 @@ export default function Home() {
           showEvents={showEvents}
           cityName={cityName}
         />
-      </Container>
+      </Container> */}
+
+            <TopEventSlider />
 
       <PromoBanner />
 
@@ -46,7 +61,7 @@ export default function Home() {
           cityName="Surat"
           limit={4}
         />
-        <Artistslider />
+        
         <EventPlanner />
         <Events
           text7={text7}
@@ -57,7 +72,8 @@ export default function Home() {
           limit={4}
         />
       </Container>
-
+            <ArtistSlider />
+    {/* <Artistslider /> */}
       <DestinationSlider />
       <Container maxWidth="lg">
         <AppDownloadBanner />
