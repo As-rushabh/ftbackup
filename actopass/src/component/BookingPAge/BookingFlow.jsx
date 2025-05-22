@@ -55,10 +55,6 @@ export default function BookingFlow() {
   const [comboPassTicketData, setComboPassTicketData] = useState([]);
   const [seasonPassTicketData, setSeasonPassTicketData] = useState([]);
 
-  console.log(selectedCombo);
-  console.log(selectedDates);
-  console.log("season pass data", seasonPassTicketData);
-
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -68,7 +64,6 @@ export default function BookingFlow() {
   const isSinglePass = selectedPass === "Single Day Pass";
   const isComboPass = selectedPass === "Combo Pass";
   const isSeasonPass = selectedPass === "Session Pass";
-  console.log("selectedPass", selectedPass, "isSeasonPass", isSeasonPass);
 
   // ✅ Get Venues - common to all passes
   const { data: venueData = [], isLoading: isVenuesLoading } =
@@ -148,7 +143,6 @@ export default function BookingFlow() {
     SubDetails: ticket.SubDetails || [],
     TicketTypeid: ticket.TicketTypeid,
   }));
-  console.log("row", rawTicketData);
 
   const totalTickets = useMemo(
     () => Object.values(selectedTickets).reduce((sum, qty) => sum + qty, 0),
@@ -212,8 +206,6 @@ export default function BookingFlow() {
   ]);
 
   const handleNext = () => {
-    console.log("isSeasonPass", isSeasonPass);
-
     if (isSeasonPass) {
       setActiveStep(2);
     } else {
@@ -320,7 +312,7 @@ export default function BookingFlow() {
         .find((v) => v.EventMasterid === selectedVenue)?.EventAddress,
       date: selectedDates.length > 1 ? selectedDates.join(", ") : selectedDate,
       time: selectedTime,
-
+      eventStartDate: eventData?.EventStartDate,
       ticketDetails: ticketData.map((ticket) => {
         const quantity = selectedTickets[ticket.name] || 0;
         return {
@@ -365,6 +357,14 @@ export default function BookingFlow() {
 
   const toggleDateSelection = (date) => {
     const isSelected = selectedDates.includes(date);
+
+    if (selectedPass === "Single Day Pass") {
+      setSelectedDates([date]);
+      setSelectedDate(date);
+      return;
+    }
+
+    // Combo Pass logic
     const limit = selectedCombo?.TicketQty || 1;
 
     if (isSelected) {
@@ -373,6 +373,7 @@ export default function BookingFlow() {
       setSelectedDates((prev) => [...prev, date]);
     }
   };
+  console.log("dshdkjsd", selectedDate);
 
   return (
     <Box sx={{ px: 0, py: 2 }}>
@@ -528,6 +529,9 @@ export default function BookingFlow() {
             setSelectedCombo={setSelectedCombo}
             toggleDateSelection={toggleDateSelection}
             setSelectedTime={setSelectedTime}
+            setSelectedCombo={setSelectedCombo}
+            setSelectedDate={setSelectedDate}
+            setSelectedDates={setSelectedDates}
           />
         )}
         {/* Step 3: Tickets */}

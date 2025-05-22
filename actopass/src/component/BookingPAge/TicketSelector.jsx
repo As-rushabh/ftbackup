@@ -67,7 +67,7 @@ const TicketSelector = ({
       </Stack>
     );
   }
-  console.log("selectedDate", selectedDate);
+
   return (
     <Stack spacing={2}>
       {ticketData.map((ticket) => {

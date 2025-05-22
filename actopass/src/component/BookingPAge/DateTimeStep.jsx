@@ -15,6 +15,8 @@ const DateTimeStep = ({
   setSelectedCombo,
   toggleDateSelection,
   setSelectedTime,
+  setSelectedDate,
+  setSelectedDates,
 }) => {
   if (isSeasonPass) return null;
 
@@ -91,6 +93,7 @@ const DateTimeStep = ({
                         variant={isSelected ? "contained" : "outlined"}
                         onClick={() => toggleDateSelection(date)}
                         disabled={
+                          selectedPass !== "Single Day Pass" &&
                           !isSelected &&
                           selectedDates.length >=
                             (selectedCombo?.TicketQty || 1)

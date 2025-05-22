@@ -83,7 +83,7 @@ export default function TicketOptionDialog({
           {eventMaster?.IsSessionPass && (
             <TicketOptionButton
               icon={<AccessTimeIcon />}
-              title="Session Pass"
+              title="Season Pass"
               subtitle="Full season access"
               onClick={() => onSelect("Session Pass")}
             />

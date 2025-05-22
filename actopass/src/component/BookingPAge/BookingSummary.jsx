@@ -42,6 +42,8 @@ const BookingSummary = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const bookingData = location.state || {};
+  console.log("book", bookingData);
+
   const [checkAvailability, { isLoading, isSuccess, isError, data, error }] =
     useCheckAvailabilityMutation();
   const [createPayment] = useCreatePaymentMutation();
@@ -210,7 +212,7 @@ const BookingSummary = () => {
                   .map((part, index) =>
                     index === 0 ? part.trim() : `May ${part.trim()}`
                   )
-                  .join(" | ") || event.date}
+                  .join(" | ") || bookingData?.EventStartDate}
                 {bookingData.time ? `, ${bookingData.time}` : ""}
               </Typography>
             </Box>

@@ -117,13 +117,9 @@ export default function EventDetails() {
       IsComoboBook && "Combo Pass",
       IsSessionPass && "Session Pass",
     ].filter(Boolean);
-
-    // Show modal only if multiple options are enabled
     if (enabledOptions.length === 1) {
-      // If only one option, proceed directly
       handleSelect(enabledOptions[0]);
     } else {
-      // If more than one (especially combo + session), show option modal
       setOption(true);
     }
   };
@@ -145,6 +141,7 @@ export default function EventDetails() {
     EventMasterid: Eventmaster?.EventMasterid,
     EventName: Eventmaster?.EventName,
     EventAddress: Eventmaster?.EventAddress,
+    EventStartDate: Eventmaster?.EventStartDate,
     paymentObj: {
       paymentData: Eventmaster?.paymentData?.razorpay
         ? Eventmaster?.paymentData?.razorpay
