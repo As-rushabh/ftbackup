@@ -5,7 +5,7 @@ import EmojiObjectsIcon from "@mui/icons-material/EmojiObjects"; // Import Emoji
 
 const Artist_Organizer = ({ Organizer, ArtistMaster }) => {
   return (
-    <Box mt={4}>
+    <Box>
       {/* You Should Know */}
       <Typography variant="h6" fontWeight={600} gutterBottom>
         You Should Know
@@ -32,7 +32,7 @@ const Artist_Organizer = ({ Organizer, ArtistMaster }) => {
 
       {/* Organizer */}
       {Organizer && (
-        <Stack spacing={0} sx={{ marginTop: 4 }}>
+        <Stack spacing={0} sx={{ marginTop: 2 }}>
           <Typography
             variant="h6"
             fontWeight={600}
@@ -82,7 +82,7 @@ const Artist_Organizer = ({ Organizer, ArtistMaster }) => {
       {/* Artists */}
       {Array.isArray(ArtistMaster) && ArtistMaster.length > 0 && (
         <>
-          <Stack spacing={0} sx={{ marginTop: 4 }}>
+          <Stack spacing={0} sx={{ marginTop: 2 }}>
             <Typography
               variant="h6"
               fontWeight={600}

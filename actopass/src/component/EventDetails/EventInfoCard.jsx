@@ -19,27 +19,34 @@ export default function EventInfoCard({
   MoreInformation,
   EventDaysType,
   BookingOptions,
-}) {
+}) 
+
+
+{
+  const isCombo = Eventmaster.IsComoboBook === "true" || Eventmaster.IsComoboBook === true || Eventmaster.IsSessionPass === true || Eventmaster.IsSessionPass === "true";
+  console.log(isCombo);
+  
   return (
     <Paper
       elevation={1}
       sx={{
         borderRadius: "16px",
         p: 2,
-        maxWidth: 600,
+        // maxWidth: 600,
         mx: "auto",
-        border: "1px solid  #ddd",
+        boxShadow: "none",
+        border: "1px solid  #942ffa",
       }}
     >
       <Stack spacing={1}>
-        <Stack direction="row" spacing={1} alignItems="center">
+        {/* <Stack direction="row" spacing={1} alignItems="center">
           <CalendarMonth fontSize="small" sx={{ color: "#942FFA" }} />
           <Typography>
             {EventDaysType === "single" || !EventEndDate
               ? EventStartDate
               : `${EventStartDate} - ${EventEndDate}`}
           </Typography>
-        </Stack>
+        </Stack> */}
 
         {/* Dynamically render MoreInformation items */}
         {Array.isArray(MoreInformation) &&
@@ -98,23 +105,29 @@ export default function EventInfoCard({
           <Typography>Comedy</Typography>
         </Stack> */}
 
-        <Stack direction="row" spacing={1} alignItems="center">
+        {/* <Stack direction="row" spacing={1} alignItems="center">
           <LocationOn fontSize="small" sx={{ color: "#942FFA" }} />
           <Typography>{EventAddress}</Typography>
-        </Stack>
+        </Stack> */}
       </Stack>
 
       <Box
-        mt={2}
         sx={{
+          flexWrap: "wrap",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
         }}
       >
-        <Box>
+        <Box width="100%" sx={{ pb: 2, borderBottom: "1px solid #ddd", display: "flex", justifyContent: "space-between", width: "100%" }}>
+          <Typography variant="body2" color="#757575">{Eventmaster.EventStartDate}</Typography>
+          <Typography variant="body2" color="#757575">{Eventmaster.Event_Time_Duration}</Typography>
+        </Box>
+        <Box sx={{ pt: 2 }}>
+
+
           <Typography mb={0} color="#999999">
-            Starting From
+            Price From :
           </Typography>
 
           <Typography mb={0} variant="h6" sx={{ lineHeight: 1 }}>
@@ -125,7 +138,8 @@ export default function EventInfoCard({
             color="#3bb83b"
             sx={{ fontSize: "14px" }}
           >
-            Per person
+            { isCombo ? "Best price guaranteed" : "Best Seats Available" }
+            
           </Typography>
         </Box>
         <Button
@@ -139,7 +153,9 @@ export default function EventInfoCard({
             },
           }}
         >
-          Book Now
+          
+          {/* { IsComoboBook == true || IsSessionPass == true ? "Select Tickets" : "Book Now" } */}
+          { isCombo ? "Select Tickets" : "Book Now" }
         </Button>
       </Box>
     </Paper>

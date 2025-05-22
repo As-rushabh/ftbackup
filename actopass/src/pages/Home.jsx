@@ -10,6 +10,11 @@ import AppDownloadBanner from "../component/AppDownloadBanner/AppDownloadBanner"
 import TicketFeatureSection from "../component/TicketFeatureSection/TicketFeatureSection";
 import FooterBanner from "../component/FooterBanner/FooterBanner";
 import DestinationSlider from "../component/Slider/DestinationSlider";
+// import MainSliderhome from "../component/Slider/MainSliderhome";
+// import ArtistSlider from "../component/Slider/ArtistSlider";
+import TopEventSlider from "../component/Slider/TopEventSlider";
+import ArtistSlider from "../component/Slider/ArtistSlider";
+import Mainslider from "../component/Slider/Mainsliderduplicate";
 export default function Home() {
   const text1 = "Events You Love, Booked Your Way";
   const text2 = "Book It. Love It. ";
@@ -24,7 +29,27 @@ export default function Home() {
   const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
   return (
     <>
-      <Container>
+
+      {/* <MainSliderhome/> */}
+
+      {/* First Section */}
+      <Mainslider />
+
+      {/* Second Section */}
+      <Container maxWidth="xl" sx={{ mt: 6 }}>
+        <TopEventSlider />
+        <Events
+          text1={text1}
+          text2={text2}
+          text5={text5}
+          showEvents={showEvents}
+          cityName={cityName}
+        />
+      </Container>
+      
+
+      {/* Third Section */}
+      <Container sx={{ mt: 6 }}>
         <Slider />
         <Events
           text1={text1}
@@ -35,9 +60,12 @@ export default function Home() {
         />
       </Container>
 
+            
+      {/* Fourth Section */}
       <PromoBanner />
 
-      <Container maxWidth="lg">
+      {/* Fifth Section */}
+      <Container maxWidth="lg" mt={6} >
         <Events
           text3={text3}
           text4={text4}
@@ -46,7 +74,7 @@ export default function Home() {
           cityName="Surat"
           limit={4}
         />
-        <Artistslider />
+        
         <EventPlanner />
         <Events
           text7={text7}
@@ -58,6 +86,11 @@ export default function Home() {
         />
       </Container>
 
+
+
+
+            <ArtistSlider />
+    {/* <Artistslider /> */}
       <DestinationSlider />
       <Container maxWidth="lg">
         <AppDownloadBanner />

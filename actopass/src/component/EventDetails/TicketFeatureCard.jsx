@@ -35,8 +35,10 @@ const TicketFeatureCard = () => {
       sx={{
         borderRadius: "16px",
         p: { xs: 2, sm: 3 },
-        maxWidth: 600,
+        // maxWidth: 600,
         mx: "auto",
+        boxShadow: "none",
+        border: "1px solid  #ddd",
       }}
     >
       <Typography variant="h6" fontWeight="bold" gutterBottom>
@@ -46,8 +48,8 @@ const TicketFeatureCard = () => {
       <Grid container spacing={2}>
         {features.map((feature, idx) => (
           <Grid item xs={12} sm={6} key={idx}>
-            <Box display="flex" gap={1.5}>
-              <Box mt={0.5} minWidth="32px">
+            <Box display="flex" gap={1.5} justifyContent={"space-between"}>
+              <Box mt={0.5} minWidth="32px" className="asSvgIcons">
                 {feature.icon}
               </Box>
               <Box>

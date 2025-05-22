@@ -24,6 +24,7 @@ export const NoteAccordion = ({ Note }) => {
           },
           px: 0,
         }}
+        mt={2}
       >
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
@@ -53,6 +54,7 @@ export const NoteAccordion = ({ Note }) => {
                 boxSizing: "inherit",
               }}
               dangerouslySetInnerHTML={{ __html: Note }}
+              
             />
           ) : (
             <Typography variant="body2" color="text.secondary">

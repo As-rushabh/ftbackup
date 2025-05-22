@@ -1,0 +1,165 @@
+.asSliderSwiper {
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.asSliderContainer {
+  position: relative;
+  width: 100%;
+  margin: auto;
+  padding: 20px 0 0 0;
+}
+
+.asSliderBox .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  transform: scale(0.8);
+  filter: blur(1px);
+}
+
+.asSliderBox .swiper-slide-active {
+  transform: scale(1.05) !important;
+  filter: none;
+  z-index: 2;
+}
+
+.asSliderBox .swiper-slide-prev,
+.asSliderBox .swiper-slide-next {
+  transform: scale(0.8) !important;
+  filter: blur(1px);
+  z-index: 1;
+}
+
+.asProductCard {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: #f9f9f9;
+}
+
+.asProductImage {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.asOverlay {
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  right: 0;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(177, 177, 177, 0.8), rgba(0, 0, 0, 0));
+  color: #fff;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  transition: bottom 0.5s ease;
+}
+
+.asProductCard:hover .asOverlay {
+  bottom: 0;
+}
+
+.asTextInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.asTextInfo h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  font-family: 'lexend deca';
+}
+
+.asTextInfo p {
+  margin: 5px 0 0;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: start;
+  font-family: 'lexend deca';
+}
+
+.asArrow {
+  font-size: 20px;
+  background: white;
+  color: #9f1ec9;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.asArrow svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.asSliderBox::before,
+.asSliderBox::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 15%;
+  height: 100%;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.asSliderBox::before {
+  left: 0;
+  background: linear-gradient(to right, #ffffff, #ffffff00);
+}
+
+.asSliderBox::after {
+  right: 0;
+  background: linear-gradient(to left, #ffffff, #ffffff00);
+}
+
+.asSliderWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.navBtnLeft,
+.navBtnRight {
+  background-color: rgba(0, 0, 0, 0.38);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 18px;
+  z-index: 12;
+  transition: background 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navBtnLeft {
+  position: absolute;
+  left: 0;
+}
+
+.navBtnRight {
+  position: absolute;
+  right: 0;
+}
+
+.navBtnLeft:hover,
+.navBtnRight:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+}

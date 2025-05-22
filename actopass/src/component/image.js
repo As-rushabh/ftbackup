@@ -140,7 +140,103 @@ import pageview from "../images/Services/testimonial/pageview.png";
 import visitpermonth from "../images/Services/testimonial/visitpermonth.png";
 import registeredusers from "../images/Services/testimonial/registeredusers.png";
 
+import slider001 from "../images/Sliderimages/MainhomeSlider/banner001.png";
+import slider002 from "../images/Sliderimages/MainhomeSlider/banner002.png";
+import slider003 from "../images/Sliderimages/MainhomeSlider/banner003.png";
+import slider004 from "../images/Sliderimages/MainhomeSlider/banner004.png";
+import slider005 from "../images/Sliderimages/MainhomeSlider/banner005.png";
+import slider006 from "../images/Sliderimages/MainhomeSlider/banner0001.png";
+import slider007 from "../images/Sliderimages/MainhomeSlider/bannerMobile0001.png";
+import slider008 from "../images/Sliderimages/MainhomeSlider/banner0002.png";
+import slider009 from "../images/Sliderimages/MainhomeSlider/bannerMobile0002.png";
+import a01 from "../images/Sliderimages/ArtistImages/a01.png";
+import a02 from "../images/Sliderimages/ArtistImages/a02.png";
+import a03 from "../images/Sliderimages/ArtistImages/a03.png";
+import a04 from "../images/Sliderimages/ArtistImages/a04.png";
+import a05 from "../images/Sliderimages/ArtistImages/a05.png";
+import actoprd001 from "../images/Sliderimages/ArtistImages/1.png"
+
+import acto01 from "../images/Sliderimages/TopEvents/1.png";
+import acto02 from "../images/Sliderimages/TopEvents/2.png";
+import acto03 from "../images/Sliderimages/TopEvents/3.png";
+import acto04 from "../images/Sliderimages/TopEvents/4.png";
+import acto05 from "../images/Sliderimages/TopEvents/5.png";
+import acto06 from "../images/Sliderimages/TopEvents/6.png";
+import acto07 from "../images/Sliderimages/TopEvents/7.png";
+// import acto08 from "../images/Sliderimages/TopEvents/8.png";
+import acto09 from "../images/Sliderimages/TopEvents/9.png";
+import acto10 from "../images/Sliderimages/TopEvents/10.png";
+import acto11 from "../images/Sliderimages/TopEvents/11.png";
+import acto12 from "../images/Sliderimages/TopEvents/12.png";
+import acto13 from "../images/Sliderimages/TopEvents/13.png";
+import acto14 from "../images/Sliderimages/TopEvents/14.png";
+import acto15 from "../images/Sliderimages/TopEvents/new1.png";
+import acto16 from "../images/Sliderimages/TopEvents/new2.png";
+import acto17 from "../images/Sliderimages/TopEvents/new3.png";
+import acto18 from "../images/Sliderimages/TopEvents/new4.png";
+import acto19 from "../images/Sliderimages/TopEvents/new5.png";
+import newsizeimg from "../images/Sliderimages/TopEvents/newsize.png";
+import newimagetwo from "../images/Sliderimages/TopEvents/newimagetwo.png";
+
+
+import bannerDesk1 from "../images/Sliderimages/TopEvents/bannerDesk1.png";
+import bannerMob1 from "../images/Sliderimages/TopEvents/bannerMob1.png";
+import bannerDesk2 from "../images/Sliderimages/TopEvents/bannerDesk2.png";
+import bannerMob2 from "../images/Sliderimages/TopEvents/bannerMob2.png";
+import bannerDesk3 from "../images/Sliderimages/TopEvents/bannerDesk3.png";
+import bannerMob3 from "../images/Sliderimages/TopEvents/bannerMob3.png";
+
+
+import nofound from "../images/nofound.jpg";
+
 export const images = {
+
+  nofound,
+  newimagetwo,
+
+  bannerDesk1,
+  bannerMob1,
+  bannerDesk2,
+  bannerMob2,
+  bannerDesk3,
+  bannerMob3,
+  acto15,
+  acto16,
+  acto17,
+  acto18,
+  acto19,
+  
+  acto01,
+  acto02,
+  acto03,
+  acto04,
+  acto05,
+  acto06,
+  acto07,
+  // acto08,
+  acto09,
+  acto10,
+  acto11,
+  acto12,
+  acto13,
+  acto14,
+  newsizeimg,
+
+  actoprd001,
+  a01,
+  a02,
+  a03,
+  a04,
+  a05,
+  slider001,
+  slider002,
+  slider003,
+  slider004,
+  slider005,
+  slider006,
+  slider007,
+  slider008,
+  slider009,
 
   pageview,
   visitpermonth,
