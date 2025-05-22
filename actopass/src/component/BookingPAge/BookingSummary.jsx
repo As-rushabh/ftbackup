@@ -34,6 +34,7 @@ const BookingSummary = () => {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [donationAdded, setDonationAdded] = useState(false);
+  const [clicked, setClicked] = useState(false);
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
   const showLoginModal = useSelector((state) => state.auth.showLoginModal);
@@ -91,7 +92,8 @@ const BookingSummary = () => {
   const handleProceedToPay = async () => {
     const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
     const validPhone = /^\d{10}$/.test(phone);
-
+    if (clicked) return;
+    setClicked(true);
     if (storedPhone || validPhone) {
       if (!storedPhone && validPhone) {
         localStorage.setItem("MobileNo", phone);
@@ -138,7 +140,7 @@ const BookingSummary = () => {
             CouponcodeMasterid: bookingData.CouponcodeMasterid || 0,
             DiscountAmount: bookingData.DiscountAmount || 0,
             ActoCoinAmount: bookingData.ActoCoinAmount || 0,
-            EmailId: bookingData.EmailId || "",
+            EmailId: email || bookingData.EmailId || "",
             FinalAmount: bookingData.total || 0,
             Total_GstPrice: bookingData.Total_GstPrice || 0,
             TotalWithoutGstPrice: bookingData.TotalWithoutGstPrice || 0,
@@ -161,6 +163,8 @@ const BookingSummary = () => {
         alert(
           "An error occurred while checking ticket availability. Please try again later."
         );
+      } finally {
+        setClicked(false);
       }
     } else {
       dispatch(openLoginModal());
@@ -200,8 +204,14 @@ const BookingSummary = () => {
               <Typography variant="body2" color="text.secondary">
                 {bookingData?.venue}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
-                {bookingData?.date}, {bookingData?.time}
+              <Typography variant="body2" gutterBottom>
+                {bookingData.date
+                  .split(", May")
+                  .map((part, index) =>
+                    index === 0 ? part.trim() : `May ${part.trim()}`
+                  )
+                  .join(" | ") || event.date}
+                {bookingData.time ? `, ${bookingData.time}` : ""}
               </Typography>
             </Box>
 
@@ -326,7 +336,13 @@ const BookingSummary = () => {
               />
 
               <Typography variant="body2" gutterBottom>
-                {bookingData.date}, {bookingData.time}
+                {bookingData.date
+                  .split(", May")
+                  .map((part, index) =>
+                    index === 0 ? part.trim() : `May ${part.trim()}`
+                  )
+                  .join(" | ") || event.date}
+                {bookingData.time ? `, ${bookingData.time}` : ""}
               </Typography>
 
               <Divider sx={{ my: 2 }} />
@@ -463,9 +479,9 @@ const BookingSummary = () => {
                 color="primary"
                 sx={{ mt: 2 }}
                 onClick={handleProceedToPay}
-                disabled={isLoading}
+                disabled={isLoading || clicked}
               >
-                {isLoading ? "Checking..." : "Proceed to Pay"}
+                {isLoading || clicked ? "Checking..." : "Proceed to Pay"}
               </Button>
             </Paper>
           </Box>

@@ -7,14 +7,14 @@ export const CityWiseslice = api.injectEndpoints({
         `api/Search/SearchData-CityWise/${page}/${size}?searchBy=${encodeURIComponent(
           city
         )}`,
-      invalidatesTags: ["City"],
+      providesTags: ["City"],
       transformResponse: (response) => {
-        const data = response.data;
+        const data = response?.data || {};
         return {
           events: data.UpcomingEventsView || [],
-          totalPages: data.TotalPages,
-          totalRecords: data.TotalRecords,
-          currentPage: data.CurrentPage,
+          totalPages: data.TotalPages || 0,
+          totalRecords: data.TotalRecords || 0,
+          currentPage: data.CurrentPage || 1,
         };
       },
     }),
@@ -40,11 +40,10 @@ export const CityWiseslice = api.injectEndpoints({
         `api/EventMaster_Session_ComoboType/GetComoboQty_Details/${eventMasterId}`,
     }),
     getComboTypeDetails: builder.query({
-      query: ({ eventMasterId, comboQtyId }) =>
-        `api/EventMaster_Session_ComoboType/GetComobo_Type_Details/${eventMasterId}/${comboQtyId}`,
+      query: ({ eventMasterId, TicketQty }) =>
+        `api/EventMaster_Session_ComoboType/GetComobo_Type_Details/${eventMasterId}/${TicketQty}`,
     }),
 
-    
     getSessionTypeDetails: builder.query({
       query: (eventMasterId) =>
         `api/EventMaster_Session_ComoboType/GetSession_Type_Details/${eventMasterId}`,
