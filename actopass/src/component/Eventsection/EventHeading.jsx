@@ -24,7 +24,8 @@ export default function EventHeading({
       <Box
         sx={{
           textAlign: "left",
-          mt: 6,
+          // mt: 6,
+          mt: 0,
           display: "flex",
           justifyContent: "space-between",
         }}

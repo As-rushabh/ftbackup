@@ -18,6 +18,7 @@ import { useGetwiseCityQuery } from "../Redux/Apislice/CityWiseSearch";
 import { setCity } from "../Redux/Slice/citySlice";
 import { Search } from "@mui/icons-material";
 import CitySelector from "../component/CityBox/CityBox";
+import { images } from "../component/image";
 
 export default function Explore() {
   const locations = useLocation();
@@ -133,7 +134,7 @@ export default function Explore() {
         <Grid container spacing={2} mb={5}>
           {(isLoading ? Array.from({ length: pageSize }) : allEvents).map(
             (event, index) => (
-              <Grid item size={{ xs: 12, md: 3 }} key={index}>
+              <Grid item size={{ xs: 12, md: 3, sm: 6 }} key={index}>
                 {isLoading ? (
                   <>
                     <Skeleton
@@ -163,7 +164,7 @@ export default function Explore() {
                   >
                     <CardMedia
                       component="img"
-                      image={event.EventMainImage}
+                      image={event.EventMainImage || images.nofound} 
                       alt={event.EventName}
                       sx={{
                         width: "100%",
@@ -188,12 +189,13 @@ export default function Explore() {
                           {event.EventName}
                         </Typography>
                       </Tooltip>
-                      <Box display="flex" flexWrap="wrap" gap={1} mt={1} mb={1}>
-                        {event.TAGMASTERID?.split("/")?.map((tag, index) => (
+                      <Box display="flex" gap={1} mt={1} mb={1}>
+                        {event.TAGMASTERID?.split("/").slice(0, 3).map((tag, index) => (
                           <Chip
                             key={index}
                             label={tag.trim()}
                             variant="outlined"
+                            scroll
                             size="small"
                             sx={{
                               fontSize: "12px",

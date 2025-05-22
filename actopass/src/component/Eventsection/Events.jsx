@@ -9,6 +9,7 @@ import { useSelector } from "react-redux";
 import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
 import Skeleton from "@mui/material/Skeleton";
 import { FiArrowRight } from "react-icons/fi";
+import TopEventSlider from "../Slider/TopEventSlider";
 export default function Events({
   text1,
   text2,
@@ -102,17 +103,20 @@ export default function Events({
             </Grid>
           ))}
       </Grid> */}
+
+      {/* <TopEventSlider /> */}
+      
       <Grid
         container
         spacing={2}
         mt={2}
         mb={2}
         justifyContent="flex-start"
-        sx={{ display: { xs: "none", md: "flex" } }}
+        sx={{ display: { md: "flex" } }}
       >
         {isLoading ? (
           Array.from({ length: 4 }).map((_, idx) => (
-            <Grid item xs={12} md={4} lg={3} key={idx}>
+            <Grid item xs={12} sm={6} md={4}  lg={3} key={idx}>
               <Skeleton
                 variant="rectangular"
                 animation="wave"
@@ -131,7 +135,7 @@ export default function Events({
           </Box>
         ) : (
           events.map((event) => (
-            <Grid item xs={12} md={3} lg={3} key={event.eventMasterId}>
+            <Grid item xs={12} sm={6} md={4} lg={3} key={event.eventMasterId}>
               <EventCard data={event} />
             </Grid>
           ))
@@ -139,7 +143,7 @@ export default function Events({
       </Grid>
 
       {/* More Events Button */}
-      <Box textAlign="center" mt={4} mb={4}>
+      <Box textAlign="center" mt={1} mb={4}>
         {!isLoading && events.length > 11 && (
           <Box
             component="button"

@@ -6,6 +6,26 @@
   box-sizing: border-box;
 }
 
+.MuiChip-icon{
+  margin-left: 0px !important;
+}
+
+/*  */
+
+/* Event Booking page CSS */
+
+.asSvgIcons svg{
+  fill: #942ffa;
+}
+
+/*  */
+
+/*  */
+
+.asContainreFluid{
+  margin-top: 48px;
+}
+
 /*  */
 
 .assection {

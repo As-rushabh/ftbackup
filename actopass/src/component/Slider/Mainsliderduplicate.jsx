@@ -136,7 +136,7 @@ import styles from './Mainsliderduplicate.module.css';
 import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
 import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
 
-export default function Mainsliderduplicate() {
+export default function Mainslider() {
   const swiperRef = useRef();
 
   const handlePrev = () => swiperRef.current?.slidePrev();
@@ -183,7 +183,8 @@ export default function Mainsliderduplicate() {
 
   return (
     <div>
-      <Swiper
+      
+      <Swiper 
         breakpoints={{
           0: {
             slidesPerView: 1, // Small phones
@@ -203,6 +204,7 @@ export default function Mainsliderduplicate() {
         modules={[Pagination, Autoplay]}
         className={`mySwiper ${styles.asSlidersDiv}`}
         onSwiper={(swiper) => (swiperRef.current = swiper)}
+        
       >
         {slides.map((slide, index) => (
           <SwiperSlide key={index} className={styles.asSliderSlide} 

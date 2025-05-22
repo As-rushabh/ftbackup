@@ -163,7 +163,7 @@ import acto04 from "../images/Sliderimages/TopEvents/4.png";
 import acto05 from "../images/Sliderimages/TopEvents/5.png";
 import acto06 from "../images/Sliderimages/TopEvents/6.png";
 import acto07 from "../images/Sliderimages/TopEvents/7.png";
-import acto08 from "../images/Sliderimages/TopEvents/8.png";
+// import acto08 from "../images/Sliderimages/TopEvents/8.png";
 import acto09 from "../images/Sliderimages/TopEvents/9.png";
 import acto10 from "../images/Sliderimages/TopEvents/10.png";
 import acto11 from "../images/Sliderimages/TopEvents/11.png";
@@ -175,6 +175,9 @@ import acto16 from "../images/Sliderimages/TopEvents/new2.png";
 import acto17 from "../images/Sliderimages/TopEvents/new3.png";
 import acto18 from "../images/Sliderimages/TopEvents/new4.png";
 import acto19 from "../images/Sliderimages/TopEvents/new5.png";
+import newsizeimg from "../images/Sliderimages/TopEvents/newsize.png";
+import newimagetwo from "../images/Sliderimages/TopEvents/newimagetwo.png";
+
 
 import bannerDesk1 from "../images/Sliderimages/TopEvents/bannerDesk1.png";
 import bannerMob1 from "../images/Sliderimages/TopEvents/bannerMob1.png";
@@ -184,7 +187,12 @@ import bannerDesk3 from "../images/Sliderimages/TopEvents/bannerDesk3.png";
 import bannerMob3 from "../images/Sliderimages/TopEvents/bannerMob3.png";
 
 
+import nofound from "../images/nofound.jpg";
+
 export const images = {
+
+  nofound,
+  newimagetwo,
 
   bannerDesk1,
   bannerMob1,
@@ -205,13 +213,14 @@ export const images = {
   acto05,
   acto06,
   acto07,
-  acto08,
+  // acto08,
   acto09,
   acto10,
   acto11,
   acto12,
   acto13,
   acto14,
+  newsizeimg,
 
   actoprd001,
   a01,

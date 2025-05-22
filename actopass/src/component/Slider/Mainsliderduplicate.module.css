@@ -4,8 +4,11 @@
   position: absolute;
 } */
 .asSlidersDiv {
-  padding: 30px 0;
+  margin: 16px 0;
+  position: relative;
 }
+
+
 
 .asSliderSlide {
   text-align: center;
@@ -49,8 +52,8 @@
   }
 }
 
-.swiper-pagination{
-  bottom: 40px;
+.swiper-horizontal > .swiper-pagination-bullets{
+  margin-bottom: 10px !important;
 }
 
 
@@ -102,12 +105,8 @@
 } */
 
 
-.asSlidersDiv {
-  position: relative;
-  padding: 20px 0;
-}
-
 .asSliderSlide {
+  /* border-radius: 10px; */
   display: flex;
   justify-content: center;
   align-items: center;

@@ -1,19 +1,18 @@
-.as-slider-swiper {
+.asSliderSwiper {
   width: 100%;
   height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
 }
 
-.as-slider-container {
+.asSliderContainer {
   position: relative;
   width: 100%;
   margin: auto;
-  padding: 20px 0 40px 0px;
+  padding: 20px 0 0 0;
 }
 
-.as-slider-box .swiper-slide {
-  text-align: center;
-  font-size: 18px;
-  background: #fff;
+.asSliderBox .swiper-slide {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -22,61 +21,40 @@
   filter: blur(1px);
 }
 
-
-.as-slider-box .swiper-slide-active {
-  transform: scale(0.9) !important;
-}
-.as-slider-box .swiper-slide {
-  transform: scale(0.8);
-  filter: blur(1px);
-  transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.as-slider-box .swiper-slide-active {
+.asSliderBox .swiper-slide-active {
   transform: scale(1.05) !important;
-  z-index: 2;
   filter: none;
+  z-index: 2;
 }
 
-.as-slider-box .swiper-slide-prev,
-.as-slider-box .swiper-slide-next {
+.asSliderBox .swiper-slide-prev,
+.asSliderBox .swiper-slide-next {
   transform: scale(0.8) !important;
   filter: blur(1px);
   z-index: 1;
 }
 
-.as-slider-box .swiper-slide-prev,
-.as-slider-box .swiper-slide-next {
-  transform: scale(0.8) !important;
-  filter: blur(1px);
-  z-index: 1;
+.asProductCard {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: #f9f9f9;
 }
 
-
-
-.as-product-card {
-     position: relative;
-    border-radius: 10px;
-    overflow: hidden;
-    width: 100%;
-    height: 350px;
-    background-color: #f9f9f9;
-}
-
-.as-product-image {
+.asProductImage {
   width: 100%;
   height: 100%;
   object-fit: fill;
   display: block;
 }
 
-.as-overlay {
+.asOverlay {
   position: absolute;
   bottom: -100%;
   left: 0;
   right: 0;
   padding: 15px;
-  background: linear-gradient(to top, rgb(177 177 177 / 80%), rgba(0, 0, 0, 0));
+  background: linear-gradient(to top, rgba(177, 177, 177, 0.8), rgba(0, 0, 0, 0));
   color: #fff;
   height: 100%;
   display: flex;
@@ -85,23 +63,23 @@
   transition: bottom 0.5s ease;
 }
 
-.as-product-card:hover .as-overlay {
+.asProductCard:hover .asOverlay {
   bottom: 0;
 }
 
-.as-text-info {
+.asTextInfo {
   display: flex;
   flex-direction: column;
 }
 
-.as-text-info h3 {
+.asTextInfo h3 {
   margin: 0;
   font-size: 20px;
   font-weight: 400;
   font-family: 'lexend deca';
 }
 
-.as-text-info p {
+.asTextInfo p {
   margin: 5px 0 0;
   font-size: 18px;
   font-weight: 500;
@@ -109,7 +87,7 @@
   font-family: 'lexend deca';
 }
 
-.as-arrow {
+.asArrow {
   font-size: 20px;
   background: white;
   color: #9f1ec9;
@@ -121,13 +99,14 @@
   justify-content: center;
   flex-shrink: 0;
 }
-.as-arrow svg {
+
+.asArrow svg {
   width: 1.5em;
   height: 1.5em;
 }
 
-.as-slider-box::before,
-.as-slider-box::after {
+.asSliderBox::before,
+.asSliderBox::after {
   content: '';
   position: absolute;
   top: 0;
@@ -137,17 +116,17 @@
   pointer-events: none;
 }
 
-.as-slider-box::before {
+.asSliderBox::before {
   left: 0;
   background: linear-gradient(to right, #ffffff, #ffffff00);
 }
 
-.as-slider-box::after {
+.asSliderBox::after {
   right: 0;
   background: linear-gradient(to left, #ffffff, #ffffff00);
 }
 
-.as-slider-wrapper {
+.asSliderWrapper {
   position: relative;
   display: flex;
   align-items: center;
@@ -161,7 +140,6 @@
   border-radius: 50%;
   width: 40px;
   height: 40px;
-  padding: 10px;
   cursor: pointer;
   font-size: 18px;
   z-index: 12;
@@ -179,12 +157,6 @@
 .navBtnRight {
   position: absolute;
   right: 0;
-}
-
-.navBtnLeft svg,
-.navBtnRight svg {
-  width: 1.5em;
-  height: 1.5em;
 }
 
 .navBtnLeft:hover,
