@@ -15,7 +15,7 @@ import {
   DialogActions,
 } from "@mui/material";
 import Grid from "@mui/material/GridLegacy";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { MdEco } from "react-icons/md";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
@@ -27,7 +27,11 @@ import {
   setUser,
 } from "../../Redux/Slice/Authslice";
 import LoginModal from "../Auth/LoginModal";
-import { useCheckAvailabilityMutation } from "../../Redux/Apislice/checkAvailability";
+import {
+  useCheckAvailabilityComboPassMutation,
+  useCheckAvailabilityMutation,
+  useCheckAvailabilitySeasonPassMutation,
+} from "../../Redux/Apislice/checkAvailability";
 import { useCreatePaymentMutation } from "../../Redux/Apislice/paymentSlice";
 
 const BookingSummary = () => {
@@ -35,6 +39,7 @@ const BookingSummary = () => {
   const [email, setEmail] = useState("");
   const [donationAdded, setDonationAdded] = useState(false);
   const [clicked, setClicked] = useState(false);
+  const [shouldProceed, setShouldProceed] = useState(false);
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
   const showLoginModal = useSelector((state) => state.auth.showLoginModal);
@@ -42,10 +47,12 @@ const BookingSummary = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const bookingData = location.state || {};
-  console.log("book", bookingData.eventStartDate);
+  console.log("booking dat ", bookingData);
 
   const [checkAvailability, { isLoading, isSuccess, isError, data, error }] =
     useCheckAvailabilityMutation();
+  const [checkSeasonPass] = useCheckAvailabilitySeasonPassMutation();
+  const [checkComboPass] = useCheckAvailabilityComboPassMutation();
   const [createPayment] = useCreatePaymentMutation();
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -91,87 +98,143 @@ const BookingSummary = () => {
     </Box>
   );
 
-  const handleProceedToPay = async () => {
+  const handleProceedToPay = useCallback(async () => {
     const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
     const validPhone = /^\d{10}$/.test(phone);
+
     if (clicked) return;
     setClicked(true);
-    if (storedPhone || validPhone) {
-      if (!storedPhone && validPhone) {
-        localStorage.setItem("MobileNo", phone);
+
+    if (!storedPhone && !validPhone) {
+      dispatch(openLoginModal());
+      setClicked(false);
+      return;
+    }
+
+    if (!storedPhone && validPhone) {
+      localStorage.setItem("MobileNo", phone);
+    }
+
+    try {
+      const {
+        EventMasterid,
+        OrganizerLoginId,
+        BookingDate,
+        SubDeatils,
+        TotalTicketQty,
+        total,
+        ...rest
+      } = bookingData;
+
+      const ticketDetails =
+        SubDeatils?.map((ticket) => ({
+          EventMasterid,
+          ticketTypeid: ticket.TicketTypeid,
+          EventMaster_Seatins: ticket.EventMaster_Seatins,
+          comboTypeid: ticket.EventMaster_ComoboTypeid,
+          sessionTypeid: ticket.EventMaster_SessionTypeid,
+          quantity: ticket.BookingQty,
+        })) || [];
+
+      let response;
+      switch (bookingData.passType) {
+        case "Session Pass":
+          response = await checkSeasonPass({
+            eventId: EventMasterid,
+            organizerId: OrganizerLoginId,
+            totalTickets: totalTickets,
+            SubDeatils: ticketDetails,
+          }).unwrap();
+          break;
+        case "Combo Pass":
+          response = await checkComboPass({
+            eventId: EventMasterid,
+            organizerId: OrganizerLoginId,
+            date: BookingDate,
+            totalTickets: totalTickets,
+            SubDeatils: ticketDetails,
+          }).unwrap();
+          break;
+        default:
+          response = await checkAvailability({
+            eventId: EventMasterid,
+            orgainerId: OrganizerLoginId,
+            date: BookingDate,
+            totalTickets: TotalTicketQty || totalTickets,
+            SubDeatils: ticketDetails,
+          }).unwrap();
+          break;
       }
 
-      try {
-        console.log("Booking Data:", bookingData);
+      if (response.ResponseCode === 0 && response.IsAvailable) {
+        const paymentPayload = {
+          EventMasterid,
+          BookingDate,
+          MobileNo: storedPhone || phone,
+          TotalTicketQty,
+          SubDeatils: SubDeatils.map((ticket) => ({
+            EventMasterid,
+            BookingQty: ticket.BookingQty,
+            TicketTypeid: ticket.TicketTypeid,
+            EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
+            TicketAmount: (ticket.ticketPrice ?? 0) * ticket.BookingQty,
+            GSTPercentage: ticket.GSTPercentage || 0,
+            GstPrice: ticket.GstPrice || 0,
+            WithoutGstPrice: ticket.WithoutGstPrice || 0,
+            EventMaster_Seatins: ticket.EventMaster_Seatins,
+          })),
+          TranscationId: "",
+          Transcation_OrderId: "",
+          TranscationDate: new Date().toISOString(),
+          TotalBookingAmount: total || 0,
+          FinalAmount: total || 0,
+          EmailId: email || bookingData.EmailId || "",
+          CouponcodeMasterid: bookingData.CouponcodeMasterid || 0,
+          DiscountAmount: bookingData.DiscountAmount || 0,
+          ActoCoinAmount: bookingData.ActoCoinAmount || 0,
+          Total_GstPrice: bookingData.Total_GstPrice || 0,
+          TotalWithoutGstPrice: bookingData.TotalWithoutGstPrice || 0,
+          DiscountMasterid: bookingData.DiscountMasterid || 0,
+          DiscountType: bookingData.DiscountType || "",
+          DisCountCode: bookingData.DisCountCode || "",
+          Free_Buy_y_Qty: bookingData.Free_Buy_y_Qty || 0,
+          PassCreate: true,
+        };
 
-        const response = await checkAvailability({
-          eventId: bookingData.EventMasterid,
-          orgainerId: bookingData.OrganizerLoginId,
-          date: bookingData.BookingDate,
-          totalTickets: bookingData.TotalTicketQty || totalTickets,
-          SubDeatils:
-            bookingData.SubDeatils?.map((ticket) => ({
-              EventMasterid: bookingData.EventMasterid,
-              ticketTypeid: ticket.TicketTypeid,
-              EventMaster_Seatins: ticket.EventMaster_Seatins,
-              quantity: ticket.BookingQty,
-            })) || [],
-        }).unwrap();
-
-        if (response.ResponseCode === 0 && response.IsAvailable) {
-          const paymentPayload = {
-            EventMasterid: bookingData.EventMasterid,
-            BookingDate: bookingData.BookingDate,
-            MobileNo: storedPhone || phone,
-            TotalTicketQty: bookingData.TotalTicketQty,
-            SubDeatils: bookingData.SubDeatils.map((ticket) => ({
-              EventMasterid: bookingData.EventMasterid,
-              BookingQty: ticket.BookingQty,
-              TicketTypeid: ticket.TicketTypeid,
-              EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
-              TicketAmount: ticket.ticketPrice * ticket.BookingQty || 0,
-              GSTPercentage: ticket.GSTPercentage || 0,
-              GstPrice: ticket.GstPrice || 0,
-              WithoutGstPrice: ticket.WithoutGstPrice || 0,
-              EventMaster_Seatins: ticket.EventMaster_Seatins,
-            })),
-            TranscationId: "",
-            Transcation_OrderId: "",
-            TranscationDate: new Date().toISOString(),
-            TotalBookingAmount: bookingData.total || 0,
-            CouponcodeMasterid: bookingData.CouponcodeMasterid || 0,
-            DiscountAmount: bookingData.DiscountAmount || 0,
-            ActoCoinAmount: bookingData.ActoCoinAmount || 0,
-            EmailId: email || bookingData.EmailId || "",
-            FinalAmount: bookingData.total || 0,
-            Total_GstPrice: bookingData.Total_GstPrice || 0,
-            TotalWithoutGstPrice: bookingData.TotalWithoutGstPrice || 0,
-            DiscountMasterid: bookingData.DiscountMasterid || 0,
-            DiscountType: bookingData.DiscountType || "",
-            DisCountCode: bookingData.DisCountCode || "",
-            Free_Buy_y_Qty: bookingData.Free_Buy_y_Qty || 0,
-            PassCreate: true,
-          };
-          console.log("Payment Payload:", paymentPayload);
-
-          const paymentResponse = await createPayment(paymentPayload).unwrap();
-
-          navigate("/your-orders");
-        } else {
-          alert(response.ResponseMessage || "Tickets not available.");
-        }
-      } catch (err) {
-        console.error("Error checking availability:", err);
-        alert(
-          "An error occurred while checking ticket availability. Please try again later."
-        );
-      } finally {
-        setClicked(false);
+        console.log("Payment Payload:", paymentPayload);
+        const paymentResponse = await createPayment(paymentPayload).unwrap();
+        navigate("/your-orders");
+      } else {
+        alert(response.ResponseMessage || "Tickets not available.");
       }
+    } catch (err) {
+      console.error("Error checking availability:", err);
+      alert(
+        "An error occurred while checking ticket availability. Please try again later."
+      );
+    } finally {
+      setClicked(false);
+    }
+  }, [phone, user, bookingData, email, totalTickets, dispatch, navigate]);
+
+  useEffect(() => {
+    if (isAuthenticated && shouldProceed) {
+      handleProceedToPay();
+    }
+  }, [isAuthenticated, shouldProceed]);
+  const onProceedClick = () => {
+    if (isAuthenticated) {
+      handleProceedToPay();
     } else {
+      setShouldProceed(true);
       dispatch(openLoginModal());
     }
   };
+  useEffect(() => {
+    if (!bookingData?.eventName) {
+      navigate("/", { replace: true });
+    }
+  }, []);
 
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
@@ -208,11 +271,11 @@ const BookingSummary = () => {
               </Typography>
               <Typography variant="body2" gutterBottom>
                 {bookingData.date
-                  .split(", May")
+                  ?.split(", May")
                   .map((part, index) =>
                     index === 0 ? part.trim() : `May ${part.trim()}`
                   )
-                  .join(" | ") || bookingData?.eventStartDate}
+                  .join(" | ") ?? bookingData?.eventStartDate}
                 {bookingData.time ? `, ${bookingData.time}` : ""}
               </Typography>
             </Box>
@@ -376,14 +439,23 @@ const BookingSummary = () => {
                     ))}
                 </Box>
               )}
-
               <Divider sx={{ my: 2 }} />
 
               <Stack spacing={1}>
-                <Box display="flex" justifyContent="space-between">
-                  <Typography variant="body2">Sub Total</Typography>
-                  <Typography variant="body2" fontWeight="bold">
+                {/* <Box display="flex" justifyContent="space-between">
+                  <Typography variant="body2">Sub Total</Typography> 
+                   <Typography variant="body2" fontWeight="bold">
                     <Rupee amount={bookingData.ticketPrice} />
+                  </Typography>                
+                </Box> */}
+
+                <Box display="flex" justifyContent="space-between" mb={2}>
+                  <Typography fontWeight={600}>Total Amount</Typography>
+                  <Typography fontWeight={700} fontSize="1.1rem">
+                    <Rupee
+                      amount={finalTotal.toLocaleString("en-IN")}
+                      fontSize={16}
+                    />
                   </Typography>
                 </Box>
                 {/* <Box display="flex" justifyContent="space-between">
@@ -476,20 +548,39 @@ const BookingSummary = () => {
                 Proceed to Pay
               </Button> */}
               <Button
-                fullWidth
                 variant="contained"
                 color="primary"
+                fullWidth
+                size="large"
+                onClick={onProceedClick}
+                disabled={clicked || isLoading || !totalTickets}
                 sx={{ mt: 2 }}
-                onClick={handleProceedToPay}
-                disabled={isLoading || clicked}
               >
-                {isLoading || clicked ? "Checking..." : "Proceed to Pay"}
+                {isLoading || clicked
+                  ? "Checking Availability..."
+                  : "Proceed to Pay"}
               </Button>
             </Paper>
           </Box>
         </Grid>
-
-        {showLoginModal && <LoginModal phone={phone} setPhone={setPhone} />}
+        {/* Login Modal */}
+        {/* <Dialog
+          open={showLoginModal}
+          onClose={() => dispatch(closeLoginModal())}
+        >
+          <DialogTitle>Login Required</DialogTitle>
+          <DialogContent>
+            <LoginModal />
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => dispatch(closeLoginModal())}>Cancel</Button>
+          </DialogActions>
+        </Dialog> */}
+        {/* {showLoginModal && <LoginModal phone={phone} setPhone={setPhone} />} */}
+        <LoginModal
+          open={showLoginModal}
+          onClose={() => dispatch(closeLoginModal())}
+        />
       </Grid>
     </Container>
   );

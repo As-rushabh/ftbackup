@@ -141,8 +141,36 @@ export default function BookingFlow() {
     fastFilling: ticket.AvailableTicket > 0 && ticket.AvailableTicket <= 10,
     isSoldOut: ticket.AvailableTicket === 0,
     SubDetails: ticket.SubDetails || [],
-    TicketTypeid: ticket.TicketTypeid,
+    TicketTypeid:
+      ticket.TicketTypeid ||
+      ticket.EventMaster_TicketTypeid ||
+      ticket.EventMaster_ComoboTypeid,
+    comboTypeid: ticket.EventMaster_ComoboTypeid || 0,
+    SessionTypeid: ticket.EventMaster_SessionTypeid || 0,
+    // quantity: ticket.TicketQty,
   }));
+  // const comboTicketData = comboPassTicketData.map((combo) => ({
+  //   name: combo.ComboName || combo.TicketType,
+  //   price: combo.Price,
+  //   available: combo.AvailableQty,
+  //   isSoldOut: combo.AvailableQty === 0,
+  //   TicketTypeid: combo.EventMaster_TicketTypeid,
+  //   comboTypeid: combo.EventMaster_ComoboTypeid,
+  //   quantity: combo.TicketQty,
+  // }));
+  // const sessionTicketData = rawTicketData.map((ticket) => ({
+  //   name: ticket.TypeName,
+  //   price: ticket.Price,
+  //   available: ticket.AvailableQty,
+  //   fastFilling: ticket.AvailableQty > 0 && ticket.AvailableQty <= 10,
+  //   isSoldOut: ticket.AvailableQty === 0,
+  //   TicketTypeid: ticket.EventMaster_TicketTypeid,
+  //   comboTypeid: 0,
+  //   quantity: 1,
+  // }));
+
+  console.log("seatavs", ticketData);
+  // const allTickets = [...sessionTicketData, ...comboTicketData, ...ticketData];
 
   const totalTickets = useMemo(
     () => Object.values(selectedTickets).reduce((sum, qty) => sum + qty, 0),
@@ -243,8 +271,7 @@ export default function BookingFlow() {
         return false;
     }
   };
-
-  const resetFlow = () => {
+  const handleProceedToSummary = () => {
     const totalAmount = Object.entries(selectedTickets).reduce(
       (sum, [ticketName, qty]) => {
         const ticket = ticketData.find((t) => t.name === ticketName);
@@ -281,24 +308,35 @@ export default function BookingFlow() {
 
     const bookingData = {
       EventMasterid: eventData?.EventMasterid,
+      passType: selectedPass,
       OrganizerLoginId: eventData?.OrganizerLoginid || 0,
       TotalTicketQty: totalTickets,
-      BookingDate: formatToISO(selectedDate || selectedDates[0], selectedTime),
+      // BookingDate: formatToISO(selectedDate || selectedDates[0], selectedTime),
+      BookingDate:
+        selectedPass === "Combo Pass"
+          ? selectedDates
+              .map((date) => formatToISO(date, selectedTime))
+              .join(",")
+          : formatToISO(selectedDate || selectedDates[0], selectedTime),
 
-      SubDeatils: ticketData
-        .map((ticket) => {
-          const quantity = selectedTickets[ticket.name] || 0;
+      SubDeatils: Object.entries(selectedTickets)
+        .map(([ticketName, qty]) => {
+          const ticket = ticketData.find((t) => t.name === ticketName);
+          if (!ticket || qty <= 0) return null;
+
           return {
             EventMasterid: eventData?.EventMasterid,
-            OrganizerLoginId: eventData?.OrganizerLoginId || 0,
-            BookingQty: quantity,
+            OrganizerLoginId: eventData?.OrganizerLoginid || 0,
+
             TicketTypeid: ticket.TicketTypeid,
             EventMaster_Seatins: "",
             ticketPrice: ticket.price,
-            total: ticket.price * quantity,
+            total: ticket.price * qty,
+            EventMaster_ComoboTypeid: ticket.comboTypeid,
+            EventMaster_SessionTypeid: ticket.SessionTypeid,
           };
         })
-        .filter((ticket) => ticket.BookingQty > 0),
+        .filter(Boolean),
 
       eventName: eventData?.EventName,
       ticketPrice: totalAmount,
@@ -307,21 +345,29 @@ export default function BookingFlow() {
       total: totalAmount,
       ticketType: Object.keys(selectedTickets).join(", "),
       ticketQty: totalTickets,
-      venue: venueData
-        .flatMap((city) => city.SubDetails)
-        .find((v) => v.EventMasterid === selectedVenue)?.EventAddress,
+      venue:
+        venueData
+          ?.flatMap?.((city) => city.SubDetails)
+          ?.find((v) => v.EventMasterid === selectedVenue)?.EventAddress ||
+        "N/A",
       date: selectedDates.length > 1 ? selectedDates.join(", ") : selectedDate,
       time: selectedTime,
       eventStartDate: eventData?.EventStartDate,
-      ticketDetails: ticketData.map((ticket) => {
-        const quantity = selectedTickets[ticket.name] || 0;
-        return {
-          ticketName: ticket.name,
-          ticketPrice: ticket.price,
-          quantity,
-          total: ticket.price * quantity,
-        };
-      }),
+      ticketDetails: Object.entries(selectedTickets)
+        .map(([ticketName, qty]) => {
+          const ticket = ticketData.find((t) => t.name === ticketName);
+          if (!ticket || qty <= 0) return null;
+
+          return {
+            TicketTypeid: ticket.TicketTypeid,
+            ticketName: ticket.name,
+            ticketPrice: ticket.price,
+            quantity: qty,
+            total: ticket.price * qty,
+          };
+        })
+        .filter(Boolean),
+
       EventImage: {
         Event_FilePath: eventData?.EventImage?.Event_FilePath || "No image",
       },
@@ -333,16 +379,20 @@ export default function BookingFlow() {
       navigate(`/event/booking-summary/${eventMasterId}`, {
         state: bookingData,
       });
+
+      setTimeout(() => {
+        setSelectedVenue("");
+        setSelectedDate("");
+        setSelectedTime("");
+        setSelectedTickets({});
+        setSelectedDates([]);
+        setActiveStep(0);
+      }, 100);
     } else {
       console.error("EventMasterId is missing.");
     }
-
-    setActiveStep(0);
-    setSelectedVenue("");
-    setSelectedDate("");
-    setSelectedTime("");
-    setSelectedTickets({});
   };
+
   const handleCloseClick = () => {
     setOpen(true);
   };
@@ -404,8 +454,6 @@ export default function BookingFlow() {
       }
     }
   };
-
-  console.log("dshdkjsd", selectedDate);
 
   return (
     <Box sx={{ px: 0, py: 2 }}>
@@ -643,7 +691,7 @@ export default function BookingFlow() {
 
                       <Button
                         variant="contained"
-                        onClick={resetFlow}
+                        onClick={handleProceedToSummary}
                         disabled={
                           (selectedPass === "Single Day Pass" &&
                             (selectedDates.length !== 1 || !selectedTime)) ||
@@ -666,7 +714,7 @@ export default function BookingFlow() {
                           },
                         }}
                       >
-                        Proceed to Pay
+                        Proceed
                       </Button>
                     </Box>
                   )}
