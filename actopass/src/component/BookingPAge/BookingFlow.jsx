@@ -355,24 +355,56 @@ export default function BookingFlow() {
     setOpen(false);
   };
 
+  // const toggleDateSelection = (date) => {
+  //   const isSelected = selectedDates.includes(date);
+
+  //   if (selectedPass === "Single Day Pass") {
+  //     setSelectedDates([date]);
+  //     setSelectedDate(date);
+  //     return;
+  //   }
+
+  //   // Combo Pass logic
+  //   const limit = selectedCombo?.TicketQty || 1;
+
+  //   if (isSelected) {
+  //     setSelectedDates((prev) => prev.filter((d) => d !== date));
+  //   } else if (selectedDates.length < limit) {
+  //     setSelectedDates((prev) => [...prev, date]);
+  //   }
+  // };
   const toggleDateSelection = (date) => {
     const isSelected = selectedDates.includes(date);
 
+    // 👉 Handle Single Day Pass
     if (selectedPass === "Single Day Pass") {
       setSelectedDates([date]);
       setSelectedDate(date);
       return;
     }
 
-    // Combo Pass logic
-    const limit = selectedCombo?.TicketQty || 1;
+    // 👉 Handle Combo Pass
+    if (selectedPass === "Combo Pass" && selectedCombo) {
+      const limit = selectedCombo?.TicketQty || 1;
 
-    if (isSelected) {
-      setSelectedDates((prev) => prev.filter((d) => d !== date));
-    } else if (selectedDates.length < limit) {
-      setSelectedDates((prev) => [...prev, date]);
+      if (isSelected) {
+        setSelectedDates((prev) => prev.filter((d) => d !== date));
+      } else if (selectedDates.length < limit) {
+        setSelectedDates((prev) => [...prev, date]);
+      }
+      return;
+    }
+
+    // 👉 Handle Season Pass (or fallback case)
+    if (!selectedPass || selectedPass === "Season Pass") {
+      // Only set eventStartDate once
+      if (eventData?.EventStartDate) {
+        setSelectedDates([eventData.EventStartDate]);
+        setSelectedDate(eventData.EventStartDate);
+      }
     }
   };
+
   console.log("dshdkjsd", selectedDate);
 
   return (
@@ -613,10 +645,12 @@ export default function BookingFlow() {
                         variant="contained"
                         onClick={resetFlow}
                         disabled={
-                          (selectedPass === "Single Day" &&
+                          (selectedPass === "Single Day Pass" &&
                             (selectedDates.length !== 1 || !selectedTime)) ||
                           (selectedPass === "Combo Pass" &&
-                            (selectedDates.length !== 2 || !selectedTime)) ||
+                            (selectedDates.length !==
+                              (selectedCombo?.TicketQty || 2) ||
+                              !selectedTime)) ||
                           (selectedPass === "Season Pass" && totalTickets === 0)
                         }
                         sx={{

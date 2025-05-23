@@ -42,7 +42,7 @@ const BookingSummary = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const bookingData = location.state || {};
-  console.log("book", bookingData);
+  console.log("book", bookingData.eventStartDate);
 
   const [checkAvailability, { isLoading, isSuccess, isError, data, error }] =
     useCheckAvailabilityMutation();
@@ -212,7 +212,7 @@ const BookingSummary = () => {
                   .map((part, index) =>
                     index === 0 ? part.trim() : `May ${part.trim()}`
                   )
-                  .join(" | ") || bookingData?.EventStartDate}
+                  .join(" | ") || bookingData?.eventStartDate}
                 {bookingData.time ? `, ${bookingData.time}` : ""}
               </Typography>
             </Box>
@@ -343,7 +343,7 @@ const BookingSummary = () => {
                   .map((part, index) =>
                     index === 0 ? part.trim() : `May ${part.trim()}`
                   )
-                  .join(" | ") || event.date}
+                  .join(" | ") || bookingData?.eventStartDate}
                 {bookingData.time ? `, ${bookingData.time}` : ""}
               </Typography>
 
