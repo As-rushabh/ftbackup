@@ -327,7 +327,7 @@ export default function BookingFlow() {
           return {
             EventMasterid: eventData?.EventMasterid,
             OrganizerLoginId: eventData?.OrganizerLoginid || 0,
-
+            quantity: qty,
             TicketTypeid: ticket.TicketTypeid,
             EventMaster_Seatins: "",
             ticketPrice: ticket.price,

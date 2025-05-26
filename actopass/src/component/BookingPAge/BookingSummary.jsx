@@ -14,12 +14,14 @@ import {
   DialogContent,
   DialogActions,
 } from "@mui/material";
+import CircularProgress from "@mui/material/CircularProgress";
 import Grid from "@mui/material/GridLegacy";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { MdEco } from "react-icons/md";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import { useDispatch, useSelector } from "react-redux";
+
 import {
   closeLoginModal,
   login,
@@ -67,14 +69,12 @@ const BookingSummary = () => {
       if (!phone && user.MobileNo) {
         setPhone(user.MobileNo || "");
       }
-      if (!email && user.Email) {
-        setEmail(user.Email || "");
+      if (user?.Email && !email) {
+        setEmail(user.Email);
       }
     }
-    if (!bookingData.eventName) {
-      navigate("/");
-    }
-  }, [dispatch, user, bookingData, navigate, phone, email]);
+  }, [dispatch, user, bookingData, phone, email]);
+
   const totalTickets = useMemo(
     () =>
       bookingData.ticketDetails?.reduce((sum, t) => sum + t.quantity, 0) || 0,
@@ -100,18 +100,29 @@ const BookingSummary = () => {
 
   const handleProceedToPay = useCallback(async () => {
     const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
-    const validPhone = /^\d{10}$/.test(phone);
+    const isCombo = bookingData.passType === "Combo Pass";
+
+    const isPhoneValid = /^\d{10}$/.test(phone);
+    const isEmailValid =
+      !email || /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email);
+    const canProceed = isAuthenticated && isPhoneValid && isEmailValid;
+
+    if (!isEmailValid) {
+      alert("Please enter a valid email.");
+      setClicked(false);
+      return;
+    }
 
     if (clicked) return;
     setClicked(true);
 
-    if (!storedPhone && !validPhone) {
+    if (!storedPhone && !isPhoneValid(phone)) {
       dispatch(openLoginModal());
       setClicked(false);
       return;
     }
 
-    if (!storedPhone && validPhone) {
+    if (!storedPhone && isPhoneValid) {
       localStorage.setItem("MobileNo", phone);
     }
 
@@ -119,10 +130,11 @@ const BookingSummary = () => {
       const {
         EventMasterid,
         OrganizerLoginId,
-        BookingDate,
         SubDeatils,
         TotalTicketQty,
         total,
+        BookingDate,
+        passType,
         ...rest
       } = bookingData;
 
@@ -169,19 +181,21 @@ const BookingSummary = () => {
       if (response.ResponseCode === 0 && response.IsAvailable) {
         const paymentPayload = {
           EventMasterid,
-          BookingDate,
+          [isCombo ? "BookDate" : "BookingDate"]: BookingDate,
           MobileNo: storedPhone || phone,
           TotalTicketQty,
           SubDeatils: SubDeatils.map((ticket) => ({
             EventMasterid,
-            BookingQty: ticket.BookingQty,
+            BookingQty: ticket.quantity,
             TicketTypeid: ticket.TicketTypeid,
             EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
-            TicketAmount: (ticket.ticketPrice ?? 0) * ticket.BookingQty,
+            TicketAmount: (ticket.ticketPrice ?? 0) * ticket.quantity,
             GSTPercentage: ticket.GSTPercentage || 0,
             GstPrice: ticket.GstPrice || 0,
             WithoutGstPrice: ticket.WithoutGstPrice || 0,
             EventMaster_Seatins: ticket.EventMaster_Seatins,
+            EventMaster_ComoboTypeid: ticket.comboTypeid || 0,
+            EventMaster_SessionTypeid: ticket.sessionTypeid || 0,
           })),
           TranscationId: "",
           Transcation_OrderId: "",
@@ -201,8 +215,11 @@ const BookingSummary = () => {
           PassCreate: true,
         };
 
-        console.log("Payment Payload:", paymentPayload);
-        const paymentResponse = await createPayment(paymentPayload).unwrap();
+        const paymentResponse = await createPayment({
+          type: bookingData.passType,
+          payload: paymentPayload,
+        }).unwrap();
+
         navigate("/your-orders");
       } else {
         alert(response.ResponseMessage || "Tickets not available.");
@@ -325,6 +342,16 @@ const BookingSummary = () => {
                       type="email"
                       variant="outlined"
                       size="small"
+                      error={
+                        !!email &&
+                        !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email)
+                      }
+                      helperText={
+                        !!email &&
+                        !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email)
+                          ? "Please enter a valid email."
+                          : ""
+                      }
                     />
                   </Grid>
                 </Grid>
@@ -547,7 +574,7 @@ const BookingSummary = () => {
               >
                 Proceed to Pay
               </Button> */}
-              <Button
+              {/* <Button
                 variant="contained"
                 color="primary"
                 fullWidth
@@ -559,6 +586,15 @@ const BookingSummary = () => {
                 {isLoading || clicked
                   ? "Checking Availability..."
                   : "Proceed to Pay"}
+              </Button> */}
+              <Button
+                variant="contained"
+                fullWidth
+                onClick={onProceedClick}
+                disabled={clicked}
+                sx={{ mt: 2 }}
+              >
+                {clicked ? <CircularProgress size={24} /> : "Proceed to Pay"}
               </Button>
             </Paper>
           </Box>
