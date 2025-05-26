@@ -10,7 +10,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 export const NoteAccordion = ({ Note }) => {
   return (
-    <Box>
+    <Box sx={{ width: "100%" }}>
       <Accordion
         defaultExpanded
         elevation={0}
@@ -39,7 +39,7 @@ export const NoteAccordion = ({ Note }) => {
             py: 0,
           }}
         >
-          <Typography fontWeight={600}>Note</Typography>
+          <Typography fontWeight={600} variant="h6">Note</Typography>
         </AccordionSummary>
         <AccordionDetails>
           {Note ? (
