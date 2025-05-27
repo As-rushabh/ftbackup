@@ -1,12 +1,13 @@
 import React from 'react'
 import FAQsection from '../../images/Services/CommonFaq/FAQsection';
 import FooterBanner from '../../component/FooterBanner/FooterBanner';
-import { Container, Box, Typography, useMediaQuery, useTheme, Grid } from '@mui/material';
+import { Container, Box, Typography, useMediaQuery, useTheme, Grid, CssBaseline } from '@mui/material';
 import { images } from '../../component/image';
 import FancyHeading from '../../component/Services/FancyHeading';
 import ArtistCategoryGrid from '../../component/Services/ArtistInquiry/ArtistCategoryGrid';
 import FoodLeft from '../../component/Services/Food/FoodLeft';
 import InquiryForm from '../../component/Services/InquiryForm';
+import ArtistTabs from '../../component/Services/ArtistInquiry/ArtistTabs';
 
 export default function ArtistInquiry() {
   const theme = useTheme();
@@ -48,17 +49,21 @@ export default function ArtistInquiry() {
       <Container maxWidth="lg">
         <Box
           sx={{
-            display: 'flex',
-            flexDirection: isMobile ? 'column' : 'row',
-            minHeight: 'auto',
-            backgroundImage: `url(${isMobile ? images.mainbannerartistinquiry : images.mainbannerartistinquiry})`, // You can change this
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            overflow: 'hidden',
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            minHeight: "auto",
+            backgroundImage: `url(${
+              isMobile
+                ? images.mainbannerartistinquiry
+                : images.mainbannerartistinquiry
+            })`, // You can change this
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            overflow: "hidden",
             boxShadow: 3,
             my: 4,
             px: 4,
-            py: 19
+            py: 19,
           }}
         >
           {/* <Box
@@ -79,12 +84,10 @@ export default function ArtistInquiry() {
               Want to set up a food stall at Suvarn Navratri 2025?
             </Typography>
           </Box> */}
-
-          
         </Box>
       </Container>
 
-      <InquiryForm/>
+      <InquiryForm />
       <Container maxWidth="lg" sx={{ py: 3 }}>
         <Box>
           <FancyHeading
@@ -95,24 +98,30 @@ export default function ArtistInquiry() {
         <Box>
           <ArtistCategoryGrid />
         </Box>
-
+        <Box>
+          <CssBaseline />
+          <Container maxWidth="lg">
+            <ArtistTabs />
+          </Container>
+        </Box>
       </Container>
-          
 
-      <Box sx={{ backgroundColor: '#f5f5f5', py: 3 }}>
+      <Box sx={{ backgroundColor: "#f5f5f5", py: 3 }}>
         <Container>
-          <FancyHeading 
-            title="Why with us?"
-          />
-          <Typography variant='body1' sx={{ textAlign: 'center', mx: 4, py: 2}}>
-            With our in-depth and unparalleled knowledge of the entertainment landscape, we are able to build
-            the right alliances with artists and clients. In the long time that we have been in business, we have been
-            recognised within the industry for our work, but the greatest recognition has been the trust of long-term
-            clients and artists who work with us again and again.
+          <FancyHeading title="Why with us?" />
+          <Typography
+            variant="body1"
+            sx={{ textAlign: "center", mx: 4, py: 2 }}
+          >
+            With our in-depth and unparalleled knowledge of the entertainment
+            landscape, we are able to build the right alliances with artists and
+            clients. In the long time that we have been in business, we have
+            been recognised within the industry for our work, but the greatest
+            recognition has been the trust of long-term clients and artists who
+            work with us again and again.
           </Typography>
         </Container>
       </Box>
-
 
       <FoodLeft
         title="Hire Artist to Mesmerize the Crowd"
@@ -122,7 +131,7 @@ export default function ArtistInquiry() {
       />
 
       <FAQsection faqs={ArtistInquiryfaqs} />
-      <FooterBanner/>
+      <FooterBanner />
     </div>
-  )
+  );
 }

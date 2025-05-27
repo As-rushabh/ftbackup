@@ -140,7 +140,7 @@ export default function Explore() {
                     <Skeleton
                       variant="rectangular"
                       height={250}
-                      sx={{ borderRadius: 2 }}
+                      // sx={{ borderRadius: 2 }}
                     />
                     <Skeleton width="80%" />
                     <Skeleton width="60%" />
@@ -150,31 +150,33 @@ export default function Explore() {
                     onClick={() => handleClick(event.EventMasterid)}
                     sx={{
                       width: "100%",
-                      borderRadius: 2,
+                      // borderRadius: 2,
                       overflow: "hidden",
-                      boxShadow: 1,
-                      backgroundColor: "#fff",
+                      boxShadow: "none",
+                      // boxShadow: 1,
+                      // backgroundColor: "#fff",
                       cursor: "pointer",
-                      transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                      "&:hover": {
-                        transform: "scale(1.02)",
-                        boxShadow: 4,
-                      },
+                      // transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                      // "&:hover": {
+                      //   transform: "scale(1.02)",
+                      //   boxShadow: 4,
+                      // },
                     }}
                   >
                     <CardMedia
                       component="img"
-                      image={event.EventMainImage || images.nofound} 
+                      image={event.EventMainImage || images.nofound}
                       alt={event.EventName}
                       sx={{
                         width: "100%",
                         height: "auto",
                         aspectRatio: "533 / 653",
                         objectFit: "fill",
+                        borderRadius: 2,
                       }}
                     />
-                    <CardContent>
-                      <Tooltip title={event.EventName}>
+                    <CardContent sx={{ padding: "16px 8px" }}>
+                      {/* <Tooltip title={event.EventName}>
                         <Typography
                           fontWeight="bold"
                           noWrap
@@ -188,27 +190,66 @@ export default function Explore() {
                         >
                           {event.EventName}
                         </Typography>
+                      </Tooltip> */}
+                      <Tooltip title={event.EventName}>
+                        <Typography
+                          fontWeight="bold"
+                          sx={{
+                            display: "-webkit-box",
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: "vertical",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            maxWidth: "100%",
+                            cursor: "default",
+                          }}
+                        >
+                          {event.EventName}
+                        </Typography>
                       </Tooltip>
                       <Box display="flex" gap={1} mt={1} mb={1}>
-                        {event.TAGMASTERID?.split("/").slice(0, 3).map((tag, index) => (
-                          <Chip
-                            key={index}
-                            label={tag.trim()}
-                            variant="outlined"
-                            scroll
-                            size="small"
-                            sx={{
-                              fontSize: "12px",
-                              fontWeight: 500,
-                              borderRadius: "8px",
-                              padding: "0 4px",
-                            }}
-                          />
-                        ))}
+                        {event.TAGMASTERID?.split("/")
+                          .slice(0, 3)
+                          .map((tag, index) => (
+                            <Chip
+                              key={index}
+                              label={tag.trim()}
+                              variant="outlined"
+                              scroll
+                              size="small"
+                              sx={{
+                                fontSize: "12px",
+                                fontWeight: 500,
+                                borderRadius: "8px",
+                                padding: "0 4px",
+                              }}
+                            />
+                          ))}
                       </Box>
-                      <Typography variant="body2" color="text.secondary">
+
+                      <Tooltip title={event.AddressLandMark}>
+                        <Typography
+                          fontWeight="bold"
+                          sx={{
+                            display: "-webkit-box",
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: "vertical",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            maxWidth: "100%",
+                            cursor: "default",
+                            fontWeight: 400,
+                            fontSize: "14px"
+                          }}
+                        >
+                          {event.AddressLandMark}
+                        </Typography>
+                      </Tooltip>
+                      {/*  */}
+                      {/* <Typography variant="body2" color="text.secondary">
                         {event.AddressLandMark}
-                      </Typography>
+                      </Typography> */}
+                      {/*  */}
                       {/* <Typography variant="body2" color="text.secondary">
                         {event.AddressLandMark}
                       </Typography>

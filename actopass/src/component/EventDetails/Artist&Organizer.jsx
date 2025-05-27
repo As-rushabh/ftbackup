@@ -139,6 +139,7 @@ const Artist_Organizer = ({ Organizer, ArtistMaster }) => {
         </>
       )}
     </Box>
+
   );
 };
 

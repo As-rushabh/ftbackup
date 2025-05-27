@@ -6,6 +6,7 @@ import { Box } from '@mui/material'
 import { images } from '../../component/image'
 import TestimonialRight from '../../component/Services/Testimonial/TestimonialRight'
 import MarketingSection from '../../component/Services/Testimonial/MarketingSection'
+import InquiryForm from '../../component/Services/InquiryForm'
 
 
 export default function TestimonialPerformance() {
@@ -99,6 +100,10 @@ export default function TestimonialPerformance() {
       <BannerAdvertising />
       <SMSMarketing />
       <InstoreMarketing /> */}
+
+      <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
+        <InquiryForm />
+      </Box>
 
 
       <FAQsection faqs={Testimonialfaqs} />

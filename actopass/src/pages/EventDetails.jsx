@@ -24,6 +24,8 @@ import {
   Dialog,
   Skeleton,
   Checkbox,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import {
   CalendarMonth,
@@ -57,13 +59,15 @@ import EventAccordion from "../component/EventDetails/EventAccordion";
 import { TermsDialog } from "../component/EventDetails/TermsDialog";
 import { NoteAccordion } from "../component/EventDetails/NoteAccordion";
 import TicketOptionDialog from "../component/EventDetails/TicketOptionDialog";
+import EventBooking from "../component/EventDetails/EventBooking";
 function EventChip({ icon, label }) {
   return (
     <Chip
       icon={icon}
       label={label}
       sx={{
-        backgroundColor: "#e9e9e9",
+        backgroundColor: "#fff",
+        // backgroundColor: "#e9e9e9",
         fontWeight: 500,
       }}
     />
@@ -73,12 +77,12 @@ function AboutEvent({ text }) {
   const plainText = convert(text || "", { wordwrap: false });
 
   return (
-    <Box mt={4}>
+    <Box >
       <Typography
-        variant="h5"
+        variant="h6"
         fontWeight={600}
         gutterBottom
-        sx={{ fontFamily: "DM Sans, sans-serif" }}
+        // sx={{ fontFamily: "DM Sans, sans-serif" }}
       >
         Description
       </Typography>
@@ -101,6 +105,48 @@ function AboutEvent({ text }) {
   );
 }
 export default function EventDetails() {
+
+  // 
+
+  const [scrolled, setScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 0);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+// 
+
+
+  // scroll effect start
+
+  const theme = useTheme();
+  const isMdOrLg = useMediaQuery(theme.breakpoints.up("md")); // true on md and larger
+
+  const [top, setTop] = useState(0);
+
+  useEffect(() => {
+    if (!isMdOrLg) {
+      // reset top to 0 on small screens
+      setTop(0);
+      return;
+    }
+
+    const onScroll = () => {
+      const scrollY = window.scrollY;
+      setTop(scrollY > 100 ? 100 : scrollY);
+    };
+
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isMdOrLg]);
+
+  // Scroll effect end
+  
   const { eventMasterId } = useParams();
   const navigate = useNavigate();
   const [isExpanded, setIsExpanded] = useState(false);
@@ -224,202 +270,547 @@ export default function EventDetails() {
   };
   const handleToggle = () => setOpen(!open);
 
+  const isCombo = Eventmaster.IsComoboBook === "true" || Eventmaster.IsComoboBook === true || Eventmaster.IsSessionPass === true || Eventmaster.IsSessionPass === "true";
+
+
+
+
   return (
-    <Container sx={{ py: 4 }}>
-      <Grid container spacing={4}>
-        {/* Left side */}
-        <Grid item size={{ xs: 12, md: 8, lg: 8 }}>
-          {/* main section */}
-          <Box
-            display="flex"
-            justifyContent="space-between"
-            alignItems="center"
-            mb={2}
-          >
-            <Tooltip
-              title={EventName}
-              placement="top"
-              componentsProps={{
-                tooltip: {
-                  sx: {
-                    bgcolor: "#4a4a55",
-                    color: "#f5f5f5",
-                    fontSize: 14,
-                    px: 2,
-                    py: 1,
-                    borderRadius: 1,
-                  },
-                },
-              }}
-            >
-              <Typography
-                variant="h5"
-                fontWeight={600}
-                sx={{
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  maxWidth: "100%",
-                  cursor: "pointer",
-                }}
-              >
-                {EventName || "Event Name"}
-              </Typography>
-            </Tooltip>
-
-            <ShareMenu />
-          </Box>
-
-          <Box
-            component="img"
-            src={EventMainImage || images.defaultEventImage}
-            onError={(e) => {
-              e.target.onerror = null;
-              e.target.src = images.defaultEventImage;
-            }}
-            alt={EventName || "Event Image"}
+    <>
+      {/* <Box
+        maxWidth="100%"
+        sx={{
+          width: "100%",
+          backgroundColor: "white",
+          py: 3,
+          position: "sticky",
+          top: 0,
+          zIndex: 11,
+          boxShadow: "rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px"
+        }}
+      >
+        <Container sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <Typography
+            variant="h5"
+            fontWeight={600}
             sx={{
-              width: "100%",
-              aspectRatio: "16 / 9",
-              objectFit: "contain",
-              borderRadius: 2,
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              maxWidth: "100%",
+              cursor: "pointer",
             }}
-          />
+          >
+            {EventName || "Event Name"}
+          </Typography>
+          <ShareMenu />
+        </Container>
+      </Box> */}
+      <Box
+        maxWidth="100%"
+        sx={{
+          width: "100%",
+          backgroundColor: "white",
+          py: 3,
+          position: "sticky",
+          top: 0,
+          zIndex: 11,
+          transition: "box-shadow 0.3s ease-in-out",
+          boxShadow: scrolled
+            ? "rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px"
+            : "none",
+        }}
+      >
+        <Container
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Typography
+            variant="h5"
+            fontWeight={600}
+            sx={{
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              maxWidth: "100%",
+              cursor: "pointer",
+            }}
+          >
+            {EventName || "Event Name"}
+          </Typography>
+          <ShareMenu />
+        </Container>
+      </Box>
 
-          {/* <Box mt={2}>
+      <Container>
+        <Grid container spacing={2}>
+          {/* Title & Share Button */}
+          {/* <Grid
+            item
+            size={{ xs: 12, md: 12, lg: 12 }}
+            py={2}
+            backgroundColor="white"
+            // position="sticky"
+            // top={0}
+            // zIndex={11}
+          >
             <Box
               display="flex"
               justifyContent="space-between"
               alignItems="center"
-              flexWrap="wrap"
-              gap={2}
+              sx={
+                {
+                  // position: "sticky",
+                  // top: 40,
+                  // boxShadow: 0,
+                  // backgroundColor: "#fff",
+                  // zIndex: 10,
+                }
+              }
             >
-          
-              <Stack direction={{ xs: "column", md: "row" }} spacing={1}>
-                <Chip label="Stand up Comedy" color="" />
-                <Chip label="Comedy Shows" color="" />
-                <Chip label="Live Event" color="" />
-              </Stack>
-            
-              <Stack
-                direction={{ xs: "column", md: "row" }}
-                spacing={1}
-                alignItems="center"
+              <Tooltip
+                title={EventName}
+                placement="top"
+                componentsProps={{
+                  tooltip: {
+                    sx: {
+                      bgcolor: "#4a4a55",
+                      color: "#f5f5f5",
+                      fontSize: 14,
+                      px: 2,
+                      py: 1,
+                      borderRadius: 1,
+                    },
+                  },
+                }}
               >
-                <ThumbUp color="primary" />
-                <Typography>79.2k are interested</Typography>
-                <Button variant="outlined" size="small">
-                  I'm Interested
-                </Button>
-              </Stack>
+                <Typography
+                  variant="h5"
+                  fontWeight={600}
+                  sx={{
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    maxWidth: "100%",
+                    cursor: "pointer",
+                  }}
+                >
+                  {EventName || "Event Name"}
+                </Typography>
+              </Tooltip>
+
+              <ShareMenu />
             </Box>
-          </Box> */}
+          </Grid> */}
 
-          {/* About section */}
-          <AboutEvent
-            text={EventDescription || "Description not available"}
-            isExpanded={isExpanded}
-            toggleReadMore={toggleReadMore}
-          />
-
-          {/* TIMING SECTION */}
-
-          <Box display="flex" gap={1} flexWrap="wrap" mt={4} mb={2}>
-            <EventChip icon={<CalendarMonthIcon />} label={EventStartDate} />
-
-            {EventDaysType !== "single" && EventEndDate && (
-              <EventChip icon={<CompareArrowsIcon />} label={EventEndDate} />
-            )}
-
-            <EventChip icon={<AccessTimeIcon />} label={Event_Time_Duration} />
-          </Box>
-
-          {/* You Should Know */}
-          {Organizer && ArtistMaster && (
-            <Artist_Organizer
-              Organizer={Organizer}
-              ArtistMaster={ArtistMaster}
-            />
-          )}
-          {TermsConditions && (
-            <Box
-              display="flex"
-              alignItems="center"
-              sx={{ cursor: "pointer" }}
-              onClick={handleToggle}
-              mt={4}
-              mb={2}
-            >
-              <Typography fontWeight={600}>Terms & Conditions</Typography>
-              <ChevronRightIcon />
-            </Box>
-          )}
-          {TermsConditions && (
-            <Dialog
-              open={open}
-              onClose={handleToggle}
-              fullWidth
-              maxWidth="sm"
-              PaperProps={{
-                sx: {
-                  borderRadius: 3,
-                  p: 2,
-                },
-              }}
-              mt={2}
-            >
-              <TermsDialog
-                handleToggle={handleToggle}
-                TermsConditions={TermsConditions}
-              />
-            </Dialog>
-          )}
-          {Note && <NoteAccordion Note={Note} />}
-
-          {EventAddress && MapUrl && (
-            <EventAccordion EventAddress={EventAddress} MapUrl={MapUrl} />
-          )}
-        </Grid>
-
-        {/* Right side */}
-        <Grid item size={{ xs: 12, md: 4, lg: 4 }}>
-          <Box
+          {/* Details Section New */}
+          <Grid
+            item
+            size={{ xs: 12, md: 12, lg: 12 }}
             sx={{
-              position: "sticky",
-              top: 40,
-              boxShadow: 0,
-              backgroundColor: "#fff",
-              zIndex: 10,
+              display: "flex",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              position: "relative",
             }}
           >
-            <EventInfoCard
-              EventStartDate={EventStartDate}
-              EventEndDate={EventEndDate}
-              Event_Time_Duration={Event_Time_Duration}
-              EventAddress={EventAddress}
-              Eventmaster={Eventmaster}
-              MoreInformation={MoreInformation}
-              EventDaysType={EventDaysType}
-              BookingOptions={{
-                IsSingelDayBook: Eventmaster?.IsSingelDayBook,
-                IsComoboBook: Eventmaster?.IsComoboBook,
-                IsSessionPass: Eventmaster?.IsSessionPass,
+            {/* Left Side New */}
+            <Grid
+              item
+              size={{ xs: 12, md: 8, lg: 8 }}
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
               }}
-              onBookNowClick={handleBookClick}
-            />
-            <TicketOptionDialog
-              open={openOption}
-              onClose={() => setOption(false)}
-              onSelect={handleSelect}
-              eventMaster={Eventmaster}
-            />
+            >
+              {/* Event Image New */}
+              <Grid item size={{ xs: 12, md: 5, lg: 5 }}>
+                <Box
+                  component="img"
+                  src={EventMainImage || images.defaultEventImage}
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = images.defaultEventImage;
+                  }}
+                  alt={EventName || "Event Image"}
+                  sx={{
+                    width: "100%",
+                    // aspectRatio: "16 / 9",
+                    objectFit: "contain",
+                    borderRadius: 2,
+                    boxShadow: "rgb(141 141 141) -8px 8px 15px",
+                  }}
+                />
+                {/* <Box
+                  sx={{
+                    width: "100%",
+                    borderRadius: 2,
+                    overflow: "hidden",
+                  }}
+                >
+                  <img
+                    src={EventMainImage || images.defaultEventImage}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = images.defaultEventImage;
+                    }}
+                    alt={EventName || "Event Image"}
+                    sx={{
+                      width: "100%",
+                      objectFit: "contain",
+                      display: "block",
+                      boxShadow: "rgb(141 141 141) -8px 8px 15px;",
+                    }}
+                  />
+                </Box> */}
+              </Grid>
 
-            <Box mt={4}>
-              <TicketFeatureCard />
-            </Box>
-          </Box>
+              {/* Some Event Details New */}
+              <Grid item size={{ xs: 12, md: 7, lg: 7 }}>
+                {/* <Box display="table-caption" gap={1}>
+                  <EventChip
+                    icon={<CalendarMonthIcon />}
+                    label={EventStartDate}
+                  />
+                  {EventDaysType !== "single" && EventEndDate && (
+                    <EventChip
+                      icon={<CompareArrowsIcon />}
+                      label={EventEndDate}
+                    />
+                  )}
+                  <EventChip
+                    icon={<AccessTimeIcon />}
+                    label={Event_Time_Duration}
+                  />
+                </Box>
+                <EventBooking
+                  Event_Time_Duration={Event_Time_Duration}
+                  EventAddress={EventAddress}
+                  MoreInformation={MoreInformation}
+                  Eventmaster={Eventmaster}
+                /> */}
+
+                {/* <EventInfoCard
+                  EventStartDate={EventStartDate}
+                  EventEndDate={EventEndDate}
+                  Event_Time_Duration={Event_Time_Duration}
+                  EventAddress={EventAddress}
+                  Eventmaster={Eventmaster}
+                  EventDaysType={EventDaysType}
+                  BookingOptions={{
+                    IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+                    IsComoboBook: Eventmaster?.IsComoboBook,
+                    IsSessionPass: Eventmaster?.IsSessionPass,
+                  }}
+                  onBookNowClick={handleBookClick}
+                />
+                <TicketOptionDialog
+                  open={openOption}
+                  onClose={() => setOption(false)}
+                  onSelect={handleSelect}
+                  eventMaster={Eventmaster}
+                /> */}
+
+                {/* <Box mt={0}>
+                  <TicketFeatureCard />
+                </Box> */}
+              </Grid>
+
+              {/* Like & Intresed New */}
+              <Grid
+                item
+                size={{ xs: 12, md: 12, lg: 12 }}
+                mt={4}
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                }}
+              >
+                <Box>
+                  <Box
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    flexWrap="wrap"
+                    gap={2}
+                  >
+                    <Stack direction={{ xs: "column", md: "row" }} spacing={1}>
+                      <Chip label="Stand up Comedy" color="" />
+                      <Chip label="Comedy Shows" color="" />
+                      <Chip label="Live Event" color="" />
+                    </Stack>
+
+                    <Stack
+                      direction={{ xs: "column", md: "row" }}
+                      spacing={1}
+                      alignItems="center"
+                    >
+                      <ThumbUp color="primary" />
+                      <Typography>79.2k are interested</Typography>
+                      <Button variant="outlined" size="small">
+                        I'm Interested
+                      </Button>
+                    </Stack>
+                  </Box>
+                </Box>
+              </Grid>
+
+              {/* Event Description New */}
+              <Grid
+                item
+                size={{ xs: 12, md: 12, lg: 12 }}
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                  mt: 3,
+                }}
+              >
+                <AboutEvent
+                  text={EventDescription || "Description not available"}
+                  isExpanded={isExpanded}
+                  toggleReadMore={toggleReadMore}
+                />
+              </Grid>
+
+              {/* Artists & Organizers New */}
+              <Grid
+                item
+                size={{ xs: 12, md: 12, lg: 12 }}
+                mt={3}
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                }}
+              >
+                {/* Render Artist_Organizer only if data exists */}
+                {Organizer && ArtistMaster && (
+                  <Artist_Organizer
+                    Organizer={Organizer}
+                    ArtistMaster={ArtistMaster}
+                  />
+                )}
+              </Grid>
+
+              {/* Terms & Condition New */}
+              <Grid
+                item
+                size={{ xs: 12, md: 12, lg: 12 }}
+                mt={3}
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                }}
+              >
+                {/* Render Artist_Organizer only if data exists */}
+                {TermsConditions && (
+                  <Box
+                    display="flex"
+                    width="100%"
+                    maxWidth="100% !important"
+                    alignItems="center"
+                    sx={{ cursor: "pointer" }}
+                    onClick={handleToggle}
+                    mt={2}
+                    mb={2}
+                  >
+                    <Typography fontWeight={600} variant="h6">
+                      Terms & Conditions
+                    </Typography>
+                    <ChevronRightIcon />
+                  </Box>
+                )}
+
+                {/* Render the Dialog only if TermsConditions exists */}
+                {TermsConditions && (
+                  <Dialog
+                    open={open}
+                    onClose={handleToggle}
+                    fullWidth
+                    maxWidth="sm"
+                    PaperProps={{
+                      sx: {
+                        borderRadius: 3,
+                        p: 2,
+                      },
+                    }}
+                    mt={2}
+                  >
+                    <TermsDialog
+                      handleToggle={handleToggle}
+                      TermsConditions={TermsConditions}
+                    />
+                  </Dialog>
+                )}
+              </Grid>
+
+              {/* Note New */}
+              <Grid
+                item
+                size={{ xs: 12, md: 12, lg: 12 }}
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                }}
+              >
+                {/* Render the NoteAccordion only if Note exists */}
+                {Note && <NoteAccordion Note={Note} />}
+              </Grid>
+
+              {/* Map New */}
+              <Grid
+                item
+                size={{ xs: 12, md: 12, lg: 12 }}
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                }}
+              >
+                {/* Render EventAccordion only if EventAddress and MapUrl exist */}
+                <EventAccordion EventAddress={EventAddress} MapUrl={MapUrl} />
+              </Grid>
+            </Grid>
+
+            {/* Right Side New */}
+            {/* <Grid item size={{ xs: 12, md: 4, lg: 4 }}>
+              <Box sx={{ position: "sticky", top: 100, boxShadow: 0, backgroundColor: "#fff", zIndex: 10, transition: "top 0.5s", height: "max-content" }}>
+                <EventInfoCard
+                  EventStartDate={EventStartDate}
+                  EventEndDate={EventEndDate}
+                  Event_Time_Duration={Event_Time_Duration}
+                  EventAddress={EventAddress}
+                  Eventmaster={Eventmaster}
+                  // MoreInformation={MoreInformation}
+                  EventDaysType={EventDaysType}
+                  BookingOptions={{
+                    IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+                    IsComoboBook: Eventmaster?.IsComoboBook,
+                    IsSessionPass: Eventmaster?.IsSessionPass,
+                  }}
+                  onBookNowClick={handleBookClick}
+                />
+                <TicketOptionDialog
+                  open={openOption}
+                  onClose={() => setOption(false)}
+                  onSelect={handleSelect}
+                  eventMaster={Eventmaster}
+                />
+                <Box mt={4}>
+                  <TicketFeatureCard />
+                </Box>
+              </Box>
+            </Grid> */}
+
+            <Grid item size={{ xs: 12, md: 4, lg: 4 }}>
+              <Box
+                sx={{
+                  position: "sticky",
+                  top: isMdOrLg ? `${top}px` : 0,
+                  boxShadow: 0,
+                  backgroundColor: "#fff",
+                  zIndex: 10,
+                  transition: "top 0.5s",
+                  height: "max-content",
+                }}
+              >
+                
+              
+                {/* Your existing components */}
+                {/* <EventInfoCard
+                  EventStartDate={EventStartDate}
+                  EventEndDate={EventEndDate}
+                  Event_Time_Duration={Event_Time_Duration}
+                  EventAddress={EventAddress}
+                  Eventmaster={Eventmaster}
+                  EventDaysType={EventDaysType}
+                  BookingOptions={{
+                    IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+                    IsComoboBook: Eventmaster?.IsComoboBook,
+                    IsSessionPass: Eventmaster?.IsSessionPass,
+                  }}
+                  onBookNowClick={handleBookClick}
+                /> */}
+                <EventInfoCard
+                  EventStartDate={EventStartDate}
+                  EventEndDate={EventEndDate}
+                  Event_Time_Duration={Event_Time_Duration}
+                  EventAddress={EventAddress}
+                  Eventmaster={Eventmaster}
+                  MoreInformation={MoreInformation}
+                  EventDaysType={EventDaysType}
+                  onBookNowClick={() =>
+                    navigate(
+                      `/event/${Eventmaster?.EventMasterid}/booking-flow`,
+                      {
+                        state: {
+                          eventData: {
+                            OrganizerLoginid: Eventmaster?.OrganizerLoginid,
+                            EventId: Eventmaster?.EventMasterid,
+                            EventMasterid: Eventmaster?.EventMasterid,
+                            EventName: Eventmaster?.EventName,
+                            EventAddress: Eventmaster?.EventAddress,
+                            paymentObj: {
+                              paymentData: Eventmaster?.paymentData?.razorpay
+                                ? Eventmaster?.paymentData?.razorpay
+                                : Eventmaster?.paymentData?.phonepe,
+                            },
+                            questionForm: Eventmaster?.EventMasterQuestionShow,
+                            EventImage:
+                              Eventmaster?.EventMaster_multipleImage?.[0],
+                            ticketDayType: {
+                              IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+                              IsComoboBook: Eventmaster?.IsComoboBook,
+                              IsSessionPass: Eventmaster?.IsSessionPass,
+                            },
+                          },
+                        },
+                      }
+                    )
+                  }
+                />
+                <TicketOptionDialog
+                  open={openOption}
+                  onClose={() => setOption(false)}
+                  onSelect={handleSelect}
+                  eventMaster={Eventmaster}
+                />
+                <Box mt={4}>
+                  <TicketFeatureCard />
+                </Box>
+              </Box>
+            </Grid>
+          </Grid>
         </Grid>
-      </Grid>
-    </Container>
+      </Container>
+
+      {/* Sticky Buy Button */}
+
+      {/* <Grid item size={{ xs: 12, md: 12, lg: 12 }} sx={{ display: { xs: "block", sm: "block", md: "none", lg: "none" }, zIndex: 10, p: 0 }}>
+        <Box sx={{ position: "fixed", bottom: 0, backgroundColor: "white", color: "black", p: 3 }}>
+          <Button
+            variant="contained"
+            size="large"
+            onClick={() => onBookNowClick=(handleBookClick)}
+            sx={{
+              backgroundColor: "#942FFA",
+              "&:hover": {
+                backgroundColor: "#7c27d3",
+              },
+            }}
+          >
+          { isCombo ? "Select Tickets" : "Book Now" }
+          </Button>
+        </Box>
+      </Grid> */}
+    </>
   );
 }

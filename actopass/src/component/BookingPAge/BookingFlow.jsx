@@ -609,7 +609,6 @@ export default function BookingFlow() {
             setSelectedCombo={setSelectedCombo}
             toggleDateSelection={toggleDateSelection}
             setSelectedTime={setSelectedTime}
-            setSelectedCombo={setSelectedCombo}
             setSelectedDate={setSelectedDate}
             setSelectedDates={setSelectedDates}
           />

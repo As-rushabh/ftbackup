@@ -23,6 +23,7 @@ const EventAccordion = ({ EventAddress, MapUrl }) => {
         "&::before": {
           display: "none",
         },
+        width: "100%"
       }}
     >
       <AccordionSummary
@@ -37,7 +38,7 @@ const EventAccordion = ({ EventAddress, MapUrl }) => {
           px: 0,
         }}
       >
-        <Typography fontWeight={600}>Venue Location</Typography>
+        <Typography fontWeight={600} variant="h6">Venue Location</Typography>
       </AccordionSummary>
 
       <AccordionDetails>
@@ -80,7 +81,7 @@ const EventAccordion = ({ EventAddress, MapUrl }) => {
           {/* Text + Link for Venue Address */}
           <Box>
             <Tooltip title={EventAddress} placement="top" arrow>
-              <Typography variant="body2" noWrap sx={{ maxWidth: 300 }}>
+              <Typography variant="body2"  sx={{ maxWidth: 300 }}>
                 {EventAddress}
               </Typography>
             </Tooltip>

@@ -5,6 +5,7 @@ const PromoBanner = () => {
   return (
     <Container-fluid>
       <Box
+        mt={4}
         sx={{
           backgroundImage:
             "url('https://berglundcenter.live/application/files/7816/8623/0730/events.png')",
