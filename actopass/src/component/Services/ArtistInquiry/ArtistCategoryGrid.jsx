@@ -89,3 +89,17 @@ const ArtistCategoryGrid = () => {
 };
 
 export default ArtistCategoryGrid;
+
+
+// import React from 'react'
+
+// export default function ArtistCategoryGrid() {
+//   return (
+//     <div>
+//       <CssBaseline />
+//       <Container maxWidth="lg">
+//         <ArtistTabs />
+//       </Container>
+//     </div>
+//   );
+// }
