@@ -722,8 +722,6 @@ export default function EventDetails() {
                   height: "max-content",
                 }}
               >
-                
-              
                 {/* Your existing components */}
                 {/* <EventInfoCard
                   EventStartDate={EventStartDate}
@@ -746,36 +744,12 @@ export default function EventDetails() {
                   EventAddress={EventAddress}
                   Eventmaster={Eventmaster}
                   MoreInformation={MoreInformation}
-                  EventDaysType={EventDaysType}
-                  onBookNowClick={() =>
-                    navigate(
-                      `/event/${Eventmaster?.EventMasterid}/booking-flow`,
-                      {
-                        state: {
-                          eventData: {
-                            OrganizerLoginid: Eventmaster?.OrganizerLoginid,
-                            EventId: Eventmaster?.EventMasterid,
-                            EventMasterid: Eventmaster?.EventMasterid,
-                            EventName: Eventmaster?.EventName,
-                            EventAddress: Eventmaster?.EventAddress,
-                            paymentObj: {
-                              paymentData: Eventmaster?.paymentData?.razorpay
-                                ? Eventmaster?.paymentData?.razorpay
-                                : Eventmaster?.paymentData?.phonepe,
-                            },
-                            questionForm: Eventmaster?.EventMasterQuestionShow,
-                            EventImage:
-                              Eventmaster?.EventMaster_multipleImage?.[0],
-                            ticketDayType: {
-                              IsSingelDayBook: Eventmaster?.IsSingelDayBook,
-                              IsComoboBook: Eventmaster?.IsComoboBook,
-                              IsSessionPass: Eventmaster?.IsSessionPass,
-                            },
-                          },
-                        },
-                      }
-                    )
-                  }
+                  BookingOptions={{
+                    IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+                    IsComoboBook: Eventmaster?.IsComoboBook,
+                    IsSessionPass: Eventmaster?.IsSessionPass,
+                  }}
+                  onBookNowClick={handleBookClick}
                 />
                 <TicketOptionDialog
                   open={openOption}

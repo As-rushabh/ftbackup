@@ -64,7 +64,7 @@ export default function Artistslider() {
   return (
     <>
       <EventHeading artist1={artist1} artist2={artist2} artist3={artist3} />
-      <Box position="relative" sx={{ mt: 5 }}>
+      <Box position="relative" sx={{ mt: 5, mb: 5 }}>
         <IconButton
           onClick={handlePrev}
           sx={{

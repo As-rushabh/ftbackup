@@ -46,7 +46,6 @@
 //           cityName={cityName}
 //         />
 //       </Container>
-      
 
 //       {/* Third Section */}
 //       <Container sx={{ mt: 6 }}>
@@ -60,7 +59,6 @@
 //         />
 //       </Container>
 
-            
 //       {/* Fourth Section */}
 //       <PromoBanner />
 
@@ -74,7 +72,7 @@
 //           cityName="Surat"
 //           limit={4}
 //         />
-        
+
 //         <EventPlanner />
 //         <Events
 //           text7={text7}
@@ -85,9 +83,6 @@
 //           limit={4}
 //         />
 //       </Container>
-
-
-
 
 //             <ArtistSlider />
 //     {/* <Artistslider /> */}
@@ -101,7 +96,6 @@
 //     </>
 //   );
 // }
-
 
 import React, { useState } from "react";
 import Slider from "../component/Slider/Slider";
@@ -130,9 +124,8 @@ export default function Home() {
   const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
   return (
     <>
-      
       <Mainslider />
-      
+
       <Container>
         {/* <Slider /> */}
         <Events
@@ -177,4 +170,3 @@ export default function Home() {
     </>
   );
 }
-
