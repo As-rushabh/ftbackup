@@ -108,7 +108,7 @@ export default function EventDetails() {
 
   // 
 
-  const [scrolled, setScrolled] = React.useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   React.useEffect(() => {
     const handleScroll = () => {

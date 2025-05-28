@@ -7,6 +7,7 @@ import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import EventNoteOutlinedIcon from "@mui/icons-material/EventNoteOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { useLocation } from "react-router-dom";
 
 import MiscellaneousServicesIcon from "@mui/icons-material/MiscellaneousServices"; 
 
@@ -24,7 +25,8 @@ export default function Navbar() {
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
-
+  const location = useLocation();
+  const isServicePath = location.pathname.startsWith("/services");
   const handleMenuOpen = (event) => setAnchorEl(event.currentTarget);
   const handleMenuClose = () => setAnchorEl(null);
   const handleMenuClick = (path) => {
@@ -122,10 +124,13 @@ export default function Navbar() {
       ))}
 
       {/* Services Tab with Dropdown */}
-      <Box sx={{
-    ...baseStyle,
-    ...(open ? activeStyle : {}),
-  }} onClick={handleMenuOpen}>
+      <Box
+        sx={{
+          ...baseStyle,
+          ...(open || isServicePath ? activeStyle : {}),
+        }}
+        onClick={handleMenuOpen}
+      >
         <MiscellaneousServicesIcon fontSize="small" />
         <Typography variant="body2" sx={{ fontSize: "16px" }}>
           Services
@@ -134,37 +139,37 @@ export default function Navbar() {
       </Box>
 
       <Menu
-anchorEl={anchorEl}
-  open={open}
-  onClose={handleMenuClose}
-  MenuListProps={{ onMouseLeave: handleMenuClose }}
-  PaperProps={{
-    sx: {
-      "& .MuiMenuItem-root": {
-        display: "flex",
-        alignItems: "center",
-        gap: 1,
-        fontWeight: 500,
-        fontFamily: "DM Sans, sans-serif",
-        fontSize: "14px",
-        color: "#000",
-        transition: "color 0.3s",
-        "& svg": {
-          color: "#000",
-          transition: "color 0.3s",
-        },
-        "&:hover": {
-          color: "#9c27b0",
-        },
-        "&:hover svg": {
-          color: "#9c27b0",
-        },
-      },
-    },
-  }}
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleMenuClose}
+        MenuListProps={{ onMouseLeave: handleMenuClose }}
+        PaperProps={{
+          sx: {
+            "& .MuiMenuItem-root": {
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+              fontWeight: 500,
+              fontFamily: "DM Sans, sans-serif",
+              fontSize: "14px",
+              color: "#000",
+              transition: "color 0.3s",
+              "& svg": {
+                color: "#000",
+                transition: "color 0.3s",
+              },
+              "&:hover": {
+                color: "#9c27b0",
+              },
+              "&:hover svg": {
+                color: "#9c27b0",
+              },
+            },
+          },
+        }}
       >
         <MenuItem onClick={() => handleMenuClick("/services/rfid")}>
-          <RssFeedOutlinedIcon fontSize="small" />
+          <RssFeedOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
           RFID
         </MenuItem>
         <MenuItem onClick={() => handleMenuClick("/services/printing-service")}>

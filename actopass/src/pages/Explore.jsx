@@ -20,6 +20,7 @@ import { Search } from "@mui/icons-material";
 import CitySelector from "../component/CityBox/CityBox";
 import { images } from "../component/image";
 
+
 export default function Explore() {
   const locations = useLocation();
   const isExplorePage = locations.pathname === "/explore";
