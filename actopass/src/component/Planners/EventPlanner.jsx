@@ -47,8 +47,8 @@ export default function EventPlanner() {
           ref={prevRef}
           sx={{
             position: "absolute",
-            top: "50%",
-            left: 40,
+            top: { xs: "40%", sm: "50%", md: "50%" },
+            left: { xs: "0px", sm: "20px", md: "40px" },
             zIndex: 10,
             transform: "translateY(-50%)",
             backgroundColor: "rgba(0, 0, 0, 0.5)",
@@ -63,8 +63,8 @@ export default function EventPlanner() {
           ref={nextRef}
           sx={{
             position: "absolute",
-            top: "50%",
-            right: 40,
+            top: { xs: "40%", sm: "50%", md: "50%" },
+            right: { xs: "0px", sm: "20px", md: "40px" },
             zIndex: 10,
             transform: "translateY(-50%)",
             backgroundColor: "rgba(0, 0, 0, 0.5)",
@@ -125,9 +125,13 @@ export default function EventPlanner() {
                     textAlign="center"
                     sx={{
                       backgroundColor: "#f0f0f0",
-                      borderRadius: "10px",
+                      // borderRadius: "10px",
+                      borderRadius: "50%",
                       overflow: "hidden",
-                      height: 200,
+                      margin: "0 auto",
+                      // height: 200,
+                      width: { xs: "160px", sm: "180px", md: "200px" },
+                      height: { xs: "160px", sm: "180px", md: "200px" },
                     }}
                   >
                     <img

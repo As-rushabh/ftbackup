@@ -10,6 +10,7 @@ import gpayimg from "../images/Footer/image_15_200x.webp";
 import footlogo from "../images/Footer/Group_1000002805_80c6b0fa-d9bf-4363-9286-8be75b889959.avif";
 import payments from "../images/Footer/00PAYMENT.avif";
 import { Link } from "react-router-dom";
+import PaymentIcons from "../component/Footer/PaymentIcons";
 
 export default function Footer() {
   const resourceLinks = [
@@ -127,7 +128,7 @@ export default function Footer() {
               We Accept
             </Typography>
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-              <img src={payments} alt="Payment Methods" height={40} />
+              <PaymentIcons />
             </Box>
           </Grid>
         </Grid>

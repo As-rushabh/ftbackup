@@ -135,8 +135,8 @@ export default function Events({
           </Box>
         ) : (
           events.map((event) => (
-            <Grid item xs={12} sm={6} md={4} lg={3} key={event.eventMasterId}>
-              <EventCard data={event} />
+            <Grid item xs={6} sm={6} md={4} lg={3} key={event.eventMasterId}>
+              <EventCard data={event}  />
             </Grid>
           ))
         )}

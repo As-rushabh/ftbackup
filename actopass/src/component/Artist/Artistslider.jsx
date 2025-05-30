@@ -69,8 +69,8 @@ export default function Artistslider() {
           onClick={handlePrev}
           sx={{
             position: "absolute",
-            top: "50%",
-            left: 40,
+            top: { xs: "40%", sm: "50%", md: "50%" },
+            left: { xs: "0px", sm: "20px", md: "40px" },
             zIndex: 10,
             transform: "translateY(-50%)",
             backgroundColor: "rgba(255, 255, 255, 0.5)",
@@ -85,8 +85,8 @@ export default function Artistslider() {
           onClick={handleNext}
           sx={{
             position: "absolute",
-            top: "50%",
-            right: 40,
+            top: { xs: "40%", sm: "50%", md: "50%" },
+            right: { xs: "0px", sm: "20px", md: "40px" },
             zIndex: 10,
             transform: "translateY(-50%)",
             backgroundColor: "rgba(255, 255, 255, 0.5)",
@@ -167,8 +167,8 @@ export default function Artistslider() {
                     >
                       <Box
                         sx={{
-                          width: 200,
-                          height: 200,
+                          width: { xs: "160px", sm: "180px", md: "200px" },
+                          height: { xs: "160px", sm: "180px", md: "200px" },
                           margin: "0 auto",
                           borderRadius: "50%",
                           overflow: "hidden",

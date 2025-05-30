@@ -1,9 +1,19 @@
 import React from "react";
-import { Box, Typography, Button, Stack, Container } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Stack,
+  Container,
+  useTheme,
+  useMediaQuery,
+} from "@mui/material";
 import { BsWhatsapp } from "react-icons/bs";
 import { images } from "../image";
 
 const FooterBanner = () => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
   return (
     <Box
       sx={{
@@ -13,21 +23,18 @@ const FooterBanner = () => {
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
         fontFamily: "DM Sans, sans-serif",
-        px: 8,
-        py: 8,
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
+        px: { xs: 3, sm: 6, md: 8 },
+        py: { xs: 4, sm: 6, md: 8 },
       }}
     >
       <Container>
         <Box
           sx={{
             display: "flex",
+            flexDirection: { xs: "column", md: "row" },
             justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
+            alignItems: { xs: "flex-start", md: "center" },
+            gap: { xs: 4, md: 0 },
           }}
         >
           {/* Left Side - Logo and Text */}
@@ -36,9 +43,8 @@ const FooterBanner = () => {
               <img
                 src={images.logo}
                 alt="Actopass Logo"
-                style={{ maxwidth: "100%", height: "auto" }}
+                style={{ maxWidth: "100%", height: "auto" }}
               />
-
               <Typography fontSize="16px" color="#848484" fontWeight="bold">
                 Entertainment discovery and
                 <br />
@@ -48,7 +54,12 @@ const FooterBanner = () => {
           </Stack>
 
           {/* Center - Chat */}
-          <Stack direction="column" spacing={3}>
+          <Stack
+            direction="column"
+            spacing={2}
+            alignItems={isMobile ? "flex-start" : "center"}
+            textAlign={isMobile ? "left" : "center"}
+          >
             <Typography fontSize="16px" color="#848484" fontWeight="bold">
               Have Questions?
               <br />
@@ -57,19 +68,6 @@ const FooterBanner = () => {
 
             <Stack direction="row" alignItems="center" spacing={1}>
               <BsWhatsapp size={30} color="#25D366" />
-              {/* <Button
-                variant="contained"
-                sx={{
-                  backgroundColor: "#f05",
-                  textTransform: "none",
-                  fontWeight: "bold",
-                  "&:hover": {
-                    backgroundColor: "#d0044e",
-                  },
-                }}
-              >
-                Chat Online
-              </Button> */}
               <img
                 style={{ cursor: "pointer" }}
                 src={images.chatonline}
@@ -79,7 +77,7 @@ const FooterBanner = () => {
           </Stack>
 
           {/* Right Side - Hotline */}
-          <Box textAlign="right">
+          <Box textAlign={isMobile ? "left" : "right"}>
             <Typography fontSize="16px" color="#848484" fontWeight="bold">
               Ticket hotline
             </Typography>
