@@ -139,7 +139,7 @@ export default function BookingFlow() {
     price: ticket.Price,
     available: ticket.AvailableTicket,
     fastFilling: ticket.AvailableTicket > 0 && ticket.AvailableTicket <= 10,
-    isSoldOut: ticket.AvailableTicket === 0,
+    isSoldOut: ticket.AvailableQty === 0,
     SubDetails: ticket.SubDetails || [],
     TicketTypeid:
       ticket.TicketTypeid ||
@@ -169,7 +169,6 @@ export default function BookingFlow() {
   //   quantity: 1,
   // }));
 
-  console.log("seatavs", ticketData);
   // const allTickets = [...sessionTicketData, ...comboTicketData, ...ticketData];
 
   const totalTickets = useMemo(

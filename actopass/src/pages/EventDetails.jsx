@@ -108,7 +108,7 @@ export default function EventDetails() {
 
   // 
 
-  const [scrolled, setScrolled] = React.useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -127,13 +127,13 @@ export default function EventDetails() {
   // scroll effect start
 
   const theme = useTheme();
-  const isMdOrLg = useMediaQuery(theme.breakpoints.up("md")); // true on md and larger
+  const isMdOrLg = useMediaQuery(theme.breakpoints.up("md")); 
 
   const [top, setTop] = useState(0);
 
   useEffect(() => {
     if (!isMdOrLg) {
-      // reset top to 0 on small screens
+      
       setTop(0);
       return;
     }

@@ -20,4 +20,13 @@ export const theme = createTheme({
     overline: { fontFamily: '"DM Sans", sans-serif' },
     span: { fontFamily: '"DM Sans", sans-serif' },
   },
+  palette: {
+    primary: {
+      main: "#0056d2",
+      light: "#e6f0ff", 
+    },
+    warning: {
+      main: "#ff6f00",
+    },
+  },
 });

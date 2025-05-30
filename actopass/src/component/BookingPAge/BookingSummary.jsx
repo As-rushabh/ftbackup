@@ -14,6 +14,7 @@ import {
   DialogContent,
   DialogActions,
 } from "@mui/material";
+import PercentIcon from "@mui/icons-material/Percent";
 import CircularProgress from "@mui/material/CircularProgress";
 import Grid from "@mui/material/GridLegacy";
 import { useState, useEffect, useMemo, useCallback } from "react";
@@ -35,6 +36,8 @@ import {
   useCheckAvailabilitySeasonPassMutation,
 } from "../../Redux/Apislice/checkAvailability";
 import { useCreatePaymentMutation } from "../../Redux/Apislice/paymentSlice";
+import CouponDrawer from "./CouponDrawer";
+import { useApplyDiscountMutation } from "../../Redux/Apislice/Discount";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -42,6 +45,9 @@ const BookingSummary = () => {
   const [donationAdded, setDonationAdded] = useState(false);
   const [clicked, setClicked] = useState(false);
   const [shouldProceed, setShouldProceed] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [selectedCoupon, setSelectedCoupon] = useState(null);
+  const [availableCoupons, setAvailableCoupons] = useState([]);
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
   const showLoginModal = useSelector((state) => state.auth.showLoginModal);
@@ -49,13 +55,100 @@ const BookingSummary = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const bookingData = location.state || {};
+  const [ip, setIp] = useState("");
+
+  useEffect(() => {
+    fetch("https://api.ipify.org?format=json")
+      .then((res) => res.json())
+      .then((data) => setIp(data.ip))
+      .catch(() => setIp("Unable to fetch IP"));
+  }, []);
+
   console.log("booking dat ", bookingData);
+  console.log(selectedCoupon);
 
   const [checkAvailability, { isLoading, isSuccess, isError, data, error }] =
     useCheckAvailabilityMutation();
   const [checkSeasonPass] = useCheckAvailabilitySeasonPassMutation();
   const [checkComboPass] = useCheckAvailabilityComboPassMutation();
   const [createPayment] = useCreatePaymentMutation();
+  const [applyDiscount] = useApplyDiscountMutation();
+
+  const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
+  const {
+    EventMasterid,
+    OrganizerLoginId,
+    SubDeatils,
+    TotalTicketQty,
+    total,
+    BookingDate,
+    passType,
+    BookingQty,
+    TicketTypeid,
+    EventPriceSchedularId,
+    TicketAmount,
+    GSTPercentage,
+    GstPrice,
+    WithoutGstPrice,
+    EventMaster_Seatins,
+    ...rest
+  } = bookingData;
+
+  useEffect(() => {
+    const fetchCoupons = async () => {
+      if (!EventMasterid || passType !== "Single Day Pass") {
+        return;
+      }
+
+      try {
+        const mappedSubDetails =
+          SubDeatils?.map((ticket) => ({
+            BookingQty: ticket.quantity,
+            TicketTypeid: ticket.TicketTypeid,
+            EventPriceSchedularId: ticket.scheduleId || 0,
+            TicketAmount: ticket.ticketPrice || ticket.amount || 0,
+            GSTPercentage: ticket.gstPercent || 0,
+            GstPrice: ticket.gstPrice || 0,
+            WithoutGstPrice: ticket.withoutGst || 0,
+            EventMaster_Seatins: ticket.EventMaster_Seatins || "",
+          })) ?? [];
+
+        const payload = {
+          eventId: EventMasterid,
+          BookingDate: BookingDate,
+          mobileNo: storedPhone || phone,
+          totalTickets: TotalTicketQty,
+          SubDeatils: mappedSubDetails,
+          Payment: "UPI",
+          transactionId: "",
+          transactionOrderId: "",
+          transactionDate: new Date().toISOString(),
+          totalAmount: total,
+          TotalBookingAmount: bookingData.total || 0,
+          finalAmount: bookingData.total || 0,
+          emailId: email || bookingData.EmailId || "",
+          couponMasterId: bookingData.CouponcodeMasterid || 0,
+          discountAmount: bookingData.DiscountAmount || 0,
+          actoCoinAmount: bookingData.ActoCoinAmount || 0,
+          totalGstPrice: bookingData.Total_GstPrice || 0,
+          totalWithoutGstPrice: bookingData.TotalWithoutGstPrice || 0,
+          discountMasterId: bookingData.DiscountMasterid || 0,
+          discountType: bookingData.DiscountType || "",
+          discountCode: bookingData.DisCountCode || "",
+          freeBuyQty: bookingData.Free_Buy_y_Qty || 0,
+          passCreate: true,
+        };
+
+        const response = await applyDiscount(payload).unwrap();
+        setAvailableCoupons(response);
+      } catch (err) {
+        console.error("Failed to fetch coupons", err);
+      }
+    };
+
+    fetchCoupons();
+  }, [EventMasterid, BookingDate, SubDeatils, phone, email, passType]);
+
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     if (storedUser) {
@@ -81,23 +174,55 @@ const BookingSummary = () => {
     [bookingData.ticketDetails]
   );
 
-  const finalTotal = useMemo(() => bookingData.total || 0, [bookingData.total]);
+  // Calculate discount amount based on coupon
+  const basePrice = bookingData.total || bookingData.ticketPrice || 0;
+  const discountAmount = selectedCoupon
+    ? selectedCoupon.DiscountValueType === "Percentage"
+      ? (basePrice * (selectedCoupon.DiscountValue_PerCentage || 0)) / 100
+      : selectedCoupon.DiscountValue_Amount || 0
+    : 0;
 
-  // const totalTickets = bookingData.ticketDetails?.reduce(
-  //   (sum, t) => sum + t.quantity,
-  //   0
-  // );
+  const finalTotal = Math.max(0, basePrice - discountAmount);
 
-  // const donationAmount = donationAdded ? totalTickets * 1 : 0;
-  // const finalTotal = (bookingData.total || 0) + donationAmount;
-  // const finalTotal = bookingData.total || 0;
   const Rupee = ({ amount, fontSize = 12 }) => (
     <Box component="span" sx={{ display: "inline-flex", alignItems: "center" }}>
       <CurrencyRupeeIcon sx={{ fontSize, verticalAlign: "middle", mr: 0.2 }} />
       {amount}
     </Box>
   );
+  const generateDiscountPayload = () => {
+    if (
+      !selectedCoupon ||
+      (!selectedCoupon.DiscountAmount &&
+        !selectedCoupon.DiscountMasterid &&
+        !selectedCoupon.DiscountValueType &&
+        !selectedCoupon.DisCountCode)
+    ) {
+      return {
+        CouponcodeMasterid: bookingData.CouponcodeMasterid || 0,
+        DiscountAmount: bookingData.DiscountAmount || 0,
+        ActoCoinAmount: bookingData.ActoCoinAmount || 0,
+        Total_GstPrice: bookingData.Total_GstPrice || 0,
+        TotalWithoutGstPrice: bookingData.TotalWithoutGstPrice || 0,
+        DiscountMasterid: bookingData.DiscountMasterid || 0,
+        DiscountType: bookingData.DiscountType || "",
+        DisCountCode: bookingData.DisCountCode || "",
+        Free_Buy_y_Qty: bookingData.Free_Buy_y_Qty || 0,
+      };
+    }
 
+    return {
+      CouponcodeMasterid: selectedCoupon.CouponcodeMasterid || 0,
+      DiscountAmount: selectedCoupon.DiscountAmount || 0,
+      ActoCoinAmount: selectedCoupon.ActoCoinAmount || 0,
+      Total_GstPrice: selectedCoupon.Total_GstPrice || 0,
+      TotalWithoutGstPrice: selectedCoupon.TotalWithoutGstPrice || 0,
+      DiscountMasterid: selectedCoupon.DiscountMasterid || 0,
+      DiscountType: selectedCoupon.DiscountType || "",
+      DisCountCode: selectedCoupon.DisCountCode || "",
+      Free_Buy_y_Qty: selectedCoupon.Free_Buy_y_Qty || 0,
+    };
+  };
   const handleProceedToPay = useCallback(async () => {
     const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
     const isCombo = bookingData.passType === "Combo Pass";
@@ -106,7 +231,7 @@ const BookingSummary = () => {
     const isEmailValid =
       !email || /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email);
     const canProceed = isAuthenticated && isPhoneValid && isEmailValid;
-
+    const discountPayload = generateDiscountPayload();
     if (!isEmailValid) {
       alert("Please enter a valid email.");
       setClicked(false);
@@ -154,7 +279,7 @@ const BookingSummary = () => {
           response = await checkSeasonPass({
             eventId: EventMasterid,
             organizerId: OrganizerLoginId,
-            totalTickets: totalTickets,
+            totalTickets: TotalTicketQty || totalTickets,
             SubDeatils: ticketDetails,
           }).unwrap();
           break;
@@ -163,7 +288,7 @@ const BookingSummary = () => {
             eventId: EventMasterid,
             organizerId: OrganizerLoginId,
             date: BookingDate,
-            totalTickets: totalTickets,
+            totalTickets: TotalTicketQty || totalTickets,
             SubDeatils: ticketDetails,
           }).unwrap();
           break;
@@ -201,19 +326,12 @@ const BookingSummary = () => {
           Transcation_OrderId: "",
           TranscationDate: new Date().toISOString(),
           TotalBookingAmount: total || 0,
-          FinalAmount: total || 0,
+          FinalAmount: finalTotal || 0,
           EmailId: email || bookingData.EmailId || "",
-          CouponcodeMasterid: bookingData.CouponcodeMasterid || 0,
-          DiscountAmount: bookingData.DiscountAmount || 0,
-          ActoCoinAmount: bookingData.ActoCoinAmount || 0,
-          Total_GstPrice: bookingData.Total_GstPrice || 0,
-          TotalWithoutGstPrice: bookingData.TotalWithoutGstPrice || 0,
-          DiscountMasterid: bookingData.DiscountMasterid || 0,
-          DiscountType: bookingData.DiscountType || "",
-          DisCountCode: bookingData.DisCountCode || "",
-          Free_Buy_y_Qty: bookingData.Free_Buy_y_Qty || 0,
           PassCreate: true,
+          ...discountPayload,
         };
+        console.log("Payment Payload:", paymentPayload);
 
         const paymentResponse = await createPayment({
           type: bookingData.passType,
@@ -232,7 +350,16 @@ const BookingSummary = () => {
     } finally {
       setClicked(false);
     }
-  }, [phone, user, bookingData, email, totalTickets, dispatch, navigate]);
+  }, [
+    phone,
+    user,
+    bookingData,
+    email,
+    totalTickets,
+    dispatch,
+    navigate,
+    selectedCoupon,
+  ]);
 
   useEffect(() => {
     if (isAuthenticated && shouldProceed) {
@@ -251,7 +378,22 @@ const BookingSummary = () => {
     if (!bookingData?.eventName) {
       navigate("/", { replace: true });
     }
-  }, []);
+  }, [bookingData, navigate]);
+  const handleSelectCoupon = (coupon) => {
+    setSelectedCoupon(coupon);
+    setDrawerOpen(false);
+  };
+
+  const handleRemoveCoupon = () => {
+    setSelectedCoupon(null);
+  };
+
+  const handleApplyCouponCode = (code) => {
+    setSelectedCoupon((prev) => ({
+      id: Date.now(),
+      name: code.toUpperCase(),
+    }));
+  };
 
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
@@ -271,12 +413,11 @@ const BookingSummary = () => {
                 }
                 alt={bookingData?.eventName || "Event image"}
                 sx={{
-                  width: "100%",
-                  maxHeight: 300,
-                  height: "auto",
+                  width: 300,
+                  aspectRatio: "11 / 13",
                   objectFit: "cover",
                   borderRadius: 2,
-                  boxShadow: 3,
+                  height: "auto",
                   mb: 2,
                   mt: 2,
                   display: "block",
@@ -398,7 +539,6 @@ const BookingSummary = () => {
               >
                 ORDER SUMMARY
               </Typography>
-
               <Box display="flex" justifyContent="space-between" mb={2}>
                 <Typography variant="h6" fontWeight="bold">
                   {totalTickets}
@@ -407,14 +547,12 @@ const BookingSummary = () => {
                   Tickets
                 </Typography>
               </Box>
-
               <Typography variant="subtitle1" fontWeight="bold">
                 {bookingData.eventName}
               </Typography>
               <Typography variant="body2" color="text.secondary">
                 {bookingData.venue}
               </Typography>
-
               <Chip
                 icon={<ConfirmationNumberIcon fontSize="small" />}
                 label="M-Ticket"
@@ -426,7 +564,91 @@ const BookingSummary = () => {
                   mb: 2,
                 }}
               />
+              {availableCoupons?.length > 0 && (
+                <>
+                  <Box
+                    sx={{
+                      border: "1px dashed",
+                      borderColor: "primary.main",
+                      borderRadius: 2,
+                      p: 1.5,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      mb: 2,
+                      bgcolor: selectedCoupon
+                        ? "primary.light"
+                        : "background.paper",
+                      transition: "all 0.3s ease-in-out",
+                      cursor: selectedCoupon ? "default" : "pointer",
+                      "&:hover": {
+                        bgcolor: selectedCoupon
+                          ? "primary.light"
+                          : "action.hover",
+                      },
+                    }}
+                    onClick={() => !selectedCoupon && setDrawerOpen(true)}
+                  >
+                    {selectedCoupon ? (
+                      <Box>
+                        <Typography fontWeight={700} variant="body2">
+                          {selectedCoupon.DisCountCode}
+                        </Typography>
 
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 0.5,
+                          }}
+                        >
+                          {selectedCoupon.DiscountValueType === "Percentage" ? (
+                            `${selectedCoupon.DiscountValue_PerCentage}% Off`
+                          ) : (
+                            <>
+                              <CurrencyRupeeIcon fontSize="inherit" />
+                              {selectedCoupon.DiscountValue_Amount} Off
+                            </>
+                          )}
+                        </Typography>
+
+                        <Typography variant="caption" color="text.secondary">
+                          Offer applied on the bill
+                        </Typography>
+                      </Box>
+                    ) : (
+                      <Typography p={1} fontWeight={600}>
+                        Apply Coupon
+                      </Typography>
+                    )}
+
+                    {selectedCoupon && (
+                      <Typography
+                        variant="body2"
+                        fontWeight={700}
+                        color="primary"
+                        sx={{ cursor: "pointer" }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleRemoveCoupon();
+                        }}
+                      >
+                        REMOVE
+                      </Typography>
+                    )}
+                  </Box>
+                  <CouponDrawer
+                    open={drawerOpen}
+                    onClose={() => setDrawerOpen(false)}
+                    coupons={availableCoupons}
+                    selectedCoupon={selectedCoupon}
+                    onSelectCoupon={handleSelectCoupon}
+                    onApplyCouponCode={handleApplyCouponCode}
+                  />
+                </>
+              )}
               <Typography variant="body2" gutterBottom>
                 {bookingData.date
                   .split(", May")
@@ -436,9 +658,7 @@ const BookingSummary = () => {
                   .join(" | ") || bookingData?.eventStartDate}
                 {bookingData.time ? `, ${bookingData.time}` : ""}
               </Typography>
-
               <Divider sx={{ my: 2 }} />
-
               {/* Ticket list */}
               {bookingData.ticketDetails?.some((t) => t.quantity > 0) && (
                 <Box mb={2}>
@@ -467,7 +687,6 @@ const BookingSummary = () => {
                 </Box>
               )}
               <Divider sx={{ my: 2 }} />
-
               <Stack spacing={1}>
                 {/* <Box display="flex" justifyContent="space-between">
                   <Typography variant="body2">Sub Total</Typography> 
@@ -476,21 +695,32 @@ const BookingSummary = () => {
                   </Typography>                
                 </Box> */}
 
-                <Box display="flex" justifyContent="space-between" mb={2}>
-                  <Typography fontWeight={600}>Total Amount</Typography>
-                  <Typography fontWeight={700} fontSize="1.1rem">
-                    <Rupee
-                      amount={finalTotal.toLocaleString("en-IN")}
-                      fontSize={16}
-                    />
+                {/* Total Before Discount */}
+                <Box display="flex" justifyContent="space-between" mb={1}>
+                  <Typography variant="body2">Total</Typography>
+                  <Typography fontWeight={600}>
+                    <Rupee amount={bookingData.ticketPrice.toFixed(2)} />
                   </Typography>
                 </Box>
+
+                {/* Discount Row */}
+                {discountAmount > 0 && (
+                  <Box display="flex" justifyContent="space-between" mb={1}>
+                    <Typography variant="body2" color="error">
+                      Discount
+                    </Typography>
+                    <Typography fontWeight={600} color="error">
+                      - <Rupee amount={discountAmount.toFixed(2)} />
+                    </Typography>
+                  </Box>
+                )}
+
                 {/* <Box display="flex" justifyContent="space-between">
-                  <Typography variant="body2">+ Booking Fees</Typography>
-                  <Typography variant="body2" fontWeight="bold">
-                    <Rupee amount={bookingData.bookingFee.toFixed(2)} />
-                  </Typography>
-                </Box> */}
+                    <Typography variant="body2">+ Booking Fees</Typography>
+                    <Typography variant="body2" fontWeight="bold">
+                      <Rupee amount={bookingData.bookingFee.toFixed(2)} />
+                    </Typography>
+                  </Box> */}
               </Stack>
 
               {/* Donation Section */}
@@ -524,12 +754,11 @@ const BookingSummary = () => {
                   {donationAdded ? "Remove Donation" : "Add ₹1"}
                 </Button>
               </Box> */}
-
               {/* Total Payable */}
               <Box
                 bgcolor="#fff3e0"
                 p={2}
-                mt={3}
+                mt={2}
                 borderRadius={2}
                 display="flex"
                 justifyContent="space-between"
@@ -543,15 +772,15 @@ const BookingSummary = () => {
                 </Typography>
               </Box>
 
-              {/* <Typography
+              <Typography
                 variant="caption"
                 display="block"
                 textAlign="center"
                 color="text.secondary"
                 mt={2}
               >
-                Your IP Address : 163.53.179.45
-              </Typography> */}
+                Your IP Address: {ip || "Loading..."}
+              </Typography>
 
               {/* <Button
                 fullWidth

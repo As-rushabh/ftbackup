@@ -10,6 +10,7 @@ import LoginModal from "../component/Auth/LoginModal";
 import ProtectedRoute from "./ProtectedRoute";
 import Tickitlayout from "../Layout/Tickitlayout";
 
+
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
 const About = Loadable(lazy(() => import("../pages/About")));
@@ -64,14 +65,17 @@ const YourOrders = Loadable(lazy(() => import("../component/Auth/YourOrders")));
 const TicketDetail = Loadable(
   lazy(() => import("../component/Tickit/TicketDetail"))
 );
+const SearchPage = Loadable(
+  lazy(() => import("../component/Search/SearchPage"))
+);
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
       path: "/",
       element: <Layout />,
       children: [
-        { index: true, element: <Navigate to="home" /> },
-        { path: "home", element: <Home /> },
+        { index: true, element: <Home /> },
+
         { path: "explore", element: <Explore /> },
         { path: "about", element: <About /> },
         { path: "blog", element: <Blog /> },
@@ -87,6 +91,7 @@ export default function AppRoutes() {
         { path: "event/:eventMasterId", element: <EventDetails /> },
         { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
         { path: "/artist/:id", element: <ArtistDetailsPage /> },
+        { path: "/search", element: <SearchPage /> },
         {
           path: "event/booking-summary/:eventMasterId",
           element: <BookingSummary />,
@@ -144,7 +149,7 @@ export default function AppRoutes() {
     },
     {
       path: "*",
-      element: <Navigate to="/home" />,
+      element: <Navigate to="/" />,
     },
   ]);
 
