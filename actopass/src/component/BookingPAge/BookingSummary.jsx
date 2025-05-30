@@ -73,6 +73,7 @@ const BookingSummary = () => {
   const [checkComboPass] = useCheckAvailabilityComboPassMutation();
   const [createPayment] = useCreatePaymentMutation();
   const [applyDiscount] = useApplyDiscountMutation();
+
   const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
   const {
     EventMasterid,
@@ -95,7 +96,7 @@ const BookingSummary = () => {
 
   useEffect(() => {
     const fetchCoupons = async () => {
-      if (!EventMasterid) {
+      if (!EventMasterid || passType !== "Single Day Pass") {
         return;
       }
 
@@ -111,7 +112,6 @@ const BookingSummary = () => {
             WithoutGstPrice: ticket.withoutGst || 0,
             EventMaster_Seatins: ticket.EventMaster_Seatins || "",
           })) ?? [];
-        console.log(mappedSubDetails);
 
         const payload = {
           eventId: EventMasterid,
@@ -138,7 +138,6 @@ const BookingSummary = () => {
           freeBuyQty: bookingData.Free_Buy_y_Qty || 0,
           passCreate: true,
         };
-        console.log("payload", payload);
 
         const response = await applyDiscount(payload).unwrap();
         setAvailableCoupons(response);
@@ -148,7 +147,7 @@ const BookingSummary = () => {
     };
 
     fetchCoupons();
-  }, [EventMasterid, BookingDate, SubDeatils, phone, email]);
+  }, [EventMasterid, BookingDate, SubDeatils, phone, email, passType]);
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -175,17 +174,6 @@ const BookingSummary = () => {
     [bookingData.ticketDetails]
   );
 
-  // const finalTotal = useMemo(() => bookingData.total || 0, [bookingData.total]);
-
-  // const totalTickets = bookingData.ticketDetails?.reduce(
-  //   (sum, t) => sum + t.quantity,
-  //   0
-  // );
-
-  // const donationAmount = donationAdded ? totalTickets * 1 : 0;
-  // const finalTotal = (bookingData.total || 0) + donationAmount;
-  // const finalTotal = bookingData.total || 0;
-
   // Calculate discount amount based on coupon
   const basePrice = bookingData.total || bookingData.ticketPrice || 0;
   const discountAmount = selectedCoupon
@@ -202,7 +190,39 @@ const BookingSummary = () => {
       {amount}
     </Box>
   );
+  const generateDiscountPayload = () => {
+    if (
+      !selectedCoupon ||
+      (!selectedCoupon.DiscountAmount &&
+        !selectedCoupon.DiscountMasterid &&
+        !selectedCoupon.DiscountValueType &&
+        !selectedCoupon.DisCountCode)
+    ) {
+      return {
+        CouponcodeMasterid: bookingData.CouponcodeMasterid || 0,
+        DiscountAmount: bookingData.DiscountAmount || 0,
+        ActoCoinAmount: bookingData.ActoCoinAmount || 0,
+        Total_GstPrice: bookingData.Total_GstPrice || 0,
+        TotalWithoutGstPrice: bookingData.TotalWithoutGstPrice || 0,
+        DiscountMasterid: bookingData.DiscountMasterid || 0,
+        DiscountType: bookingData.DiscountType || "",
+        DisCountCode: bookingData.DisCountCode || "",
+        Free_Buy_y_Qty: bookingData.Free_Buy_y_Qty || 0,
+      };
+    }
 
+    return {
+      CouponcodeMasterid: selectedCoupon.CouponcodeMasterid || 0,
+      DiscountAmount: selectedCoupon.DiscountAmount || 0,
+      ActoCoinAmount: selectedCoupon.ActoCoinAmount || 0,
+      Total_GstPrice: selectedCoupon.Total_GstPrice || 0,
+      TotalWithoutGstPrice: selectedCoupon.TotalWithoutGstPrice || 0,
+      DiscountMasterid: selectedCoupon.DiscountMasterid || 0,
+      DiscountType: selectedCoupon.DiscountType || "",
+      DisCountCode: selectedCoupon.DisCountCode || "",
+      Free_Buy_y_Qty: selectedCoupon.Free_Buy_y_Qty || 0,
+    };
+  };
   const handleProceedToPay = useCallback(async () => {
     const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
     const isCombo = bookingData.passType === "Combo Pass";
@@ -211,7 +231,7 @@ const BookingSummary = () => {
     const isEmailValid =
       !email || /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email);
     const canProceed = isAuthenticated && isPhoneValid && isEmailValid;
-
+    const discountPayload = generateDiscountPayload();
     if (!isEmailValid) {
       alert("Please enter a valid email.");
       setClicked(false);
@@ -306,18 +326,10 @@ const BookingSummary = () => {
           Transcation_OrderId: "",
           TranscationDate: new Date().toISOString(),
           TotalBookingAmount: total || 0,
-          FinalAmount: total || 0,
+          FinalAmount: finalTotal || 0,
           EmailId: email || bookingData.EmailId || "",
-          CouponcodeMasterid: bookingData.CouponcodeMasterid || 0,
-          DiscountAmount: bookingData.DiscountAmount || 0,
-          ActoCoinAmount: bookingData.ActoCoinAmount || 0,
-          Total_GstPrice: bookingData.Total_GstPrice || 0,
-          TotalWithoutGstPrice: bookingData.TotalWithoutGstPrice || 0,
-          DiscountMasterid: bookingData.DiscountMasterid || 0,
-          DiscountType: bookingData.DiscountType || "",
-          DisCountCode: bookingData.DisCountCode || "",
-          Free_Buy_y_Qty: bookingData.Free_Buy_y_Qty || 0,
           PassCreate: true,
+          ...discountPayload,
         };
         console.log("Payment Payload:", paymentPayload);
 
@@ -338,7 +350,16 @@ const BookingSummary = () => {
     } finally {
       setClicked(false);
     }
-  }, [phone, user, bookingData, email, totalTickets, dispatch, navigate]);
+  }, [
+    phone,
+    user,
+    bookingData,
+    email,
+    totalTickets,
+    dispatch,
+    navigate,
+    selectedCoupon,
+  ]);
 
   useEffect(() => {
     if (isAuthenticated && shouldProceed) {
@@ -357,7 +378,7 @@ const BookingSummary = () => {
     if (!bookingData?.eventName) {
       navigate("/", { replace: true });
     }
-  }, []);
+  }, [bookingData, navigate]);
   const handleSelectCoupon = (coupon) => {
     setSelectedCoupon(coupon);
     setDrawerOpen(false);

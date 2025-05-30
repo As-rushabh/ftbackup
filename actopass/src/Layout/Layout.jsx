@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Box,
   FormControl,
@@ -41,20 +41,26 @@ import {
   openLoginModal,
 } from "../Redux/Slice/Authslice";
 import LoginModal from "../component/Auth/LoginModal";
+import SearchBar from "../component/Search/SearchBar";
+import SearchResults from "../component/Search/SearchResults";
 
 export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [anchorEl, setAnchorEl] = useState(null);
+  const [keyword, setKeyword] = useState("");
+  const [showResults, setShowResults] = useState(false);
+  const wrapperRef = useRef(null);
   const open = Boolean(anchorEl);
   const dispatch = useDispatch();
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const showLoginModal = useSelector((state) => state.auth.showLoginModal);
-
+  const [inputValue, setInputValue] = useState("");
   const handleMenu = (event) => setAnchorEl(event.currentTarget);
   const handleClose = () => setAnchorEl(null);
   const handleLogoClick = () => navigate("/home");
   const hideLayout = location.pathname.includes("/booking-flow");
+  const [debouncedValue, setDebouncedValue] = useState("");
   const user = (() => {
     try {
       return JSON.parse(localStorage.getItem("user"));
@@ -62,7 +68,6 @@ export default function Layout() {
       return null;
     }
   })();
-
   const handleLogin = () => {
     dispatch(openLoginModal());
   };
@@ -81,12 +86,26 @@ export default function Layout() {
       },
     },
   };
-
   const iconStyles = {
     mr: 1,
     fontSize: "18px",
     color: "#555",
   };
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        wrapperRef.current &&
+        !wrapperRef.current.contains(event.target) &&
+        !event.target.closest(".ignore-outside-click") 
+      ) {
+        setShowResults(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [wrapperRef]);
+  
 
   return (
     <>
@@ -107,25 +126,45 @@ export default function Layout() {
             </Grid>
             {/* Search */}
             <Grid item xs={12} sm={8} md={7}>
-              <Autocomplete
-                freeSolo
-                disableClearable
-                options={top100Films.map((option) => option.title)}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Search For Events, parties, and live shows....."
-                    type="search"
+              <Box ref={wrapperRef} sx={{ position: "relative" }}>
+                <SearchBar
+                  inputValue={inputValue}
+                  setInputValue={setInputValue}
+                  onSearch={(value) => {
+                    setKeyword(value);
+                    setShowResults(Boolean(value));
+                  }}
+                  onFocus={() => {
+                    if (keyword) setShowResults(true);
+                  }}
+                  onCancel={() => {
+                    setKeyword("");
+                    setShowResults(false);
+                  }}
+                />
+                {showResults && keyword && (
+                  <Box
                     sx={{
-                      boxShadow: 1,
-                      borderRadius: 2,
-                      backgroundColor: "#fff",
+                      position: "absolute",
+                      top: "100%",
+                      left: 0,
+                      width: "100%",
+                      zIndex: 12,
                     }}
-                  />
+                  >
+                    <SearchResults
+                      keyword={keyword}
+                      setShowResults={setShowResults}
+                      onSearch={(value) => {
+                        setKeyword(value);
+                        setShowResults(Boolean(value));
+                      }}
+                      setInputValue={setInputValue}
+                    />
+                  </Box>
                 )}
-              />
+              </Box>
             </Grid>
-
             <Grid
               item
               xs={12}

@@ -2,6 +2,7 @@ import { api } from "../Api";
 
 export const discountApi = api.injectEndpoints({
   endpoints: (builder) => ({
+    // POST: Apply Discount
     applyDiscount: builder.mutation({
       query: ({
         eventId,
@@ -53,7 +54,22 @@ export const discountApi = api.injectEndpoints({
         },
       }),
     }),
+
+    // GET: Upcoming Discounts
+    getUpcomingDiscounts: builder.query({
+      query: ({ pageIndex, pageSize, organizerLoginId, eventMasterId }) => ({
+        url: `api/Discount/UpcomingAllDiscount/${pageIndex}/${pageSize}`,
+        method: "GET",
+        params: {
+          OrganizerLoginid: organizerLoginId,
+          EventMasterId: eventMasterId,
+        },
+      }),
+    }),
+
+    
   }),
 });
 
-export const { useApplyDiscountMutation } = discountApi;
+export const { useApplyDiscountMutation, useGetUpcomingDiscountsQuery } =
+  discountApi;
