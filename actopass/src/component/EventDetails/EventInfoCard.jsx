@@ -19,16 +19,16 @@ export default function EventInfoCard({
   MoreInformation,
   EventDaysType,
   BookingOptions,
-}) 
+}) {
+  const isCombo =
+    Eventmaster.IsComoboBook === "true" ||
+    Eventmaster.IsComoboBook === true ||
+    Eventmaster.IsSessionPass === true ||
+    Eventmaster.IsSessionPass === "true";
 
-
-{
-  const isCombo = Eventmaster.IsComoboBook === "true" || Eventmaster.IsComoboBook === true || Eventmaster.IsSessionPass === true || Eventmaster.IsSessionPass === "true";
-  console.log(isCombo);
-  
   return (
     <Paper
-      elevation={1}
+      elevation={1} 
       sx={{
         borderRadius: "16px",
         p: 2,
@@ -119,7 +119,7 @@ export default function EventInfoCard({
           alignItems: "center",
           width: "100%",
           mt: 2,
-          borderTop: "1px solid #ddd"
+          borderTop: "1px solid #ddd",
         }}
       >
         {/* <Box width="100%"  sx={{ pb: 2, borderBottom: "1px solid #ddd", justifyContent: "space-between", width: "100%", display: { xs: "none", sm: "none", md: "flex", lg: "flex" } }}>

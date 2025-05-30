@@ -25,7 +25,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { styled } from "@mui/material/styles";
 import Grid from "@mui/material/GridLegacy";
 import Logoimg from "../images/Logo/Logo.png";
-
+import AppBreadcrumbs from "./AppBreadcrumbs";
 import Stack from "@mui/material/Stack";
 
 import AccountCircle from "@mui/icons-material/AccountCircle";
@@ -333,6 +333,8 @@ export default function Layout() {
           </Container>
         </Box>
       )}
+      {/* Breadcrumb */}
+      <AppBreadcrumbs />
       {/* PAGE OUTLET */}
       <Box sx={{ backgroundColor: "#fff" }}>
         <Grid container>
