@@ -77,7 +77,7 @@ function AboutEvent({ text }) {
   const plainText = convert(text || "", { wordwrap: false });
 
   return (
-    <Box >
+    <Box>
       <Typography
         variant="h6"
         fontWeight={600}
@@ -105,50 +105,36 @@ function AboutEvent({ text }) {
   );
 }
 export default function EventDetails() {
-
-  // 
-
   const [scrolled, setScrolled] = useState(false);
 
   React.useEffect(() => {
     const handleScroll = () => {
       const offset = window.scrollY;
-      setScrolled(offset > 150); // only add shadow after scrolling 50px
+      setScrolled(offset > 150);
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  
-
-// 
-
 
   // scroll effect start
-
   const theme = useTheme();
-  const isMdOrLg = useMediaQuery(theme.breakpoints.up("md")); 
-
+  const isMdOrLg = useMediaQuery(theme.breakpoints.up("md"));
   const [top, setTop] = useState(0);
-
   useEffect(() => {
     if (!isMdOrLg) {
-      
       setTop(0);
       return;
     }
-
     const onScroll = () => {
       const scrollY = window.scrollY;
       setTop(scrollY > 100 ? 100 : scrollY);
     };
-
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, [isMdOrLg]);
-
   // Scroll effect end
-  
+
   const { eventMasterId } = useParams();
   const navigate = useNavigate();
   const [isExpanded, setIsExpanded] = useState(false);
@@ -158,6 +144,7 @@ export default function EventDetails() {
     eventMasterId,
   });
   const Eventmaster = data?.[0];
+
   const handleBookClick = () => {
     const { IsComoboBook, IsSessionPass, IsSingelDayBook } = Eventmaster || {};
     const enabledOptions = [
@@ -272,10 +259,11 @@ export default function EventDetails() {
   };
   const handleToggle = () => setOpen(!open);
 
-  const isCombo = Eventmaster.IsComoboBook === "true" || Eventmaster.IsComoboBook === true || Eventmaster.IsSessionPass === true || Eventmaster.IsSessionPass === "true";
-
-
-
+  const isCombo =
+    Eventmaster.IsComoboBook === "true" ||
+    Eventmaster.IsComoboBook === true ||
+    Eventmaster.IsSessionPass === true ||
+    Eventmaster.IsSessionPass === "true";
 
   return (
     <>
@@ -527,7 +515,7 @@ export default function EventDetails() {
               </Grid>
 
               {/* Like & Intresed New */}
-              {/* <Grid
+              <Grid
                 item
                 size={{ xs: 12, md: 12, lg: 12 }}
                 mt={4}
@@ -537,7 +525,7 @@ export default function EventDetails() {
                   flexWrap: "wrap",
                 }}
               >
-                <Box>
+                <Box sx={{ width: "100%" }}>
                   <Box
                     display="flex"
                     justifyContent="space-between"
@@ -545,13 +533,19 @@ export default function EventDetails() {
                     flexWrap="wrap"
                     gap={2}
                   >
-                    <Stack direction={{ xs: "column", md: "row" }} spacing={1}>
-                      <Chip label="Stand up Comedy" color="" />
-                      <Chip label="Comedy Shows" color="" />
-                      <Chip label="Live Event" color="" />
-                    </Stack>
-
-                    <Stack
+                    {Eventmaster?.TagMaster?.length > 0 && (
+                      <Stack direction={{ xs: "row", md: "row" }} spacing={1}>
+                        {Eventmaster.TagMaster.map((tag) => (
+                          <Chip
+                            key={tag.TagMasterId}
+                            label={tag.TagName}
+                            color="primary"
+                            variant="outlined"
+                          />
+                        ))}
+                      </Stack>
+                    )}
+                    {/* <Stack
                       direction={{ xs: "column", md: "row" }}
                       spacing={1}
                       alignItems="center"
@@ -561,14 +555,21 @@ export default function EventDetails() {
                       <Button variant="outlined" size="small">
                         I'm Interested
                       </Button>
-                    </Stack>
+                    </Stack> */}
                   </Box>
                 </Box>
-              </Grid> */}
+              </Grid>
 
               {/* TIMING SECTION */}
               <Grid item size={{ xs: 12, md: 12, lg: 12 }}>
-                <Box display="flex" gap={1} flexWrap="wrap" mt={4} mb={2} width="100%">
+                <Box
+                  display="flex"
+                  gap={1}
+                  flexWrap="wrap"
+                  mt={4}
+                  mb={2}
+                  width="100%"
+                >
                   <EventChip
                     icon={<CalendarMonthIcon />}
                     label={EventStartDate}
@@ -603,6 +604,7 @@ export default function EventDetails() {
                   text={EventDescription || "Description not available"}
                   isExpanded={isExpanded}
                   toggleReadMore={toggleReadMore}
+                  media={Eventmaster?.EventMaster_Venu_multipleImage}
                 />
               </Grid>
 

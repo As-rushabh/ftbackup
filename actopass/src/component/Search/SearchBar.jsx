@@ -43,6 +43,7 @@ const SearchBar = ({
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
         onFocus={onFocus}
+        autoComplete="off"
         sx={{
           backgroundColor: "#fff",
           borderRadius: 2,

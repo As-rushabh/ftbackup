@@ -27,10 +27,9 @@ const SearchResults = ({
   useEffect(() => {
     if (shouldNavigate) {
       navigate(`/search?query=${encodeURIComponent(keyword)}`);
-      setShowResults(false);
+      setShowResults(true);
       setInputValue("");
       onSearch("");
-      setShouldNavigate(false); // reset
     }
   }, [
     shouldNavigate,
