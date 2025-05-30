@@ -79,8 +79,8 @@ const DestinationSlider = () => {
               ref={prevRef}
               sx={{
                 position: "absolute",
-                top: "50%",
-                left: 40,
+                top: { xs: "40%", sm: "50%", md: "50%" },
+                left: { xs: "0px", sm: "20px", md: "40px" },
                 zIndex: 10,
                 transform: "translateY(-50%)",
                 backgroundColor: "rgba(0, 0, 0, 0.5)",
@@ -95,8 +95,8 @@ const DestinationSlider = () => {
               ref={nextRef}
               sx={{
                 position: "absolute",
-                top: "50%",
-                right: 40,
+                top: { xs: "40%", sm: "50%", md: "50%" },
+                right: { xs: "0px", sm: "20px", md: "40px" },
                 zIndex: 10,
                 transform: "translateY(-50%)",
                 backgroundColor: "rgba(0, 0, 0, 0.5)",
@@ -125,7 +125,7 @@ const DestinationSlider = () => {
               }}
               loop={true}
               spaceBetween={20}
-              slidesPerView={3}
+              // slidesPerView={3}
               breakpoints={{
                 0: { slidesPerView: 2 },
                 600: { slidesPerView: 3 },
@@ -140,8 +140,8 @@ const DestinationSlider = () => {
                       src={artist.image}
                       alt={artist.name}
                       sx={{
-                        width: 200,
-                        height: 200,
+                        width: { xs: "160px", sm: "180px", md: "200px" },
+                        height: { xs: "160px", sm: "180px", md: "200px" },
                         margin: "0 auto",
                         transition: "transform 0.3s ease",
                         cursor: "pointer",

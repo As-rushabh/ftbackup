@@ -51,6 +51,7 @@ const Artist_Organizer = ({ Organizer, ArtistMaster }) => {
                   width: 100,
                   height: "auto",
                   transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                  backgroundColor: "#f7f7f7"
                 }}
               >
                 <Avatar
@@ -64,6 +65,7 @@ const Artist_Organizer = ({ Organizer, ArtistMaster }) => {
                     height: 80,
                     borderRadius: "50%",
                     margin: "20px auto",
+                  
                     transition: "transform 0.3s ease",
                     "&:hover": {
                       transform: "scale(1.1)",

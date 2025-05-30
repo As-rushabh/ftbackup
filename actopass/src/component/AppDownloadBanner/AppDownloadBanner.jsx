@@ -1,61 +1,94 @@
-import { Box, Typography, Button, Stack, Container } from "@mui/material";
-import { FaApple } from "react-icons/fa";
-import { IoLogoGooglePlaystore } from "react-icons/io5";
+import React from "react";
+import { Box, Typography, Grid, useMediaQuery } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
+import { images } from "../image"; // your image imports
 
-const AppDownloadBanner = () => {
+const DownloadApp = () => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
   return (
-    <Box
-      sx={{
-        display: "flex",
-        justifyContent: "space-between",
-        flexWrap: "wrap",
-        alignItems: "center",
-        backgroundImage:
-          "url('https://actopass.co.in/cdn/shop/files/DOWNLOAD_APP_7322c28f-30b4-437c-8517-055c27d75f09.png?v=1736224723')",
-        backgroundSize: "100% 100%",
-        backgroundPosition: "center",
-        height: { xs: "200px", md: "300px" },
-        marginTop: 4,
-      }}
-    >
-      {/* Left Section */}
+    <Box sx={{ position: "relative", width: "100%", mt: 5 }}>
+      {/* App Image */}
+      <Box
+        component="img"
+        src={isMobile ? images.mobapplication : images.deskapplication}
+        alt="Download App"
+        sx={{
+          width: "100%",
+          height: "auto",
+          display: "block",
+        }}
+      />
+
+      {/* Overlay Content */}
       <Box
         sx={{
-          flex: "1 1 400px",
-          mb: { xs: 4, md: 0 },
-          maxWidth: "500px",
-          textAlign: "left", // or "center" if you want all centered
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          px: { xs: 2, sm: 4, md: 6 },
+          py: { xs: 2, sm: 4, md: 6 },
+          display: "flex",
+          alignItems: isMobile ? "flex-start" : "center",
+          justifyContent: isMobile ? "center" : "flex-start",
         }}
       >
-        <Stack direction="row" spacing={2} alignItems="center" mt={18} ml={12}>
-          <Button
-            variant="contained"
-            startIcon={<IoLogoGooglePlaystore />}
-            sx={{
-              backgroundColor: "#fff",
-              color: "#000",
-              boxShadow: 2,
-              "&:hover": { backgroundColor: "#f1f1f1" },
-            }}
-          >
-            Google Play
-          </Button>
-          <Button
-            variant="contained"
-            startIcon={<FaApple />}
-            sx={{
-              backgroundColor: "#fff",
-              color: "#000",
-              boxShadow: 2,
-              "&:hover": { backgroundColor: "#f1f1f1" },
-            }}
-          >
-            App Store
-          </Button>
-        </Stack>
+        <Grid container spacing={2} justifyContent="center">
+          <Grid item xs={12} md={6}>
+            <Box textAlign={isMobile ? "center" : "left"} color="#000">
+              <Typography
+                variant={isMobile ? "h5" : "h4"}
+                fontWeight="bold"
+                gutterBottom
+              >
+                Download the app
+              </Typography>
+              <Typography variant="body1" mb={3}>
+                Be the first to enjoy app-only benefits <br />
+                and special offers
+              </Typography>
+
+              {/* Download Links with Images */}
+              <Box
+                display="flex"
+                gap={1}
+                justifyContent={isMobile ? "center" : "flex-start"}
+                flexWrap="wrap"
+              >
+                <a
+                  href="https://play.google.com/store"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Box
+                    component="img"
+                    src={images.playstoreimg}
+                    alt="Google Play Store"
+                    sx={{ height: 40 }}
+                  />
+                </a>
+                <a
+                  href="https://www.apple.com/app-store/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Box
+                    component="img"
+                    src={images.appstoreimg}
+                    alt="Apple App Store"
+                    sx={{ height: 40 }}
+                  />
+                </a>
+              </Box>
+            </Box>
+          </Grid>
+        </Grid>
       </Box>
     </Box>
   );
 };
 
-export default AppDownloadBanner;
+export default DownloadApp;

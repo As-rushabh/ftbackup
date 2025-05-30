@@ -6,9 +6,9 @@
   box-sizing: border-box;
 }
 
-.MuiChip-icon{
+/* .MuiChip-icon{
   margin-left: 0px !important;
-}
+} */
 
 /*  */
 
@@ -159,7 +159,7 @@
 }
 .asbuss_need {
   border: 1px solid;
-  padding: 0px 25px;
+  padding: 10px 25px;
   border-radius: 35px;
   z-index: 999999999999999 !important;
   background: white;
@@ -256,8 +256,8 @@
   }
   .insta_posin {
     position: absolute;
-    left: 60%;
-    top: 90%;
+    left: 55%;
+    top: 80%;
   }
   .newslett_posin {
     position: absolute;
@@ -267,7 +267,7 @@
   .specil_posin {
     position: absolute;
     left: 5%;
-    top: 82%;
+    top: 70%;
   }
   .refer_posin {
     position: absolute;
@@ -276,18 +276,18 @@
   }
   .unlock_posin {
     position: absolute;
-    left: 45%;
-    top: 65%;
+    left: 60%;
+    top: 55%;
   }
   .smm_posin {
     position: absolute;
-    left: 16%;
-    top: 58%;
+    left: 20%;
+    top: 50%;
   }
   .acton_posin {
     position: absolute;
     left: 82%;
-    top: 50%;
+    top: 65%;
   }
 }
 @media screen and (max-width: 767px) {
@@ -318,12 +318,12 @@
     top: 25%;
   }
   .asbuss_need {
-    padding: 5px 10px;
+    padding: 10px 10px;
   }
   .insta_posin {
     position: absolute;
-    left: 60%;
-    top: 80%;
+    left: 75%;
+    top: 70%;
   }
   .newslett_posin {
     position: absolute;
@@ -333,7 +333,7 @@
   .specil_posin {
     position: absolute;
     left: 2%;
-    top: 78%;
+    top: 60%;
   }
   .refer_posin {
     position: absolute;
@@ -347,8 +347,8 @@
   }
   .smm_posin {
     position: absolute;
-    left: 16%;
-    top: 58%;
+    left: 25%;
+    top: 50%;
   }
   .acton_posin {
     position: absolute;
@@ -418,12 +418,12 @@
     top: 25%;
   }
   .asbuss_need {
-    padding: 5px 10px;
+    padding: 10px 10px;
   }
   .insta_posin {
     position: absolute;
     left: 60%;
-    top: 80%;
+    top: 70%;
   }
   .newslett_posin {
     position: absolute;
@@ -433,7 +433,7 @@
   .specil_posin {
     position: absolute;
     left: 2%;
-    top: 78%;
+    top: 65%;
   }
   .refer_posin {
     position: absolute;
@@ -443,12 +443,12 @@
   .unlock_posin {
     position: absolute;
     left: 45%;
-    top: 65%;
+    top: 45%;
   }
   .smm_posin {
     position: absolute;
     left: 16%;
-    top: 58%;
+    top: 50%;
   }
   .acton_posin {
     position: absolute;

@@ -49,7 +49,7 @@ export default function EventCard({ data }) {
       }}
     >
       {/* Poster Image */}
-      <Box sx={{ position: "relative", height: "350px" }}>
+      <Box sx={{ position: "relative", height: "max-content" }}>
         <CardMedia
           component="img"
           image={data.image}
@@ -63,7 +63,7 @@ export default function EventCard({ data }) {
         />
       </Box>
 
-      <CardContent sx={{ px: 1.5, pt: 2, pb: 0 }}>
+      <CardContent sx={{ px: 2, py: 2, paddingBottom: "16px !important" }}>
         <Tooltip title={data.title}>
           <Typography
             variant="h1"

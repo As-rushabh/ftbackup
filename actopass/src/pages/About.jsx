@@ -42,7 +42,7 @@ export default function About() {
   return (
     <>
       <Container maxWidth="lg">
-        <Box px={{ xs: 2 }}>
+        <Box px={{ xs: 2 }} mt={5}>
           {/* Top Quote Section */}
           <Typography
             variant="h5"
@@ -76,8 +76,8 @@ export default function About() {
           <Paper
             elevation={3}
             sx={{
-              px: 35,
-              py: 6,
+              px: { xs: 3, sm: 5, md: 9 },
+              py: { xs: 3, sm: 5, md: 9 },
               position: "relative",
               borderRadius: 3,
               backgroundColor: "#f9f9f9",
@@ -91,8 +91,10 @@ export default function About() {
               alt="vector3"
               sx={{
                 position: "absolute",
+                height: "30px",
+                width: "40px",
                 top: "-15px",
-                width: "4%",
+                // width: "4%",
                 left: "0px",
               }}
             />
@@ -124,7 +126,9 @@ export default function About() {
               sx={{
                 position: "absolute",
                 bottom: "-15px",
-                width: "4%",
+                // width: "4%",
+                height: "30px",
+                width: "40px",
                 right: "0px",
               }}
             />
@@ -148,7 +152,7 @@ export default function About() {
                     sx={{
                       position: "absolute",
                       bottom: "-10px",
-                      width: "2.5%",
+                      width: { xs: "7%", sm: "5.5%", md: "2.5%" },
                       left: "-35px",
                     }}
                   >
@@ -195,6 +199,7 @@ export default function About() {
             ))}
           </Stack>
         </Box>
+
         <Box sx={{ bgcolor: "#fff", py: 6 }}>
           <Box
             sx={{
@@ -222,7 +227,7 @@ export default function About() {
           </Box>
 
           <Container maxWidth="lg">
-            <Grid container spacing={4} justifyContent="space-between">
+            <Grid container spacing={4} justifyContent="center">
               {services.map((service, index) => (
                 <Grid
                   item
@@ -256,6 +261,7 @@ export default function About() {
             </Box>
           </Container>
         </Box>
+
         <Form />
       </Container>
     </>

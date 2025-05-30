@@ -102,7 +102,7 @@ export default function GrowthFeaturesSection() {
 
         <Grid container spacing={4}>
           {features.map((item, idx) => (
-            <Grid item size={{ xs: 6, md: 4 }} key={idx}>
+            <Grid item size={{ xs: 12, sm: 6, md: 4 }} key={idx} justifyContent="center">
               <FeatureCard
                 sx={{
                   borderRadius: "25px",
@@ -125,7 +125,7 @@ export default function GrowthFeaturesSection() {
                     fontSize: "48px",
                     color: "#8466f1",
                     display: "flex",
-                    justifyContent: "center",
+                    justifyContent: "space-evenly",
                   }}
                 >
                   {item.icon}

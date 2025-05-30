@@ -27,7 +27,7 @@ export default function Form() {
       sx={{
         border: "1px solid #ddd",
         p: 4,
-        maxWidth: "60%",
+        maxWidth: { xs: "100%", sm: "100%", md: "80%"},
         mx: "auto",
         mt: 6,
         mb: 6,
@@ -45,6 +45,7 @@ export default function Form() {
         <Grid item size={{ xs: 2.5, md: 8 }} mb={3}>
           <TextField label="Your Email" fullWidth required type="email" />
         </Grid>
+        
         <Grid container spacing={2} mb={3}>
           <Grid item size={{ xs: 2 }}>
             <FormControl fullWidth required sx={{ width: "100%" }}>

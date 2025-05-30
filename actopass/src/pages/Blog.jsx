@@ -52,13 +52,13 @@ const blogs = [
 
 export default function Blog() {
   return (
-    <Container sx={{ mb: 10 }}>
+    <Container sx={{ mb: 5, mt: 5 }}>
       <Typography variant="h4" fontWeight="bold" mb={2} textAlign="left">
         Latest from Our Blog
       </Typography>
       <Grid container spacing={4}>
         {blogs.map((blog) => (
-          <Grid size={{ xs: 4, md: 4 }} key={blog.id}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={blog.id}>
             <Card
               sx={{
                 borderRadius: 3,
@@ -66,6 +66,7 @@ export default function Blog() {
                 height: "100%",
                 display: "flex",
                 flexDirection: "column",
+                justifyContent: "space-between",
                 cursor: "pointer",
               }}
             >
@@ -75,7 +76,9 @@ export default function Blog() {
                 image={blog.image}
                 alt={blog.title}
                 sx={{
-                  objectFit: "cover",
+                  objectFit: "contain",
+                  height: "max-content",
+                  // objectFit: "cover",
                   transition: "transform 0.3s ease-in-out",
                   "&:hover": {
                     transform: "scale(1.05)",

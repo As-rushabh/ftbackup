@@ -66,8 +66,8 @@ function EventChip({ icon, label }) {
       icon={icon}
       label={label}
       sx={{
-        backgroundColor: "#fff",
-        // backgroundColor: "#e9e9e9",
+        // backgroundColor: "#fff",
+        backgroundColor: "#e9e9e9",
         fontWeight: 500,
       }}
     />
@@ -112,12 +112,14 @@ export default function EventDetails() {
 
   React.useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 0);
+      const offset = window.scrollY;
+      setScrolled(offset > 150); // only add shadow after scrolling 50px
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+  
 
 // 
 
@@ -306,16 +308,19 @@ export default function EventDetails() {
           <ShareMenu />
         </Container>
       </Box> */}
+
+      {/* Name of Event */}
       <Box
         maxWidth="100%"
         sx={{
           width: "100%",
           backgroundColor: "white",
           py: 3,
+
           position: "sticky",
           top: 0,
           zIndex: 11,
-          transition: "box-shadow 0.3s ease-in-out",
+          transition: "box-shadow 0.1s ease-in-out",
           boxShadow: scrolled
             ? "rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px"
             : "none",
@@ -415,6 +420,7 @@ export default function EventDetails() {
               justifyContent: "space-between",
               flexWrap: "wrap",
               position: "relative",
+              marginBottom: "40px",
             }}
           >
             {/* Left Side New */}
@@ -521,7 +527,7 @@ export default function EventDetails() {
               </Grid>
 
               {/* Like & Intresed New */}
-              <Grid
+              {/* <Grid
                 item
                 size={{ xs: 12, md: 12, lg: 12 }}
                 mt={4}
@@ -558,6 +564,28 @@ export default function EventDetails() {
                     </Stack>
                   </Box>
                 </Box>
+              </Grid> */}
+
+              {/* TIMING SECTION */}
+              <Grid item size={{ xs: 12, md: 12, lg: 12 }}>
+                <Box display="flex" gap={1} flexWrap="wrap" mt={4} mb={2} width="100%">
+                  <EventChip
+                    icon={<CalendarMonthIcon />}
+                    label={EventStartDate}
+                  />
+
+                  {EventDaysType !== "single" && EventEndDate && (
+                    <EventChip
+                      icon={<CompareArrowsIcon />}
+                      label={EventEndDate}
+                    />
+                  )}
+
+                  <EventChip
+                    icon={<AccessTimeIcon />}
+                    label={Event_Time_Duration}
+                  />
+                </Box>
               </Grid>
 
               {/* Event Description New */}
@@ -568,7 +596,7 @@ export default function EventDetails() {
                   display: "flex",
                   justifyContent: "space-between",
                   flexWrap: "wrap",
-                  mt: 3,
+                  mt: 1,
                 }}
               >
                 <AboutEvent

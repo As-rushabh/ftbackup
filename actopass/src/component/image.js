@@ -178,7 +178,6 @@ import acto19 from "../images/Sliderimages/TopEvents/new5.png";
 import newsizeimg from "../images/Sliderimages/TopEvents/newsize.png";
 import newimagetwo from "../images/Sliderimages/TopEvents/newimagetwo.png";
 
-
 import bannerDesk1 from "../images/Sliderimages/TopEvents/bannerDesk1.png";
 import bannerMob1 from "../images/Sliderimages/TopEvents/bannerMob1.png";
 import bannerDesk2 from "../images/Sliderimages/TopEvents/bannerDesk2.png";
@@ -186,13 +185,37 @@ import bannerMob2 from "../images/Sliderimages/TopEvents/bannerMob2.png";
 import bannerDesk3 from "../images/Sliderimages/TopEvents/bannerDesk3.png";
 import bannerMob3 from "../images/Sliderimages/TopEvents/bannerMob3.png";
 
-
 import nofound from "../images/nofound.jpg";
+
+
+import mobapplication from "../images/ApplicationBanner/mobapplication.png";
+import deskapplication from "../images/ApplicationBanner/deskapplication.png";
+import playstoreimg from "../images/ApplicationBanner/playstoregoogle.png";
+import appstoreimg from "../images/ApplicationBanner/appstore.png";
+
+import flowericon from "../images/About/flowericon.png";
+import growicon from "../images/About/growicon.png";
+import girlicon from "../images/About/girlicon.png";
+
+import offerbannerdesk from "../images/OfferImages/DISCOUNTIMAGE.jpg";
+
 
 export const images = {
 
+
+  flowericon,
+  growicon,
+  girlicon,
+
+  offerbannerdesk,
+  
   nofound,
   newimagetwo,
+
+  mobapplication,
+  deskapplication,
+  playstoreimg,
+  appstoreimg,
 
   bannerDesk1,
   bannerMob1,
@@ -205,7 +228,7 @@ export const images = {
   acto17,
   acto18,
   acto19,
-  
+
   acto01,
   acto02,
   acto03,
@@ -262,7 +285,7 @@ export const images = {
   magazineandnewspaper,
   stationary,
   brouchre,
-  
+
   mainbannerrfid,
   mainbannerrfidmobile,
   rfidcashlesssolutions,
