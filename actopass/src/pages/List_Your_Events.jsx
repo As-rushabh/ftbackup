@@ -11,9 +11,15 @@ import PolarPoint from "../component/ListOurEvents/PolarPoint";
 import MainSection from "../component/ListOurEvents/MainSection";
 
 export default function List_Your_Events() {
+  const scrollToSecondSection = () => {
+    const element = document.getElementById("second-section");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
   return (
     <>
-      <MainSection />
+      <MainSection onScrollClick={scrollToSecondSection} />
       <EventsForm />
       <PartnerSlider />
       <PolarPoint />

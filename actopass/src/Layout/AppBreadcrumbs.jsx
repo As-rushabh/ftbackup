@@ -6,11 +6,11 @@ import { useLocation, Link as RouterLink } from "react-router-dom";
 const hiddenExactPaths = [
   "/",
   "/home",
-  "/about",
-  "/blog",
+  // "/about",
+  // "/blog",
   "/faQs",
   "/terms",
-  "/explore",
+  // "/explore",
   "/list-your-events",
 ];
 

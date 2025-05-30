@@ -16,12 +16,12 @@ const MobilePrefixes = [
 ];
 
 
-export default function EventsForm() {
+const EventsForm = () => {
   const [mobilePrefix, setMobilePrefix] = React.useState("+91");
 
   return (
     <Container maxWidth="sm">
-      <Box
+      <Box id="second-section"
         sx={{
           mt: 5,
           p: 3,
@@ -100,3 +100,5 @@ export default function EventsForm() {
     </Container>
   );
 }
+
+export default EventsForm;
