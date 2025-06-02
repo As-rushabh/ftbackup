@@ -34,6 +34,8 @@ export default function EventCard({ data }) {
     <Card
       onClick={handleClick}
       sx={{
+        // paddingLeft: "0px !important",
+        // paddingRight: "0px !important",
         width: "100%",
         // borderRadius: 2,
         border: "1px solid #dddddd",
@@ -73,7 +75,15 @@ export default function EventCard({ data }) {
         />
       </Box>
 
-      <CardContent sx={{ px: 2, py: 2, paddingBottom: "16px !important", display: "grid", gap: "4px" }}>
+      <CardContent
+        sx={{
+          px: 2,
+          py: 2,
+          paddingBottom: "16px !important",
+          display: "grid",
+          gap: "4px",
+        }}
+      >
         <Tooltip title={data.title}>
           <Typography
             variant="h1"

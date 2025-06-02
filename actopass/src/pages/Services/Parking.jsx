@@ -45,52 +45,53 @@ export default function RFID() {
       <Container maxWidth="lg">
         <Box
           sx={{
-            display: 'flex',
-            flexDirection: isMobile ? 'column' : 'row',
-            minHeight: 'auto',
-            backgroundImage: `url(${isMobile ? images.mainbannerparkingmobile : images.mainbannerparking})`, // You can change this
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            overflow: 'hidden',
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            minHeight: "auto",
+            backgroundImage: `url(${
+              isMobile
+                ? images.mainbannerparkingmobile
+                : images.mainbannerparking
+            })`, // You can change this
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            overflow: "hidden",
             boxShadow: 3,
+            borderRadius: "15px",
             my: 4,
             px: 2,
-            py: 11
+            py: 11,
           }}
         >
           <Box
             sx={{
               flex: 1,
               // bgcolor: 'rgba(0, 0, 0, 0.7)',
-            //   display: 'flex',
-            //   justifyContent: 'flexStart',
-            //   alignItems: 'center',
+              //   display: 'flex',
+              //   justifyContent: 'flexStart',
+              //   alignItems: 'center',
               px: 4,
               py: isMobile ? 4 : 6,
             }}
           >
-            <Typography variant="h5" sx={{ color: '#fff', maxWidth: 500 }}>
-                Schedule parking in advance
+            <Typography variant="h5" sx={{ color: "#fff", maxWidth: 500 }}>
+              Schedule parking in advance
             </Typography>
-            <Typography variant="body1" sx={{ color: '#fff', maxWidth: 500 }}>
-                Easier with these Smart Features
+            <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
+              Easier with these Smart Features
             </Typography>
           </Box>
-
-          
         </Box>
       </Container>
 
-
-        {/* <Container> */}
-          <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
-            <InquiryForm />
-          </Box>
-        {/* </Container> */}
+      {/* <Container> */}
+      <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
+        <InquiryForm />
+      </Box>
+      {/* </Container> */}
       <FAQsection faqs={Parkingfaqs} />
 
-
-      <FooterBanner/>
+      <FooterBanner />
     </>
-  )
+  );
 }

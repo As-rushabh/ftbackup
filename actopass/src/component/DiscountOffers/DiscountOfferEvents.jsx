@@ -1,7 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Events from '../Eventsection/Events';
+import { useSelector } from 'react-redux';
+import { Container } from '@mui/material';
 
-export default function DiscountEvents() {
+export default function DiscountOfferEvents() {
     const text1 = "Events You Love, Booked Your Way";
     const text2 = "Book It. Love It. ";
     // const text3 = "Tickets Made Easy, Moments Made Unforgettable.";
@@ -13,13 +15,13 @@ export default function DiscountEvents() {
     );
     return (
         <>
-            <Container>
+            <Container sx={{ mt: 4,pl: 0, pr: 0 }}>
                 <Events
-                text1={text1}
-                text2={text2}
-                text5={text5}
-                showEvents={showEvents}
-                cityName={cityName}
+                    text1={text1}
+                    text2={text2}
+                    text5={text5}
+                    showEvents={showEvents}
+                    cityName={cityName}
                 />
             </Container>
         </>

@@ -48,46 +48,51 @@ export default function PrintingService() {
       <Container maxWidth="lg">
         <Box
           sx={{
-            display: 'flex',
-            flexDirection: isMobile ? 'column' : 'row',
-            minHeight: 'auto',
-            backgroundImage: `url(${isMobile ? images.mainbannerprintservicemobile : images.mainbannerprintservice})`, // You can change this
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            overflow: 'hidden',
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            minHeight: "auto",
+            backgroundImage: `url(${
+              isMobile
+                ? images.mainbannerprintservicemobile
+                : images.mainbannerprintservice
+            })`, // You can change this
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            overflow: "hidden",
             boxShadow: 3,
+            borderRadius: "15px",
             my: 4,
             px: 2,
-            py: 15
+            py: 15,
           }}
         >
           <Box
             sx={{
               flex: 1,
               // bgcolor: 'rgba(0, 0, 0, 0.7)',
-              display: 'flex',
-              justifyContent: 'flexStart',
-              alignItems: 'center',
+              display: "flex",
+              justifyContent: "flexStart",
+              alignItems: "center",
               px: 4,
               py: isMobile ? 4 : 0,
             }}
           >
-            <Typography variant="body1" sx={{ color: '#fff', maxWidth: 500 }}>
-              Print designs appear on printed media like business cards, billboards or brochures
-              rather than digital spaces like websites. Just like digital designs, the goal of print
-              design is to use visual graphics to communicate a specific message to viewers.
+            <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
+              Print designs appear on printed media like business cards,
+              billboards or brochures rather than digital spaces like websites.
+              Just like digital designs, the goal of print design is to use
+              visual graphics to communicate a specific message to viewers.
             </Typography>
           </Box>
-
-          
         </Box>
       </Container>
-      
-      <Container sx={{ pt: 2, pb: 2}}>
-        <FancyHeading sx={{ textAlign: 'left' }}
+
+      <Container sx={{ pt: 2, pb: 2 }}>
+        <FancyHeading
+          sx={{ textAlign: "left" }}
           subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="Event ticket printing services"
-          textAlign="left" 
+          textAlign="left"
         />
       </Container>
       <PrintingRight
@@ -97,7 +102,7 @@ export default function PrintingService() {
         buttonText="Chat with Us"
         image={images.belt}
       />
-      
+
       {/* <Belt /> */}
 
       <PrintingLeft
@@ -110,11 +115,11 @@ export default function PrintingService() {
       {/* <InvitationBoxPrinting /> */}
 
       <PrintingRight
-          title="Print Of Tickets"
-          description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
-          buttonText="Chat with Us"
-          image={images.printoftickets}
-      /> 
+        title="Print Of Tickets"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.printoftickets}
+      />
 
       {/* <PrintOfTickets /> */}
 
@@ -124,60 +129,58 @@ export default function PrintingService() {
         buttonText="Chat with Us"
         image={images.marketing}
       />
-        {/* <Marketing /> */}
+      {/* <Marketing /> */}
 
-        <PrintingRight
-          title="Cap"
-          description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
-          buttonText="Chat with Us"
-          image={images.cap}
+      <PrintingRight
+        title="Cap"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.cap}
       />
-        {/* <Cap /> */}
+      {/* <Cap /> */}
 
-        <PrintingLeft
+      <PrintingLeft
         title="Brochures"
         description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
         buttonText="Chat with Us"
         image={images.brouchre}
       />
 
-        {/* <Brochures /> */}
+      {/* <Brochures /> */}
 
-        <PrintingRight
-          title="Hoardings"
-          description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
-          buttonText="Chat with Us"
-          image={images.hoardings}
-        />
-        {/* <Hoardings /> */}
+      <PrintingRight
+        title="Hoardings"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.hoardings}
+      />
+      {/* <Hoardings /> */}
 
-        <PrintingLeft
-          title="Magazines And Newspapers"
-          description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
-          buttonText="Chat with Us"
-          image={images.magazineandnewspaper}
-        />
-        {/* <MagazinesAndNewspapers /> */}
+      <PrintingLeft
+        title="Magazines And Newspapers"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.magazineandnewspaper}
+      />
+      {/* <MagazinesAndNewspapers /> */}
 
+      <PrintingRight
+        title="Stationary"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.stationary}
+      />
+      {/* <Stationary /> */}
 
-        <PrintingRight
-          title="Stationary"
-          description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
-          buttonText="Chat with Us"
-          image={images.stationary}
-        />
-        {/* <Stationary /> */}
-
-
-        {/* <Container> */}
-          <Box sx={{ backgroundColor: '#f5f5f5', maxWidth: '100%'}}>
-            <InquiryForm />
-          </Box>
-        {/* </Container> */}
+      {/* <Container> */}
+      <Box sx={{ backgroundColor: "#f5f5f5", maxWidth: "100%" }}>
+        <InquiryForm />
+      </Box>
+      {/* </Container> */}
 
       <FAQsection faqs={Printingfaqs} />
 
-      <FooterBanner/>
+      <FooterBanner />
     </div>
   );
 }
