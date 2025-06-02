@@ -18,14 +18,13 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import SwiperCore from "swiper";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import CardSlider from "./CardSlider";
 
-SwiperCore.use([Navigation, Pagination, Autoplay]);
-
-const Artist_Organizer = ({ Organizer, ArtistMaster, media }) => {
+const Artist_Organizer = ({ Organizer, ArtistMaster, media = [] }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-  console.log(media);
 
+ 
   return (
     <Box>
       <Box sx={{ mt: 4 }}>
@@ -43,6 +42,7 @@ const Artist_Organizer = ({ Organizer, ArtistMaster, media }) => {
             px: 2,
             py: 1.5,
             mb: 3,
+            mt: 2,
             maxWidth: 700,
           }}
         >
@@ -52,14 +52,25 @@ const Artist_Organizer = ({ Organizer, ArtistMaster, media }) => {
             section.
           </Typography>
         </Paper>
+      </Box>
 
+      <CardSlider title="Organizer" items={[Organizer]} type="organizer" />
+      <CardSlider title="Artists" items={ArtistMaster} type="artist" />
+      <Box sx={{ mt: 4 }}>
         <Swiper
-          spaceBetween={20}
-          slidesPerView={1}
+          modules={[Navigation, Pagination, Autoplay]}
           navigation
           pagination={{ clickable: true }}
-          loop={true}
-          style={{ maxWidth: 800, borderRadius: 12 }}
+          autoplay={{ delay: 3000 }}
+          loop
+          spaceBetween={20}
+          slidesPerView={1}
+          style={{
+            maxWidth: 700,
+            width: "100%",
+            borderRadius: 12,
+            overflow: "hidden", 
+          }}
         >
           {media.map((item) => (
             <SwiperSlide key={item.EventMaster_Venu_multipleImageid}>
@@ -71,7 +82,7 @@ const Artist_Organizer = ({ Organizer, ArtistMaster, media }) => {
                     width: "100%",
                     height: isMobile ? "250px" : "400px",
                     objectFit: "cover",
-                    borderRadius: "12px",
+                    display: "block",
                   }}
                   onError={(e) => {
                     e.target.src =
@@ -85,11 +96,16 @@ const Artist_Organizer = ({ Organizer, ArtistMaster, media }) => {
                   muted
                   loop
                   controls
+                  playsInline
                   style={{
                     width: "100%",
                     height: isMobile ? "250px" : "400px",
                     objectFit: "cover",
-                    borderRadius: "12px",
+                    display: "block",
+                  }}
+                  onError={(e) => {
+                    console.error("Video failed to load", e);
+                    e.target.src = "fallback-video-url.mp4";
                   }}
                 />
               )}
@@ -97,115 +113,6 @@ const Artist_Organizer = ({ Organizer, ArtistMaster, media }) => {
           ))}
         </Swiper>
       </Box>
-
-      {/* Organizer */}
-      {Organizer && (
-        <Stack spacing={0} sx={{ marginTop: 2 }}>
-          <Typography variant="h6" fontWeight={600} gutterBottom>
-            Organizer
-          </Typography>
-          <Grid container justifyContent="left">
-            <Grid item xs={12} sm={6} md={4} lg={3}>
-              <Box
-                sx={{
-                  textAlign: "center",
-                  cursor: "pointer",
-                  borderRadius: 3,
-                  width: 100,
-                  height: "auto",
-                  transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                }}
-              >
-                <Avatar
-                  src={Organizer.OrganizerPhotopath || "no image"}
-                  alt={Organizer.OrganizerName}
-                  sx={{
-                    width: 80,
-                    height: 80,
-                    margin: "20px auto",
-                    transition: "transform 0.3s ease",
-                    "&:hover": {
-                      transform: "scale(1.1)",
-                    },
-                  }}
-                />
-                <Tooltip title={Organizer.OrganizerName}>
-                  <Typography
-                    fontWeight={600}
-                    sx={{
-                      fontSize: "12px",
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                    }}
-                  >
-                    {Organizer.OrganizerName}
-                  </Typography>
-                </Tooltip>
-              </Box>
-            </Grid>
-          </Grid>
-        </Stack>
-      )}
-
-      {/* Artists */}
-      {Array.isArray(ArtistMaster) && ArtistMaster.length > 0 && (
-        <Stack spacing={0} sx={{ marginTop: 2 }}>
-          <Typography variant="h6" fontWeight={600} gutterBottom>
-            Artists
-          </Typography>
-          <Grid container justifyContent="left">
-            {ArtistMaster.map((artist) => (
-              <Grid
-                item
-                xs={12}
-                sm={6}
-                md={4}
-                lg={3}
-                key={artist.ArtistMasterid}
-              >
-                <Box
-                  sx={{
-                    textAlign: "center",
-                    cursor: "pointer",
-                    borderRadius: 3,
-                    width: 100,
-                    transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                  }}
-                >
-                  <Avatar
-                    src={
-                      artist.ArtistImage ||
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY_SWYl0g1FVsROYA9yFW-w8wwaqlVwwuu-DRV-hzhe4r8MMLHLPUTYiH-iAJjnlwVnq4&usqp=CAU"
-                    }
-                    alt={artist.ArtistName}
-                    sx={{
-                      width: 80,
-                      height: 80,
-                      margin: "20px auto",
-                      transition: "transform 0.3s ease",
-                      "&:hover": {
-                        transform: "scale(1.1)",
-                      },
-                    }}
-                  />
-                  <Typography
-                    fontWeight={600}
-                    sx={{
-                      fontSize: "12px",
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                    }}
-                  >
-                    {artist.ArtistName}
-                  </Typography>
-                </Box>
-              </Grid>
-            ))}
-          </Grid>
-        </Stack>
-      )}
     </Box>
   );
 };

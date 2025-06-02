@@ -604,7 +604,6 @@ export default function EventDetails() {
                   text={EventDescription || "Description not available"}
                   isExpanded={isExpanded}
                   toggleReadMore={toggleReadMore}
-                  media={Eventmaster?.EventMaster_Venu_multipleImage}
                 />
               </Grid>
 
@@ -624,6 +623,7 @@ export default function EventDetails() {
                   <Artist_Organizer
                     Organizer={Organizer}
                     ArtistMaster={ArtistMaster}
+                    media={Eventmaster.EventMaster_Venu_multipleImage}
                   />
                 )}
               </Grid>
