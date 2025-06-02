@@ -605,6 +605,8 @@ export default function EventDetails() {
                   isExpanded={isExpanded}
                   toggleReadMore={toggleReadMore}
                   // media={Eventmaster?.EventMaster_Venu_multipleImage}
+=======
+>>>>>>> a3c126ac7b64caed4d6a56087509a9f8623eed55
                 />
               </Grid>
 
