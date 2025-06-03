@@ -8,7 +8,15 @@ const DownloadApp = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
-    <Box sx={{ position: "relative", width: "100%", mt: 5 }}>
+    <Box
+      sx={{
+        position: "relative",
+        width: "100%",
+        mt: 5,
+        borderRadius: "25px !important",
+        overflow: "hidden",
+      }}
+    >
       {/* App Image */}
       <Box
         component="img"

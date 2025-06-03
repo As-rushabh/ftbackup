@@ -198,6 +198,7 @@ import growicon from "../images/About/growicon.png";
 import girlicon from "../images/About/girlicon.png";
 
 import offerbannerdesk from "../images/OfferImages/DISCOUNTIMAGE.jpg";
+import offerbannerdesknew from "../images/OfferImages/bannerdiscountsoffer.png";
 
 
 export const images = {
@@ -208,6 +209,7 @@ export const images = {
   girlicon,
 
   offerbannerdesk,
+  offerbannerdesknew,
   
   nofound,
   newimagetwo,

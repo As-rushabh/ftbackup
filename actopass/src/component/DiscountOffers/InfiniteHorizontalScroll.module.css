@@ -1,0 +1,35 @@
+.marquee {
+    overflow: hidden;
+    width: 100%;
+    /* background: #f0f0f0; */
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    font-family: ;
+}
+
+.track {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll 40s linear infinite;
+}
+
+.content {
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: 500;
+    white-space: nowrap;
+    line-height: 3rem;
+    font-family: "Lexend Deca";
+}
+
+/* Animation to scroll content */
+@keyframes scroll {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}

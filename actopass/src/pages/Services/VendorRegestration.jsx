@@ -50,123 +50,140 @@ export default function Vendor() {
       <Container maxWidth="lg">
         <Box
           sx={{
-            display: 'flex',
-            flexDirection: isMobile ? 'column' : 'row',
-            minHeight: 'auto',
-            backgroundImage: `url(${isMobile ? images.mainbannervendormobile : images.mainbannervendor})`, // You can change this
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            overflow: 'hidden',
-            backgroundRepeat: 'no-repeat',
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            minHeight: "auto",
+            backgroundImage: `url(${
+              isMobile ? images.mainbannervendormobile : images.mainbannervendor
+            })`, // You can change this
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            overflow: "hidden",
+            backgroundRepeat: "no-repeat",
             // boxShadow: 3,
             pt: 6,
             pb: 0,
             mb: 3,
+            borderRadius: "15px",
           }}
         >
           <Box
             sx={{
               // flex: 1,
               // bgcolor: 'rgba(0, 0, 0, 0.7)',
-            //   display: 'flex',
-            //   justifyContent: 'flexStart',
-            //   alignItems: 'center',
+              //   display: 'flex',
+              //   justifyContent: 'flexStart',
+              //   alignItems: 'center',
               width: "100% !important",
               pt: 20,
               pb: 12,
-              textAlign: 'center',
-              position:'relative',
+              textAlign: "center",
+              position: "relative",
               bottom: -40,
-
             }}
           >
-            <Typography variant="h5" sx={{ color: '#000', maxWidth: 500, margin: "0 auto", fontWeight: 600 }}>
-            Anyone who sells goods or services.
+            <Typography
+              variant="h5"
+              sx={{
+                color: "#000",
+                maxWidth: 500,
+                margin: "0 auto",
+                fontWeight: 600,
+              }}
+            >
+              Anyone who sells goods or services.
             </Typography>
-            <Typography variant="h6" sx={{ color: '#555', maxWidth: '80%', margin: "0 auto", fontWeight: 300 }}>
-              Event management is a complex task that requires meticulous planning and execution
+            <Typography
+              variant="h6"
+              sx={{
+                color: "#555",
+                maxWidth: "80%",
+                margin: "0 auto",
+                fontWeight: 300,
+              }}
+            >
+              Event management is a complex task that requires meticulous
+              planning and execution
             </Typography>
           </Box>
-
-          
         </Box>
       </Container>
 
-
-      <Container sx={{ pt: 2, pb: 2}}>
-        <FancyHeading sx={{ textAlign: 'left' }}
+      <Container sx={{ pt: 2, pb: 2 }}>
+        <FancyHeading
+          sx={{ textAlign: "left" }}
           subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="How to Choose the Right Event Venue"
-          textAlign="left" 
+          textAlign="left"
         />
       </Container>
 
       {/* Props Section Start */}
-            <VendorRight
-              title="Decorators"
-              description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
-              buttonText="Chat with Us"
-              image={images.decorators}
-            />
-            <VendorLeft
-              title="Catering companies"
-              description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
-              buttonText="Chat with Us"
-              image={images.cateringcompanies}
-            />
-            <VendorRight
-              title="Photographers and videographers"
-              description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
-              buttonText="Chat with Us"
-              image={images.photographersandvideographers}
-            />
-            <VendorLeft
-              title="Florists"
-              description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
-              buttonText="Chat with Us"
-              image={images.florists}
-            />
-            <VendorRight
-              title="Sound and A/V"
-              description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
-              buttonText="Chat with Us"
-              image={images.soundandav}
-            />
-            <VendorLeft
-              title="Bartenders and sommeliers"
-              description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
-              buttonText="Chat with Us"
-              image={images.bartenders}
-            />
-            <VendorRight
-              title="Sanitation service"
-              description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
-              buttonText="Chat with Us"
-              image={images.sanitationservice}
-            />
-            <VendorLeft
-              title="Security agencies"
-              description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
-              buttonText="Chat with Us"
-              image={images.securityagencies}
-            />
-            <VendorRight
-              title="Marketing agencies"
-              description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
-              buttonText="Chat with Us"
-              image={images.marketingagencies}
-            />
+      <VendorRight
+        title="Decorators"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.decorators}
+      />
+      <VendorLeft
+        title="Catering companies"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.cateringcompanies}
+      />
+      <VendorRight
+        title="Photographers and videographers"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.photographersandvideographers}
+      />
+      <VendorLeft
+        title="Florists"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.florists}
+      />
+      <VendorRight
+        title="Sound and A/V"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.soundandav}
+      />
+      <VendorLeft
+        title="Bartenders and sommeliers"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.bartenders}
+      />
+      <VendorRight
+        title="Sanitation service"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.sanitationservice}
+      />
+      <VendorLeft
+        title="Security agencies"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.securityagencies}
+      />
+      <VendorRight
+        title="Marketing agencies"
+        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        buttonText="Chat with Us"
+        image={images.marketingagencies}
+      />
       {/* Props Section End */}
 
       {/* <Container> */}
-        <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
-          <InquiryForm />
-        </Box>
+      <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
+        <InquiryForm />
+      </Box>
       {/* </Container> */}
 
       <FAQsection faqs={VendorRegistrationfaqs} />
 
-      <FooterBanner/>
+      <FooterBanner />
     </>
-  )
+  );
 }

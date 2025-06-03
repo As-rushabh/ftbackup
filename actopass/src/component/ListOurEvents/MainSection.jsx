@@ -13,7 +13,7 @@ import rightimage from "/src/images/ListOurEvents/right_asset.png";
 import { Link } from "react-router-dom";
 import ArrowAnimation from "/src/component/ListOurEvents/ArrowAnimation.jsx";
 
-export default function MainSection() {
+const MainSection = ({ onScrollClick }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery("(max-width:768px)");
 
@@ -81,7 +81,7 @@ export default function MainSection() {
         >
           Get in Touch
         </Button>
-        <Link sx={{ position: "absolute", bottom: 20 }}>
+        <Link onClick={onScrollClick} sx={{ position: "absolute", bottom: 20 }}>
           <ArrowAnimation />
         </Link>
       </Box>
@@ -128,3 +128,5 @@ export default function MainSection() {
     </Box>
   );
 }
+
+export default MainSection;

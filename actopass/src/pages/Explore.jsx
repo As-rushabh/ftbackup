@@ -84,7 +84,7 @@ export default function Explore() {
 
   return (
     <Container>
-      <Box mt={3}>
+      <Box mt={1}>
         <Box
           display="flex"
           justifyContent="space-between"
@@ -135,7 +135,23 @@ export default function Explore() {
         <Grid container spacing={2} mb={5}>
           {(isLoading ? Array.from({ length: pageSize }) : allEvents).map(
             (event, index) => (
-              <Grid item size={{ xs: 12, md: 3, sm: 6 }} key={index}>
+              <Grid
+                item
+                size={{ xs: 12, md: 3, sm: 6 }}
+                key={index}
+                sx={{
+                  border: "1px solid #dddddd",
+                  borderRadius: "8px",
+                  overflow: "hidden",
+                  boxShadow:
+                    "rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px",
+                  transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                  "&:hover": {
+                    transform: "scale(1.02)",
+                    boxShadow: 4,
+                  },
+                }}
+              >
                 {isLoading ? (
                   <>
                     <Skeleton
@@ -173,7 +189,7 @@ export default function Explore() {
                         height: "auto",
                         aspectRatio: "533 / 653",
                         objectFit: "fill",
-                        borderRadius: 2,
+                        // borderRadius: 2,
                       }}
                     />
                     <CardContent sx={{ padding: "16px 8px" }}>
@@ -240,7 +256,7 @@ export default function Explore() {
                             maxWidth: "100%",
                             cursor: "default",
                             fontWeight: 400,
-                            fontSize: "14px"
+                            fontSize: "14px",
                           }}
                         >
                           {event.AddressLandMark}

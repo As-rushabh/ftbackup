@@ -18,7 +18,7 @@ const PaymentIcons = () => {
         justifyContent: "center",
         alignItems: "center",
         gap: "16px",
-        padding: "20px 0px",
+        padding: "05px 0px",
       }}
     >
       <SiPaytm size={32} />
