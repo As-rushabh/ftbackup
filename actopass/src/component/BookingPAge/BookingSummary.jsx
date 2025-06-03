@@ -38,6 +38,7 @@ import {
 import { useCreatePaymentMutation } from "../../Redux/Apislice/paymentSlice";
 import CouponDrawer from "./CouponDrawer";
 import { useApplyDiscountMutation } from "../../Redux/Apislice/Discount";
+import { initiatePhonePePayment } from "./PhonePePayment";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -228,8 +229,7 @@ const BookingSummary = () => {
     const isCombo = bookingData.passType === "Combo Pass";
 
     const isPhoneValid = /^\d{10}$/.test(phone);
-    const isEmailValid =
-      !email || /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email);
+    const isEmailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     const canProceed = isAuthenticated && isPhoneValid && isEmailValid;
     const discountPayload = generateDiscountPayload();
     if (!isEmailValid) {
@@ -304,6 +304,23 @@ const BookingSummary = () => {
       }
 
       if (response.ResponseCode === 0 && response.IsAvailable) {
+        const phonePeRes = await initiatePhonePePayment({
+          mobileNumber: storedPhone || phone,
+          name: user?.FullName || "User",
+          eventName: bookingData?.EventName || "Event",
+          paymentAmount: finalTotal,
+        });
+
+        // Ensure payment URL creation was successful
+        const {
+          data: {
+            merchantTransactionId = "",
+            merchantOrderId = "",
+            transactionDate = new Date().toISOString(),
+          } = {},
+        } = phonePeRes || {};
+
+        // Step 2: Prepare payload after getting transaction info
         const paymentPayload = {
           EventMasterid,
           [isCombo ? "BookDate" : "BookingDate"]: BookingDate,
@@ -322,23 +339,28 @@ const BookingSummary = () => {
             EventMaster_ComoboTypeid: ticket.comboTypeid || 0,
             EventMaster_SessionTypeid: ticket.sessionTypeid || 0,
           })),
-          TranscationId: "",
-          Transcation_OrderId: "",
-          TranscationDate: new Date().toISOString(),
+          TranscationId: merchantTransactionId,
+          Transcation_OrderId: merchantOrderId,
+          TranscationDate: transactionDate,
           TotalBookingAmount: total || 0,
           FinalAmount: finalTotal || 0,
           EmailId: email || bookingData.EmailId || "",
           PassCreate: true,
           ...discountPayload,
         };
-        console.log("Payment Payload:", paymentPayload);
+        console.log("Final Payment Payload:", paymentPayload);
 
         const paymentResponse = await createPayment({
           type: bookingData.passType,
           payload: paymentPayload,
         }).unwrap();
 
-        navigate("/your-orders");
+        // await initiatePhonePePayment({
+        //   mobileNumber: storedPhone || phone,
+        //   name: user?.FullName || "User",
+        //   eventName: bookingData?.EventName || "Event",
+        //   paymentAmount: finalTotal,
+        // });
       } else {
         alert(response.ResponseMessage || "Tickets not available.");
       }
@@ -484,12 +506,10 @@ const BookingSummary = () => {
                       variant="outlined"
                       size="small"
                       error={
-                        !!email &&
-                        !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email)
+                        !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
                       }
                       helperText={
-                        !!email &&
-                        !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email)
+                        !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
                           ? "Please enter a valid email."
                           : ""
                       }

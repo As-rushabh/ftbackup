@@ -30,7 +30,7 @@ import Stack from "@mui/material/Stack";
 
 import AccountCircle from "@mui/icons-material/AccountCircle";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
-import { countries, top100Films } from "../utils/Function";
+  
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import ScrollToTop from "../Routes/ScrollToTop";
@@ -96,7 +96,7 @@ export default function Layout() {
       if (
         wrapperRef.current &&
         !wrapperRef.current.contains(event.target) &&
-        !event.target.closest(".ignore-outside-click") 
+        !event.target.closest(".ignore-outside-click")
       ) {
         setShowResults(false);
       }
@@ -105,7 +105,6 @@ export default function Layout() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [wrapperRef]);
-  
 
   return (
     <>
