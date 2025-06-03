@@ -61,6 +61,7 @@ export default function ArtistInquiry() {
             backgroundPosition: "center",
             overflow: "hidden",
             boxShadow: 3,
+            borderRadius: "15px",
             my: 4,
             px: 4,
             py: 19,

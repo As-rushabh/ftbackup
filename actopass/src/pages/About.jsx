@@ -42,7 +42,7 @@ export default function About() {
   return (
     <>
       <Container maxWidth="lg">
-        <Box px={{ xs: 2 }} mt={5}>
+        <Box px={{ xs: 2 }} mt={1}>
           {/* Top Quote Section */}
           <Typography
             variant="h5"
@@ -200,7 +200,7 @@ export default function About() {
           </Stack>
         </Box>
 
-        <Box sx={{ bgcolor: "#fff", py: 6 }}>
+        <Box sx={{ bgcolor: "#fff", pt: 6 }}>
           <Box
             sx={{
               backgroundColor: "#f9f9f9",

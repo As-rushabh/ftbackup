@@ -48,17 +48,24 @@ export default function Sponsor() {
       <Container maxWidth="lg">
         <Box
           sx={{
-            display: 'flex',
-            flexDirection: isMobile ? 'column' : 'row',
-            minHeight: 'auto',
-            backgroundImage: `url(${isMobile ? images.mainbannersponsormobile : images.mainbannersponsor})`, // You can change this
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            overflow: 'hidden',
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            minHeight: "auto",
+            backgroundImage: `url(${
+              isMobile
+                ? images.mainbannersponsormobile
+                : images.mainbannersponsor
+            })`, // You can change this
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            overflow: "hidden",
             boxShadow: 3,
+            borderRadius: "15px",
+            borderRadius: "15px",
+            borderRadius: "15px",
             my: 4,
             px: 2,
-            py: 11
+            py: 11,
           }}
         >
           <Box
@@ -72,54 +79,76 @@ export default function Sponsor() {
               py: isMobile ? 4 : 6,
             }}
           >
-            <Typography variant="h5" sx={{ color: '#fff', maxWidth: 500 }}>
+            <Typography variant="h5" sx={{ color: "#fff", maxWidth: 500 }}>
               What Is Event Sponsorship?
             </Typography>
-            <Typography variant="body1" sx={{ color: '#fff', maxWidth: 500 }}>
-              Event management is a complex task that requires meticulous planning and execution
+            <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
+              Event management is a complex task that requires meticulous
+              planning and execution
             </Typography>
           </Box>
-
-          
         </Box>
       </Container>
 
-      <Container sx={{ pt: 2, pb: 2}}>
-        <FancyHeading sx={{ textAlign: 'left' }}
+      <Container sx={{ pt: 2, pb: 2 }}>
+        <FancyHeading
+          sx={{ textAlign: "left" }}
           subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="How To Choose The Right Sponsors For Your Event"
-          textAlign="left" 
+          textAlign="left"
         />
       </Container>
 
+      <SponsorLeft
+        title="Why Do Events Need Sponsorships?"
+        listItems={[
+          "Financial Support",
+          "Enhanced Visibility",
+          "Added Value",
+          "Credibility",
+          "Networking Opportunities",
+        ]}
+        buttonText="Chat with Us"
+        image={images.needsponsorships}
+      />
 
-        <SponsorLeft
-                  title="Why Do Events Need Sponsorships?"
-                  listItems={["Financial Support","Enhanced Visibility","Added Value","Credibility","Networking Opportunities"]}
-                  buttonText="Chat with Us"
-                  image={images.needsponsorships}
-        />
+      <SponsorRight
+        title="Types of Event Sponsors"
+        listItems={[
+          "Financial or Cash Sponsorship",
+          "In-Kind Sponsorships",
+          "Media Event Sponsorships",
+          "Promotional Partner Sponsorship",
+        ]}
+        buttonText="Chat with Us"
+        image={images.eventsponsors}
+      />
 
-        <SponsorRight
-          title="Types of Event Sponsors"
-          listItems={["Financial or Cash Sponsorship","In-Kind Sponsorships","Media Event Sponsorships","Promotional Partner Sponsorship"]}
-          buttonText="Chat with Us"
-          image={images.eventsponsors}
-        />
+      <SponsorLeft
+        title="How To Get Sponsors For Your Event"
+        listItems={[
+          "Review Past Event Expenses",
+          "Forecast Revenue",
+          "Consider Event Scale",
+          "Account For Marketing Costs",
+          "Include Contingency Funds",
+        ]}
+        buttonText="Chat with Us"
+        image={images.getsponsors}
+      />
 
-        <SponsorLeft
-                  title="How To Get Sponsors For Your Event"
-                  listItems={["Review Past Event Expenses","Forecast Revenue","Consider Event Scale","Account For Marketing Costs","Include Contingency Funds"]}
-                  buttonText="Chat with Us"
-                  image={images.getsponsors}
-        />
-
-        <SponsorRight
-          title="Identify Your Target Sponsors"
-          listItems={["Audience Surveys","Competitor Analysis","Industry Trends","Segment Your Audience","Consider Local vs. Global Sponsors"]}
-          buttonText="Chat with Us"
-          image={images.targetsponsors}
-        />
+      <SponsorRight
+        title="Identify Your Target Sponsors"
+        listItems={[
+          "Audience Surveys",
+          "Competitor Analysis",
+          "Industry Trends",
+          "Segment Your Audience",
+          "Consider Local vs. Global Sponsors",
+        ]}
+        buttonText="Chat with Us"
+        image={images.targetsponsors}
+      />
 
       {/* <NeedSponsorships />
       <TypeEventSponsor />
@@ -127,14 +156,14 @@ export default function Sponsor() {
       <TargetSponsor /> */}
 
       {/* <Container> */}
-        <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
-          <InquiryForm />
-        </Box>
+      <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
+        <InquiryForm />
+      </Box>
       {/* </Container> */}
 
       <FAQsection faqs={Sponsorfaqs} />
 
-      <FooterBanner/>
+      <FooterBanner />
     </>
-  )
+  );
 }

@@ -34,18 +34,30 @@ export default function EventCard({ data }) {
     <Card
       onClick={handleClick}
       sx={{
+        // paddingLeft: "0px !important",
+        // paddingRight: "0px !important",
         width: "100%",
-        borderRadius: 2,
+        // borderRadius: 2,
+        border: "1px solid #dddddd",
+        borderRadius: "8px",
         overflow: "hidden",
-        boxShadow: 1,
-        marginBottom: 2,
-        backgroundColor: "#fff",
-        cursor: "pointer",
+        boxShadow:
+          "rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px",
         transition: "transform 0.3s ease, box-shadow 0.3s ease",
         "&:hover": {
           transform: "scale(1.02)",
           boxShadow: 4,
         },
+        // overflow: "hidden",
+        // boxShadow: 1,
+        marginBottom: 2,
+        backgroundColor: "#fff",
+        cursor: "pointer",
+        // transition: "transform 0.3s ease, box-shadow 0.3s ease",
+        // "&:hover": {
+        //   transform: "scale(1.02)",
+        //   boxShadow: 4,
+        // },
       }}
     >
       {/* Poster Image */}
@@ -63,7 +75,15 @@ export default function EventCard({ data }) {
         />
       </Box>
 
-      <CardContent sx={{ px: 2, py: 2, paddingBottom: "16px !important" }}>
+      <CardContent
+        sx={{
+          px: 2,
+          py: 2,
+          paddingBottom: "16px !important",
+          display: "grid",
+          gap: "4px",
+        }}
+      >
         <Tooltip title={data.title}>
           <Typography
             variant="h1"
@@ -79,9 +99,9 @@ export default function EventCard({ data }) {
             {data.title}
           </Typography>
         </Tooltip>
-        <Box sx={{ display: "flex", alignItems: "center" }}>
+        <Box sx={{ display: "flex", alignItems: "center", lineHeight: "0px" }}>
           <MdCurrencyRupee
-            style={{ fontSize: "1rem", marginRight: 0 , color: "#777" }}
+            style={{ fontSize: "1rem", marginRight: 0, color: "#777" }}
           />
           <Typography
             variant="caption"

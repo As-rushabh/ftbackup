@@ -52,8 +52,8 @@ const blogs = [
 
 export default function Blog() {
   return (
-    <Container sx={{ mb: 5, mt: 5 }}>
-      <Typography variant="h4" fontWeight="bold" mb={2} textAlign="left">
+    <Container sx={{ mb: 5, mt: 1 }}>
+      <Typography variant="h5" fontWeight="bold" mb={2} textAlign="left">
         Latest from Our Blog
       </Typography>
       <Grid container spacing={4}>
@@ -90,7 +90,7 @@ export default function Blog() {
                 <Typography variant="overline" color="text.secondary">
                   {blog.date}
                 </Typography>
-                <Typography variant="h6" sx={{ mt: 0.5, mb: 0 }} gutterBottom>
+                <Typography variant="h6" sx={{ mt: 0.5, mb: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",  }} gutterBottom>
                   {blog.title}
                 </Typography>
                 {/* <Typography variant="body2" color="text.secondary">
@@ -107,6 +107,7 @@ export default function Blog() {
                   mt: 0,
                   textTransform: "none",
                   alignSelf: "flex-start",
+                  borderRadius: "6px",
                 }}
                 variant="outlined"
                 component={RouterLink}

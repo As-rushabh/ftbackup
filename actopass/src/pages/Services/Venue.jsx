@@ -60,6 +60,7 @@ export default function Venue() {
             backgroundPosition: 'center',
             overflow: 'hidden',
             boxShadow: 3,
+            borderRadius: "15px",
             my: 4,
             px: 2,
             py: 15

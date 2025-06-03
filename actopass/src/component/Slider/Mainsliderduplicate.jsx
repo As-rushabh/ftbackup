@@ -96,6 +96,7 @@ export default function Mainslider() {
             className={styles.asSliderSlide}
             onMouseEnter={() => swiperRef.current?.autoplay.stop()}
             onMouseLeave={() => swiperRef.current?.autoplay.start()}
+            
           >
             {/* <a href={slide.link}> */}
             <picture>
