@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -57,15 +57,18 @@ export default function CitySelector({ isExplorePage }) {
     return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
   };
 
-  useEffect(() => {
-    if (otherCities?.length) {
-      dispatch(setCity(otherCities[0].CityName.toLowerCase()));
-    }
-  }, [otherCities]);
+  // useEffect(() => {
+  //   if (otherCities?.length) {
+  //     dispatch(setCity(otherCities[0].CityName.toLowerCase()));
+  //   }
+  // }, [otherCities]);
+  // In CitySelector.jsx
+  // In CitySelector.jsx
+
   useEffect(() => {
     if (otherCities) {
       if (search === "") {
-        setFilteredCities(otherCities);
+        setFilteredCities(otherCities); 
       } else {
         const filtered = otherCities.filter((c) =>
           c.CityName.toLowerCase().includes(search.toLowerCase())

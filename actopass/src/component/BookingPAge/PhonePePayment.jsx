@@ -11,10 +11,8 @@ export const initiatePhonePePayment = async ({
   paymentAmount,
 }) => {
   try {
-
-    const merchantId = "TEST-M22TURVQQ6MY4_25041";
-    // const salt_Key = "b80c575a-a6b6-4c42-8e6b-9b22d35d894c";
-    const salt_Key = "172d78ca-4987-4394-b098-86225a290cfa";
+    const merchantId = "TESTPGPAYUATX";
+    const salt_Key = "b80c575a-a6b6-4c42-8e6b-9b22d35d894c";
     const saltIndex = 1;
 
     const merchantTransactionId = generateUniqueKey(
@@ -27,6 +25,7 @@ export const initiatePhonePePayment = async ({
       mobileNumber,
       eventName
     );
+    const redirectUrl = `http://localhost:5173/phonepe-redirect?transactionId=${merchantTransactionId}&redirect=/your-orders`;
 
     const paymentData = {
       merchantId,
@@ -34,16 +33,20 @@ export const initiatePhonePePayment = async ({
       merchantUserId,
       amount: paymentAmount * 100,
       mobileNumber,
-      callbackUrl: `http://localhost:5173/phonepe-redirect?transactionId=${merchantTransactionId}`,
+
+      
+      callbackUrl: "",
+      redirectUrl,
       paymentInstrument: {
         type: "PAY_PAGE",
       },
     };
 
     const payload = JSON.stringify(paymentData);
-    const payloadBase64 = btoa(payload);
+    const payloadBase64 = btoa(unescape(encodeURIComponent(payload)));
     const toHash = payloadBase64 + "/pg/v1/pay" + salt_Key;
     const xVerify = sha256(toHash) + "###" + saltIndex;
+
     const response = await fetch(
       "https://api-preprod.phonepe.com/apis/pg-sandbox/pg/v1/pay",
       {
@@ -59,18 +62,34 @@ export const initiatePhonePePayment = async ({
     );
 
     const result = await response.json();
+
+
     if (
-   
       result?.success &&
       result?.data?.instrumentResponse?.redirectInfo?.url
     ) {
-      window.location.href = result.data.instrumentResponse.redirectInfo.url;
+      const {
+        data: {
+          merchantTransactionId = "",
+          merchantOrderId = "",
+          transactionDate = new Date().toISOString(),
+          instrumentResponse: { redirectInfo: { url: redirectUrl } = {} } = {},
+        } = {},
+      } = result;
+
+      return {
+        success: result?.success,
+        merchantTransactionId,
+        merchantOrderId: merchantOrderId || merchantTransactionId,
+        transactionDate,
+        redirectUrl,
+      };
     } else {
-      alert("Payment initiation failed.");
-      console.error(result);
+      console.error("PhonePe response error:", result);
+      return { success: false, message: "PhonePe payment initiation failed." };
     }
   } catch (error) {
-    console.error("PhonePe payment error:", error);
-    alert("Something went wrong!");
+    console.error("PhonePe exception:", error);
+    return { success: false, message: "Error during PhonePe payment." };
   }
 };

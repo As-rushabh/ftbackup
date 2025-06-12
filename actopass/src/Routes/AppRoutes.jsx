@@ -9,6 +9,7 @@ import Loadable from "../component/Loader/Loadable";
 import LoginModal from "../component/Auth/LoginModal";
 import ProtectedRoute from "./ProtectedRoute";
 import Tickitlayout from "../Layout/Tickitlayout";
+import PhonePeRedirectHandler from "../component/BookingPage/PhonePeRedirectHandler";
 
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
@@ -31,7 +32,7 @@ const OrganisersTerms = Loadable(
 const BlogDetails = Loadable(lazy(() => import("../pages/BlogDetails")));
 const EventDetails = Loadable(lazy(() => import("../pages/EventDetails")));
 const BookingFlow = Loadable(
-  lazy(() => import("../component/BookingPAge/BookingFlow"))
+  lazy(() => import("../component/BookingPage/BookingFlow"))
 );
 const ArtistDetailsPage = Loadable(
   lazy(() => import("../component/Artist/ArtistDetailsPage"))
@@ -57,7 +58,7 @@ const TestimonialPerformance = Loadable(
 );
 
 const BookingSummary = Loadable(
-  lazy(() => import("../component/BookingPAge/BookingSummary"))
+  lazy(() => import("../component/BookingPage/BookingSummary"))
 );
 const Profile = Loadable(lazy(() => import("../component/Auth/Profile")));
 const YourOrders = Loadable(lazy(() => import("../component/Auth/YourOrders")));
@@ -88,7 +89,8 @@ export default function AppRoutes() {
         { path: "return-policy", element: <ReturnPolicy /> },
         { path: "organisers-terms", element: <OrganisersTerms /> },
         { path: "blog/:slug", element: <BlogDetails /> },
-        { path: "event/:eventMasterId", element: <EventDetails /> },
+        // { path: "event/:eventMasterId", element: <EventDetails /> },
+        { path: "event-details", element: <EventDetails /> },
         { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
         { path: "/artist/:id", element: <ArtistDetailsPage /> },
         { path: "/search", element: <SearchPage /> },
@@ -144,10 +146,14 @@ export default function AppRoutes() {
             },
           ],
         },
-
         { path: "login", element: <LoginModal /> },
       ],
     },
+    {
+      path: "/phonepe-redirect",
+      element: <PhonePeRedirectHandler />,
+    },
+
     {
       path: "*",
       element: <Navigate to="/" />,

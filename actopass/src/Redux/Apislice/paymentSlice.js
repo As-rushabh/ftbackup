@@ -5,7 +5,6 @@ export const paymentSlice = api.injectEndpoints({
     createPayment: builder.mutation({
       query: ({ type, payload }) => {
         let url = "";
-
         switch (type) {
           case "Combo Pass":
             url = "api/Payment/comboProcessTransaction";

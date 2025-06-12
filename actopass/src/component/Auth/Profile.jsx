@@ -40,28 +40,31 @@ export default function Profile() {
     const storedUser = localStorage.getItem("user");
     const parsedUser = storedUser ? JSON.parse(storedUser) : null;
 
-
     if (parsedUser?.MobileNo) {
-      dispatch(setUser(parsedUser));
+      setTimeout(() => {
+        dispatch(setUser(parsedUser));
 
-      const fullName =
-        parsedUser?.FullName ||
-        `${parsedUser?.FirstName || ""} ${parsedUser?.LastName || ""}`.trim();
+        const fullName =
+          parsedUser?.FullName ||
+          `${parsedUser?.FirstName || ""} ${parsedUser?.LastName || ""}`.trim();
 
-      const cityName =
-        cities.find((city) => city.CityId === parsedUser?.CityId)?.CityName ||
-        "";
-      setEditableUser({
-        ...parsedUser,
-        Mobile_Loginid: parsedUser?.Mobile_Loginid || "",
-        FullName: fullName,
-        Gender: parsedUser?.Gender || "",
-        DOB: parsedUser?.DOB || "",
-        CityId: parsedUser?.CityId || "",
-        CityName: parsedUser?.CityName || cityName,
-      });
+        const cityName =
+          cities.find((city) => city.CityId === parsedUser?.CityId)?.CityName ||
+          "";
+
+        setEditableUser({
+          ...parsedUser,
+          Mobile_Loginid: parsedUser?.Mobile_Loginid || "",
+          FullName: fullName,
+          Gender: parsedUser?.Gender || "",
+          DOB: parsedUser?.DOB || "",
+          CityId: parsedUser?.CityId || "",
+          CityName: parsedUser?.CityName || cityName,
+        });
+      }, 0);
     }
   }, [dispatch, cities]);
+  
 
   const handleEditToggle = () => {
     setIsEditing((prev) => !prev);

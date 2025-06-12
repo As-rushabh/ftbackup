@@ -56,7 +56,11 @@ const SearchPage = () => {
           : results.map((event) => (
               <Grid item xs={12} sm={6} md={4} lg={3} key={event.EventMasterid}>
                 <Card
-                  onClick={() => navigate(`/event/${event.EventMasterid}`)}
+                  onClick={() =>
+                    navigate("/event-details", {
+                      state: { eventMasterId: event?.EventMasterid },
+                    })
+                  }
                   sx={{
                     width: "100%",
                     height: "100%",

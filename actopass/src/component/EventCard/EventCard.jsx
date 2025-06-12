@@ -11,12 +11,16 @@ import StarIcon from "@mui/icons-material/Star";
 import { MdCurrencyRupee } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 export default function EventCard({ data }) {
-
   const navigate = useNavigate();
+  // const handleClick = () => {
+  //   if (data.eventMasterId) {
+  //     navigate(`/event/${data.eventMasterId}`);
+  //   }
+  // };
   const handleClick = () => {
-    if (data.eventMasterId) {
-      navigate(`/event/${data.eventMasterId}`);
-    }
+    navigate("/event-details", {
+      state: { eventMasterId: data?.eventMasterId },
+    });
   };
 
   // Format price (you can customize this to your needs)

@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   showLoginModal: false,
-  isAuthenticated: false,
+  isAuthenticated: JSON.parse(localStorage.getItem("isAuthenticated")) || false,
   user: JSON.parse(localStorage.getItem("user")) || null,
 };
 

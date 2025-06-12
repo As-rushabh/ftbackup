@@ -292,7 +292,6 @@ function TicketCard({ ticket }) {
             }}
           >
             <Button
-              alignItems="center"
               variant="outlined"
               color="error"
               sx={{

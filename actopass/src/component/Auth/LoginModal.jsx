@@ -17,10 +17,12 @@ import {
   Autocomplete,
   InputAdornment,
 } from "@mui/material";
+
 import CloseIcon from "@mui/icons-material/Close";
 import SearchIcon from "@mui/icons-material/Search";
 import CitySelector from "../CityBox/CityBox";
 import { useDispatch, useSelector } from "react-redux";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import {
   login,
   closeLoginModal,
@@ -38,9 +40,15 @@ import CitySelect from "./CitySelect";
 
 export default function LoginModal() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const isOpen = useSelector((state) => state.auth.showLoginModal);
   const { enqueueSnackbar } = useSnackbar();
+  const [params] = useSearchParams();
+  // const redirectPath = params.get("redirect") || "/";
 
+  // const handleLoginSuccess = () => {
+  //   navigate(redirectPath);
+  // };
   const [mobile, setMobile] = useState("");
   const [otp, setOtp] = useState("");
   const [serverOtp, setServerOtp] = useState("");

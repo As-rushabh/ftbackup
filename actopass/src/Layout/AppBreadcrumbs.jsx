@@ -10,8 +10,9 @@ const hiddenExactPaths = [
   // "/blog",
   "/faQs",
   "/terms",
-  // "/explore",
+  "/explore",
   "/list-your-events",
+  "/your-orders",
 ];
 
 // Paths that should hide breadcrumbs if they START with this

@@ -30,7 +30,7 @@ import Stack from "@mui/material/Stack";
 
 import AccountCircle from "@mui/icons-material/AccountCircle";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
-  
+
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import ScrollToTop from "../Routes/ScrollToTop";
@@ -216,6 +216,10 @@ export default function Layout() {
                       alt={user.FullName}
                       src={user.Profile_Image}
                       sx={{ width: 32, height: 32 }}
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = "";
+                      }}
                     />
                   ) : (
                     <Avatar sx={{ width: 32, height: 32 }}>

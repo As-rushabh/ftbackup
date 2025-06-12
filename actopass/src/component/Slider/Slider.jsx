@@ -14,7 +14,7 @@ import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
 export default function Slider() {
   const swiperRef = useRef(null);
   const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
-  const { data, isLoading } = useGetAlldataQuery(cityName);
+  const { data, isLoading } = useGetAlldataQuery({ cityName });
 
   const [announcementImages, setAnnouncementImages] = useState([]);
 

@@ -19,7 +19,7 @@ export default function Artistslider() {
   const [pageIndex, setPageIndex] = useState(1);
   const [limit] = useState(10);
   const [artistList, setArtistList] = useState([]);
-
+  const [hasFetchedAll, setHasFetchedAll] = useState(false);
   const {
     data: fetchedArtists = [],
     isLoading,
@@ -37,8 +37,14 @@ export default function Artistslider() {
     setArtistList((prev) =>
       pageIndex === 1 ? fetchedArtists : [...prev, ...fetchedArtists]
     );
+
+    if (fetchedArtists.length < limit) {
+      setHasFetchedAll(true); 
+    }
+
     isFetchingRef.current = false;
   }, [fetchedArtists]);
+  
 
   const handleNext = () => {
     const swiper = swiperRef.current?.swiper;
@@ -104,7 +110,7 @@ export default function Artistslider() {
             delay: 3000,
             disableOnInteraction: false,
           }}
-          loop={false}
+          loop={hasFetchedAll}
           spaceBetween={20}
           slidesPerView={5}
           breakpoints={{
@@ -115,14 +121,10 @@ export default function Artistslider() {
           }}
           onSlideChange={({ activeIndex }) => {
             const remaining = artistList.length - activeIndex;
-            if (remaining <= 5 && fetchedArtists.length === limit) {
+
+            if (remaining <= 5 && !hasFetchedAll && !isFetchingRef.current) {
+              isFetchingRef.current = true;
               setPageIndex((prev) => prev + 1);
-            }
-            if (remaining <= 5 && fetchedArtists.length < limit) {
-              setTimeout(() => {
-                setPageIndex(1);
-                setArtistList([]);
-              }, 3000);
             }
           }}
         >

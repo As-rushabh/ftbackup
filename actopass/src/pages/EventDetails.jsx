@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import {
   Box,
   Button,
@@ -135,14 +135,14 @@ export default function EventDetails() {
   }, [isMdOrLg]);
   // Scroll effect end
 
-  const { eventMasterId } = useParams();
+  // const { eventMasterId } = useParams();
+  const location = useLocation();
+  const { eventMasterId } = location.state || {};
   const navigate = useNavigate();
   const [isExpanded, setIsExpanded] = useState(false);
   const [open, setOpen] = useState(false);
   const [openOption, setOption] = useState(false);
-  const { data, isLoading } = useGetEventsDetailsQuery({
-    eventMasterId,
-  });
+  const { data, isLoading } = useGetEventsDetailsQuery({ eventMasterId });
   const Eventmaster = data?.[0];
 
   const handleBookClick = () => {
@@ -189,6 +189,7 @@ export default function EventDetails() {
       IsComoboBook: Eventmaster?.IsComoboBook,
       IsSessionPass: Eventmaster?.IsSessionPass,
     },
+    EventMasterQuestionShow: Eventmaster?.EventMasterQuestionShow,
   });
   const eventData = buildEventData();
 
@@ -436,7 +437,7 @@ export default function EventDetails() {
                     // aspectRatio: "16 / 9",
                     objectFit: "contain",
                     borderRadius: 2,
-                    boxShadow: "rgb(141 141 141) -8px 8px 15px",
+                    // boxShadow: "rgb(141 141 141) -8px 8px 15px",
                   }}
                 />
                 {/* <Box
@@ -604,9 +605,6 @@ export default function EventDetails() {
                   text={EventDescription || "Description not available"}
                   isExpanded={isExpanded}
                   toggleReadMore={toggleReadMore}
-                  // media={Eventmaster?.EventMaster_Venu_multipleImage}
-=======
->>>>>>> a3c126ac7b64caed4d6a56087509a9f8623eed55
                 />
               </Grid>
 
@@ -626,7 +624,6 @@ export default function EventDetails() {
                   <Artist_Organizer
                     Organizer={Organizer}
                     ArtistMaster={ArtistMaster}
-                    media={Eventmaster?.EventMaster_Venu_multipleImage}
                   />
                 )}
               </Grid>
@@ -651,7 +648,7 @@ export default function EventDetails() {
                     alignItems="center"
                     sx={{ cursor: "pointer" }}
                     onClick={handleToggle}
-                    mt={2}
+                    mt={0}
                     mb={2}
                   >
                     <Typography fontWeight={600} variant="h6">
@@ -708,8 +705,12 @@ export default function EventDetails() {
                   flexWrap: "wrap",
                 }}
               >
-                {/* Render EventAccordion only if EventAddress and MapUrl exist */}
-                <EventAccordion EventAddress={EventAddress} MapUrl={MapUrl} />
+         
+                <EventAccordion
+                  EventAddress={EventAddress}
+                  MapUrl={MapUrl}
+                  media={Eventmaster?.EventMaster_Venu_multipleImage}
+                />
               </Grid>
             </Grid>
 

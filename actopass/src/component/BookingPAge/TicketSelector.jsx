@@ -93,14 +93,12 @@ const TicketSelector = ({
         })}
       </Stack>
       <Stack spacing={2} mt={2}>
-        {ticketData.map((ticket) => {
+        {ticketData.map((ticket, index) => {
           const quantity = selectedTickets[ticket.name] || 0;
           const isAdded = quantity > 0;
-
           return (
-            <>
+            <React.Fragment key={ticket.name || index}>
               <Box
-                key={ticket.name}
                 display="flex"
                 justifyContent="space-between"
                 alignItems="flex-start"
@@ -195,7 +193,10 @@ const TicketSelector = ({
                         mt: 0,
                         bgcolor: "#f9f9f9",
                         "&:before": { display: "none" },
-                        "& .MuiAccordionSummary-root": { minHeight: 40, px: 0 },
+                        "& .MuiAccordionSummary-root": {
+                          minHeight: 40,
+                          px: 0,
+                        },
                         "& .MuiAccordionDetails-root": { p: 0 },
                       }}
                     >
@@ -265,7 +266,10 @@ const TicketSelector = ({
                     >
                       {quantity} Ticket{quantity > 1 ? "s" : ""} | Total:{" "}
                       <MdCurrencyRupee
-                        style={{ fontSize: "0.8rem", verticalAlign: "middle" }}
+                        style={{
+                          fontSize: "0.8rem",
+                          verticalAlign: "middle",
+                        }}
                       />
                       {(ticket.price * quantity).toLocaleString("en-IN")}
                     </Typography>
@@ -273,7 +277,23 @@ const TicketSelector = ({
                 </Box>
 
                 {/* Right-side Buttons */}
-                <Box display="flex" alignItems="center">
+                <Box
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="flex-start"
+                  px={2}
+                  py={1.5}
+                  borderRadius={2}
+                  bgcolor="#fafafa"
+                  sx={{
+                    position: "relative",
+                    overflow: "hidden",
+                    border: ticket.isSoldOut ? "1px solid #f2abab" : "none",
+                    boxShadow: ticket.isSoldOut
+                      ? "0 2px 10px rgba(255, 0, 0, 0.3)"
+                      : "none",
+                  }}
+                >
                   {ticket.isSoldOut ? (
                     <Typography color="error" fontWeight={600}>
                       Sold Out
@@ -359,7 +379,7 @@ const TicketSelector = ({
                   )}
                 </Box>
               </Box>
-            </>
+            </React.Fragment>
           );
         })}
       </Stack>

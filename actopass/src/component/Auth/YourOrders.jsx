@@ -60,7 +60,7 @@ export default function YourOrders() {
       } else {
         setAllTickets((prev) => [...prev, ...tickets]);
       }
-      setHasMore(tickets.length === pageCount); // Only show "Load More" if full page returned
+      setHasMore(tickets.length === pageCount); 
     }
   }, [tickets]);
 

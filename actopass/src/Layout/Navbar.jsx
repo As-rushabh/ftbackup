@@ -312,7 +312,7 @@ export default function Navbar() {
   };
 
   const navItems = [
-    { to: "/home", label: "Home", icon: <HomeOutlinedIcon fontSize="small" /> },
+    { to: "/", label: "Home", icon: <HomeOutlinedIcon fontSize="small" /> },
     {
       to: "/explore",
       label: "Explore",

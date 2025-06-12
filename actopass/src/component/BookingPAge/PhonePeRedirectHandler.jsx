@@ -1,23 +1,84 @@
-import { useEffect } from "react";
-import { sha256 } from "js-sha256";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import React, { useEffect, useState, useRef } from "react";
+import {
+  Box,
+  CircularProgress,
+  Typography,
+  Paper,
+  Stack,
+  Button,
+  Container,
+} from "@mui/material";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import ErrorIcon from "@mui/icons-material/Error";
+import HourglassEmptyIcon from "@mui/icons-material/HourglassEmpty";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { useSnackbar } from "notistack";
+import { sha256 } from "js-sha256";
+import { images } from "../image";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  clearPaymentInitResponse,
+  setPaymentInitResponse,
+} from "../../Redux/Slice/bookingSlice";
+import { useCreatePaymentMutation } from "../../Redux/Apislice/paymentSlice";
+import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm";
 
 const PhonePeRedirectHandler = () => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
+  const [createPayment] = useCreatePaymentMutation();
+  const [submitEventAnswers] = useSubmitEventAnswersMutation();
+  const dispatch = useDispatch();
+  const [bookingInitData, setBookingInitData] = useState(null);
+  const [status, setStatus] = useState("loading");
+  const hasNotifiedRef = useRef(false);
+
+  const { paymentPayload, passType, phonePeRes, bookingData } = useSelector(
+    (state) => state.booking
+  );
+
+  // 🔁 Try restoring from sessionStorage if Redux is empty
+  // useEffect(() => {
+  //   if (!paymentPayload || !passType || !bookingData) {
+  //     const saved = sessionStorage.getItem("bookingInitData");
+  //     if (saved) {
+  //       const { paymentPayload, passType, phonePeRes, bookingData } =
+  //         JSON.parse(saved);
+  //       console.log(
+  //         "session data",
+  //         paymentPayload,
+  //         passType,
+  //         phonePeRes,
+  //         bookingData
+  //       );
+  //     }
+  //   }
+  // }, [paymentPayload, passType, phonePeRes, bookingData]);
 
   useEffect(() => {
+    const saved = sessionStorage.getItem("bookingInitData");
+    const parsed = JSON.parse(saved);
+    if (saved) {
+      setBookingInitData(parsed);
+    }
+
     const checkPaymentStatus = async () => {
       const merchantTransactionId = params.get("transactionId");
-      const merchantId = "TESTPGPAYUATX";
-      const salt_Key = "b80c575a-a6b6-4c42-8e6b-9b22d35d894c";
-      const saltIndex = 1;
+      const redirectPath = params.get("redirect") || "/your-orders";
 
+      if (!merchantTransactionId) {
+        enqueueSnackbar("Missing transaction ID!", { variant: "error" });
+        navigate("/");
+        return;
+      }
+
+      const cacheKey = `paymentStatus_${merchantTransactionId}`;
+      const merchantId = "TESTPGPAYUATX";
+      const saltKey = "b80c575a-a6b6-4c42-8e6b-9b22d35d894c";
+      const saltIndex = 1;
       const urlPath = `/pg/v1/status/${merchantId}/${merchantTransactionId}`;
-      const toHash = urlPath + salt_Key;
-      const xVerify = sha256(toHash) + "###" + saltIndex;
+      const xVerify = sha256(urlPath + saltKey) + "###" + saltIndex;
 
       try {
         const res = await fetch(
@@ -31,31 +92,206 @@ const PhonePeRedirectHandler = () => {
             },
           }
         );
-        const result = await res.json();
-        const status = result?.data?.state;
 
-        if (status === "COMPLETED") {
-          enqueueSnackbar("Payment Successful!", { variant: "success" });
-        } else if (status === "PENDING") {
-          enqueueSnackbar("Payment is Pending!", { variant: "info" });
-          navigate("/");
+        const result = await res.json();
+        const paymentStatus = result?.data?.state;
+
+        if (!hasNotifiedRef.current) {
+          const messageMap = {
+            COMPLETED: ["Payment Successful!", "success"],
+            PENDING: ["Payment is Pending!", "info"],
+            FAILED: ["Payment Failed!", "error"],
+          };
+
+          const [msg, variant] = messageMap[paymentStatus] || [
+            "Unknown Payment Status",
+            "warning",
+          ];
+
+          enqueueSnackbar(msg, { variant });
+          hasNotifiedRef.current = true;
+        }
+
+        if (paymentStatus === "COMPLETED") {
+          setStatus("success");
+          sessionStorage.setItem(cacheKey, "success");
+          finalizeBooking(parsed);
+        } else if (paymentStatus === "PENDING") {
+          setStatus("pending");
+          sessionStorage.setItem(cacheKey, "pending");
+          setTimeout(() => navigate("/"), 3000);
         } else {
-          enqueueSnackbar("Payment Failed!", { variant: "error" });
-          navigate("/");
+          setStatus("failed");
+          sessionStorage.setItem(cacheKey, "failed");
+          setTimeout(() => navigate("/"), 3000);
         }
       } catch (error) {
         console.error("Error verifying payment status:", error);
+        setStatus("failed");
         enqueueSnackbar("Error verifying payment!", { variant: "error" });
+        setTimeout(() => navigate("/"), 3000);
       }
     };
 
     checkPaymentStatus();
-  }, [params, enqueueSnackbar]);
+  }, [params, enqueueSnackbar, navigate]);
+
+  const finalizeBooking = async (initData) => {
+    const { paymentPayload, passType, bookingData } = initData || {};
+    try {
+      const response = await createPayment({
+        type: bookingData?.passType || passType,
+        payload: paymentPayload,
+      }).unwrap();
+
+      const isSuccess =
+        response?.responsecode === "0" &&
+        response?.bookticketid &&
+        response?.responsemessage?.toLowerCase() === "success";
+
+      if (isSuccess) {
+        enqueueSnackbar("Booking Confirmed!", { variant: "success" });
+
+        if (bookingData?.additionalFormData?.length) {
+          const payload = bookingData.additionalFormData.map(
+            (userData, index) => {
+              const answerList = Object.entries(userData)
+                .map(([key, value]) => {
+                  const questionId = parseInt(key);
+                  if (isNaN(questionId)) return null;
+                  let answer = Array.isArray(value)
+                    ? value.join(",")
+                    : typeof value === "object" && value?.ImageName
+                    ? value.ImageName
+                    : value;
+                  return {
+                    EventMaster_Questionid: questionId,
+                    Answer: answer,
+                  };
+                })
+                .filter(Boolean);
+
+              return {
+                BookTicketid: index + 1,
+                User: `user_${index + 1}`,
+                AnswerDetailsList: answerList,
+              };
+            }
+          );
+
+          try {
+            const submitRes = await submitEventAnswers(payload).unwrap();
+       
+          } catch (err) {
+            console.error("❌ Error submitting form answers:", err);
+          }
+        }
+      } else {
+        enqueueSnackbar("Payment saved, but booking failed!", {
+          variant: "error",
+        });
+      }
+
+      sessionStorage.removeItem("bookingInitData");
+    } catch (err) {
+      console.error("createPayment error:", err);
+    }
+  };
+
+  const getStatusUI = () => {
+    switch (status) {
+      case "success":
+        return {
+          icon: <CheckCircleIcon sx={{ fontSize: 64, color: "#4caf50" }} />,
+          text: "Payment Successful!",
+        };
+      case "failed":
+        return {
+          icon: <ErrorIcon sx={{ fontSize: 64, color: "#f44336" }} />,
+          text: "Payment Failed!",
+        };
+      case "pending":
+        return {
+          icon: <HourglassEmptyIcon sx={{ fontSize: 64, color: "#ff9800" }} />,
+          text: "Payment Pending…",
+        };
+      default:
+        return {
+          icon: <CircularProgress size={64} />,
+          text: "Verifying your payment…",
+        };
+    }
+  };
+
+  const { icon, text } = getStatusUI();
+  const showConfirmationButtons = status === "success";
+  useEffect(() => {
+    return () => {
+      sessionStorage.removeItem("bookingInitData");
+    };
+  }, []);
 
   return (
-    <p style={{ textAlign: "center", marginTop: 80 }}>
-      Verifying your payment...
-    </p>
+    <Container
+      maxWidth="sm"
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Paper
+        elevation={2}
+        sx={{
+          p: 4,
+          borderRadius: 4,
+          width: "100%",
+          textAlign: "center",
+          bgcolor: "#fff",
+        }}
+      >
+        <Stack spacing={3} alignItems="center">
+          <Box
+            component="img"
+            src={images.logo}
+            alt="Logo"
+            sx={{
+              width: "100%",
+              height: "auto",
+              objectFit: "contain",
+              maxHeight: 40,
+            }}
+          />
+
+          {icon}
+          <Typography variant="h6" fontWeight={600}>
+            {text}
+          </Typography>
+
+          {showConfirmationButtons && (
+            <Stack direction="row" spacing={2} mt={2}>
+              <Button
+                variant="contained"
+                color="success"
+                onClick={() => navigate("/your-orders")}
+              >
+                View Tickets
+              </Button>
+              <Button variant="outlined" onClick={() => navigate("/")}>
+                Continue
+              </Button>
+            </Stack>
+          )}
+
+          {status !== "loading" && (
+            <Typography variant="body2" color="text.secondary" mt={1}>
+              Redirecting you shortly…
+            </Typography>
+          )}
+        </Stack>
+      </Paper>
+    </Container>
   );
 };
 

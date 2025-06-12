@@ -119,9 +119,12 @@ export default function CouponDrawer({
                 key={coupon.DiscountMasterid}
                 variant="outlined"
                 sx={{
-                  backgroundColor: "#fff",
+                  backgroundColor:
+                    coupon.Applicable === "No" ? "#f6f6f6" : "#fff",
                   borderRadius: 2,
                   boxShadow: "0 2px 6px rgba(0,0,0,0.05)",
+                  opacity: coupon.Applicable === "No" ? 0.6 : 1,
+                  pointerEvents: coupon.Applicable === "No" ? "none" : "auto",
                 }}
               >
                 <CardContent>
@@ -178,18 +181,40 @@ export default function CouponDrawer({
                     color="primary"
                     fullWidth
                     size="small"
+                    disabled={coupon.Applicable === "No"}
                     sx={{
                       fontWeight: 600,
                       borderRadius: 1.5,
                       textTransform: "none",
                       transition: "all 0.3s ease",
+                      backgroundColor:
+                        coupon.Applicable === "No" ? "#eaeaea" : "transparent",
+                      color:
+                        coupon.Applicable === "No"
+                          ? "#888"
+                          : theme.palette.primary.main,
+                      borderColor:
+                        coupon.Applicable === "No"
+                          ? "#ccc"
+                          : theme.palette.primary.main,
+                      cursor:
+                        coupon.Applicable === "No" ? "not-allowed" : "pointer",
                       "&:hover": {
-                        backgroundColor: theme.palette.primary.light,
+                        backgroundColor:
+                          coupon.Applicable === "No"
+                            ? "#eaeaea"
+                            : theme.palette.primary.light,
                       },
                     }}
-                    onClick={() => onSelectCoupon(coupon)}
+                    onClick={() => {
+                      if (coupon.Applicable === "Yes") {
+                        onSelectCoupon(coupon);
+                      }
+                    }}
                   >
-                    Apply Coupon
+                    {coupon.Applicable === "No"
+                      ? "Not Applicable"
+                      : "Apply Coupon"}
                   </Button>
                 </CardContent>
               </Card>

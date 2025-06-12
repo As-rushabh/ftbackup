@@ -22,7 +22,8 @@ import { MdEco } from "react-icons/md";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import { useDispatch, useSelector } from "react-redux";
-
+import { setBookingData } from "../../Redux/Slice/bookingSlice";
+import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import {
   closeLoginModal,
   login,
@@ -39,6 +40,8 @@ import { useCreatePaymentMutation } from "../../Redux/Apislice/paymentSlice";
 import CouponDrawer from "./CouponDrawer";
 import { useApplyDiscountMutation } from "../../Redux/Apislice/Discount";
 import { initiatePhonePePayment } from "./PhonePePayment";
+import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm";
+import { setPaymentInitResponse } from "../../Redux/Slice/bookingSlice";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -49,6 +52,7 @@ const BookingSummary = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState(null);
   const [availableCoupons, setAvailableCoupons] = useState([]);
+  const [readyToFetchCoupons, setReadyToFetchCoupons] = useState(false);
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
   const showLoginModal = useSelector((state) => state.auth.showLoginModal);
@@ -56,17 +60,22 @@ const BookingSummary = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const bookingData = location.state || {};
-  const [ip, setIp] = useState("");
+  // const reduxBookingData = useSelector((state) => state.booking.bookingData);
+  // const bookingData = location.state || reduxBookingData;
+  // useEffect(() => {
+  //   if (bookingData) {
+  //     dispatch(setBookingData(location.state));
+  //   }
+  // }, [location.state, reduxBookingData, dispatch]);
 
+  const [ip, setIp] = useState("");
+  const [submitEventAnswers] = useSubmitEventAnswersMutation();
   useEffect(() => {
     fetch("https://api.ipify.org?format=json")
       .then((res) => res.json())
       .then((data) => setIp(data.ip))
       .catch(() => setIp("Unable to fetch IP"));
   }, []);
-
-  console.log("booking dat ", bookingData);
-  console.log(selectedCoupon);
 
   const [checkAvailability, { isLoading, isSuccess, isError, data, error }] =
     useCheckAvailabilityMutation();
@@ -94,16 +103,29 @@ const BookingSummary = () => {
     EventMaster_Seatins,
     ...rest
   } = bookingData;
+  useEffect(() => {
+    if (
+      EventMasterid &&
+      BookingDate &&
+      passType === "Single Day Pass" &&
+      (storedPhone || phone)
+    ) {
+      setReadyToFetchCoupons(true);
+    }
+  }, [EventMasterid, BookingDate, passType, storedPhone, phone]);
 
   useEffect(() => {
-    const fetchCoupons = async () => {
-      if (!EventMasterid || passType !== "Single Day Pass") {
-        return;
-      }
+    if (
+      !bookingData ||
+      !bookingData.EventMasterid ||
+      bookingData.passType !== "Single Day Pass"
+    )
+      return;
 
+    const fetchCoupons = async () => {
       try {
         const mappedSubDetails =
-          SubDeatils?.map((ticket) => ({
+          bookingData.SubDeatils?.map((ticket) => ({
             BookingQty: ticket.quantity,
             TicketTypeid: ticket.TicketTypeid,
             EventPriceSchedularId: ticket.scheduleId || 0,
@@ -115,16 +137,16 @@ const BookingSummary = () => {
           })) ?? [];
 
         const payload = {
-          eventId: EventMasterid,
-          BookingDate: BookingDate,
-          mobileNo: storedPhone || phone,
-          totalTickets: TotalTicketQty,
+          eventId: bookingData.EventMasterid,
+          BookingDate: bookingData.BookingDate,
+          mobileNo: storedPhone,
+          totalTickets: bookingData.TotalTicketQty,
           SubDeatils: mappedSubDetails,
           Payment: "UPI",
           transactionId: "",
           transactionOrderId: "",
           transactionDate: new Date().toISOString(),
-          totalAmount: total,
+          totalAmount: bookingData.total,
           TotalBookingAmount: bookingData.total || 0,
           finalAmount: bookingData.total || 0,
           emailId: email || bookingData.EmailId || "",
@@ -148,7 +170,7 @@ const BookingSummary = () => {
     };
 
     fetchCoupons();
-  }, [EventMasterid, BookingDate, SubDeatils, phone, email, passType]);
+  }, [bookingData]);
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -228,10 +250,13 @@ const BookingSummary = () => {
     const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
     const isCombo = bookingData.passType === "Combo Pass";
 
-    const isPhoneValid = /^\d{10}$/.test(phone);
+    const isPhoneValid = (value) => /^\d{10}$/.test(value);
     const isEmailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const canProceed = isAuthenticated && isPhoneValid && isEmailValid;
+
+    const canProceed = isAuthenticated && isPhoneValid(phone) && isEmailValid;
+
     const discountPayload = generateDiscountPayload();
+
     if (!isEmailValid) {
       alert("Please enter a valid email.");
       setClicked(false);
@@ -307,62 +332,68 @@ const BookingSummary = () => {
         const phonePeRes = await initiatePhonePePayment({
           mobileNumber: storedPhone || phone,
           name: user?.FullName || "User",
-          eventName: bookingData?.EventName || "Event",
+          eventName: bookingData?.eventName || "Event",
           paymentAmount: finalTotal,
         });
 
         // Ensure payment URL creation was successful
-        const {
-          data: {
-            merchantTransactionId = "",
-            merchantOrderId = "",
-            transactionDate = new Date().toISOString(),
-          } = {},
-        } = phonePeRes || {};
+        if (phonePeRes?.success && phonePeRes?.redirectUrl) {
+          const {
+            merchantTransactionId,
+            merchantOrderId,
+            transactionDate,
+            redirectUrl,
+          } = phonePeRes;
 
-        // Step 2: Prepare payload after getting transaction info
-        const paymentPayload = {
-          EventMasterid,
-          [isCombo ? "BookDate" : "BookingDate"]: BookingDate,
-          MobileNo: storedPhone || phone,
-          TotalTicketQty,
-          SubDeatils: SubDeatils.map((ticket) => ({
+          const paymentPayload = {
             EventMasterid,
-            BookingQty: ticket.quantity,
-            TicketTypeid: ticket.TicketTypeid,
-            EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
-            TicketAmount: (ticket.ticketPrice ?? 0) * ticket.quantity,
-            GSTPercentage: ticket.GSTPercentage || 0,
-            GstPrice: ticket.GstPrice || 0,
-            WithoutGstPrice: ticket.WithoutGstPrice || 0,
-            EventMaster_Seatins: ticket.EventMaster_Seatins,
-            EventMaster_ComoboTypeid: ticket.comboTypeid || 0,
-            EventMaster_SessionTypeid: ticket.sessionTypeid || 0,
-          })),
-          TranscationId: merchantTransactionId,
-          Transcation_OrderId: merchantOrderId,
-          TranscationDate: transactionDate,
-          TotalBookingAmount: total || 0,
-          FinalAmount: finalTotal || 0,
-          EmailId: email || bookingData.EmailId || "",
-          PassCreate: true,
-          ...discountPayload,
-        };
-        console.log("Final Payment Payload:", paymentPayload);
+            [isCombo ? "BookDate" : "BookingDate"]: BookingDate,
+            MobileNo: storedPhone || phone,
+            TotalTicketQty,
+            SubDeatils: SubDeatils.map((ticket) => ({
+              EventMasterid,
+              BookingQty: ticket.quantity,
+              TicketTypeid: ticket.TicketTypeid,
+              EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
+              TicketAmount: (ticket.ticketPrice ?? 0) * ticket.quantity,
+              GSTPercentage: ticket.GSTPercentage || 0,
+              GstPrice: ticket.GstPrice || 0,
+              WithoutGstPrice: ticket.WithoutGstPrice || 0,
+              EventMaster_Seatins: ticket.EventMaster_Seatins,
+              EventMaster_ComoboTypeid: ticket.comboTypeid || 0,
+              EventMaster_SessionTypeid: ticket.sessionTypeid || 0,
+            })),
+            TranscationId: merchantTransactionId,
+            Transcation_OrderId: merchantOrderId,
+            TranscationDate: transactionDate,
+            TotalBookingAmount: total || 0,
+            FinalAmount: finalTotal || 0,
+            EmailId: email || bookingData.EmailId || "",
+            PassCreate: true,
+            ...discountPayload,
+          };
 
-        const paymentResponse = await createPayment({
-          type: bookingData.passType,
-          payload: paymentPayload,
-        }).unwrap();
+          sessionStorage.setItem(
+            "bookingInitData",
+            JSON.stringify({
+              paymentPayload,
+              passType,
+              phonePeRes,
+              bookingData,
+            })
+          );
 
-        // await initiatePhonePePayment({
-        //   mobileNumber: storedPhone || phone,
-        //   name: user?.FullName || "User",
-        //   eventName: bookingData?.EventName || "Event",
-        //   paymentAmount: finalTotal,
-        // });
-      } else {
-        alert(response.ResponseMessage || "Tickets not available.");
+          // dispatch(
+          //   setPaymentInitResponse({
+          //     phonePeRes,
+          //     paymentPayload,
+          //     passType: bookingData?.passType,
+          //     BookingData: bookingData,
+          //   })
+          // );
+
+          window.location.replace(redirectUrl);
+        }
       }
     } catch (err) {
       console.error("Error checking availability:", err);
@@ -416,458 +447,552 @@ const BookingSummary = () => {
       name: code.toUpperCase(),
     }));
   };
+  const submitFormAnswers = async () => {
+    const payload = bookingData.additionalFormData.map((userData, index) => {
+      const answerList = [];
+
+      Object.entries(userData).forEach(([key, value]) => {
+        const questionId = parseInt(key);
+        if (!isNaN(questionId)) {
+          let answer = "";
+
+          if (Array.isArray(value)) {
+            answer = value.join(",");
+          } else if (typeof value === "object" && value?.ImageName) {
+            answer = value.ImageName;
+          } else {
+            answer = value;
+          }
+
+          answerList.push({
+            EventMaster_Questionid: questionId,
+            Answer: answer,
+          });
+        }
+      });
+
+      return {
+        BookTicketid: index + 1,
+        User: `user_${index + 1}`,
+        AnswerDetailsList: answerList,
+      };
+    });
+
+    try {
+      const response = await submitEventAnswers(payload).unwrap();
+    } catch (err) {
+      console.error("❌ Failed to submit form answers", err);
+    }
+  };
 
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      <Grid container spacing={4} justifyContent="center">
-        {/* Left section */}
-        <Grid item xs={12} md={7}>
-          <Paper variant="outlined" sx={{ p: 3 }}>
-            <Box mb={3} textAlign="left">
-              <Typography variant="h6" fontWeight="bold">
-                {bookingData?.eventName}
-              </Typography>
-              <Box
-                component="img"
-                src={
-                  bookingData?.EventImage?.Event_FilePath ||
-                  "/default-event.jpg"
-                }
-                alt={bookingData?.eventName || "Event image"}
-                sx={{
-                  width: 300,
-                  aspectRatio: "11 / 13",
-                  objectFit: "cover",
-                  borderRadius: 2,
-                  height: "auto",
-                  mb: 2,
-                  mt: 2,
-                  display: "block",
-                }}
-              />
-
-              <Typography variant="body2" color="text.secondary">
-                {bookingData?.venue}
-              </Typography>
-              <Typography variant="body2" gutterBottom>
-                {bookingData.date
-                  ?.split(", May")
-                  .map((part, index) =>
-                    index === 0 ? part.trim() : `May ${part.trim()}`
-                  )
-                  .join(" | ") ?? bookingData?.eventStartDate}
-                {bookingData.time ? `, ${bookingData.time}` : ""}
-              </Typography>
-            </Box>
-
-            {isAuthenticated && (
-              <Box
-                mt={3}
-                p={2}
-                border={1}
-                borderColor="grey.300"
-                borderRadius={2}
-                bgcolor="#f9f9f9"
-              >
-                <Typography variant="h6" gutterBottom fontWeight="bold">
-                  Contact Details
-                </Typography>
-
-                <Grid container spacing={2}>
-                  <Grid item xs={12} sm={6}>
-                    <TextField
-                      label="Phone Number"
-                      fullWidth
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      margin="dense"
-                      type="tel"
-                      inputProps={{ maxLength: 15 }}
-                      error={phone.length > 0 && !/^\d{10}$/.test(phone)}
-                      helperText={
-                        phone.length > 0 && !/^\d{10}$/.test(phone)
-                          ? "Please enter a valid 10-digit phone number."
-                          : " "
-                      }
-                      disabled={Boolean(user?.MobileNo)}
-                      variant="outlined"
-                      size="small"
-                    />
-                  </Grid>
-
-                  <Grid item xs={12} sm={6}>
-                    <TextField
-                      label="Email (optional)"
-                      fullWidth
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      margin="dense"
-                      type="email"
-                      variant="outlined"
-                      size="small"
-                      error={
-                        !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-                      }
-                      helperText={
-                        !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-                          ? "Please enter a valid email."
-                          : ""
-                      }
-                    />
-                  </Grid>
-                </Grid>
-              </Box>
-            )}
-          </Paper>
-        </Grid>
-
-        {/* Right summary */}
-        <Grid item xs={12} md={5}>
-          <Box sx={{ position: "sticky", top: 90 }}>
+    <Box sx={{ width: "100%", bgcolor: "#f9f9fb", py: { xs: 2, md: 6 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
+        <Grid container spacing={3} justifyContent="center">
+          {/* Left section */}
+          <Grid item xs={12} md={7}>
             <Paper
-              elevation={3}
+              variant="outlined"
               sx={{
-                maxWidth: 400,
-                mx: "auto",
-                py: 3,
-                px: 2.5,
+                p: { xs: 2, sm: 3 },
+                bgcolor: "#ffffff",
+                borderColor: "#e0e0e0",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
                 borderRadius: 3,
-                bgcolor: "#fff",
-                position: "relative",
-                overflow: "hidden",
-                "&::before, &::after": {
-                  content: '""',
-                  position: "absolute",
-                  top: "45%",
-                  transform: "translateY(-50%)",
-                  width: 30,
-                  height: 30,
-                  bgcolor: "#e0e0e0",
-                  borderRadius: "50%",
-                  boxShadow: "0 0 0 1px #e0e0e0",
-                  zIndex: 1,
-                },
-                "&::before": { left: -15 },
-                "&::after": { right: -15 },
               }}
             >
-              <Typography
-                variant="subtitle2"
-                color="text.secondary"
-                gutterBottom
-                sx={{ borderBottom: "1px solid #ddd", pb: 1, mb: 2 }}
-              >
-                ORDER SUMMARY
-              </Typography>
-              <Box display="flex" justifyContent="space-between" mb={2}>
-                <Typography variant="h6" fontWeight="bold">
-                  {totalTickets}
+              <Box mb={3}>
+                <Typography variant="h6" fontWeight={700} gutterBottom>
+                  {bookingData?.eventName}
                 </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  Tickets
+                {/* Responsive Portrait Container */}
+                <Box
+                  sx={{
+                    width: { xs: "300px", sm: "280px" },
+                    aspectRatio: "2 / 3",
+                    maxWidth: "100%",
+                    marginBottom: "20px",
+                    borderRadius: 3,
+                    overflow: "hidden",
+                    backgroundColor: "#fafafa",
+                    boxShadow: 3,
+                    transition: "transform 0.3s ease-in-out",
+                    "&:hover": {
+                      transform: "scale(1.01)",
+                    },
+                  }}
+                >
+                  <Box
+                    component="img"
+                    src={
+                      bookingData?.EventImage?.Event_FilePath ||
+                      "/default-event.jpg"
+                    }
+                    alt={bookingData?.eventName || "Event image"}
+                    sx={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                    }}
+                  />
+                </Box>
+
+                <Typography variant="body2" color="text.secondary" gutterBottom>
+                  {bookingData?.venue}
+                </Typography>
+                <Typography variant="body2" color="text.primary" gutterBottom>
+                  {bookingData.date
+                    ?.split(", May")
+                    .map((part, index) =>
+                      index === 0 ? part.trim() : `May ${part.trim()}`
+                    )
+                    .join(" | ") ?? bookingData?.eventStartDate}
+                  {bookingData.time ? `, ${bookingData.time}` : ""}
                 </Typography>
               </Box>
-              <Typography variant="subtitle1" fontWeight="bold">
-                {bookingData.eventName}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                {bookingData.venue}
-              </Typography>
-              <Chip
-                icon={<ConfirmationNumberIcon fontSize="small" />}
-                label="M-Ticket"
-                size="small"
-                sx={{
-                  bgcolor: "#f5f5f5",
-                  color: "text.secondary",
-                  mt: 1,
-                  mb: 2,
-                }}
-              />
-              {availableCoupons?.length > 0 && (
-                <>
-                  <Box
-                    sx={{
-                      border: "1px dashed",
-                      borderColor: "primary.main",
-                      borderRadius: 2,
-                      p: 1.5,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      mb: 2,
-                      bgcolor: selectedCoupon
-                        ? "primary.light"
-                        : "background.paper",
-                      transition: "all 0.3s ease-in-out",
-                      cursor: selectedCoupon ? "default" : "pointer",
-                      "&:hover": {
+
+              {isAuthenticated && (
+                <Box
+                  mt={3}
+                  p={2}
+                  border={1}
+                  borderColor="grey.300"
+                  borderRadius={2}
+                  bgcolor="#fdfdfd"
+                >
+                  <Typography variant="h6" gutterBottom fontWeight="bold">
+                    Contact Details
+                  </Typography>
+
+                  <Grid container spacing={2}>
+                    <Grid item xs={12} sm={6}>
+                      <TextField
+                        label="Phone Number"
+                        fullWidth
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        margin="dense"
+                        type="tel"
+                        inputProps={{ maxLength: 15 }}
+                        error={phone.length > 0 && !/^\d{10}$/.test(phone)}
+                        helperText={
+                          phone.length > 0 && !/^\d{10}$/.test(phone)
+                            ? "Please enter a valid 10-digit phone number."
+                            : " "
+                        }
+                        disabled={Boolean(user?.MobileNo)}
+                        variant="outlined"
+                        size="small"
+                      />
+                    </Grid>
+
+                    <Grid item xs={12} sm={6}>
+                      <TextField
+                        label="Email (optional)"
+                        fullWidth
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        margin="dense"
+                        type="email"
+                        variant="outlined"
+                        size="small"
+                        error={
+                          !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+                        }
+                        helperText={
+                          !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+                            ? "Please enter a valid email."
+                            : ""
+                        }
+                      />
+                    </Grid>
+                  </Grid>
+                </Box>
+              )}
+            </Paper>
+          </Grid>
+
+          {/* Right summary */}
+          <Grid item xs={12} md={5}>
+            <Box sx={{ position: "sticky", top: 90 }}>
+              <Paper
+                elevation={3}
+                sx={(theme) => ({
+                  boxShadow: `inset 0 0 0 1px ${theme.palette.divider}`,
+                  maxWidth: 430,
+                  mx: "auto",
+                  py: 3,
+                  px: 2.5,
+                  borderRadius: 3,
+                  bgcolor: theme.palette.background.paper,
+                  position: "relative",
+                  overflow: "hidden",
+                  "&::before, &::after": {
+                    content: '""',
+                    position: "absolute",
+                    top: "35%",
+                    transform: "translateY(-50%)",
+                    width: 30,
+                    height: 30,
+                    bgcolor: "#f9f9fb",
+                    borderRadius: "24px",
+                    boxShadow: `inset 0px 2px 0px ${theme.palette.divider}`,
+                    zIndex: 1,
+                  },
+                  "&::before": {
+                    left: -15,
+                    boxShadow: "rgb(172, 169, 169) -1px 0px 5px inset",
+                  },
+                  "&::after": {
+                    right: -15,
+                    boxShadow: "rgb(172, 169, 169) 1px 0px 5px inset",
+                  },
+                })}
+              >
+                <Typography
+                  variant="subtitle2"
+                  color="text.secondary"
+                  gutterBottom
+                  sx={{
+                    borderBottom: "1px solid #ddd",
+                    pb: 1,
+                    mb: 2,
+                    fontWeight: 600,
+                  }}
+                >
+                  ORDER SUMMARY
+                </Typography>
+                <Box display="flex" justifyContent="space-between" mb={2}>
+                  <Typography variant="h6" fontWeight="bold">
+                    {totalTickets}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    Tickets
+                  </Typography>
+                </Box>
+                <Typography variant="subtitle1" fontWeight="bold">
+                  {bookingData.eventName}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {bookingData.venue}
+                </Typography>
+                <Chip
+                  icon={<ConfirmationNumberIcon fontSize="small" />}
+                  label="Ticket"
+                  size="small"
+                  sx={{
+                    bgcolor: "#f5f5f5",
+                    color: "text.secondary",
+                    mt: 1,
+                    mb: 2,
+                  }}
+                />
+                {availableCoupons?.length > 0 && (
+                  <>
+                    <Box
+                      sx={{
+                        border: "1px dashed",
+                        borderColor: "primary.main",
+                        borderRadius: 3,
+                        p: 1.2,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        mb: 2,
                         bgcolor: selectedCoupon
                           ? "primary.light"
-                          : "action.hover",
-                      },
-                    }}
-                    onClick={() => !selectedCoupon && setDrawerOpen(true)}
-                  >
-                    {selectedCoupon ? (
-                      <Box>
-                        <Typography fontWeight={700} variant="body2">
-                          {selectedCoupon.DisCountCode}
-                        </Typography>
+                          : "background.paper",
+                        transition: "all 0.3s ease-in-out",
+                        cursor: selectedCoupon ? "default" : "pointer",
+                        "&:hover": {
+                          bgcolor: selectedCoupon
+                            ? "primary.light"
+                            : "action.hover",
+                        },
+                      }}
+                      onClick={() => !selectedCoupon && setDrawerOpen(true)}
+                    >
+                      {selectedCoupon ? (
+                        <Box>
+                          <Typography fontWeight={700} variant="body2">
+                            {selectedCoupon.DisCountCode}
+                          </Typography>
 
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
+                          <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 0.5,
+                            }}
+                          >
+                            {selectedCoupon.DiscountValueType ===
+                            "Percentage" ? (
+                              `${selectedCoupon.DiscountValue_PerCentage}% Off`
+                            ) : (
+                              <>
+                                <CurrencyRupeeIcon fontSize="inherit" />
+                                {selectedCoupon.DiscountValue_Amount} Off
+                              </>
+                            )}
+                          </Typography>
+
+                          <Typography variant="caption" color="text.secondary">
+                            Offer applied on the bill
+                          </Typography>
+                        </Box>
+                      ) : (
+                        <Box
                           sx={{
                             display: "flex",
                             alignItems: "center",
-                            gap: 0.5,
+                            gap: 0.1,
                           }}
                         >
-                          {selectedCoupon.DiscountValueType === "Percentage" ? (
-                            `${selectedCoupon.DiscountValue_PerCentage}% Off`
-                          ) : (
-                            <>
-                              <CurrencyRupeeIcon fontSize="inherit" />
-                              {selectedCoupon.DiscountValue_Amount} Off
-                            </>
-                          )}
-                        </Typography>
-
-                        <Typography variant="caption" color="text.secondary">
-                          Offer applied on the bill
-                        </Typography>
-                      </Box>
-                    ) : (
-                      <Typography p={1} fontWeight={600}>
-                        Apply Coupon
-                      </Typography>
-                    )}
-
-                    {selectedCoupon && (
-                      <Typography
-                        variant="body2"
-                        fontWeight={700}
-                        color="primary"
-                        sx={{ cursor: "pointer" }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleRemoveCoupon();
-                        }}
-                      >
-                        REMOVE
-                      </Typography>
-                    )}
-                  </Box>
-                  <CouponDrawer
-                    open={drawerOpen}
-                    onClose={() => setDrawerOpen(false)}
-                    coupons={availableCoupons}
-                    selectedCoupon={selectedCoupon}
-                    onSelectCoupon={handleSelectCoupon}
-                    onApplyCouponCode={handleApplyCouponCode}
-                  />
-                </>
-              )}
-              <Typography variant="body2" gutterBottom>
-                {bookingData.date
-                  .split(", May")
-                  .map((part, index) =>
-                    index === 0 ? part.trim() : `May ${part.trim()}`
-                  )
-                  .join(" | ") || bookingData?.eventStartDate}
-                {bookingData.time ? `, ${bookingData.time}` : ""}
-              </Typography>
-              <Divider sx={{ my: 2 }} />
-              {/* Ticket list */}
-              {bookingData.ticketDetails?.some((t) => t.quantity > 0) && (
-                <Box mb={2}>
-                  {bookingData.ticketDetails
-                    .filter((ticket) => ticket.quantity > 0)
-                    .map((ticket, index, arr) => (
-                      <Box key={index} mb={index !== arr.length - 1 ? 1.5 : 0}>
-                        <Box display="flex" justifyContent="space-between">
-                          <Typography variant="body2">
-                            {ticket.ticketName.toUpperCase()} (
-                            <CurrencyRupeeIcon
-                              sx={{ fontSize: 14, verticalAlign: "middle" }}
-                            />
-                            {ticket.ticketPrice.toLocaleString("en-IN")} ×{" "}
-                            {ticket.quantity})
-                          </Typography>
-                          <Typography fontWeight={600}>
-                            <Rupee
-                              amount={ticket.total.toLocaleString("en-IN")}
-                            />
+                          <LocalOfferIcon color="dark" />
+                          <Typography p={1} fontWeight={600}>
+                            Apply Coupon
                           </Typography>
                         </Box>
-                        {index !== arr.length - 1 && <Divider sx={{ my: 1 }} />}
-                      </Box>
-                    ))}
-                </Box>
-              )}
-              <Divider sx={{ my: 2 }} />
-              <Stack spacing={1}>
-                {/* <Box display="flex" justifyContent="space-between">
-                  <Typography variant="body2">Sub Total</Typography> 
-                   <Typography variant="body2" fontWeight="bold">
-                    <Rupee amount={bookingData.ticketPrice} />
-                  </Typography>                
-                </Box> */}
+                      )}
 
-                {/* Total Before Discount */}
-                <Box display="flex" justifyContent="space-between" mb={1}>
-                  <Typography variant="body2">Total</Typography>
-                  <Typography fontWeight={600}>
-                    <Rupee amount={bookingData.ticketPrice.toFixed(2)} />
-                  </Typography>
-                </Box>
+                      {selectedCoupon && (
+                        <Typography
+                          variant="body2"
+                          fontWeight={700}
+                          color="primary"
+                          sx={{ cursor: "pointer" }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleRemoveCoupon();
+                          }}
+                        >
+                          REMOVE
+                        </Typography>
+                      )}
+                    </Box>
+                    <CouponDrawer
+                      open={drawerOpen}
+                      onClose={() => setDrawerOpen(false)}
+                      coupons={availableCoupons}
+                      selectedCoupon={selectedCoupon}
+                      onSelectCoupon={handleSelectCoupon}
+                      onApplyCouponCode={handleApplyCouponCode}
+                    />
+                  </>
+                )}
+                <Typography variant="body2" gutterBottom>
+                  {bookingData.date
+                    .split(", May")
+                    .map((part, index) =>
+                      index === 0 ? part.trim() : `May ${part.trim()}`
+                    )
+                    .join(" | ") || bookingData?.eventStartDate}
+                  {bookingData.time ? `, ${bookingData.time}` : ""}
+                </Typography>
+                <Divider sx={{ my: 2 }} />
+                {/* Ticket list */}
+                {bookingData.ticketDetails?.some((t) => t.quantity > 0) && (
+                  <Box mb={2}>
+                    {bookingData.ticketDetails
+                      .filter((ticket) => ticket.quantity > 0)
+                      .map((ticket, index, arr) => (
+                        <Box
+                          key={index}
+                          mb={index !== arr.length - 1 ? 1.5 : 0}
+                        >
+                          <Box
+                            display="flex"
+                            justifyContent="space-between"
+                            gap={2}
+                          >
+                            <Typography variant="body2" sx={{ fontSize: 13 }}>
+                              {ticket.ticketName.toUpperCase()} (
+                              <CurrencyRupeeIcon
+                                sx={{ fontSize: 12, verticalAlign: "middle" }}
+                              />
+                              {ticket.ticketPrice.toLocaleString("en-IN")}×
+                              {ticket.quantity})
+                            </Typography>
+                            <Typography fontWeight={600}>
+                              <Rupee
+                                amount={ticket.total.toLocaleString("en-IN")}
+                              />
+                            </Typography>
+                          </Box>
 
-                {/* Discount Row */}
-                {discountAmount > 0 && (
-                  <Box display="flex" justifyContent="space-between" mb={1}>
-                    <Typography variant="body2" color="error">
-                      Discount
-                    </Typography>
-                    <Typography fontWeight={600} color="error">
-                      - <Rupee amount={discountAmount.toFixed(2)} />
-                    </Typography>
+                          {index !== arr.length - 1 && (
+                            <Divider sx={{ my: 1 }} />
+                          )}
+                        </Box>
+                      ))}
                   </Box>
                 )}
-
-                {/* <Box display="flex" justifyContent="space-between">
-                    <Typography variant="body2">+ Booking Fees</Typography>
+                <Divider sx={{ my: 2 }} />
+                <Stack spacing={1}>
+                  {/* <Box display="flex" justifyContent="space-between">
+                    <Typography variant="body2">Sub Total</Typography> 
                     <Typography variant="body2" fontWeight="bold">
-                      <Rupee amount={bookingData.bookingFee.toFixed(2)} />
-                    </Typography>
+                      <Rupee amount={bookingData.ticketPrice} />
+                    </Typography>                 
                   </Box> */}
-              </Stack>
 
-              {/* Donation Section */}
-              {/* <Box bgcolor="#f8f8f8" p={2} borderRadius={1.5} mt={2}>
+                  {/* Total Before Discount */}
+                  <Box display="flex" justifyContent="space-between" mb={1}>
+                    <Typography variant="body2">Total</Typography>
+                    <Typography fontWeight={600}>
+                      <Rupee amount={bookingData.ticketPrice.toFixed(2)} />
+                    </Typography>
+                  </Box>
+
+                  {/* Discount Row */}
+                  {discountAmount > 0 && (
+                    <Box display="flex" justifyContent="space-between" mb={1}>
+                      <Typography variant="body2" color="error">
+                        Discount
+                      </Typography>
+                      <Typography fontWeight={600} color="error">
+                        - <Rupee amount={discountAmount.toFixed(2)} />
+                      </Typography>
+                    </Box>
+                  )}
+
+                  {/* <Box display="flex" justifyContent="space-between">
+                      <Typography variant="body2">+ Booking Fees</Typography>
+                      <Typography variant="body2" fontWeight="bold">
+                        <Rupee amount={bookingData.bookingFee.toFixed(2)} />
+                      </Typography>
+                    </Box> */}
+                </Stack>
+
+                {/* Donation Section */}
+                {/* <Box bgcolor="#f8f8f8" p={2} borderRadius={1.5} mt={2}>
+                  <Box
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                  >
+                    <Box>
+                      <Typography variant="body2" fontWeight="bold">
+                        🌱 Plant a Tree, Breathe Free
+                      </Typography>
+                      <Typography variant="caption">
+                        (₹1 per ticket funds tree planting)
+                      </Typography>
+                    </Box>
+                    <Typography variant="body2" fontWeight="bold">
+                      <Rupee amount={donationAmount} />
+                    </Typography>
+                  </Box>
+                  <Button
+                    size="small"
+                    fullWidth
+                    variant={donationAdded ? "contained" : "outlined"}
+                    color="error"
+                    onClick={() => setDonationAdded(!donationAdded)}
+                    sx={{ mt: 1 }}
+                    startIcon={donationAdded ? <MdEco /> : <CurrencyRupeeIcon />}
+                  >
+                    {donationAdded ? "Remove Donation" : "Add ₹1"}
+                  </Button>
+                </Box> */}
+                {/* Total Payable */}
                 <Box
+                  bgcolor="#fff3e0"
+                  p={2}
+                  mt={2}
+                  borderRadius={2}
                   display="flex"
                   justifyContent="space-between"
                   alignItems="center"
                 >
-                  <Box>
-                    <Typography variant="body2" fontWeight="bold">
-                      🌱 Plant a Tree, Breathe Free
-                    </Typography>
-                    <Typography variant="caption">
-                      (₹1 per ticket funds tree planting)
-                    </Typography>
-                  </Box>
-                  <Typography variant="body2" fontWeight="bold">
-                    <Rupee amount={donationAmount} />
+                  <Typography variant="subtitle2" fontWeight="bold">
+                    Amount Payable
+                  </Typography>
+                  <Typography variant="h6" fontWeight="bold">
+                    <Rupee amount={finalTotal.toFixed(2)} />
                   </Typography>
                 </Box>
-                <Button
-                  size="small"
-                  fullWidth
-                  variant={donationAdded ? "contained" : "outlined"}
-                  color="error"
-                  onClick={() => setDonationAdded(!donationAdded)}
-                  sx={{ mt: 1 }}
-                  startIcon={donationAdded ? <MdEco /> : <CurrencyRupeeIcon />}
+
+                <Typography
+                  variant="caption"
+                  display="block"
+                  textAlign="center"
+                  color="text.secondary"
+                  mt={2}
                 >
-                  {donationAdded ? "Remove Donation" : "Add ₹1"}
-                </Button>
-              </Box> */}
-              {/* Total Payable */}
-              <Box
-                bgcolor="#fff3e0"
-                p={2}
-                mt={2}
-                borderRadius={2}
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
-              >
-                <Typography variant="subtitle2" fontWeight="bold">
-                  Amount Payable
+                  Your IP Address: {ip || "Loading..."}
                 </Typography>
-                <Typography variant="h6" fontWeight="bold">
-                  <Rupee amount={finalTotal.toFixed(2)} />
-                </Typography>
-              </Box>
 
-              <Typography
-                variant="caption"
-                display="block"
-                textAlign="center"
-                color="text.secondary"
-                mt={2}
-              >
-                Your IP Address: {ip || "Loading..."}
-              </Typography>
+                {/* <Button
+                  fullWidth
+                  variant="contained"
+                  color="primary"
+                  sx={{ mt: 2 }}
+                  onClick={() => {
+                    const storedPhone = localStorage.getItem("MobileNo");
+                    const validPhone = /^\d{10}$/.test(phone);
 
-              {/* <Button
-                fullWidth
-                variant="contained"
-                color="primary"
-                sx={{ mt: 2 }}
-                onClick={() => {
-                  const storedPhone = localStorage.getItem("MobileNo");
-                  const validPhone = /^\d{10}$/.test(phone);
-
-                  if (storedPhone || validPhone) {
-                    if (!storedPhone && validPhone) {
-                      localStorage.setItem("userPhone", phone);
+                    if (storedPhone || validPhone) {
+                      if (!storedPhone && validPhone) {
+                        localStorage.setItem("userPhone", phone);
+                      }
+                      navigate("/payment", { state: bookingData });
+                    } else {
+                      dispatch(openLoginModal());
                     }
-                    navigate("/payment", { state: bookingData });
-                  } else {
-                    dispatch(openLoginModal());
-                  }
-                }}
-              >
-                Proceed to Pay
-              </Button> */}
-              {/* <Button
-                variant="contained"
-                color="primary"
-                fullWidth
-                size="large"
-                onClick={onProceedClick}
-                disabled={clicked || isLoading || !totalTickets}
-                sx={{ mt: 2 }}
-              >
-                {isLoading || clicked
-                  ? "Checking Availability..."
-                  : "Proceed to Pay"}
-              </Button> */}
-              <Button
-                variant="contained"
-                fullWidth
-                onClick={onProceedClick}
-                disabled={clicked}
-                sx={{ mt: 2 }}
-              >
-                {clicked ? <CircularProgress size={24} /> : "Proceed to Pay"}
-              </Button>
-            </Paper>
-          </Box>
+                  }}
+                >
+                  Proceed to Pay
+                </Button> */}
+                {/* <Button
+                  variant="contained"
+                  color="primary"
+                  fullWidth
+                  size="large"
+                  onClick={onProceedClick}
+                  disabled={clicked || isLoading || !totalTickets}
+                  sx={{ mt: 2 }}
+                >
+                  {isLoading || clicked
+                    ? "Checking Availability..."
+                    : "Proceed to Pay"}
+                </Button> */}
+                <Button
+                  variant="contained"
+                  fullWidth
+                  onClick={onProceedClick}
+                  disabled={clicked}
+                  sx={{ mt: 2 }}
+                >
+                  {clicked ? <CircularProgress size={24} /> : "Proceed to Pay"}
+                </Button>
+              </Paper>
+            </Box>
+          </Grid>
+          {/* Login Modal */}
+          {/* <Dialog
+            open={showLoginModal}
+            onClose={() => dispatch(closeLoginModal())}
+          >
+            <DialogTitle>Login Required</DialogTitle>
+            <DialogContent>
+              <LoginModal />
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={() => dispatch(closeLoginModal())}>Cancel</Button>
+            </DialogActions>
+          </Dialog> */}
+          {/* {showLoginModal && <LoginModal phone={phone} setPhone={setPhone} />} */}
+          <LoginModal
+            open={showLoginModal}
+            onClose={() => dispatch(closeLoginModal())}
+          />
         </Grid>
-        {/* Login Modal */}
-        {/* <Dialog
-          open={showLoginModal}
-          onClose={() => dispatch(closeLoginModal())}
-        >
-          <DialogTitle>Login Required</DialogTitle>
-          <DialogContent>
-            <LoginModal />
-          </DialogContent>
-          <DialogActions>
-            <Button onClick={() => dispatch(closeLoginModal())}>Cancel</Button>
-          </DialogActions>
-        </Dialog> */}
-        {/* {showLoginModal && <LoginModal phone={phone} setPhone={setPhone} />} */}
-        <LoginModal
-          open={showLoginModal}
-          onClose={() => dispatch(closeLoginModal())}
-        />
-      </Grid>
-    </Container>
+      </Container>
+    </Box>
   );
 };
 

@@ -26,7 +26,7 @@ export default function BlogDetails() {
         startIcon={<ArrowBackIcon />}
         onClick={() => navigate("/blog")}
       >
-        Back to Blog
+        Back
       </Button>
 
       <Typography variant="h4" fontWeight="bold" gutterBottom>

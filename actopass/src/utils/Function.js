@@ -623,3 +623,77 @@ export const generateCustomerUniqueId = (firstName, phoneNumber, eventName) => {
 
   
 // 
+// utils/cropImage.js
+export const createImage = (url) =>
+  new Promise((resolve, reject) => {
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.onload = () => resolve(image);
+    image.onerror = (e) => reject(e);
+    image.src = url;
+  });
+
+const getCroppedImg = async (imageSrc, crop) => {
+  const image = await createImage(imageSrc);
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = crop.width;
+  canvas.height = crop.height;
+
+  ctx.drawImage(
+    image,
+    crop.x,
+    crop.y,
+    crop.width,
+    crop.height,
+    0,
+    0,
+    crop.width,
+    crop.height
+  );
+
+  return new Promise((resolve) => {
+    canvas.toBlob((blob) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        resolve(reader.result); // base64
+      };
+      reader.readAsDataURL(blob);
+    }, "image/jpeg");
+  });
+};
+
+export default getCroppedImg;
+/////////////////////
+export const prepareAnswerPayload = (additionalFormData = []) => {
+  return additionalFormData.map((userData, index) => {
+    const answerList = [];
+
+    Object.entries(userData).forEach(([key, value]) => {
+      const questionId = parseInt(key);
+      if (!isNaN(questionId)) {
+        let answer = "";
+
+        if (Array.isArray(value)) {
+          answer = value.join(",");
+        } else if (typeof value === "object" && value?.ImageName) {
+          answer = value.ImageName;
+        } else {
+          answer = value;
+        }
+
+        answerList.push({
+          EventMaster_Questionid: questionId,
+          Answer: answer,
+        });
+      }
+    });
+
+    return {
+      BookTicketid: index + 1,
+      User: `user_${index + 1}`,
+      AnswerDetailsList: answerList,
+    };
+  });
+};

@@ -21,7 +21,7 @@ import StepIcon from "@mui/material/StepIcon";
 
 import Skeleton from "@mui/material/Skeleton";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { MdCurrencyRupee } from "react-icons/md";
 import { skipToken } from "@reduxjs/toolkit/query";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -37,6 +37,9 @@ import { images } from "../image";
 import VenueStep from "./VenueStep";
 import DateTimeStep from "./DateTimeStep";
 import TicketSelector from "./TicketSelector";
+import { useGetEventMasterQuery } from "../../Redux/Apislice/QuestionForm";
+import EventDynamicForm from "./EventDynamicForm";
+import renderSkeletonForm from "./renderSkeletonForm";
 
 const steps = ["Venue", "Date & Time", "Tickets"];
 
@@ -55,6 +58,9 @@ export default function BookingFlow() {
   const [comboPassTicketData, setComboPassTicketData] = useState([]);
   const [seasonPassTicketData, setSeasonPassTicketData] = useState([]);
 
+  const [showQuestionForm, setShowQuestionForm] = useState(false);
+  const validateRef = useRef(null);
+  const [formData, setFormData] = useState([]);
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -115,9 +121,14 @@ export default function BookingFlow() {
     useGetSessionTypeDetailsQuery(
       isSeasonPass && selectedVenue ? selectedVenue : skipToken
     );
+
+  const EventMasterid = eventData?.EventMasterid;
+
+  const { data: questions, isLoading: isQuestionListLoading } =
+    useGetEventMasterQuery(EventMasterid ?? skipToken);
+
   useEffect(() => {
     if (!selectedPass) return;
-
     if (selectedPass === "Single Day Pass" && ticketTypeData) {
       setSingleDayTicketData(ticketTypeData);
     } else if (selectedPass === "Combo Pass" && comboTypeDetails) {
@@ -139,7 +150,7 @@ export default function BookingFlow() {
     price: ticket.Price,
     available: ticket.AvailableTicket,
     fastFilling: ticket.AvailableTicket > 0 && ticket.AvailableTicket <= 10,
-    isSoldOut: ticket.AvailableQty === 0,
+    isSoldOut: ticket.AvailableTicket === 0,
     SubDetails: ticket.SubDetails || [],
     TicketTypeid:
       ticket.TicketTypeid ||
@@ -270,7 +281,7 @@ export default function BookingFlow() {
         return false;
     }
   };
-  const handleProceedToSummary = () => {
+  const handleProceedToSummary = (formData = null) => {
     const totalAmount = Object.entries(selectedTickets).reduce(
       (sum, [ticketName, qty]) => {
         const ticket = ticketData.find((t) => t.name === ticketName);
@@ -370,15 +381,16 @@ export default function BookingFlow() {
       EventImage: {
         Event_FilePath: eventData?.EventImage?.Event_FilePath || "No image",
       },
+      additionalFormData: formData,
     };
 
     const eventMasterId = eventData?.EventMasterid;
-
     if (eventMasterId) {
       navigate(`/event/booking-summary/${eventMasterId}`, {
         state: bookingData,
       });
 
+      // Reset states after navigation
       setTimeout(() => {
         setSelectedVenue("");
         setSelectedDate("");
@@ -386,9 +398,17 @@ export default function BookingFlow() {
         setSelectedTickets({});
         setSelectedDates([]);
         setActiveStep(0);
-      }, 100);
+      }, 1000);
     } else {
       console.error("EventMasterId is missing.");
+    }
+  };
+
+  const handleInitialProceed = () => {
+    if (eventData?.EventMasterQuestionShow?.toString() === "true") {
+      setShowQuestionForm(true);
+    } else {
+      handleProceedToSummary();
     }
   };
 
@@ -454,274 +474,352 @@ export default function BookingFlow() {
     }
   };
 
+  useEffect(() => {
+    setFormData(
+      Array(totalTickets)
+        .fill({})
+        .map(() => ({}))
+    );
+  }, [totalTickets]);
+  const handleDialogSubmit = () => {
+    if (validateRef.current && validateRef.current()) {
+      setShowQuestionForm(false);
+      handleProceedToSummary(formData);
+    } else {
+      // validation failed, do not close dialog
+    }
+  };
   return (
-    <Box sx={{ px: 0, py: 2 }}>
-      <Box
-        display="flex"
-        alignItems="center"
-        justifyContent="space-between"
-        mb={2}
-        px={2}
-      >
-        {/* Left: Logo */}
-        <Box display="flex" alignItems="center" gap={1}>
-          <Box
-            component="img"
-            src={images.logo}
-            alt="Logo"
-            sx={{ height: "auto", maxWidth: "100%", objectFit: "contain" }}
-          />
-        </Box>
+    <>
+      <Box sx={{ px: 0, py: 2 }}>
+        <Box
+          display="flex"
+          alignItems="center"
+          justifyContent="space-between"
+          mb={2}
+          px={2}
+        >
+          {/* Left: Logo */}
+          <Box display="flex" alignItems="center" gap={1}>
+            <Box
+              component="img"
+              src={images.logo}
+              alt="Logo"
+              sx={{ height: "auto", maxWidth: "100%", objectFit: "contain" }}
+            />
+          </Box>
 
-        {/* Center: Back + Title + Cancel */}
-        <Box display="flex" alignItems="center" gap={1}>
-          {/* Back Arrow */}
-          <IconButton onClick={() => navigate(-1)}>
-            <ArrowBackIosNewIcon />
-          </IconButton>
+          {/* Center: Back + Title + Cancel */}
+          <Box display="flex" alignItems="center" gap={1}>
+            {/* Back Arrow */}
+            <IconButton onClick={() => navigate(-1)}>
+              <ArrowBackIosNewIcon />
+            </IconButton>
 
-          {/* Event Title */}
-          {eventData?.EventName && (
-            <Typography variant="h6" fontWeight="600" textAlign="center">
-              {eventData.EventName}
-            </Typography>
-          )}
-
-          {/* Cancel Button */}
-          <IconButton onClick={handleCloseClick}>
-            <CloseIcon />
-          </IconButton>
-          {/* Confirmation Dialog */}
-          <Dialog
-            open={open}
-            onClose={handleCancelDismiss}
-            maxWidth="xs"
-            fullWidth
-            PaperProps={{
-              sx: {
-                boxShadow: "0px 10px 40px rgba(25, 118, 210, 0.2)",
-                borderRadius: 2,
-              },
-            }}
-          >
-            <DialogTitle sx={{ textAlign: "center" }}>
-              <Typography fontWeight="bold">Cancel Transaction?</Typography>
-            </DialogTitle>
-            <DialogContent>
-              <Typography textAlign="center" color="text.secondary">
-                Upon canceling, you will be taken to the event detail page.
+            {/* Event Title */}
+            {eventData?.EventName && (
+              <Typography variant="h6" fontWeight="600" textAlign="center">
+                {eventData.EventName}
               </Typography>
-            </DialogContent>
-            <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
-              <Button
-                variant="outlined"
-                color="primary"
-                onClick={handleCancelConfirm}
-              >
-                Yes, Cancel
-              </Button>
-              <Button
-                variant="contained"
-                color="primary"
-                onClick={handleCancelDismiss}
-              >
-                No
-              </Button>
-            </DialogActions>
-          </Dialog>
-        </Box>
-
-        {/* Right spacer to balance layout visually */}
-        <Box sx={{ width: 40 }} />
-      </Box>
-      <Divider
-        sx={{
-          borderColor: "#0000001f",
-          borderBottomWidth: 1,
-          marginBottom: 5,
-        }}
-      />
-
-      <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 5 }}>
-        {steps.map((label, index) => (
-          <Step key={label}>
-            <StepLabel
-              StepIconComponent={(props) => (
-                <StepIcon
-                  {...props}
-                  style={{
-                    pointerEvents:
-                      isSeasonPass && index === 1 ? "none" : "auto",
-                    opacity: isSeasonPass && index === 1 ? 0.4 : 1,
-                  }}
-                />
-              )}
-              optional={
-                isSeasonPass && index === 1 ? (
-                  <Typography variant="caption" color="textSecondary">
-                    {/* Skipped */}
-                  </Typography>
-                ) : null
-              }
-            >
-              {label}
-            </StepLabel>
-          </Step>
-        ))}
-      </Stepper>
-
-      <Card
-        elevation={4}
-        sx={{
-          maxWidth: 610,
-          mx: "auto",
-          p: 3,
-          borderRadius: 4,
-          backgroundColor: "#fff",
-        }}
-      >
-        {/* Step 1: Venue */}
-        {activeStep === 0 && (
-          <VenueStep
-            isVenuesLoading={isVenuesLoading}
-            venueData={venueData}
-            selectedVenue={selectedVenue}
-            setSelectedVenue={setSelectedVenue}
-            setSelectedDate={setSelectedDate}
-            setSelectedTime={setSelectedTime}
-          />
-        )}
-
-        {/* Step 2: Date & Time  */}
-        {activeStep === 1 && (
-          <DateTimeStep
-            isSeasonPass={isSeasonPass}
-            selectedPass={selectedPass}
-            selectedCombo={selectedCombo}
-            selectedVenue={selectedVenue}
-            selectedDates={selectedDates}
-            selectedTime={selectedTime}
-            ComboQtyData={ComboQtyData}
-            isComboQtyLoading={isComboQtyLoading}
-            isDateTimeLoading={isDateTimeLoading}
-            dateTimeData={dateTimeData}
-            setSelectedCombo={setSelectedCombo}
-            toggleDateSelection={toggleDateSelection}
-            setSelectedTime={setSelectedTime}
-            setSelectedDate={setSelectedDate}
-            setSelectedDates={setSelectedDates}
-          />
-        )}
-        {/* Step 3: Tickets */}
-        {activeStep === 2 && (
-          <TicketSelector
-            ticketData={ticketData}
-            selectedTickets={selectedTickets}
-            setSelectedTickets={setSelectedTickets}
-            totalTickets={Object.values(selectedTickets).reduce(
-              (sum, qty) => sum + qty,
-              0
             )}
-            isLoading={isTicketTypeLoading}
-            selectedDate={selectedDates}
-            selectedTime={selectedTime}
-          />
-        )}
 
-        {/* Navigation Buttons */}
-        <Box mt={4}>
-          <Grid container alignItems="center" justifyContent="space-between">
-            {/* Back Button */}
-            <Grid item>
-              <Button
-                disabled={activeStep === 0}
-                onClick={handleBack}
-                sx={{
-                  textTransform: "none",
-                  fontWeight: 600,
-                  px: 3,
-                  py: 1,
-                }}
-              >
-                Previous
-              </Button>
-            </Grid>
-
-            {/* Next or Confirm Button */}
-            <Grid item>
-              {activeStep < steps.length - 1 ? (
+            {/* Cancel Button */}
+            <IconButton onClick={handleCloseClick}>
+              <CloseIcon />
+            </IconButton>
+            {/* Confirmation Dialog */}
+            <Dialog
+              open={open}
+              onClose={handleCancelDismiss}
+              maxWidth="xs"
+              fullWidth
+              PaperProps={{
+                sx: {
+                  boxShadow: "0px 10px 40px rgba(25, 118, 210, 0.2)",
+                  borderRadius: 2,
+                },
+              }}
+            >
+              <DialogTitle sx={{ textAlign: "center" }}>
+                <Typography fontWeight="bold">Cancel Transaction?</Typography>
+              </DialogTitle>
+              <DialogContent>
+                <Typography textAlign="center" color="text.secondary">
+                  Upon canceling, you will be taken to the event detail page.
+                </Typography>
+              </DialogContent>
+              <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
+                <Button
+                  variant="outlined"
+                  color="primary"
+                  onClick={handleCancelConfirm}
+                >
+                  Yes, Cancel
+                </Button>
                 <Button
                   variant="contained"
-                  disabled={!isStepValid()}
-                  onClick={handleNext}
+                  color="primary"
+                  onClick={handleCancelDismiss}
+                >
+                  No
+                </Button>
+              </DialogActions>
+            </Dialog>
+          </Box>
+
+          {/* Right spacer to balance layout visually */}
+          <Box sx={{ width: 40 }} />
+        </Box>
+        <Divider
+          sx={{
+            borderColor: "#0000001f",
+            borderBottomWidth: 1,
+            marginBottom: 5,
+          }}
+        />
+
+        <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 5 }}>
+          {steps.map((label, index) => (
+            <Step key={label}>
+              <StepLabel
+                StepIconComponent={(props) => (
+                  <StepIcon
+                    {...props}
+                    style={{
+                      pointerEvents:
+                        isSeasonPass && index === 1 ? "none" : "auto",
+                      opacity: isSeasonPass && index === 1 ? 0.4 : 1,
+                    }}
+                  />
+                )}
+                optional={
+                  isSeasonPass && index === 1 ? (
+                    <Typography variant="caption" color="textSecondary">
+                      {/* Skipped */}
+                    </Typography>
+                  ) : null
+                }
+              >
+                {label}
+              </StepLabel>
+            </Step>
+          ))}
+        </Stepper>
+
+        <Card
+          elevation={4}
+          sx={{
+            maxWidth: 610,
+            mx: "auto",
+            p: 3,
+            borderRadius: 4,
+            backgroundColor: "#fff",
+          }}
+        >
+          {/* Step 1: Venue */}
+          {activeStep === 0 && (
+            <VenueStep
+              isVenuesLoading={isVenuesLoading}
+              venueData={venueData}
+              selectedVenue={selectedVenue}
+              setSelectedVenue={setSelectedVenue}
+              setSelectedDate={setSelectedDate}
+              setSelectedTime={setSelectedTime}
+            />
+          )}
+
+          {/* Step 2: Date & Time  */}
+          {activeStep === 1 && (
+            <DateTimeStep
+              isSeasonPass={isSeasonPass}
+              selectedPass={selectedPass}
+              selectedCombo={selectedCombo}
+              selectedVenue={selectedVenue}
+              selectedDates={selectedDates}
+              selectedTime={selectedTime}
+              ComboQtyData={ComboQtyData}
+              isComboQtyLoading={isComboQtyLoading}
+              isDateTimeLoading={isDateTimeLoading}
+              dateTimeData={dateTimeData}
+              setSelectedCombo={setSelectedCombo}
+              toggleDateSelection={toggleDateSelection}
+              setSelectedTime={setSelectedTime}
+              setSelectedDate={setSelectedDate}
+              setSelectedDates={setSelectedDates}
+            />
+          )}
+          {/* Step 3: Tickets */}
+          {activeStep === 2 && (
+            <TicketSelector
+              ticketData={ticketData}
+              selectedTickets={selectedTickets}
+              setSelectedTickets={setSelectedTickets}
+              totalTickets={Object.values(selectedTickets).reduce(
+                (sum, qty) => sum + qty,
+                0
+              )}
+              isLoading={isTicketTypeLoading}
+              selectedDate={selectedDates}
+              selectedTime={selectedTime}
+            />
+          )}
+
+          {/* Navigation Buttons */}
+          <Box mt={4}>
+            <Grid container alignItems="center" justifyContent="space-between">
+              {/* Back Button */}
+              <Grid item>
+                <Button
+                  disabled={activeStep === 0}
+                  onClick={handleBack}
                   sx={{
-                    backgroundColor: "#a84fff",
-                    color: "#fff",
-                    borderRadius: "8px",
                     textTransform: "none",
-                    px: 4,
-                    py: 1,
                     fontWeight: 600,
-                    "&:hover": {
-                      backgroundColor: "#922edf",
-                    },
+                    px: 3,
+                    py: 1,
                   }}
                 >
-                  Next
+                  Previous
                 </Button>
-              ) : (
-                <>
-                  {/* Show Total Amount only when booking confirmation is needed */}
-                  {totalTickets > 0 && (
-                    <Box display="flex" alignItems="center" gap={2}>
-                      <Typography fontWeight={600}>
-                        Total:{" "}
-                        <MdCurrencyRupee style={{ verticalAlign: "middle" }} />
-                        {Object.entries(selectedTickets)
-                          .reduce((sum, [ticketName, qty]) => {
-                            const ticket = ticketData.find(
-                              (t) => t.name === ticketName
-                            );
-                            return ticket ? sum + ticket.price * qty : sum;
-                          }, 0)
-                          .toLocaleString("en-IN")}
-                      </Typography>
+              </Grid>
 
-                      <Button
-                        variant="contained"
-                        onClick={handleProceedToSummary}
-                        disabled={
-                          (selectedPass === "Single Day Pass" &&
-                            (selectedDates.length !== 1 || !selectedTime)) ||
-                          (selectedPass === "Combo Pass" &&
-                            (selectedDates.length !==
-                              (selectedCombo?.TicketQty || 2) ||
-                              !selectedTime)) ||
-                          (selectedPass === "Season Pass" && totalTickets === 0)
-                        }
-                        sx={{
-                          backgroundColor: "#a84fff",
-                          color: "#fff",
-                          borderRadius: "8px",
-                          textTransform: "none",
-                          px: 4,
-                          py: 1,
-                          fontWeight: 600,
-                          "&:hover": {
-                            backgroundColor: "#922edf",
-                          },
-                        }}
-                      >
-                        Proceed
-                      </Button>
-                    </Box>
-                  )}
-                </>
-              )}
+              {/* Next or Confirm Button */}
+              <Grid item>
+                {activeStep < steps.length - 1 ? (
+                  <Button
+                    variant="contained"
+                    disabled={!isStepValid()}
+                    onClick={handleNext}
+                    sx={{
+                      backgroundColor: "#a84fff",
+                      color: "#fff",
+                      borderRadius: "8px",
+                      textTransform: "none",
+                      px: 4,
+                      py: 1,
+                      fontWeight: 600,
+                      "&:hover": {
+                        backgroundColor: "#922edf",
+                      },
+                    }}
+                  >
+                    Next
+                  </Button>
+                ) : (
+                  <>
+                    {/* Show Total Amount only when booking confirmation is needed */}
+                    {totalTickets > 0 && (
+                      <Box display="flex" alignItems="center" gap={2}>
+                        <Typography fontWeight={600}>
+                          Total:{" "}
+                          <MdCurrencyRupee
+                            style={{ verticalAlign: "middle" }}
+                          />
+                          {Object.entries(selectedTickets)
+                            .reduce((sum, [ticketName, qty]) => {
+                              const ticket = ticketData.find(
+                                (t) => t.name === ticketName
+                              );
+                              return ticket ? sum + ticket.price * qty : sum;
+                            }, 0)
+                            .toLocaleString("en-IN")}
+                        </Typography>
+
+                        <Button
+                          variant="contained"
+                          onClick={handleInitialProceed}
+                          disabled={
+                            (selectedPass === "Single Day Pass" &&
+                              (selectedDates.length !== 1 || !selectedTime)) ||
+                            (selectedPass === "Combo Pass" &&
+                              (selectedDates.length !==
+                                (selectedCombo?.TicketQty || 2) ||
+                                !selectedTime)) ||
+                            (selectedPass === "Season Pass" &&
+                              totalTickets === 0)
+                          }
+                          sx={{
+                            backgroundColor: "#a84fff",
+                            color: "#fff",
+                            borderRadius: "8px",
+                            textTransform: "none",
+                            px: 4,
+                            py: 1,
+                            fontWeight: 600,
+                            "&:hover": {
+                              backgroundColor: "#922edf",
+                            },
+                          }}
+                        >
+                          Proceed
+                        </Button>
+                      </Box>
+                    )}
+                  </>
+                )}
+              </Grid>
             </Grid>
-          </Grid>
-        </Box>
-      </Card>
-    </Box>
+          </Box>
+        </Card>
+      </Box>
+      <Dialog open={showQuestionForm} fullWidth maxWidth="lg">
+        <DialogTitle
+          sx={{
+            boxShadow: "0 4px 10px rgba(25, 118, 210, 0.15)",
+            mb: 3,
+            position: "relative",
+            pr: 4,
+          }}
+        >
+          Additional Info Required
+          <IconButton
+            aria-label="close"
+            onClick={() => setShowQuestionForm(false)}
+            sx={{
+              position: "absolute",
+              right: 8,
+              top: 8,
+              color: (theme) => theme.palette.grey[500],
+            }}
+          >
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent>
+          {isQuestionListLoading ? (
+            renderSkeletonForm()
+          ) : (
+            <EventDynamicForm
+              questions={questions || []}
+              ticketCount={totalTickets}
+              formData={formData}
+              setFormData={setFormData}
+              onSubmit={(formData) => {
+                setShowQuestionForm(false);
+                handleProceedToSummary(formData);
+              }}
+              onValidate={validateRef}
+            />
+          )}
+        </DialogContent>
+        <DialogActions sx={{ justifyContent: "center", gap: 2, pb: 2 }}>
+          <Button
+            variant="outlined"
+            color="secondary"
+            onClick={() => setShowQuestionForm(false)}
+          >
+            Cancel
+          </Button>
+
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={handleDialogSubmit}
+          >
+            Submit
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
   );
 }
