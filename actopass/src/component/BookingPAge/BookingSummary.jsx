@@ -103,6 +103,8 @@ const BookingSummary = () => {
     EventMaster_Seatins,
     ...rest
   } = bookingData;
+  console.log("Booking Data:", bookingData);
+
   useEffect(() => {
     if (
       EventMasterid &&
@@ -128,7 +130,7 @@ const BookingSummary = () => {
           bookingData.SubDeatils?.map((ticket) => ({
             BookingQty: ticket.quantity,
             TicketTypeid: ticket.TicketTypeid,
-            EventPriceSchedularId: ticket.scheduleId || 0,
+            EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
             TicketAmount: ticket.ticketPrice || ticket.amount || 0,
             GSTPercentage: ticket.gstPercent || 0,
             GstPrice: ticket.gstPrice || 0,
@@ -360,8 +362,9 @@ const BookingSummary = () => {
               GstPrice: ticket.GstPrice || 0,
               WithoutGstPrice: ticket.WithoutGstPrice || 0,
               EventMaster_Seatins: ticket.EventMaster_Seatins,
-              EventMaster_ComoboTypeid: ticket.comboTypeid || 0,
-              EventMaster_SessionTypeid: ticket.sessionTypeid || 0,
+              EventMaster_ComoboTypeid: ticket.EventMaster_ComoboTypeid || 0,
+              EventMaster_SessionTypeid: ticket.EventMaster_SessionTypeid || 0,
+              TicketType: ticket.TicketType,
             })),
             TranscationId: merchantTransactionId,
             Transcation_OrderId: merchantOrderId,
@@ -370,8 +373,10 @@ const BookingSummary = () => {
             FinalAmount: finalTotal || 0,
             EmailId: email || bookingData.EmailId || "",
             PassCreate: true,
+            DeviceType: "shopify",
             ...discountPayload,
           };
+          console.log("Payment Payload:", paymentPayload);
 
           sessionStorage.setItem(
             "bookingInitData",
@@ -679,7 +684,7 @@ const BookingSummary = () => {
                 </Typography>
                 <Chip
                   icon={<ConfirmationNumberIcon fontSize="small" />}
-                  label="Ticket"
+                  label="E Ticket"
                   size="small"
                   sx={{
                     bgcolor: "#f5f5f5",
@@ -688,6 +693,7 @@ const BookingSummary = () => {
                     mb: 2,
                   }}
                 />
+
                 {availableCoupons?.length > 0 && (
                   <>
                     <Box

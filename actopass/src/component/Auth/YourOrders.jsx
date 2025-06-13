@@ -18,7 +18,7 @@ import { skipToken } from "@reduxjs/toolkit/query";
 export default function YourOrders() {
   const [tabValue, setTabValue] = useState(0);
   const [pageIndex, setPageIndex] = useState(1);
-  const pageCount = 10;
+  const pageCount = 100;
 
   const [allTickets, setAllTickets] = useState([]);
   const [hasMore, setHasMore] = useState(true);
@@ -60,7 +60,7 @@ export default function YourOrders() {
       } else {
         setAllTickets((prev) => [...prev, ...tickets]);
       }
-      setHasMore(tickets.length === pageCount); 
+      setHasMore(tickets.length === pageCount);
     }
   }, [tickets]);
 

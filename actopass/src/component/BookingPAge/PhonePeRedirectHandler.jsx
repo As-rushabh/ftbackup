@@ -33,10 +33,10 @@ const PhonePeRedirectHandler = () => {
   const [bookingInitData, setBookingInitData] = useState(null);
   const [status, setStatus] = useState("loading");
   const hasNotifiedRef = useRef(false);
-
-  const { paymentPayload, passType, phonePeRes, bookingData } = useSelector(
-    (state) => state.booking
-  );
+  const bookingFinalizedRef = useRef(false);
+  // const { paymentPayload, passType, phonePeRes, bookingData } = useSelector(
+  //   (state) => state.booking
+  // );
 
   // 🔁 Try restoring from sessionStorage if Redux is empty
   // useEffect(() => {
@@ -94,6 +94,8 @@ const PhonePeRedirectHandler = () => {
         );
 
         const result = await res.json();
+        console.log("Payment status result:", result);
+
         const paymentStatus = result?.data?.state;
 
         if (!hasNotifiedRef.current) {
@@ -116,6 +118,7 @@ const PhonePeRedirectHandler = () => {
           setStatus("success");
           sessionStorage.setItem(cacheKey, "success");
           finalizeBooking(parsed);
+          setTimeout(() => navigate("/your-orders"), 6000);
         } else if (paymentStatus === "PENDING") {
           setStatus("pending");
           sessionStorage.setItem(cacheKey, "pending");
@@ -134,10 +137,19 @@ const PhonePeRedirectHandler = () => {
     };
 
     checkPaymentStatus();
-  }, [params, enqueueSnackbar, navigate]);
+  }, []);
 
   const finalizeBooking = async (initData) => {
+    if (bookingFinalizedRef.current) return; 
+    bookingFinalizedRef.current = true;
     const { paymentPayload, passType, bookingData } = initData || {};
+
+    console.log("Finalizing booking with data:", {
+      paymentPayload,
+      passType,
+      bookingData,
+    });
+
     try {
       const response = await createPayment({
         type: bookingData?.passType || passType,
@@ -146,13 +158,21 @@ const PhonePeRedirectHandler = () => {
 
       const isSuccess =
         response?.responsecode === "0" &&
-        response?.bookticketid &&
         response?.responsemessage?.toLowerCase() === "success";
+
+      console.log(
+        "booking form data",
+        response,
+        isSuccess,
+        bookingData?.additionalFormData,
+        paymentPayload
+      );
 
       if (isSuccess) {
         enqueueSnackbar("Booking Confirmed!", { variant: "success" });
+        sessionStorage.removeItem("bookingInitData");
 
-        if (bookingData?.additionalFormData?.length) {
+        if (bookingData?.additionalFormData) {
           const payload = bookingData.additionalFormData.map(
             (userData, index) => {
               const answerList = Object.entries(userData)
@@ -181,20 +201,18 @@ const PhonePeRedirectHandler = () => {
 
           try {
             const submitRes = await submitEventAnswers(payload).unwrap();
-       
           } catch (err) {
             console.error("❌ Error submitting form answers:", err);
+            enqueueSnackbar("Failed to submit attendee form data.", {
+              variant: "warning",
+            }); 
           }
         }
-      } else {
-        enqueueSnackbar("Payment saved, but booking failed!", {
-          variant: "error",
-        });
       }
-
-      sessionStorage.removeItem("bookingInitData");
     } catch (err) {
-      console.error("createPayment error:", err);
+      console.log("❌ createPayment error:", err);
+      const errorMsg = err?.data?.message || err?.message || "Payment failed!";
+      enqueueSnackbar(`Payment Error: ${errorMsg}`, { variant: "error" });
     }
   };
 
@@ -225,11 +243,6 @@ const PhonePeRedirectHandler = () => {
 
   const { icon, text } = getStatusUI();
   const showConfirmationButtons = status === "success";
-  useEffect(() => {
-    return () => {
-      sessionStorage.removeItem("bookingInitData");
-    };
-  }, []);
 
   return (
     <Container
@@ -252,17 +265,7 @@ const PhonePeRedirectHandler = () => {
         }}
       >
         <Stack spacing={3} alignItems="center">
-          <Box
-            component="img"
-            src={images.logo}
-            alt="Logo"
-            sx={{
-              width: "100%",
-              height: "auto",
-              objectFit: "contain",
-              maxHeight: 40,
-            }}
-          />
+          <Box component="img" src={images.logo} alt="Logo" />
 
           {icon}
           <Typography variant="h6" fontWeight={600}>

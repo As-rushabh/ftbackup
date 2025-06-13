@@ -50,7 +50,7 @@ export default function Vendor() {
       <Container maxWidth="lg">
         <Box
           sx={{
-            display: "flex",
+            display: "flex",  
             flexDirection: isMobile ? "column" : "row",
             minHeight: "auto",
             backgroundImage: `url(${
@@ -64,6 +64,7 @@ export default function Vendor() {
             pt: 6,
             pb: 0,
             mb: 3,
+            mt: 3,
             borderRadius: "15px",
           }}
         >

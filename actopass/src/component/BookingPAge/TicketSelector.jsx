@@ -22,7 +22,9 @@ const TicketSelector = ({
   totalTickets,
   isLoading,
   selectedDate,
+  selectedDates,
   selectedTime,
+  isSeasonPass,
 }) => {
   // Add ticket handler with max total 10 tickets
   const addTicket = (ticketName) => {
@@ -111,43 +113,78 @@ const TicketSelector = ({
               >
                 {/* Left Section */}
                 <Box flexGrow={1} pr={2}>
-                  <Typography fontWeight="bold" color="#212121">
+                  {/* Ticket Name */}
+                  <Typography variant="h6" fontWeight="bold" fontSize="1rem">
                     {ticket?.name?.toUpperCase()}
                   </Typography>
 
-                  {/* Ticket Price and Fast Filling */}
-                  <Box display="flex" alignItems="center" mt={0.5}>
+                  {/* Ticket Price & Fast Filling */}
+                  <Box display="flex" alignItems="center" mt={0.5} gap={0.25}>
+                    {/* Current Price */}
                     <Typography
-                      variant="body2"
-                      fontWeight={500}
-                      color="text.secondary"
-                      component="span"
+                      variant="body1"
+                      fontWeight={600}
+                      color="text.primary"
+                      display="flex"
+                      alignItems="center"
                     >
                       <MdCurrencyRupee
-                        style={{
-                          fontSize: "1rem",
-                          marginRight: 4,
-                          verticalAlign: "middle",
-                        }}
+                        style={{ fontSize: "1rem", marginRight: 0.5 }}
                       />
-                      {ticket.price.toLocaleString("en-IN")} / person
+                      {ticket.price?.toLocaleString("en-IN")}
                     </Typography>
+
+                    {/* Old Price */}
+                    {ticket.showOldPrice && (
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          textDecoration: "line-through",
+                          fontWeight: 500,
+                          color: "#7c8385",
+                          opacity: 0.8,
+                          display: "flex",
+                          alignItems: "center",
+                        }}
+                      >
+                        <MdCurrencyRupee
+                          style={{ fontSize: "0.8rem", marginRight: 0.5 }}
+                        />
+                        {ticket.oldPrice?.toLocaleString("en-IN")}
+                      </Typography>
+                    )}
+
+                    {/* Per Person Label */}
+                    <Typography variant="body2" color="text.secondary">
+                      / person
+                    </Typography>
+
+                    {/* Fast Filling Label */}
                     {ticket.fastFilling && (
                       <Typography
                         variant="body2"
                         color="#ff5722"
-                        ml={1}
                         fontWeight={500}
+                        ml={1}
+                        sx={{ whiteSpace: "nowrap" }}
                       >
                         | Fast Filling
                       </Typography>
                     )}
                   </Box>
+
                   {/* Date and Time */}
-                  {(selectedDate || selectedTime) && (
-                    <Box mt={0.5} display="flex" alignItems="center">
-                      {selectedDate?.length > 0 && (
-                        <Box display="flex" alignItems="center" mr={1}>
+                  {isSeasonPass !== "Season Pass" && (
+                    <Box
+                      mt={0.5}
+                      display="flex"
+                      alignItems="center"
+                      gap={2}
+                      flexWrap="wrap"
+                    >
+                      {/* Single Date or Multiple Dates */}
+                      {(selectedDate || selectedDates?.length > 0) && (
+                        <Box display="flex" alignItems="center">
                           <CalendarMonthIcon
                             sx={{
                               fontSize: 14,
@@ -155,15 +192,15 @@ const TicketSelector = ({
                               mr: 0.5,
                             }}
                           />
-                          <Typography
-                            variant="caption"
-                            color="text.secondary"
-                            component="span"
-                          >
-                            {selectedDate?.toString()}
+                          <Typography variant="caption" color="text.secondary">
+                            {selectedDate
+                              ? selectedDate.toString()
+                              : selectedDates.join(", ")}
                           </Typography>
                         </Box>
                       )}
+
+                      {/* Time */}
                       {selectedTime && (
                         <Box display="flex" alignItems="center">
                           <AccessTimeIcon
@@ -173,11 +210,7 @@ const TicketSelector = ({
                               mr: 0.5,
                             }}
                           />
-                          <Typography
-                            variant="caption"
-                            color="text.secondary"
-                            component="span"
-                          >
+                          <Typography variant="caption" color="text.secondary">
                             {selectedTime}
                           </Typography>
                         </Box>
@@ -185,12 +218,12 @@ const TicketSelector = ({
                     </Box>
                   )}
 
-                  {/* Accordion for SubDetails */}
+                  {/* SubDetails Accordion */}
                   {ticket.SubDetails?.length > 0 && (
                     <Accordion
                       elevation={0}
                       sx={{
-                        mt: 0,
+                        mt: 0.5,
                         bgcolor: "#f9f9f9",
                         "&:before": { display: "none" },
                         "& .MuiAccordionSummary-root": {
@@ -221,11 +254,9 @@ const TicketSelector = ({
                           />
                           <Typography
                             component="span"
-                            sx={{
-                              fontSize: "0.85rem",
-                              fontWeight: 600,
-                              color: "#8e24aa",
-                            }}
+                            fontSize="0.85rem"
+                            fontWeight={600}
+                            color="#8e24aa"
                           >
                             View Ticket Details
                           </Typography>
@@ -234,7 +265,6 @@ const TicketSelector = ({
                           />
                         </Box>
                       </AccordionSummary>
-
                       <AccordionDetails>
                         <ul style={{ margin: 0, paddingLeft: 16 }}>
                           {ticket.SubDetails.map((detail, idx) => (
@@ -256,7 +286,7 @@ const TicketSelector = ({
                     </Accordion>
                   )}
 
-                  {/* Per-ticket total */}
+                  {/* Total Summary */}
                   {quantity > 0 && (
                     <Typography
                       variant="body2"

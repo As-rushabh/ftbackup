@@ -15,10 +15,7 @@ export const paymentSlice = api.injectEndpoints({
           case "Single Day Pass":
             url = "api/Payment";
             break;
-          default:
-            throw new Error("Invalid payment type");
         }
-
         return {
           url,
           method: "POST",

@@ -148,6 +148,9 @@ export default function BookingFlow() {
   const ticketData = rawTicketData.map((ticket) => ({
     name: ticket.TicketType || ticket.TypeName,
     price: ticket.Price,
+    oldPrice: ticket.OldPrice,
+    showOldPrice: ticket.OldPrice > ticket.Price,
+    EventPriceSchedularId: ticket.EventPriceSchedularId,
     available: ticket.AvailableTicket,
     fastFilling: ticket.AvailableTicket > 0 && ticket.AvailableTicket <= 10,
     isSoldOut: ticket.AvailableTicket === 0,
@@ -156,8 +159,9 @@ export default function BookingFlow() {
       ticket.TicketTypeid ||
       ticket.EventMaster_TicketTypeid ||
       ticket.EventMaster_ComoboTypeid,
-    comboTypeid: ticket.EventMaster_ComoboTypeid || 0,
-    SessionTypeid: ticket.EventMaster_SessionTypeid || 0,
+
+    comboTypeid: ticket.EventMaster_ComoboTypeid,
+    SessionTypeid: ticket.EventMaster_SessionTypeid,
     // quantity: ticket.TicketQty,
   }));
   // const comboTicketData = comboPassTicketData.map((combo) => ({
@@ -339,11 +343,13 @@ export default function BookingFlow() {
             OrganizerLoginId: eventData?.OrganizerLoginid || 0,
             quantity: qty,
             TicketTypeid: ticket.TicketTypeid,
+            EventPriceSchedularId: ticket.EventPriceSchedularId,
             EventMaster_Seatins: "",
             ticketPrice: ticket.price,
             total: ticket.price * qty,
             EventMaster_ComoboTypeid: ticket.comboTypeid,
             EventMaster_SessionTypeid: ticket.SessionTypeid,
+            TicketType: ticket.ticketName || ticket.name,
           };
         })
         .filter(Boolean),
@@ -659,8 +665,10 @@ export default function BookingFlow() {
                 0
               )}
               isLoading={isTicketTypeLoading}
-              selectedDate={selectedDates}
+              selectedDate={selectedDate}
+              selectedDates={selectedDates}
               selectedTime={selectedTime}
+              isSeasonPass={isSeasonPass}
             />
           )}
 

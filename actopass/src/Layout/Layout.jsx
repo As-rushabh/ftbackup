@@ -218,7 +218,7 @@ export default function Layout() {
                       sx={{ width: 32, height: 32 }}
                       onError={(e) => {
                         e.target.onerror = null;
-                        e.target.src = "";
+                        e.target.src = "";  
                       }}
                     />
                   ) : (
@@ -329,8 +329,8 @@ export default function Layout() {
         <Box sx={{ width: "100%", backgroundColor: "#f2f2f2" }}>
           <Container maxWidth="lg">
             <Grid container>
-              <Grid item xs={12}>
-                <Navbar />
+              <Grid item xs={12}> 
+                <Navbar />  
               </Grid>
             </Grid>
           </Container>

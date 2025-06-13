@@ -51,8 +51,8 @@ const blogs = [
 ];
 
 export default function Blog() {
-  return (
-    <Container sx={{ mb: 5, mt: 1 }}>
+  return (  
+    <Container sx={{ mb: 5, mt: 3 }}>
       <Typography variant="h5" fontWeight="bold" mb={2} textAlign="left">
         Latest from Our Blog
       </Typography>

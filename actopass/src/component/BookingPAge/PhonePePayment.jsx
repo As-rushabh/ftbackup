@@ -14,6 +14,9 @@ export const initiatePhonePePayment = async ({
     const merchantId = "TESTPGPAYUATX";
     const salt_Key = "b80c575a-a6b6-4c42-8e6b-9b22d35d894c";
     const saltIndex = 1;
+    const baseUrl = window.location.origin;
+
+    // const baseUrl = "https://actopassweb.actoscript.com";
 
     const merchantTransactionId = generateUniqueKey(
       mobileNumber,
@@ -25,7 +28,8 @@ export const initiatePhonePePayment = async ({
       mobileNumber,
       eventName
     );
-    const redirectUrl = `http://localhost:5173/phonepe-redirect?transactionId=${merchantTransactionId}&redirect=/your-orders`;
+    // Construct the redirect URL
+    const redirectUrl = `${baseUrl}/phonepe-redirect?transactionId=${merchantTransactionId}&redirect=/your-orders`;
 
     const paymentData = {
       merchantId,
@@ -34,7 +38,6 @@ export const initiatePhonePePayment = async ({
       amount: paymentAmount * 100,
       mobileNumber,
 
-      
       callbackUrl: "",
       redirectUrl,
       paymentInstrument: {
@@ -62,7 +65,6 @@ export const initiatePhonePePayment = async ({
     );
 
     const result = await response.json();
-
 
     if (
       result?.success &&

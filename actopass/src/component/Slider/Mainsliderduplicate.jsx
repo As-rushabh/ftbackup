@@ -54,7 +54,14 @@ export default function Mainslider() {
 
   if (isLoading) {
     return (
-      <Box sx={{ width: "100%", height: "430px", mt: 4, mb: 2 }}>
+      <Box
+        sx={{
+          width: "100%",
+          height: { xs: "200px", sm: "300px", md: "430px" },
+          mt: 4,
+          mb: 2,
+        }}
+      >
         <Skeleton
           variant="rectangular"
           animation="wave"
@@ -70,7 +77,16 @@ export default function Mainslider() {
   const handleNext = () => swiperRef.current?.slideNext();
 
   return (
-    <Box sx={{ mt: 2, mb: 4, width: "100%", px: 0 }} className="sliderWrapper">
+    <Box
+      sx={{
+        mt: 2,
+        mb: 4,
+        width: "100%",
+        px: { xs: 1, sm: 2 },
+        position: "relative",
+      }}
+      className={styles.sliderWrapper}
+    >
       <Swiper
         modules={[Navigation, Autoplay, Keyboard, Pagination]}
         keyboard={{ enabled: true }}
@@ -78,29 +94,20 @@ export default function Mainslider() {
           delay: 4000,
           disableOnInteraction: false,
         }}
-        spaceBetween={20}
+        spaceBetween={16}
         centeredSlides={true}
+        slidesPerView={1.5}
         loop={true}
         pagination={{ clickable: true, dynamicBullets: true }}
         breakpoints={{
           0: { slidesPerView: 1 },
-          600: { slidesPerView: 1.1 },
-          900: { slidesPerView: 1.25 },
-          1200: { slidesPerView: 1.4 },
-          1600: { slidesPerView: 1.5 },
+          600: { slidesPerView: 1.05 },
+          900: { slidesPerView: 1.5 },
+          1200: { slidesPerView: 2.5 },
+          1400: { slidesPerView: 2 },
         }}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
-
-          // setTimeout(() => {
-          //   if (swiper.params) {
-          //     swiper.params.navigation.prevEl = prevRef.current;
-          //     swiper.params.navigation.nextEl = nextRef.current;
-          //     swiper.navigation.destroy();
-          //     swiper.navigation.init();
-          //     swiper.navigation.update();
-          //   }
-          // }, 0);
         }}
         navigation={{
           prevEl: prevRef.current,
@@ -109,32 +116,36 @@ export default function Mainslider() {
       >
         {slides.map((slide, index) => {
           const content = (
-            <Box sx={{ position: "relative", width: "100%", height: "430px" }}>
+            <Box
+              sx={{
+                position: "relative",
+                width: "100%",
+                height: { xs: "200px", sm: "300px", md: "345px" },
+                overflow: "hidden",
+                borderRadius: "12px",
+              }}
+            >
               {slide.type === "youtube" ? (
                 <iframe
                   src={slide.url.replace("watch?v=", "embed/")}
                   title={`youtube-${index}`}
                   allowFullScreen
                   loading="lazy"
-                  onError={() => console.warn("YouTube iframe failed")}
                   style={{
                     width: "100%",
                     height: "100%",
-                    borderRadius: "12px",
                     border: "none",
+                    borderRadius: "12px",
                   }}
-                />  
+                />
               ) : slide.type === "video" ? (
                 <video
                   src={slide.url}
-                  autoPlay
+                  className={`${styles.swiperVideo} swiper-video`}
                   loop
                   muted
                   playsInline
                   style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
@@ -166,7 +177,7 @@ export default function Mainslider() {
                       state: { eventMasterId: slide.EventMasterid },
                     });
                   }}
-                  style={{ display: "block", cursor: "pointer" }}
+                  sx={{ cursor: "pointer" }}
                 >
                   {content}
                 </Box>
@@ -185,6 +196,7 @@ export default function Mainslider() {
             </SwiperSlide>
           );
         })}
+
         {/* Navigation Arrows */}
         <button
           className={`${styles.navBtn} ${styles.navBtnLeft}`}
