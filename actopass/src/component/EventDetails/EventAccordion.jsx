@@ -1,6 +1,7 @@
-import React from "react";
-import PropTypes from "prop-types";
+import React, { useRef, useState } from "react";
 import {
+  Dialog,
+  DialogContent,
   Accordion,
   AccordionSummary,
   AccordionDetails,
@@ -14,11 +15,14 @@ import {
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
+import CloseIcon from "@mui/icons-material/Close";
+import IconButton from "@mui/material/IconButton";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import PropTypes from "prop-types";
 
 // Constants
 const FALLBACK_IMAGE =
@@ -46,7 +50,7 @@ const styles = {
   },
   media: {
     width: "100%",
-    objectFit: "cover",
+    objectFit: "contain",
     display: "block",
   },
   venuePaper: {
@@ -77,19 +81,26 @@ const styles = {
   },
 };
 
-const MediaItem = ({ item, isMobile }) => {
+const MediaItem = ({ item, isMobile, onClickMedia }) => {
   const height = isMobile ? "250px" : "400px";
 
-  return item.Event_FileType === "Image" ? (
-    <img
-      src={item.Event_FilePath}
-      alt="venue media"
-      style={{ ...styles.media, height }}
-      onError={(e) => {
-        e.target.src = FALLBACK_IMAGE;
-      }}
-    />
-  ) : (
+  if (item.Event_FileType === "Image") {
+    return (
+      <img
+        src={item.Event_FilePath}
+        alt="venue media"
+        style={{ ...styles.media, height, cursor: "zoom-in" }}
+        onClick={() =>
+          onClickMedia({ type: "Image", src: item.Event_FilePath })
+        }
+        onError={(e) => {
+          e.target.src = FALLBACK_IMAGE;
+        }}
+      />
+    );
+  }
+
+  return (
     <video
       src={item.Event_FilePath}
       autoPlay
@@ -97,7 +108,8 @@ const MediaItem = ({ item, isMobile }) => {
       loop
       controls
       playsInline
-      style={{ ...styles.media, height }}
+      style={{ ...styles.media, height, cursor: "zoom-in" }}
+      onClick={() => onClickMedia({ type: "Video", src: item.Event_FilePath })}
       onError={(e) => {
         e.target.src = FALLBACK_VIDEO;
       }}
@@ -108,65 +120,86 @@ const MediaItem = ({ item, isMobile }) => {
 MediaItem.propTypes = {
   item: PropTypes.object.isRequired,
   isMobile: PropTypes.bool.isRequired,
+  onClickMedia: PropTypes.func.isRequired,
 };
 
 const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const swiperRef = useRef(null);
+  const [zoomedMedia, setZoomedMedia] = useState(null);
+
+  const handleMediaClick = (media) => {
+    setZoomedMedia(media);
+  };
+
+  const handleCloseZoom = () => {
+    setZoomedMedia(null);
+  };
 
   return (
-    <Accordion defaultExpanded sx={styles.accordion}>
-      <AccordionSummary
-        expandIcon={<ExpandMoreIcon />}
-        sx={styles.accordionSummary}
-      >
-        <Typography fontWeight={700} variant="h6">
-          Venue Location
-        </Typography>
-      </AccordionSummary>
+    <>
+      <Accordion defaultExpanded sx={styles.accordion}>
+        <AccordionSummary
+          expandIcon={<ExpandMoreIcon />}
+          sx={styles.accordionSummary}
+        >
+          <Typography fontWeight={700} variant="h6">
+            Venue Location
+          </Typography>
+        </AccordionSummary>
 
-      <AccordionDetails sx={{ px: 0 }}>
-        {/* Layout slider */}
-        {media.length > 0 && (
-          <Box sx={{ mb: 4 }}>
-            <Typography fontWeight={600} variant="subtitle1" sx={{ mb: 2 }}>
-              Venue Layout
-            </Typography>
-            <Swiper
-              modules={[Navigation, Pagination, Autoplay]}
-              navigation
-              pagination={{ clickable: true }}
-              autoplay={{ delay: 3000 }}
-              loop
-              spaceBetween={20}
-              slidesPerView={1}
-              style={styles.swiper}
-            >
-              {media.map((item) => (
-                <SwiperSlide key={item.EventMaster_Venu_multipleImageid}>
-                  <MediaItem item={item} isMobile={isMobile} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </Box>
-        )}
-
-        {/* Venue Info */}
-        <Paper elevation={2} sx={styles.venuePaper}>
-          <Box sx={styles.locationBox}>
-            <LocationOnIcon color="secondary" />
-            <Typography variant="body2" fontWeight={600}>
-              Venue
-            </Typography>
-            <Typography variant="caption">Location</Typography>
-          </Box>
-
-          <Box sx={{ flex: 1 }}>
-            <Tooltip title={EventAddress} placement="top" arrow>
-              <Typography variant="body2" sx={{ maxWidth: 400 }}>
-                {EventAddress}
+        <AccordionDetails sx={{ px: 0 }}>
+          {/* Media Slider */}
+          {media.length > 0 && (
+            <Box sx={{ mb: 4 }}>
+              <Typography fontWeight={600} variant="subtitle1" sx={{ mb: 2 }}>
+                Venue Layout
               </Typography>
-            </Tooltip>
+              <Swiper
+                modules={[Navigation, Pagination, Autoplay]}
+                navigation
+                pagination={{ clickable: true }}
+                autoplay={{ delay: 6000, disableOnInteraction: false }}
+                loop
+                spaceBetween={20}
+                slidesPerView={1}
+                style={styles.swiper}
+                onSwiper={(swiper) => {
+                  swiperRef.current = swiper;
+                }}
+                onMouseEnter={() => swiperRef.current?.autoplay?.stop()}
+                onMouseLeave={() => swiperRef.current?.autoplay?.start()}
+              >
+                {media.map((item) => (
+                  <SwiperSlide key={item.EventMaster_Venu_multipleImageid}>
+                    <MediaItem
+                      item={item}
+                      isMobile={isMobile}
+                      onClickMedia={handleMediaClick}
+                    />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </Box>
+          )}
+
+          {/* Venue Info */}
+          <Paper elevation={2} sx={styles.venuePaper}>
+            <Box sx={styles.locationBox}>
+              <LocationOnIcon color="secondary" />
+              <Typography variant="body2" fontWeight={600}>
+                Venue
+              </Typography>
+              <Typography variant="caption">Location</Typography>
+            </Box>
+
+            <Box sx={{ flex: 1 }}>
+              <Tooltip title={EventAddress} placement="top" arrow>
+                <Typography variant="body2" sx={{ maxWidth: 400 }}>
+                  {EventAddress}
+                </Typography>
+              </Tooltip>
 
               {EventAddress && (
                 <Button
@@ -181,41 +214,115 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
                 >
                   Find Us on the Map
                 </Button>
-              )}  
-          </Box>
-        </Paper>
+              )}
+            </Box>
+          </Paper>
 
-        {/* Google Map iframe */}
+          {/* Google Map */}
+          {MapUrl && MapUrl.includes("https://www.google.com/maps/embed") ? (
+            <Box mt={4}>
+              <iframe
+                title={EventAddress || "Event Location"}
+                width="100%"
+                height="300"
+                style={styles.mapIframe}
+                loading="lazy"
+                allowFullScreen
+                src={MapUrl}
+                referrerPolicy="no-referrer-when-downgrade"
+                onError={(e) => {
+                  console.error("Invalid map URL:", MapUrl);
+                  e.target.style.display = "none";
+                }}
+              />
+            </Box>
+          ) : (
+            <Typography
+              variant="body2"
+              mt={2}
+              color="text.secondary"
+              textAlign="center"
+            >
+              Map not available or URL invalid
+            </Typography>
+          )}
+        </AccordionDetails>
+      </Accordion>
 
-        {MapUrl && MapUrl.includes("https://www.google.com/maps/embed") ? ( 
-          <Box mt={4}>
-            <iframe
-              title={EventAddress || "Event Location"}
-              width="100%"
-              height="300"
-              style={styles.mapIframe}
-              loading="lazy"
-              allowFullScreen
-              src={MapUrl}
-              referrerPolicy="no-referrer-when-downgrade"
-              onError={(e) => {
-                console.error("Invalid map URL:", MapUrl);
-                e.target.style.display = "none"; 
-              }}
-            />
-          </Box>
-        ) : (
-          <Typography
-            variant="body2"
-            mt={2}
-            color="text.secondary"
-            textAlign="center"
-          >
-            Map not available or URL invalid
-          </Typography>
-        )}
-      </AccordionDetails>
-    </Accordion>
+      {/* Zoom Dialog */}
+      <Dialog
+        open={!!zoomedMedia}
+        onClose={handleCloseZoom}
+        maxWidth="lg"
+        fullWidth
+        PaperProps={{
+          sx: {
+            position: "relative",
+            backgroundColor: "transparent",
+            boxShadow: "none",
+          },
+        }}
+      >
+        <IconButton
+          onClick={handleCloseZoom}
+          sx={{
+            position: "absolute",
+            top: 8,
+            right: 8,
+            color: "#fff",
+            backgroundColor: "rgba(0,0,0,0.5)",
+            zIndex: 10,
+            "&:hover": {
+              backgroundColor: "rgba(0,0,0,0.7)",
+            },
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+
+        <DialogContent
+          sx={{
+            p: 0,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            backgroundColor: "rgba(0, 0, 0, 0.85)",
+          }}
+        >
+          {zoomedMedia &&
+            (zoomedMedia.type === "Image" ? (
+              <img
+                src={zoomedMedia.src}
+                alt="Zoomed"
+                style={{
+                  width: "100%",
+                  height: "auto",
+                  maxHeight: "80vh",
+                  objectFit: "contain",
+                }}
+                onError={(e) => {
+                  e.target.src = FALLBACK_IMAGE;
+                }}
+              />
+            ) : (
+              <video
+                src={zoomedMedia.src}
+                controls
+                autoPlay
+                style={{
+                  width: "100%",
+                  height: "auto",
+                  maxHeight: "80vh",
+                  objectFit: "contain",
+                }}
+                onError={(e) => {
+                  e.target.src = FALLBACK_VIDEO;
+                }}
+              />
+            ))}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 

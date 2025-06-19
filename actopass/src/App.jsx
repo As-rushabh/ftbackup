@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 export default function App() {
   const dispatch = useDispatch();
-  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -19,6 +19,10 @@ export default function App() {
       }
     }
   }, [dispatch, isAuthenticated]);
+  useEffect(() => {
+    localStorage.setItem("user", JSON.stringify(user));
+    localStorage.setItem("isAuthenticated", JSON.stringify(isAuthenticated));
+  }, [user, isAuthenticated]);
 
   return <AppRoutes />;
 }

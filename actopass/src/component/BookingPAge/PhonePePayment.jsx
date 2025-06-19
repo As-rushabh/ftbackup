@@ -3,6 +3,7 @@ import {
   generateCustomerUniqueId,
   generateUniqueKey,
 } from "../../utils/Function";
+import CONFIG from "../../config";
 
 export const initiatePhonePePayment = async ({
   mobileNumber,
@@ -11,12 +12,8 @@ export const initiatePhonePePayment = async ({
   paymentAmount,
 }) => {
   try {
-    const merchantId = "TESTPGPAYUATX";
-    const salt_Key = "b80c575a-a6b6-4c42-8e6b-9b22d35d894c";
-    const saltIndex = 1;
-    const baseUrl = window.location.origin;
-
-    // const baseUrl = "https://actopassweb.actoscript.com";
+    const { MERCHANT_ID, SALT, SALT_INDEX, BASE_URL, PHONE_PE_PAY_URL } =
+      CONFIG;
 
     const merchantTransactionId = generateUniqueKey(
       mobileNumber,
@@ -28,70 +25,54 @@ export const initiatePhonePePayment = async ({
       mobileNumber,
       eventName
     );
-    // Construct the redirect URL
-    const redirectUrl = `${baseUrl}/phonepe-redirect?transactionId=${merchantTransactionId}&redirect=/your-orders`;
+
+    const redirectUrl = `${BASE_URL}/phonepe-redirect?transactionId=${merchantTransactionId}&redirect=/your-orders`;
 
     const paymentData = {
-      merchantId,
+      merchantId: MERCHANT_ID,
       merchantTransactionId,
       merchantUserId,
       amount: paymentAmount * 100,
       mobileNumber,
-
       callbackUrl: "",
       redirectUrl,
-      paymentInstrument: {
-        type: "PAY_PAGE",
-      },
+      paymentInstrument: { type: "PAY_PAGE" },
     };
 
-    const payload = JSON.stringify(paymentData);
-    const payloadBase64 = btoa(unescape(encodeURIComponent(payload)));
-    const toHash = payloadBase64 + "/pg/v1/pay" + salt_Key;
-    const xVerify = sha256(toHash) + "###" + saltIndex;
+    const payloadJson = JSON.stringify(paymentData);
+    const payloadBase64 = btoa(unescape(encodeURIComponent(payloadJson)));
 
-    const response = await fetch(
-      "https://api-preprod.phonepe.com/apis/pg-sandbox/pg/v1/pay",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-VERIFY": xVerify,
-        },
-        body: JSON.stringify({
-          request: payloadBase64,
-        }),
-      }
-    );
+    const toHash = payloadBase64 + "/pg/v1/pay" + SALT;
+    const xVerify = sha256(toHash) + "###" + SALT_INDEX;
 
-    const result = await response.json();
+    const res = await fetch(PHONE_PE_PAY_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-VERIFY": xVerify,
+      },
+      body: JSON.stringify({ request: payloadBase64 }),
+    });
 
-    if (
-      result?.success &&
-      result?.data?.instrumentResponse?.redirectInfo?.url
-    ) {
-      const {
-        data: {
-          merchantTransactionId = "",
-          merchantOrderId = "",
-          transactionDate = new Date().toISOString(),
-          instrumentResponse: { redirectInfo: { url: redirectUrl } = {} } = {},
-        } = {},
-      } = result;
+    const result = await res.json();
 
+    if (result?.success) {
+      const redirect =
+        result.data.instrumentResponse.redirectInfo.url || redirectUrl;
       return {
-        success: result?.success,
-        merchantTransactionId,
-        merchantOrderId: merchantOrderId || merchantTransactionId,
-        transactionDate,
-        redirectUrl,
+        success: true,
+        merchantTransactionId: result.data.merchantTransactionId,
+        merchantOrderId:
+          result.data.merchantOrderId || result.data.merchantTransactionId,
+        transactionDate: result.data.transactionDate,
+        redirectUrl: redirect,
       };
-    } else {
-      console.error("PhonePe response error:", result);
-      return { success: false, message: "PhonePe payment initiation failed." };
     }
-  } catch (error) {
-    console.error("PhonePe exception:", error);
-    return { success: false, message: "Error during PhonePe payment." };
+
+    console.error("PhonePe failed:", result);
+    return { success: false, message: "Payment initiation failed." };
+  } catch (err) {
+    console.error("PhonePe error:", err);
+    return { success: false, message: "Payment exception." };
   }
 };

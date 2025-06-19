@@ -36,7 +36,9 @@ import Navbar from "./Navbar";
 import ScrollToTop from "../Routes/ScrollToTop";
 import CitySelector from "../component/CityBox/CityBox";
 import {
+  clearAuth,
   closeLoginModal,
+  login,
   logout,
   openLoginModal,
 } from "../Redux/Slice/Authslice";
@@ -61,13 +63,14 @@ export default function Layout() {
   const handleLogoClick = () => navigate("/home");
   const hideLayout = location.pathname.includes("/booking-flow");
   const [debouncedValue, setDebouncedValue] = useState("");
-  const user = (() => {
-    try {
-      return JSON.parse(localStorage.getItem("user"));
-    } catch {
-      return null;
-    }
-  })();
+  // const user = (() => {
+  //   try {
+  //     return JSON.parse(localStorage.getItem("user"));
+  //   } catch {
+  //     return null;
+  //   }
+  // })();
+  const user = useSelector((state) => state.auth.user);
   const handleLogin = () => {
     dispatch(openLoginModal());
   };
@@ -105,6 +108,15 @@ export default function Layout() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [wrapperRef]);
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    const storedAuth = localStorage.getItem("isAuthenticated");
+
+    if (storedUser && storedAuth === "true") {
+      dispatch(login(JSON.parse(storedUser)));
+    }
+  }, [dispatch]);
+
 
   return (
     <>
@@ -211,14 +223,18 @@ export default function Layout() {
                   aria-haspopup="true"
                   sx={{ p: 0 }}
                 >
-                  {user?.Profile_Image ? (
+                  {user?.Profile_Image || user?.Profile_Image_Base64 ? (
                     <Avatar
-                      alt={user.FullName}
-                      src={user.Profile_Image}
+                      alt={user?.FullName}
+                      src={
+                        user?.Profile_Image_Base64
+                          ? `data:image/jpeg;base64,${user.Profile_Image_Base64}`
+                          : user?.Profile_Image
+                      }
                       sx={{ width: 32, height: 32 }}
                       onError={(e) => {
                         e.target.onerror = null;
-                        e.target.src = "";  
+                        e.target.src = "/default-avatar.png";
                       }}
                     />
                   ) : (
@@ -298,7 +314,9 @@ export default function Layout() {
                           handleClose();
                           localStorage.removeItem("user");
                           dispatch(logout());
-                          dispatch(openLoginModal());
+                          dispatch(clearAuth());
+                          navigate("/");
+                          // dispatch(openLoginModal());
                         }}
                         sx={menuItemStyles}
                       >
@@ -329,8 +347,8 @@ export default function Layout() {
         <Box sx={{ width: "100%", backgroundColor: "#f2f2f2" }}>
           <Container maxWidth="lg">
             <Grid container>
-              <Grid item xs={12}> 
-                <Navbar />  
+              <Grid item xs={12}>
+                <Navbar />
               </Grid>
             </Grid>
           </Container>

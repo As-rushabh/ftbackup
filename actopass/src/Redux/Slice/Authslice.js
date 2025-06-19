@@ -1,14 +1,26 @@
 import { createSlice } from "@reduxjs/toolkit";
+const getInitialAuthState = () => {
+  if (typeof window !== "undefined") {
+    return {
+      showLoginModal: false,
+      isAuthenticated:
+        localStorage.getItem("isAuthenticated") === true ||
+        localStorage.getItem("isAuthenticated") === "true",
+      user: JSON.parse(localStorage.getItem("user")) || null,
+    };
+  }
 
-const initialState = {
-  showLoginModal: false,
-  isAuthenticated: JSON.parse(localStorage.getItem("isAuthenticated")) || false,
-  user: JSON.parse(localStorage.getItem("user")) || null,
+  return {
+    showLoginModal: false,
+    isAuthenticated: false,
+    user: null,
+  };
 };
 
 const authSlice = createSlice({
   name: "auth",
-  initialState,
+  initialState: getInitialAuthState(),
+
   reducers: {
     openLoginModal: (state) => {
       state.showLoginModal = true;
@@ -18,20 +30,39 @@ const authSlice = createSlice({
     },
     login: (state, action) => {
       state.isAuthenticated = true;
-      state.user = action.payload;
+      state.user = { ...(state.user || {}), ...action.payload };
+      localStorage.setItem("user", JSON.stringify(state.user));
+      localStorage.setItem("isAuthenticated", "true");
     },
+
     logout: (state) => {
       state.isAuthenticated = false;
       state.user = null;
       localStorage.removeItem("user");
+      localStorage.setItem("isAuthenticated", "false");
     },
     setUser: (state, action) => {
       state.user = action.payload;
       localStorage.setItem("user", JSON.stringify(action.payload));
     },
+    clearAuth: (state) => {
+      state.isAuthenticated = false;
+      state.user = null;
+      state.showLoginModal = false;
+      localStorage.removeItem("user");
+      localStorage.removeItem("isAuthenticated");
+      localStorage.removeItem("AuthorizationKey");
+      localStorage.removeItem(" ");
+    },
   },
 });
 
-export const { openLoginModal, closeLoginModal, login, logout, setUser } =
-  authSlice.actions;
+export const {
+  openLoginModal,
+  closeLoginModal,
+  login,
+  logout,
+  setUser,
+  clearAuth,
+} = authSlice.actions;
 export default authSlice.reducer;

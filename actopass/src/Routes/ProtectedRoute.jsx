@@ -1,9 +1,9 @@
-// import { useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { Navigate, useLocation } from "react-router-dom";
 
 const ProtectedRoute = ({ children }) => {
-  // const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
-  const isAuthenticated = !!localStorage.getItem("token");
+  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  // const isAuthenticated = !!localStorage.getItem("token");
   const location = useLocation();
   if (!isAuthenticated) {
     return <Navigate to="/" state={{ from: location }} replace />;

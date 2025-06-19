@@ -15,6 +15,7 @@ import {
   DialogActions,
 } from "@mui/material";
 import PercentIcon from "@mui/icons-material/Percent";
+import { useSnackbar } from "notistack";
 import CircularProgress from "@mui/material/CircularProgress";
 import Grid from "@mui/material/GridLegacy";
 import { useState, useEffect, useMemo, useCallback } from "react";
@@ -60,6 +61,8 @@ const BookingSummary = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const bookingData = location.state || {};
+  const { enqueueSnackbar } = useSnackbar();
+
   // const reduxBookingData = useSelector((state) => state.booking.bookingData);
   // const bookingData = location.state || reduxBookingData;
   // useEffect(() => {
@@ -103,7 +106,6 @@ const BookingSummary = () => {
     EventMaster_Seatins,
     ...rest
   } = bookingData;
-  console.log("Booking Data:", bookingData);
 
   useEffect(() => {
     if (
@@ -249,6 +251,13 @@ const BookingSummary = () => {
     };
   };
   const handleProceedToPay = useCallback(async () => {
+    if (
+      localStorage.getItem("user") === null ||
+      localStorage.getItem("user") === undefined
+    ) {
+      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("isAuthenticated", isAuthenticated);
+    }
     const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
     const isCombo = bookingData.passType === "Combo Pass";
 
@@ -376,7 +385,6 @@ const BookingSummary = () => {
             DeviceType: "shopify",
             ...discountPayload,
           };
-          console.log("Payment Payload:", paymentPayload);
 
           sessionStorage.setItem(
             "bookingInitData",
@@ -399,6 +407,10 @@ const BookingSummary = () => {
 
           window.location.replace(redirectUrl);
         }
+      } else {
+        enqueueSnackbar(response.ResponseMessage || "Tickets not available", {
+          variant: response.MessageType || "error",
+        });
       }
     } catch (err) {
       console.error("Error checking availability:", err);

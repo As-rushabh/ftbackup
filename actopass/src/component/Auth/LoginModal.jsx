@@ -55,6 +55,7 @@ export default function LoginModal() {
   const [name, setName] = useState("");
   const [gender, setGender] = useState("");
   const [dob, setDob] = useState("");
+  const [selectedCity, setSelectedCity] = useState(null);
   const [profileImageBase64, setProfileImageBase64] = useState("");
   const [loginData, setLoginData] = useState(null);
   const [cityId, setCityId] = useState("");
@@ -66,6 +67,7 @@ export default function LoginModal() {
   const [checkMobileExists] = useCheckMobileExistsMutation();
   const [createMobilenumber] = useCreateMobilenumberMutation();
   const { data: cityData, isLoading: citiesLoading } = useGetCityQuery();
+
 
   const cities = cityData ?? [];
   const formatCityName = (value) => {
@@ -91,27 +93,11 @@ export default function LoginModal() {
     setStep("login");
   };
   const validateForm = () => {
-    if (!name.trim()) {
-      setRegisterError("Please enter your name.");
-      return false;
-    }
-    if (!dob) {
-      setRegisterError("Please enter your date of birth.");
-      return false;
-    }
-    if (!gender) {
-      setRegisterError("Please select your gender.");
-      return false;
-    }
     if (!cityId) {
       setRegisterError("Please select your city.");
       return false;
     }
-    if (!profileImageBase64) {
-      setRegisterError("Please upload a profile image.");
-      return false;
-    }
-    setRegisterError(""); // clear on success
+    setRegisterError("");
     return true;
   };
 
@@ -139,10 +125,10 @@ export default function LoginModal() {
       const res = await checkMobileExists(mobile);
       const data = res?.data;
 
-      if (data?.response === "0" || data?.response === "1") {
+      if (data?.response) {
         setServerOtp(data.otp.toString());
-        localStorage.setItem("MobileNo", data.MobileNo);
-        localStorage.setItem("AuthorizationKey", data.AuthorizationKey);
+        // localStorage.setItem("MobileNo", data.MobileNo);
+        // localStorage.setItem("AuthorizationKey", data.AuthorizationKey);
         setLoginData(data);
         setStep("otp");
       } else {
@@ -168,15 +154,7 @@ export default function LoginModal() {
       return;
     }
 
-    const storedMobile = localStorage.getItem("MobileNo");
-    const storedAuthKey = localStorage.getItem("AuthorizationKey");
-
-    if (
-      !storedMobile ||
-      !storedAuthKey ||
-      !loginData ||
-      !loginData.Mobile_Loginid
-    ) {
+    if (!loginData || loginData?.response == "1") {
       setStep("register");
       return;
     }
@@ -184,30 +162,39 @@ export default function LoginModal() {
     const isRegistered = loginData?.response === "0";
 
     const payload = {
-      MobileNo: storedMobile,
+      MobileNo: loginData.MobileNo || "",
       Mobile_Loginid: loginData.Mobile_Loginid || "",
+      FirstName: loginData.FirstName || "",
+      LastName: loginData.LastName || "",
       FullName: loginData.FullName || "",
       Gender: loginData.Gender || "",
       DOB: loginData.DOB || "",
       CityName: loginData.CityName || "",
+      CityId: loginData.CityId || "",
+      UserCode: loginData.UserCode || "",
       Profile_Image: loginData.Profile_Image || "",
-      AuthorizationKey: storedAuthKey,
+      AuthorizationKey: loginData.AuthorizationKey || "",
+      IsKhelaiyaRegistered: loginData.IsKhelaiyaRegistered,
     };
 
+    // Update user in local storage and Redux state
     storeUserToLocal(payload);
+    dispatch(setUser(payload));
 
-    dispatch(login({ phone: storedMobile, name: payload.FullName }));
-    dispatch(closeLoginModal());
+    if (isRegistered) {
+      // dispatch(login({ phone: storedMobile, name: payload.FullName }));
+      dispatch(login(payload));
 
-    enqueueSnackbar(
-      isRegistered
-        ? "Login successful!"
-        : "OTP verified! Please complete registration.",
-      { variant: "success" }
-    );
+      dispatch(closeLoginModal());
+      enqueueSnackbar("Login successful!", { variant: "success" });
+    } else {
+      enqueueSnackbar("OTP verified! Please complete registration.", {
+        variant: "success",
+      });
+      setStep("register");
+    }
 
     clearForm();
-    setStep(isRegistered ? "login" : "register");
   };
 
   const handleRegister = async () => {
@@ -217,7 +204,7 @@ export default function LoginModal() {
 
     const firstName = name.trim().split(" ")[0] || "";
     const lastName = name.trim().split(" ").slice(1).join(" ");
-    const selectedCity = cities.find((city) => city.CityId === cityId);
+
     const formattedDOB = dob ? new Date(dob).toISOString().split("T")[0] : "";
     const pureBase64 = profileImageBase64?.split(",")[1] || "";
 
@@ -260,6 +247,7 @@ export default function LoginModal() {
           DOB: formattedDOB,
           CityName: selectedCity.CityName,
           Profile_Image: res?.Profile_Image || "",
+          Profile_Image_Base64: pureBase64,
           AuthorizationKey: res?.AuthorizationKey || "",
         };
 
@@ -280,20 +268,10 @@ export default function LoginModal() {
     }
   };
 
-  useEffect(() => {
-    const existingUser = localStorage.getItem("user");
-    if (existingUser) {
-      const user = JSON.parse(existingUser);
-      dispatch(setUser(user));
-      dispatch(login({ phone: user.MobileNo, name: user.FullName }));
-      dispatch(closeLoginModal());
-    }
-  }, [dispatch]);
-
   return (
     <Dialog open={isOpen} onClose={handleClose} maxWidth="xs" fullWidth>
       <DialogTitle sx={{ display: "flex", justifyContent: "space-between" }}>
-        <Box component="img" src={images.logo} alt="Logo" sx={{ height: 40 }} />
+        <Box component="img" src={images.logo} alt="Logo" />
         <IconButton onClick={handleClose}>
           <CloseIcon />
         </IconButton>
@@ -336,6 +314,8 @@ export default function LoginModal() {
             <TextField
               fullWidth
               type="tel"
+              autoFocus
+              inputMode="numeric"
               placeholder="Enter OTP"
               value={otp}
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
@@ -358,8 +338,15 @@ export default function LoginModal() {
               Verify
             </Button>
             <Typography
-              variant="caption"
-              sx={{ mt: 1 }}
+              variant="body2"
+              sx={{
+                mt: 1,
+                cursor: "pointer",
+                color: "primary.main",
+                "&:hover": { textDecoration: "underline" },
+                size: "small",
+                textAlign: "left",
+              }}
               onClick={handleLogin}
               color="primary"
               style={{ cursor: "pointer" }}
@@ -380,7 +367,6 @@ export default function LoginModal() {
               label="Full Name"
               value={name || ""}
               onChange={(e) => setName(e.target.value)}
-              error={!name && !!registerError}
               helperText={!name && registerError ? registerError : ""}
               sx={{ mb: 2 }}
             />
@@ -418,16 +404,28 @@ export default function LoginModal() {
             <Autocomplete
               freeSolo
               options={cities?.map((city) => city.CityName) || []}
+              loading={!cities?.length}
               inputValue={search}
               onInputChange={(event, newInputValue) => {
                 setSearch(newInputValue);
+
                 const matchedCity = cities.find(
                   (c) =>
                     c.CityName.toLowerCase() === newInputValue.toLowerCase()
                 );
-                setCityId(matchedCity ? matchedCity.CityId : "");
+
+                if (matchedCity) {
+                  if (cityId !== matchedCity.CityId) {
+                    setCityId(matchedCity.CityId);
+                  }
+                  if (selectedCity?.CityId !== matchedCity.CityId) {
+                    setSelectedCity(matchedCity);
+                  }
+                } else {
+                  if (cityId !== "") setCityId("");
+                  if (selectedCity !== null) setSelectedCity(null);
+                }
               }}
-              sx={{ mb: 2 }}
               renderInput={(params) => (
                 <TextField
                   {...params}
@@ -460,19 +458,23 @@ export default function LoginModal() {
                 accept="image/*"
                 onChange={(e) => {
                   const file = e.target.files[0];
-                  if (file) {
-                    if (file.size > 1024 * 1024) {
-                      setRegisterError("Image must be less than 1MB");
-                      return;
-                    }
+                  if (!file) return;
 
-                    const reader = new FileReader();
-                    reader.onloadend = () => {
-                      const base64 = reader.result;
-                      setProfileImageBase64(base64);
-                    };
-                    reader.readAsDataURL(file);
+                  if (!file.type.match("image.*")) {
+                    setRegisterError("Please select an image file");
+                    return;
                   }
+
+                  if (file.size > 1024 * 1024) {
+                    setRegisterError("Image must be less than 1MB");
+                    return;
+                  }
+
+                  const reader = new FileReader();
+                  reader.onload = () => {
+                    setProfileImageBase64(reader.result);
+                  };
+                  reader.readAsDataURL(file);
                 }}
               />
             </Button>
@@ -496,7 +498,7 @@ export default function LoginModal() {
               fullWidth
               variant="contained"
               onClick={handleRegister}
-              disabled={isLoading}
+              disabled={!cityId || isLoading}
             >
               {isLoading ? <CircularProgress size={24} /> : "Register"}
             </Button>

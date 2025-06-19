@@ -11,13 +11,17 @@ import {
   Tooltip,
   MenuItem,
   Autocomplete,
+  CircularProgress,
 } from "@mui/material";
 import Grid from "@mui/material/GridLegacy";
 import EditIcon from "@mui/icons-material/Edit";
 import SaveIcon from "@mui/icons-material/Save";
+import CancelIcon from "@mui/icons-material/Cancel";
+import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import {
+  clearAuth,
   closeLoginModal,
   logout,
   openLoginModal,
@@ -26,57 +30,74 @@ import {
 import { useUpdateMobileNumberMutation } from "../../Redux/Apislice/Auth";
 import { useSnackbar } from "notistack";
 import { useGetCityQuery } from "../../Redux/Apislice/City";
+import { styled } from "@mui/material/styles";
+
+const VisuallyHiddenInput = styled("input")({
+  clip: "rect(0 0 0 0)",
+  clipPath: "inset(50%)",
+  height: 1,
+  overflow: "hidden",
+  position: "absolute",
+  bottom: 0,
+  left: 0,
+  whiteSpace: "nowrap",
+  width: 1,
+});
 
 export default function Profile() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
-  const user = useSelector((state) => state.auth.user);
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
   const [isEditing, setIsEditing] = useState(false);
   const [editableUser, setEditableUser] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
   const [updateMobileNumber] = useUpdateMobileNumberMutation();
-  const { data: cities = [] } = useGetCityQuery();
+  const { data: cities = [], isLoading: citiesLoading } = useGetCityQuery();
+  const [originalUser, setOriginalUser] = useState({});
+
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    const parsedUser = storedUser ? JSON.parse(storedUser) : null;
+    if (!user) return;
 
-    if (parsedUser?.MobileNo) {
-      setTimeout(() => {
-        dispatch(setUser(parsedUser));
+    const storedUser = user || JSON.parse(localStorage.getItem("user")) || {};
+    const fullName =
+      storedUser?.FullName ||
+      `${storedUser?.FirstName || ""} ${storedUser?.LastName || ""}`.trim();
 
-        const fullName =
-          parsedUser?.FullName ||
-          `${parsedUser?.FirstName || ""} ${parsedUser?.LastName || ""}`.trim();
+    const cityName =
+      cities.find((city) => city.CityId === storedUser?.CityId)?.CityName ||
+      storedUser?.CityName ||
+      "";
 
-        const cityName =
-          cities.find((city) => city.CityId === parsedUser?.CityId)?.CityName ||
-          "";
+    const populatedUser = {
+      ...storedUser,
+      Mobile_Loginid: storedUser?.Mobile_Loginid || "",
+      FullName: fullName,
+      Gender: storedUser?.Gender || "",
+      DOB: storedUser?.DOB || "",
+      CityId: storedUser?.CityId || "",
+      CityName: cityName,
+      Profile_Image_Base64: storedUser?.Profile_Image_Base64 || "",
+    };
 
-        setEditableUser({
-          ...parsedUser,
-          Mobile_Loginid: parsedUser?.Mobile_Loginid || "",
-          FullName: fullName,
-          Gender: parsedUser?.Gender || "",
-          DOB: parsedUser?.DOB || "",
-          CityId: parsedUser?.CityId || "",
-          CityName: parsedUser?.CityName || cityName,
-        });
-      }, 0);
-    }
-  }, [dispatch, cities]);
-  
+    setEditableUser(populatedUser);
+    setOriginalUser(populatedUser);
+  }, [user, cities]);
 
   const handleEditToggle = () => {
+    if (isEditing) {
+      // Reset to original values when canceling edit
+      setEditableUser(originalUser);
+    }
     setIsEditing((prev) => !prev);
   };
+
   const handleChange = (field, value) => {
     setEditableUser((prev) => ({ ...prev, [field]: value }));
   };
+
   const handleSave = async () => {
-    if (
-      !user?.Mobile_Loginid ||
-      user.Mobile_Loginid !== editableUser.Mobile_Loginid
-    ) {
+    if (!user?.Mobile_Loginid) {
       enqueueSnackbar("Unauthorized update attempt. Please log in again.", {
         variant: "error",
       });
@@ -92,29 +113,39 @@ export default function Profile() {
       firstName,
       lastName,
       fullName: `${firstName} ${lastName}`.trim(),
-      gender: editableUser?.Gender ?? "",
-      dob: editableUser?.DOB ?? "",
-      cityId: editableUser?.CityId ?? "",
-      profileImageBase64: editableUser?.Profile_Image_Base64 ?? "",
+      gender: editableUser?.Gender || "",
+      dob: editableUser?.DOB || "",
+      cityId: Number(editableUser?.CityId) || 0,
+      profileImageBase64: editableUser?.Profile_Image_Base64 || "",
     };
 
-    // Check if at least one field is updated
-    const isModified =
-      firstName !== (user?.FirstName || "") ||
-      lastName !== (user?.LastName || "") ||
-      payload.gender !== (user?.Gender || "") ||
-      payload.dob !== (user?.DOB || "") ||
-      payload.cityId !== (user?.CityId || "") ||
-      payload.profileImageBase64 !== (user?.Profile_Image_Base64 || "");
+    // Check if any field is actually modified
+    const isModified = Object.keys(payload).some(
+      (key) =>
+        JSON.stringify(payload[key]) !==
+        JSON.stringify(
+          {
+            mobileLoginId: user.Mobile_Loginid,
+            firstName: originalUser?.FirstName || "",
+            lastName: originalUser?.LastName || "",
+            fullName: originalUser?.FullName || "",
+            gender: originalUser?.Gender || "",
+            dob: originalUser?.DOB || "",
+            cityId: originalUser?.CityId || 0,
+            profileImageBase64: originalUser?.Profile_Image_Base64 || "",
+          }[key]
+        )
+    );
 
     if (!isModified) {
       enqueueSnackbar("No changes detected to update.", { variant: "info" });
+      setIsEditing(false);
       return;
     }
 
+    setIsLoading(true);
     try {
       const response = await updateMobileNumber(payload).unwrap();
-
       const updatedUser = {
         ...editableUser,
         FirstName: firstName,
@@ -124,35 +155,58 @@ export default function Profile() {
 
       dispatch(setUser(updatedUser));
       localStorage.setItem("user", JSON.stringify(updatedUser));
+      setOriginalUser(updatedUser);
       setIsEditing(false);
       enqueueSnackbar("Profile updated successfully!", { variant: "success" });
     } catch (error) {
-      enqueueSnackbar("Failed to update profile. Please try again.", {
-        variant: "error",
-      });
+      enqueueSnackbar(
+        error.data?.message || "Failed to update profile. Please try again.",
+        {
+          variant: "error",
+        }
+      );
+    } finally {
+      setIsLoading(false);
     }
-  };
-
-  const getCityNameById = (id) => {
-    const found = cities.find((city) => city.CityId === id);
-    return found ? found.CityName : "";
   };
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setEditableUser((prev) => ({
-          ...prev,
-          Profile_Image_Base64: reader.result.split(",")[1],
-        }));
-      };
-      reader.readAsDataURL(file);
+    if (!file) return;
+
+    // Validate file type and size
+    if (!file.type.match("image.*")) {
+      enqueueSnackbar("Please upload an image file", { variant: "error" });
+      return;
     }
+
+    if (file.size > 2 * 1024 * 1024) {
+      enqueueSnackbar("Image size should be less than 2MB", {
+        variant: "error",
+      });
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const base64Image = event.target.result.split(",")[1];
+      const updatedUser = {
+        ...editableUser,
+        Profile_Image_Base64: base64Image,
+      };
+
+      setEditableUser(updatedUser);
+      enqueueSnackbar("Image uploaded successfully!", {
+        variant: "success",
+      });
+    };
+    reader.onerror = () => {
+      enqueueSnackbar("Error reading image file", { variant: "error" });
+    };
+    reader.readAsDataURL(file);
   };
 
-  if (!user?.MobileNo) {
+  if (!isAuthenticated || !user) {
     return (
       <Box sx={{ p: 3 }}>
         <Paper
@@ -163,17 +217,17 @@ export default function Profile() {
             maxWidth: 500,
             mx: "auto",
             backgroundColor: "#fdfdfd",
+            textAlign: "center",
           }}
         >
-          <Typography variant="h6" align="center" gutterBottom>
-            Please log in or register to view your profile.
+          <Typography variant="h6" gutterBottom>
+            Please log in to view your profile
           </Typography>
-
           <Button
             variant="contained"
             color="primary"
-            fullWidth
             onClick={() => dispatch(openLoginModal())}
+            sx={{ mt: 2 }}
           >
             Login / Register
           </Button>
@@ -183,154 +237,144 @@ export default function Profile() {
   }
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box sx={{ p: { xs: 2, md: 3 } }}>
       <Box
         sx={{
           position: "relative",
-          maxWidth: 600,
+          maxWidth: 800,
           mx: "auto",
         }}
       >
-        <Tooltip title={isEditing ? "Save Profile" : "Edit Profile"}>
-          <IconButton
-            onClick={isEditing ? handleSave : handleEditToggle}
-            sx={{
-              position: "absolute",
-              top: 10,
-              right: 10,
-              zIndex: 1,
-              backgroundColor: "#ffffff",
-              border: "1px solid #ccc",
-              boxShadow: 3,
-              "&:hover": {
-                backgroundColor: "#f0f0f0",
-              },
-            }}
-          >
-            {isEditing ? <SaveIcon /> : <EditIcon />}
-          </IconButton>
-        </Tooltip>
-
         <Paper
           elevation={4}
           sx={{
-            p: 4,
-            borderRadius: 6,
+            p: { xs: 3, md: 4 },
+            borderRadius: 3,
             background: "linear-gradient(to bottom, #f9fafc, #ffffff)",
             boxShadow: "0 8px 20px rgba(0,0,0,0.05)",
           }}
         >
           <Box
-            display="flex"
-            justifyContent="center"
-            position="relative"
-            mb={2}
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              mb: 3,
+            }}
           >
-            <Avatar
-              alt={editableUser?.FullName}
-              src={
-                editableUser?.Profile_Image_Base64
-                  ? `data:image/${
-                      editableUser?.Profile_Image_Type || "jpeg"
-                    };base64,${editableUser?.Profile_Image_Base64}`
-                  : user?.Profile_Image
-              }
-              sx={{
-                width: 120,
-                height: 120,
-                border: "4px solid white",
-                boxShadow: 2,
-              }}
-            />
-            {isEditing && (
-              <Button
-                variant="contained"
-                component="label"
-                size="small"
-                sx={{
-                  position: "absolute",
-                  bottom: 0,
-                  right: "calc(50% - 60px)",
-                  backgroundColor: "#ffffff",
-                  color: "#000",
-                  fontSize: "0.75rem",
-                  px: 2,
-                  py: 0.5,
-                  boxShadow: 2,
-                }}
-              >
-                Upload
-                <input
-                  type="file"
-                  hidden
-                  accept="image/*"
-                  onChange={handleImageUpload}
-                />
-              </Button>
-            )}
+            <Typography variant="h5" fontWeight="bold">
+              My Profile
+            </Typography>
+            <Box>
+              {isEditing ? (
+                <>
+                  <Button
+                    variant="outlined"
+                    color="error"
+                    onClick={handleEditToggle}
+                    startIcon={<CancelIcon />}
+                    sx={{ mr: 1 }}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    variant="contained"
+                    onClick={handleSave}
+                    startIcon={
+                      isLoading ? (
+                        <CircularProgress size={20} color="inherit" />
+                      ) : (
+                        <SaveIcon />
+                      )
+                    }
+                    disabled={isLoading}
+                  >
+                    Save
+                  </Button>
+                </>
+              ) : (
+                <Button onClick={handleEditToggle} startIcon={<EditIcon />}>
+                  Edit
+                </Button>
+              )}
+            </Box>
           </Box>
 
           <Divider sx={{ my: 2 }} />
 
-          <Grid container spacing={2}>
-            <Grid item xs={12} sm={6}>
-              <Typography variant="caption" color="text.secondary">
-                Full name
-              </Typography>
+          <Grid container spacing={3}>
+            <Grid
+              item
+              xs={12}
+              sx={{ display: "flex", justifyContent: "center" }}
+            >
+              <Box
+                sx={{
+                  position: "relative",
+                  width: 120,
+                  height: 120,
+                  marginBottom: 4,
+                }}
+              >
+                <Avatar
+                  alt={editableUser?.FullName}
+                  src={
+                    editableUser?.Profile_Image_Base64
+                      ? `data:image/jpeg;base64,${editableUser.Profile_Image_Base64}`
+                      : editableUser?.Profile_Image || "/default-avatar.png"
+                  }
+                  sx={{
+                    width: 120,
+                    height: 120,
+                    border: "4px solid white",
+                    boxShadow: 2,
+                  }}
+                />
+                {isEditing && (
+                  <Button
+                    component="label"
+                    variant="contained"
+                    color="secondary"
+                    size="small"
+                    startIcon={<CloudUploadIcon />}
+                    sx={{
+                      position: "absolute",
+                      bottom: "-35px",
+                      left: "50%",
+                      transform: "translateX(-50%)",
+                      whiteSpace: "nowrap",
+                      boxShadow: 2,
+                    }}
+                  >
+                    Change
+                    <VisuallyHiddenInput
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                    />
+                  </Button>
+                )}
+              </Box>
+            </Grid>
+
+            <Grid item xs={12} md={6}>
               <TextField
+                label="Full Name"
                 value={editableUser?.FullName || ""}
                 disabled={!isEditing}
                 fullWidth
                 variant="outlined"
                 size="small"
                 onChange={(e) => handleChange("FullName", e.target.value)}
+                InputLabelProps={{ shrink: true }}
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
-              <Typography variant="caption" color="text.secondary">
-                Mobile Number
-              </Typography>
+            <Grid item xs={12} md={6}>
               <TextField
+                label="Mobile Number"
                 value={editableUser?.MobileNo || ""}
                 disabled
-                fullWidth
-                variant="outlined"
-                size="small"
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={6}>
-              <Typography variant="caption" color="text.secondary">
-                Gender
-              </Typography>
-              <TextField
-                select
-                value={
-                  editableUser?.Gender?.charAt(0).toUpperCase() +
-                    editableUser?.Gender?.slice(1).toLowerCase() || ""
-                }
-                disabled={!isEditing}
-                fullWidth
-                variant="outlined"
-                size="small"
-                onChange={(e) => handleChange("Gender", e.target.value)}
-              >
-                <MenuItem value="Male">Male</MenuItem>
-                <MenuItem value="Female">Female</MenuItem>
-                <MenuItem value="Other">Other</MenuItem>
-              </TextField>
-            </Grid>
-
-            <Grid item xs={12} sm={6}>
-              <Typography variant="caption" color="text.secondary">
-                Date of Birth
-              </Typography>
-              <TextField
-                type="date"
-                value={editableUser?.DOB || ""}
-                disabled={!isEditing}
-                onChange={(e) => handleChange("DOB", e.target.value)}
                 fullWidth
                 variant="outlined"
                 size="small"
@@ -338,56 +382,94 @@ export default function Profile() {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
-              <Typography variant="caption" color="text.secondary">
-                City
-              </Typography>
-              {isEditing ? (
-                <>
-                  <Autocomplete
-                    options={[...cities].sort((a, b) =>
-                      a.CityName.localeCompare(b.CityName)
-                    )}
-                    getOptionLabel={(option) => option.CityName}
-                    value={
-                      cities.find(
-                        (city) =>
-                          String(city.CityId) == String(editableUser?.CityId)
-                      ) || null
-                    }
-                    onChange={(e, newValue) => {
-                      handleChange("CityId", newValue?.CityId || "");
-                      handleChange("CityName", newValue?.CityName || "");
-                    }}
-                    renderInput={(params) => (
-                      <TextField {...params} variant="outlined" size="small" />
-                    )}
-                    fullWidth
-                    disableClearable
-                  />
-                </>
+            <Grid item xs={12} md={6}>
+              <TextField
+                select
+                label="Gender"
+                value={editableUser?.Gender || ""}
+                disabled={!isEditing}
+                fullWidth
+                variant="outlined"
+                size="small"
+                onChange={(e) => handleChange("Gender", e.target.value)}
+                InputLabelProps={{ shrink: true }}
+              >
+                <MenuItem value="">Select Gender</MenuItem>
+                <MenuItem value="Male">Male</MenuItem>
+                <MenuItem value="Female">Female</MenuItem>
+                <MenuItem value="Other">Other</MenuItem>
+              </TextField>
+            </Grid>
+
+            <Grid item xs={12} md={6}>
+              <TextField
+                type="date"
+                label="Date of Birth"
+                value={editableUser?.DOB || ""}
+                disabled={!isEditing}
+                onChange={(e) => handleChange("DOB", e.target.value)}
+                fullWidth
+                variant="outlined"
+                size="small"
+                InputLabelProps={{ shrink: true }}
+                inputProps={{
+                  max: new Date().toISOString().split("T")[0],
+                }}
+              />
+            </Grid>
+
+            <Grid item xs={12}>
+              {citiesLoading ? (
+                <CircularProgress size={24} />
               ) : (
-                <TextField
-                  value={getCityNameById(editableUser?.CityId)}
-                  disabled
+                <Autocomplete
+                  options={[...cities].sort((a, b) =>
+                    a.CityName.localeCompare(b.CityName)
+                  )}
+                  getOptionLabel={(option) =>
+                    option?.CityName?.toString() || ""
+                  }
+                  value={
+                    cities.find(
+                      (city) => city.CityId === editableUser?.CityId
+                    ) ||
+                    user?.CityName ||
+                    null
+                  }
+                  onChange={(e, newValue) => {
+                    handleChange("CityId", newValue?.CityId || "");
+                    handleChange("CityName", newValue?.CityName || "");
+                  }}
+                  disabled={!isEditing}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="City"
+                      variant="outlined"
+                      size="small"
+                      InputLabelProps={{ shrink: true }}
+                    />
+                  )}
                   fullWidth
-                  variant="outlined"
-                  size="small"
                 />
               )}
             </Grid>
           </Grid>
 
-          <Box mt={4} textAlign="center">
+          <Box sx={{ mt: 4, display: "flex", justifyContent: "center" }}>
             <Button
               variant="outlined"
               color="error"
               onClick={() => {
-                localStorage.removeItem("user");
                 dispatch(logout());
-                dispatch(openLoginModal());
-                navigate("/home");
+                localStorage.removeItem("user");
+                dispatch(clearAuth());
+                navigate("/");
+                enqueueSnackbar("Logged out", {
+                  variant: "success",
+                });
               }}
+              sx={{ px: 4 }}
             >
               Logout
             </Button>

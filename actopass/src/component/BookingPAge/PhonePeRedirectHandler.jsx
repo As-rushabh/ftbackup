@@ -22,7 +22,7 @@ import {
 } from "../../Redux/Slice/bookingSlice";
 import { useCreatePaymentMutation } from "../../Redux/Apislice/paymentSlice";
 import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm";
-
+import CONFIG from "../../config";
 const PhonePeRedirectHandler = () => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -34,27 +34,7 @@ const PhonePeRedirectHandler = () => {
   const [status, setStatus] = useState("loading");
   const hasNotifiedRef = useRef(false);
   const bookingFinalizedRef = useRef(false);
-  // const { paymentPayload, passType, phonePeRes, bookingData } = useSelector(
-  //   (state) => state.booking
-  // );
 
-  // 🔁 Try restoring from sessionStorage if Redux is empty
-  // useEffect(() => {
-  //   if (!paymentPayload || !passType || !bookingData) {
-  //     const saved = sessionStorage.getItem("bookingInitData");
-  //     if (saved) {
-  //       const { paymentPayload, passType, phonePeRes, bookingData } =
-  //         JSON.parse(saved);
-  //       console.log(
-  //         "session data",
-  //         paymentPayload,
-  //         passType,
-  //         phonePeRes,
-  //         bookingData
-  //       );
-  //     }
-  //   }
-  // }, [paymentPayload, passType, phonePeRes, bookingData]);
 
   useEffect(() => {
     const saved = sessionStorage.getItem("bookingInitData");
@@ -68,25 +48,24 @@ const PhonePeRedirectHandler = () => {
       const redirectPath = params.get("redirect") || "/your-orders";
 
       if (!merchantTransactionId) {
-        enqueueSnackbar("Missing transaction ID!", { variant: "error" });
-        navigate("/");
-        return;
+          enqueueSnackbar("Missing transaction ID!", { variant: "error" });
+          return navigate("/");
       }
-
+      const { MERCHANT_ID, SALT, SALT_INDEX, PHONE_PE_BASE_URL } = CONFIG;
       const cacheKey = `paymentStatus_${merchantTransactionId}`;
-      const merchantId = "TESTPGPAYUATX";
-      const saltKey = "b80c575a-a6b6-4c42-8e6b-9b22d35d894c";
-      const saltIndex = 1;
+      const merchantId = MERCHANT_ID;
+      const saltKey = SALT;
+      const saltIndex = SALT_INDEX;
+
+
       const urlPath = `/pg/v1/status/${merchantId}/${merchantTransactionId}`;
       const xVerify = sha256(urlPath + saltKey) + "###" + saltIndex;
 
       try {
-        const res = await fetch(
-          `https://api-preprod.phonepe.com/apis/pg-sandbox${urlPath}`,
-          {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
+        const res = await fetch(`${PHONE_PE_BASE_URL}${urlPath}`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
               "X-VERIFY": xVerify,
               "X-MERCHANT-ID": merchantId,
             },
@@ -94,7 +73,7 @@ const PhonePeRedirectHandler = () => {
         );
 
         const result = await res.json();
-        console.log("Payment status result:", result);
+
 
         const paymentStatus = result?.data?.state;
 
@@ -140,15 +119,9 @@ const PhonePeRedirectHandler = () => {
   }, []);
 
   const finalizeBooking = async (initData) => {
-    if (bookingFinalizedRef.current) return; 
+    if (bookingFinalizedRef.current) return;
     bookingFinalizedRef.current = true;
     const { paymentPayload, passType, bookingData } = initData || {};
-
-    console.log("Finalizing booking with data:", {
-      paymentPayload,
-      passType,
-      bookingData,
-    });
 
     try {
       const response = await createPayment({
@@ -159,14 +132,6 @@ const PhonePeRedirectHandler = () => {
       const isSuccess =
         response?.responsecode === "0" &&
         response?.responsemessage?.toLowerCase() === "success";
-
-      console.log(
-        "booking form data",
-        response,
-        isSuccess,
-        bookingData?.additionalFormData,
-        paymentPayload
-      );
 
       if (isSuccess) {
         enqueueSnackbar("Booking Confirmed!", { variant: "success" });
@@ -205,12 +170,12 @@ const PhonePeRedirectHandler = () => {
             console.error("❌ Error submitting form answers:", err);
             enqueueSnackbar("Failed to submit attendee form data.", {
               variant: "warning",
-            }); 
+            });
           }
         }
       }
     } catch (err) {
-      console.log("❌ createPayment error:", err);
+      // console.log("❌ createPayment error:", err);
       const errorMsg = err?.data?.message || err?.message || "Payment failed!";
       enqueueSnackbar(`Payment Error: ${errorMsg}`, { variant: "error" });
     }

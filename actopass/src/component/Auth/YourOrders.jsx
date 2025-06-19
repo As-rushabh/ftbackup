@@ -28,7 +28,7 @@ export default function YourOrders() {
   const [mobile, setMobile] = useState("");
 
   useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem("user"));
+    const storedUser = user || JSON.parse(localStorage.getItem("user")) || {};
     if (storedUser?.MobileNo) {
       setMobile(storedUser.MobileNo);
       dispatch(setUser(storedUser));
