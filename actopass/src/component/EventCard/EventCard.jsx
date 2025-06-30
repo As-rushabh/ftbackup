@@ -10,6 +10,7 @@ import {
 import StarIcon from "@mui/icons-material/Star";
 import { MdCurrencyRupee } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
+import { images } from "../image";
 export default function EventCard({ data }) {
   const navigate = useNavigate();
   // const handleClick = () => {
@@ -68,8 +69,12 @@ export default function EventCard({ data }) {
       <Box sx={{ position: "relative", height: "max-content" }}>
         <CardMedia
           component="img"
-          image={data.image}
-          alt={data.title}
+          image={data.image || images.nofound}
+          alt={data.title || "Image"}
+          onError={(e) => {
+            e.target.onerror = null; 
+            e.target.src = images.nofound;
+          }}
           sx={{
             width: "100%",
             height: "auto",

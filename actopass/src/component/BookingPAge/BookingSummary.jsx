@@ -45,6 +45,7 @@ import { useApplyDiscountMutation } from "../../Redux/Apislice/Discount";
 import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm";
 import { setPaymentInitResponse } from "../../Redux/Slice/bookingSlice";
 import useIpAddress from "./useIpAddress";
+import { images } from "../image";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -74,7 +75,6 @@ const BookingSummary = () => {
   //   }
   // }, [location.state, reduxBookingData, dispatch]);
   const [submitEventAnswers] = useSubmitEventAnswersMutation();
-
 
   const [checkAvailability, { isLoading, isSuccess, isError, data, error }] =
     useCheckAvailabilityMutation();
@@ -296,7 +296,7 @@ const BookingSummary = () => {
         BookingDate,
         passType,
       } = bookingData;
-     
+
       const ticketDetails = SubDeatils.map((ticket) => ({
         EventMasterid,
         ticketTypeid: ticket.TicketTypeid,
@@ -306,7 +306,6 @@ const BookingSummary = () => {
         quantity: ticket.quantity,
         TicketAmount: ticket.ticketPrice || ticket.amount,
       }));
-   
 
       let response;
       if (passType === "Session Pass") {
@@ -333,7 +332,6 @@ const BookingSummary = () => {
           SubDeatils: ticketDetails,
         }).unwrap();
       }
-    
 
       if (response?.ResponseCode !== 0 || !response?.IsAvailable) {
         enqueueSnackbar(response?.ResponseMessage || "Tickets not available", {
@@ -492,8 +490,7 @@ const BookingSummary = () => {
                   <Box
                     component="img"
                     src={
-                      bookingData?.EventImage?.Event_FilePath ||
-                      "/default-event.jpg"
+                      bookingData?.EventImage?.Event_FilePath || images.nofound
                     }
                     alt={bookingData?.eventName || "Event image"}
                     sx={{
@@ -501,6 +498,10 @@ const BookingSummary = () => {
                       height: "100%",
                       objectFit: "cover",
                       display: "block",
+                    }}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = images.nofound;
                     }}
                   />
                 </Box>

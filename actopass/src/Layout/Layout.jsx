@@ -233,8 +233,7 @@ export default function Layout() {
                       }
                       sx={{ width: 32, height: 32 }}
                       onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = "/default-avatar.png";
+                        e.target.onerror = null;              
                       }}
                     />
                   ) : (

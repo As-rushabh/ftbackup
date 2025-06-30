@@ -9,7 +9,7 @@ import { useSelector } from "react-redux";
 import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
 import Skeleton from "@mui/material/Skeleton";
 import { FiArrowRight } from "react-icons/fi";
-import TopEventSlider from "../Slider/TopEventSlider";
+// import TopEventSlider from "../Slider/TopEventSlider";
 export default function Events({
   text1,
   text2,

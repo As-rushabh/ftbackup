@@ -560,8 +560,10 @@ export default function BookingFlow() {
     IpAddress,
     Mobile_LoginId,
   ]);
-  
-  
+
+  const selectedVenueData = venueData
+    ?.flatMap((city) => city.SubDetails || [])
+    ?.find((event) => event.EventMasterid === selectedVenue);
 
   return (
     <>
@@ -591,10 +593,17 @@ export default function BookingFlow() {
             </IconButton>
 
             {/* Event Title */}
-            {eventData?.EventName && (
+            {/* {eventData?.EventName && (
               <Typography variant="h6" fontWeight="600" textAlign="center">
                 {eventData.EventName}
               </Typography>
+            )} */}
+            {selectedVenueData && (
+              <Box>
+                <Typography variant="h6">
+                  {selectedVenueData.EventName}
+                </Typography>
+              </Box>
             )}
 
             {/* Cancel Button */}

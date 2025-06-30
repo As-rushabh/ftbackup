@@ -66,15 +66,14 @@ import magazineandnewspaper from "../images/Services/printingservice/magazineand
 import stationary from "../images/Services/printingservice/stationary.png";
 import brouchre from "../images/Services/printingservice/brouchre.png";
 
-
 import mainbannerrfid from "../images/Services/rfid/mainbannerrfid.png";
 import mainbannerrfidmobile from "../images/Services/rfid/mainbannerrfid.png";
 import rfidcashlesssolutions from "../images/Services/rfid/rfidcashlesssolutions.png";
-import powerfuleventmarketingservices from "../images/Services/rfid/powerfuleventmarketingservices.png"
-import comprehensiverfidscansolutions from "../images/Services/rfid/comprehensiverfidscansolutions.png"
+import powerfuleventmarketingservices from "../images/Services/rfid/powerfuleventmarketingservices.png";
+import comprehensiverfidscansolutions from "../images/Services/rfid/comprehensiverfidscansolutions.png";
 
 import mainbannervenue from "../images/Services/venue/mainbannervenue.png";
-import mainbannermobilevenue from "../images/Services/venue/mainbannervenue.png"; 
+import mainbannermobilevenue from "../images/Services/venue/mainbannervenue.png";
 import eventvenue from "../images/Services/venue/eventvenue.png";
 import rightvenue from "../images/Services/venue/rightvenue.png";
 import venuelayout from "../images/Services/venue/venuelayout.png";
@@ -82,7 +81,7 @@ import venuelocation from "../images/Services/venue/venuelocation.png";
 import venuecapacity from "../images/Services/venue/venuecapacity.png";
 import venuebudget from "../images/Services/venue/venuebudget.png";
 import venuetechnicalamenities from "../images/Services/venue/venuetechnicalamenities.png";
-import venueambianceandstyle from "../images/Services/venue/venueambianceandstyle.png"
+import venueambianceandstyle from "../images/Services/venue/venueambianceandstyle.png";
 
 import mainbannerfood from "../images/Services/food/mainbannerfood.png";
 import mainbannerfoodmobile from "../images/Services/food/mainbannerfood.png";
@@ -154,7 +153,7 @@ import a02 from "../images/Sliderimages/ArtistImages/a02.png";
 import a03 from "../images/Sliderimages/ArtistImages/a03.png";
 import a04 from "../images/Sliderimages/ArtistImages/a04.png";
 import a05 from "../images/Sliderimages/ArtistImages/a05.png";
-import actoprd001 from "../images/Sliderimages/ArtistImages/1.png"
+import actoprd001 from "../images/Sliderimages/ArtistImages/1.png";
 
 import acto01 from "../images/Sliderimages/TopEvents/1.png";
 import acto02 from "../images/Sliderimages/TopEvents/2.png";
@@ -185,8 +184,8 @@ import bannerMob2 from "../images/Sliderimages/TopEvents/bannerMob2.png";
 import bannerDesk3 from "../images/Sliderimages/TopEvents/bannerDesk3.png";
 import bannerMob3 from "../images/Sliderimages/TopEvents/bannerMob3.png";
 
-import nofound from "../images/nofound.jpg";
-
+import nofound from "../images/Noimage/Woops.png";
+import nofoundEvents from "../images/Noimage/No_Event Found.png";
 
 import mobapplication from "../images/ApplicationBanner/mobapplication.png";
 import deskapplication from "../images/ApplicationBanner/deskapplication.png";
@@ -200,18 +199,16 @@ import girlicon from "../images/About/girlicon.png";
 import offerbannerdesk from "../images/OfferImages/DISCOUNTIMAGE.jpg";
 import offerbannerdesknew from "../images/OfferImages/bannerdiscountsoffer.png";
 
-
 export const images = {
-
-
   flowericon,
   growicon,
   girlicon,
 
   offerbannerdesk,
   offerbannerdesknew,
-  
+
   nofound,
+  nofoundEvents,
   newimagetwo,
 
   mobapplication,

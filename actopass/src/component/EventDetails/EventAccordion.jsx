@@ -23,6 +23,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import PropTypes from "prop-types";
+import { images } from "../image";
 
 // Constants
 const FALLBACK_IMAGE =
@@ -44,14 +45,15 @@ const styles = {
   swiper: {
     maxWidth: 800,
     width: "100%",
-    borderRadius: 16,
+    borderRadius: 2,
     overflow: "hidden",
-    boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
+    // boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
   },
   media: {
     width: "100%",
     objectFit: "contain",
     display: "block",
+    objectPosition: "left top",
   },
   venuePaper: {
     border: "1px solid #e0b3ff",
@@ -87,14 +89,15 @@ const MediaItem = ({ item, isMobile, onClickMedia }) => {
   if (item.Event_FileType === "Image") {
     return (
       <img
-        src={item.Event_FilePath}
+        src={item.Event_FilePath || images.nofound}
         alt="venue media"
         style={{ ...styles.media, height, cursor: "zoom-in" }}
         onClick={() =>
           onClickMedia({ type: "Image", src: item.Event_FilePath })
         }
         onError={(e) => {
-          e.target.src = FALLBACK_IMAGE;
+          e.target.onerror = null;
+          e.target.src = images.nofound;
         }}
       />
     );
@@ -102,7 +105,7 @@ const MediaItem = ({ item, isMobile, onClickMedia }) => {
 
   return (
     <video
-      src={item.Event_FilePath}
+      src={item.Event_FilePath || images.nofound}
       autoPlay
       muted
       loop
@@ -111,7 +114,8 @@ const MediaItem = ({ item, isMobile, onClickMedia }) => {
       style={{ ...styles.media, height, cursor: "zoom-in" }}
       onClick={() => onClickMedia({ type: "Video", src: item.Event_FilePath })}
       onError={(e) => {
-        e.target.src = FALLBACK_VIDEO;
+        e.target.onerror = null;
+        e.target.src = images.nofound;
       }}
     />
   );
@@ -292,8 +296,8 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
           {zoomedMedia &&
             (zoomedMedia.type === "Image" ? (
               <img
-                src={zoomedMedia.src}
-                alt="Zoomed"
+                src={zoomedMedia.src || images.nofound}
+                alt="Zoomedmedia"
                 style={{
                   width: "100%",
                   height: "auto",
@@ -301,12 +305,13 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
                   objectFit: "contain",
                 }}
                 onError={(e) => {
-                  e.target.src = FALLBACK_IMAGE;
+                  e.target.onerror = null;
+                  e.target.src = images.nofound;
                 }}
               />
             ) : (
               <video
-                src={zoomedMedia.src}
+                src={zoomedMedia.src || images.nofound}
                 controls
                 autoPlay
                 style={{
@@ -316,7 +321,8 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
                   objectFit: "contain",
                 }}
                 onError={(e) => {
-                  e.target.src = FALLBACK_VIDEO;
+                  e.target.onerror = null;
+                  e.target.src = images.nofound;
                 }}
               />
             ))}

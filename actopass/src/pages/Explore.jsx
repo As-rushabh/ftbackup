@@ -217,17 +217,50 @@ const Explore = () => {
   }, [handleScroll]);
 
   // Render helpers
-  const renderErrorState = () => (
-    <Typography color="error" textAlign="center" mt={4}>
-      Failed to load events. {error?.data?.title || "Please try again later."}
-    </Typography>
+  // const renderErrorState = () => (
+  //   <Typography color="error" textAlign="center" mt={4}>
+  //     Failed to load events. {error?.data?.title || "Please try again later."}
+  //   </Typography>
+  // );
+
+  // const renderEmptyState = () => (
+  //   <Typography color="text.secondary" textAlign="center" mt={4}>
+  //     No events found for city <strong>{selectedCity}</strong>.
+  //   </Typography>
+  // );
+  const renderEmptyState = () => (
+    <Box textAlign="center" mt={4}>
+      <Box
+        component="img"
+        src={images.nofoundEvents}
+        alt="No Events Found"
+        sx={{ width: "100%", maxWidth: 350, mx: "auto" }}
+      />
+      <Typography color="text.secondary" mt={2}>
+        No events found for <strong>{selectedCity}</strong>.
+      </Typography>
+    </Box>
   );
 
-  const renderEmptyState = () => (
-    <Typography color="text.secondary" textAlign="center" mt={4}>
-      No events found for city <strong>{selectedCity}</strong>.
-    </Typography>
-  );
+  const renderErrorState = () => {
+    // Only show if it's NOT a "city not found" scenario
+    const isCityNotFound = error?.data?.title === "City Not Found in database";
+    if (isCityNotFound) return null;
+
+    return (
+      <Box textAlign="center" mt={4}>
+        <Box
+          component="img"
+          src={images.nofoundEvents}
+          alt="Error Loading Events"
+          sx={{ width: "100%", maxWidth: 350, mx: "auto" }}
+        />
+        <Typography color="error" mt={2}>
+          Something went wrong. Please try again later.
+        </Typography>
+      </Box>
+    );
+  };
 
   const renderLoadingIndicator = () => (
     <Box textAlign="center" mb={4}>
@@ -250,7 +283,7 @@ const Explore = () => {
             Events in Your City
           </Typography>
 
-          <Box sx={{ position: "relative" }}>
+          {/* <Box sx={{ position: "relative" }}>
             <Box
               onClick={() => setOpenCitySelector(true)}
               sx={{
@@ -277,7 +310,7 @@ const Explore = () => {
                 <Search sx={{ color: "#ffffff", fontSize: "1.5rem" }} />
               </Box>
 
-              {/* ⛔️ Remove Typography wrapper */}
+         
               <Box>
                 <CitySelector
                   open={openCitySelector}
@@ -287,7 +320,7 @@ const Explore = () => {
                 />
               </Box>
             </Box>
-          </Box>
+          </Box> */}
         </Box>
         <Divider sx={{ borderBottom: "1px solid #e0e0e0", mb: 2 }} />
         <Typography variant="body2" color="text.secondary" mb={2}>
@@ -296,9 +329,10 @@ const Explore = () => {
             : "0 events found"}
         </Typography>
 
-        {isError && renderErrorState()}
-        {!isLoading && allEvents.length === 0 && !isError && renderEmptyState()}
-
+        {/* {isError && renderErrorState()}
+        {!isLoading && allEvents.length === 0 && !isError && renderEmptyState()} */}
+        {isError}
+        {!isLoading && allEvents.length === 0 && !isError}
         <Grid container spacing={2} mb={5}>
           {(isLoading ? Array.from({ length: PAGE_SIZE }) : allEvents).map(
             (event, index) => (

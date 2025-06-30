@@ -1,4 +1,5 @@
 import { Grid, Box, Typography } from "@mui/material";
+import { images } from "../image";
 
 const CityGrid = ({ allCities, onSelect }) => {
   return (
@@ -21,8 +22,8 @@ const CityGrid = ({ allCities, onSelect }) => {
             }}
           >
             <img
-              src={city.image}
-              alt={city.name}
+              src={city.image || images.nofound}
+              alt={city.name || "Image"}
               width="50"
               height="50"
               style={{
@@ -30,7 +31,8 @@ const CityGrid = ({ allCities, onSelect }) => {
                 transition: "transform 0.3s ease-in-out",
               }}
               onError={(e) => {
-                e.target.src = "/assets/default-city.png";
+                e.target.onerror = null;
+                e.target.src = images.nofound;
               }}
             />
             <Typography

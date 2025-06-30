@@ -455,10 +455,10 @@ export default function EventDetails() {
               <Grid item size={{ xs: 12, md: 5, lg: 5 }}>
                 <Box
                   component="img"
-                  src={EventMainImage || images.defaultEventImage}
+                  src={EventMainImage || images.nofound}
                   onError={(e) => {
                     e.target.onerror = null;
-                    e.target.src = images.defaultEventImage;
+                    e.target.src = images.nofound;
                   }}
                   alt={EventName || "Event Image"}
                   sx={{
