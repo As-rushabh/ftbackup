@@ -4,11 +4,10 @@ export const ticketSlice = api.injectEndpoints({
   endpoints: (builder) => ({
     getUserTickets: builder.query({
       query: ({ mobile, type = "Upcoming", pageIndex = 1, pageCount }) =>
-        `api/BookTicketList/AllTicket/${mobile}/${type}?PageIndex=${pageIndex}&PageCount=${pageCount}`,
+        `gateway/tickets/${mobile}/${type}?PageIndex=${pageIndex}&PageCount=${pageCount}`,
     }),
     getTicketById: builder.query({
-      query: (BookTicketid) =>
-        `api/BookTicketList/BookTicketid/${BookTicketid}`,
+      query: (BookTicketid) => `gateway/ticket/${BookTicketid}`,
     }),
   }),
   overrideExisting: true,

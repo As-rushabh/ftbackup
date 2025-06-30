@@ -2,11 +2,22 @@ import React, { useEffect } from "react";
 import AppRoutes from "./Routes/AppRoutes";
 import { setUser } from "./Redux/Slice/Authslice";
 import { useDispatch, useSelector } from "react-redux";
+import { setTrackingData } from "./Redux/Slice/trackingSlice";
+import useIpAddress from "./component/BookingPage/useIpAddress";
+import { v4 as uuidv4 } from "uuid";
 
 export default function App() {
   const dispatch = useDispatch();
   const { isAuthenticated, user } = useSelector((state) => state.auth);
-
+  const ip = useIpAddress();
+  const getDeviceUniqueId = () => {
+    let deviceId = localStorage.getItem("deviceUniqueId");
+    if (!deviceId) {
+      deviceId = uuidv4();
+      localStorage.setItem("deviceUniqueId", deviceId);
+    }
+    return deviceId;
+  };
   useEffect(() => {
     if (!isAuthenticated) {
       const storedUser = localStorage.getItem("user");
@@ -20,9 +31,28 @@ export default function App() {
     }
   }, [dispatch, isAuthenticated]);
   useEffect(() => {
-    localStorage.setItem("user", JSON.stringify(user));
-    localStorage.setItem("isAuthenticated", JSON.stringify(isAuthenticated));
-  }, [user, isAuthenticated]);
+    const storedUser = localStorage.getItem("user");
+    const storedAuth = localStorage.getItem("isAuthenticated");
+
+    if (storedUser && storedAuth == true) {
+      try {
+        dispatch(setUser(JSON.parse(storedUser)));
+      } catch (e) {
+        console.error("Invalid user data in localStorage", e);
+      }
+    }
+  }, [dispatch]);
+  useEffect(() => {
+    const deviceId = getDeviceUniqueId();
+    dispatch(
+      setTrackingData({
+        DeviceUniqueId: deviceId,
+        DeviceType: "web",
+        IpAddress: ip,
+        Mobile_LoginId: user?.Mobile_Loginid || 0,
+      })
+    );
+  }, [dispatch, ip, user?.Mobile_Loginid]);
 
   return <AppRoutes />;
 }

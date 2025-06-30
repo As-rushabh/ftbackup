@@ -12,7 +12,7 @@ export const checkAvailabilitySlice = api.injectEndpoints({
         orgainerId,
         ticketTypeid,
       }) => ({
-        url: "api/Payment/check-availability",
+        url: "gateway/availability/single",
         method: "POST",
         body: {
           EventMasterid: eventId,
@@ -32,7 +32,7 @@ export const checkAvailabilitySlice = api.injectEndpoints({
 
     checkAvailabilitySeasonPass: builder.mutation({
       query: ({ eventId, totalTickets, SubDeatils, organizerId }) => ({
-        url: "api/Payment/check-availability-seasonpass",
+        url: "gateway/availability/season",
         method: "POST",
         body: {
           EventMasterid: eventId,
@@ -52,7 +52,7 @@ export const checkAvailabilitySlice = api.injectEndpoints({
 
     checkAvailabilityComboPass: builder.mutation({
       query: ({ eventId, date, totalTickets, SubDeatils, organizerId }) => ({
-        url: "api/Payment/check-availability-combopass",
+        url: "gateway/availability/combo",
         method: "POST",
         body: {
           EventMasterid: eventId,
@@ -73,6 +73,7 @@ export const checkAvailabilitySlice = api.injectEndpoints({
   }),
   overrideExisting: true,
 });
+
 
 export const {
   useCheckAvailabilityMutation,

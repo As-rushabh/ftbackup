@@ -37,6 +37,7 @@ import {
 import { images } from "../image";
 import { useGetCityQuery } from "../../Redux/Apislice/City";
 import CitySelect from "./CitySelect";
+import { verifyOtp } from "./verifyOtp";
 
 export default function LoginModal() {
   const dispatch = useDispatch();
@@ -67,7 +68,6 @@ export default function LoginModal() {
   const [checkMobileExists] = useCheckMobileExistsMutation();
   const [createMobilenumber] = useCreateMobilenumberMutation();
   const { data: cityData, isLoading: citiesLoading } = useGetCityQuery();
-
 
   const cities = cityData ?? [];
   const formatCityName = (value) => {
@@ -113,6 +113,38 @@ export default function LoginModal() {
     dispatch(closeLoginModal());
   };
 
+  // const handleLogin = async () => {
+  //   setError("");
+  //   if (!/^\d{10}$/.test(mobile)) {
+  //     setError("Enter a valid 10-digit number.");
+  //     return;
+  //   }
+  //   setIsLoading(true);
+  //   try {
+  //     const res = await checkMobileExists(mobile);
+  //     const data = res?.data;
+
+  //     if (data?.AuthorizationKey) {
+  //       dispatch(login(data));
+  //     }
+
+  //     // if (data?.otp) {
+  //     //   setServerOtp(data.otp.toString());
+  //     //   setLoginData(data);
+  //     //   setStep("otp");
+  //     // } else {
+  //     //   enqueueSnackbar("OTP not received. Try again.", {
+  //     //     variant: "warning",
+  //     //   });
+  //     // }
+  //   } catch (err) {
+  //     console.error("Login error:", err);
+  //     setError("Something went wrong. Try again.");
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
+
   const handleLogin = async () => {
     setError("");
     if (!/^\d{10}$/.test(mobile)) {
@@ -124,19 +156,19 @@ export default function LoginModal() {
     try {
       const res = await checkMobileExists(mobile);
       const data = res?.data;
+      if (data?.AuthorizationKey) {
+        localStorage.setItem("AuthorizationKey", data.AuthorizationKey);
+        dispatch(login(data));
+      }
 
-      if (data?.response) {
-        setServerOtp(data.otp.toString());
-        // localStorage.setItem("MobileNo", data.MobileNo);
-        // localStorage.setItem("AuthorizationKey", data.AuthorizationKey);
-        setLoginData(data);
+      if (data?.hasOtp) {
+        setLoginData({ ...data, MobileNo: mobile });
         setStep("otp");
       } else {
-        enqueueSnackbar("Something went wrong. Try again.", {
-          variant: "warning",
-        });
+        enqueueSnackbar("OTP not received. Try again.", { variant: "warning" });
       }
-    } catch {
+    } catch (err) {
+      console.error("Login error:", err);
       setError("Something went wrong. Try again.");
     } finally {
       setIsLoading(false);
@@ -149,53 +181,103 @@ export default function LoginModal() {
       return;
     }
 
-    if (otp !== serverOtp) {
-      setError("Invalid OTP. Please try again.");
-      return;
+    try {
+      const res = await verifyOtp(loginData?.MobileNo, otp);
+
+      if (!res.success) {
+        setError(res.message || "Invalid OTP");
+        return;
+      }
+
+      const isRegistered = loginData?.response === "0";
+
+      const payload = {
+        MobileNo: loginData.MobileNo || "",
+        Mobile_Loginid: loginData.Mobile_Loginid || "",
+        FirstName: loginData.FirstName || "",
+        LastName: loginData.LastName || "",
+        FullName: loginData.FullName || "",
+        Gender: loginData.Gender || "",
+        DOB: loginData.DOB || "",
+        CityName: loginData.CityName || "",
+        CityId: loginData.CityId || "",
+        UserCode: loginData.UserCode || "",
+        Profile_Image: loginData.Profile_Image || "",
+        AuthorizationKey: loginData.AuthorizationKey || "",
+        IsKhelaiyaRegistered: loginData.IsKhelaiyaRegistered,
+      };
+
+      storeUserToLocal(payload);
+      dispatch(setUser(payload));
+
+      if (isRegistered) {
+        dispatch(login(payload));
+        dispatch(closeLoginModal());
+        enqueueSnackbar("Login successful!", { variant: "success" });
+      } else {
+        enqueueSnackbar("OTP verified! Please complete registration.", {
+          variant: "success",
+        });
+        setStep("register");
+      }
+
+      clearForm();
+    } catch (err) {
+      setError("Something went wrong. Try again.");
+      console.error("OTP verify error:", err);
     }
-
-    if (!loginData || loginData?.response == "1") {
-      setStep("register");
-      return;
-    }
-
-    const isRegistered = loginData?.response === "0";
-
-    const payload = {
-      MobileNo: loginData.MobileNo || "",
-      Mobile_Loginid: loginData.Mobile_Loginid || "",
-      FirstName: loginData.FirstName || "",
-      LastName: loginData.LastName || "",
-      FullName: loginData.FullName || "",
-      Gender: loginData.Gender || "",
-      DOB: loginData.DOB || "",
-      CityName: loginData.CityName || "",
-      CityId: loginData.CityId || "",
-      UserCode: loginData.UserCode || "",
-      Profile_Image: loginData.Profile_Image || "",
-      AuthorizationKey: loginData.AuthorizationKey || "",
-      IsKhelaiyaRegistered: loginData.IsKhelaiyaRegistered,
-    };
-
-    // Update user in local storage and Redux state
-    storeUserToLocal(payload);
-    dispatch(setUser(payload));
-
-    if (isRegistered) {
-      // dispatch(login({ phone: storedMobile, name: payload.FullName }));
-      dispatch(login(payload));
-
-      dispatch(closeLoginModal());
-      enqueueSnackbar("Login successful!", { variant: "success" });
-    } else {
-      enqueueSnackbar("OTP verified! Please complete registration.", {
-        variant: "success",
-      });
-      setStep("register");
-    }
-
-    clearForm();
   };
+
+  // const handleVerifyOtp = async () => {
+  //   if (otp.length !== 4) {
+  //     setError("Please enter a valid 4-digit OTP.");
+  //     return;
+  //   }
+
+  //   if (otp !== serverOtp) {
+  //     setError("Invalid OTP. Please try again.");
+  //     return;
+  //   }
+
+  //   if (!loginData || loginData?.response == "1") {
+  //     setStep("register");
+  //     return;
+  //   }
+
+  //   const isRegistered = loginData?.response === "0";
+
+  //   const payload = {
+  //     MobileNo: loginData.MobileNo || "",
+  //     Mobile_Loginid: loginData.Mobile_Loginid || "",
+  //     FirstName: loginData.FirstName || "",
+  //     LastName: loginData.LastName || "",
+  //     FullName: loginData.FullName || "",
+  //     Gender: loginData.Gender || "",
+  //     DOB: loginData.DOB || "",
+  //     CityName: loginData.CityName || "",
+  //     CityId: loginData.CityId || "",
+  //     UserCode: loginData.UserCode || "",
+  //     Profile_Image: loginData.Profile_Image || "",
+  //     AuthorizationKey: loginData.AuthorizationKey || "",
+  //     IsKhelaiyaRegistered: loginData.IsKhelaiyaRegistered,
+  //   };
+  //   storeUserToLocal(payload);
+  //   dispatch(setUser(payload));
+
+  //   if (isRegistered) {
+  //     // dispatch(login({ phone: storedMobile, name: payload.FullName }));
+  //     dispatch(login(payload));
+  //     dispatch(closeLoginModal());
+  //     enqueueSnackbar("Login successful!", { variant: "success" });
+  //   } else {
+  //     enqueueSnackbar("OTP verified! Please complete registration.", {
+  //       variant: "success",
+  //     });
+  //     setStep("register");
+  //   }
+
+  //   clearForm();
+  // };
 
   const handleRegister = async () => {
     if (!validateForm()) return;

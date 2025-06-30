@@ -4,20 +4,15 @@ export const authslice = api.injectEndpoints({
   endpoints: (builder) => ({
     checkMobileExists: builder.mutation({
       query: (phone) => ({
-        url: "api/Mobile_Login/SearchMobileNo",
+        url: "gateway/auth/search-mobile",
         method: "POST",
-        body: {
-          MobileNo: phone,
-        },
-        headers: {
-          "Content-Type": "application/json",
-        },
+        body: { MobileNo: phone },
       }),
     }),
 
     createMobilenumber: builder.mutation({
       query: (userData) => ({
-        url: "api/Mobile_Login/CreateMobileNo",
+        url: "gateway/auth/create-mobile",
         method: "POST",
         body: {
           MobileNo: userData.mobileNo,
@@ -30,15 +25,12 @@ export const authslice = api.injectEndpoints({
           FullName: userData.fullName,
           DOB: userData.dob,
         },
-        headers: {
-          "Content-Type": "application/json",
-        },
       }),
     }),
 
     updateMobileNumber: builder.mutation({
       query: (userData) => ({
-        url: "api/Mobile_Login/UpdateMobileNo",
+        url: "gateway/auth/update-mobile",
         method: "PUT",
         body: {
           Mobile_Loginid: userData.mobileLoginId,
@@ -50,14 +42,12 @@ export const authslice = api.injectEndpoints({
           FullName: userData.fullName,
           DOB: userData.dob,
         },
-        headers: {
-          "Content-Type": "application/json",
-        },
       }),
     }),
   }),
   overrideExisting: true,
 });
+
 
 export const {
   useCheckMobileExistsMutation,

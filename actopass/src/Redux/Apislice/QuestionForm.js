@@ -3,28 +3,22 @@ import { api } from "../Api";
 export const EventSlice = api.injectEndpoints({
   endpoints: (builder) => ({
     getEventMaster: builder.query({
-      query: (EventMasterid) => `api/HomeScreen/EventMaster/${EventMasterid}`,
+      query: (EventMasterid) => `gateway/event/${EventMasterid}`,
     }),
 
     uploadBase64Image: builder.mutation({
       query: (base64Image) => ({
-        url: "api/HomeScreen/Base64ConvertImage",
+        url: "gateway/event/upload-image",
         method: "POST",
         body: { base64ImageGet: base64Image },
-        headers: {
-          "Content-Type": "application/json",
-        },
       }),
     }),
 
     submitEventAnswers: builder.mutation({
       query: (answerPayload) => ({
-        url: "api/HomeScreen/EventMaster/Multiple_answer",
+        url: "gateway/event/submit-answers",
         method: "POST",
         body: answerPayload,
-        headers: {
-          "Content-Type": "application/json",
-        },
       }),
     }),
   }),
@@ -34,5 +28,5 @@ export const EventSlice = api.injectEndpoints({
 export const {
   useGetEventMasterQuery,
   useUploadBase64ImageMutation,
-  useSubmitEventAnswersMutation, 
+  useSubmitEventAnswersMutation,
 } = EventSlice;

@@ -8,73 +8,139 @@ import {
   Button,
   Container,
 } from "@mui/material";
+import { useSelector } from "react-redux";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ErrorIcon from "@mui/icons-material/Error";
 import HourglassEmptyIcon from "@mui/icons-material/HourglassEmpty";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 import { useSnackbar } from "notistack";
 import { sha256 } from "js-sha256";
 import { images } from "../image";
-import { useSelector, useDispatch } from "react-redux";
-import {
-  clearPaymentInitResponse,
-  setPaymentInitResponse,
-} from "../../Redux/Slice/bookingSlice";
-import { useCreatePaymentMutation } from "../../Redux/Apislice/paymentSlice";
-import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm";
 import CONFIG from "../../config";
+import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 const PhonePeRedirectHandler = () => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
-  const [createPayment] = useCreatePaymentMutation();
-  const [submitEventAnswers] = useSubmitEventAnswersMutation();
-  const dispatch = useDispatch();
-  const [bookingInitData, setBookingInitData] = useState(null);
   const [status, setStatus] = useState("loading");
+  const [isFinalizing, setIsFinalizing] = useState(false);
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
   const hasNotifiedRef = useRef(false);
-  const bookingFinalizedRef = useRef(false);
+  const hasFinalizedRef = useRef(false);
+  const hasCheckedStatusRef = useRef(false);
+  const [trackVisitor] = useTrackVisitorMutation();
+  const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
+    (state) => state.tracking
+  );
+  const merchantTransactionId = params.get("transactionId");
+  const redirectPath = params.get("redirect") || "/your-orders";
 
+  const finalizeBackendBooking = async () => {
+    if (hasFinalizedRef.current || !merchantTransactionId) return;
+    hasFinalizedRef.current = true;
+
+    setIsFinalizing(true);
+    try {
+      const response = await fetch("/gateway/finalize/verify-and-finalize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ transactionId: merchantTransactionId }),
+      });
+
+      const result = await response.json();
+      if (result?.success) {
+        enqueueSnackbar("Thank you! Your ticket booking is confirmed.", {
+          variant: "success",
+        });
+
+        const { finalizeResult, additionalFormData } = result;
+        const bookTicketId = finalizeResult?.bookticketid;
+        const userMobile = user?.MobileNo || localStorage.getItem("MobileNo");
+
+        // TRACK VISITOR FOR FINAL BOOKING
+        trackVisitor({
+          // EventMasterId: bookingData?.EventMasterid || 0,
+          // OrganizerLoginId: bookingData?.OrganizerLoginid || 0,
+          ...result.trackingInfo,
+          DeviceUniqueId,
+          DeviceType,
+          IpAddress,
+          Mobile_LoginId,
+          IsFinalBooking: true,
+          IsClickOnEvent: false,
+          IsClickOnVenues: false,
+          IsClickOnDateTime: false,
+          IsClickOnTicketType: false,
+        });
+
+        if (additionalFormData?.length && bookTicketId) {
+          const answerList = Object.entries(additionalFormData[0]).map(
+            ([questionId, value]) => {
+              let answer = "";
+
+              if (Array.isArray(value)) {
+                answer = value.join(", ");
+              } else if (typeof value === "object" && value?.ImageName) {
+                answer = value.ImageName;
+              } else {
+                answer = value;
+              }
+              return {
+                EventMaster_Questionid: parseInt(questionId),
+                Answer: answer,
+              };
+            }
+          );
+
+          const submitAnswersPayload = [
+            {
+              BookTicketid: bookTicketId,
+              User: userMobile,
+              AnswerDetailsList: answerList,
+            },
+          ];
+
+          await fetch("/gateway/event/submit-answers", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(submitAnswersPayload),
+          });
+        }
+      } else {
+        enqueueSnackbar("Booking failed: " + result.message, {
+          variant: "error",
+        });
+      }
+    } catch (error) {
+      console.error("Finalize booking error:", error);
+      enqueueSnackbar("Server error finalizing booking", { variant: "error" });
+    } finally {
+      setIsFinalizing(false);
+    }
+  };
 
   useEffect(() => {
-    const saved = sessionStorage.getItem("bookingInitData");
-    const parsed = JSON.parse(saved);
-    if (saved) {
-      setBookingInitData(parsed);
-    }
-
     const checkPaymentStatus = async () => {
-      const merchantTransactionId = params.get("transactionId");
-      const redirectPath = params.get("redirect") || "/your-orders";
+      if (!merchantTransactionId || hasCheckedStatusRef.current) return;
+      hasCheckedStatusRef.current = true;
 
-      if (!merchantTransactionId) {
-          enqueueSnackbar("Missing transaction ID!", { variant: "error" });
-          return navigate("/");
-      }
       const { MERCHANT_ID, SALT, SALT_INDEX, PHONE_PE_BASE_URL } = CONFIG;
-      const cacheKey = `paymentStatus_${merchantTransactionId}`;
-      const merchantId = MERCHANT_ID;
-      const saltKey = SALT;
-      const saltIndex = SALT_INDEX;
-
-
-      const urlPath = `/pg/v1/status/${merchantId}/${merchantTransactionId}`;
-      const xVerify = sha256(urlPath + saltKey) + "###" + saltIndex;
+      const urlPath = `/pg/v1/status/${MERCHANT_ID}/${merchantTransactionId}`;
+      const xVerify = sha256(urlPath + SALT) + "###" + SALT_INDEX;
 
       try {
         const res = await fetch(`${PHONE_PE_BASE_URL}${urlPath}`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-              "X-VERIFY": xVerify,
-              "X-MERCHANT-ID": merchantId,
-            },
-          }
-        );
+            "X-VERIFY": xVerify,
+            "X-MERCHANT-ID": MERCHANT_ID,
+          },
+        });
 
         const result = await res.json();
-
-
         const paymentStatus = result?.data?.state;
 
         if (!hasNotifiedRef.current) {
@@ -95,16 +161,13 @@ const PhonePeRedirectHandler = () => {
 
         if (paymentStatus === "COMPLETED") {
           setStatus("success");
-          sessionStorage.setItem(cacheKey, "success");
-          finalizeBooking(parsed);
-          setTimeout(() => navigate("/your-orders"), 6000);
+          await finalizeBackendBooking();
+          setTimeout(() => navigate(redirectPath), 6000);
         } else if (paymentStatus === "PENDING") {
           setStatus("pending");
-          sessionStorage.setItem(cacheKey, "pending");
           setTimeout(() => navigate("/"), 3000);
         } else {
           setStatus("failed");
-          sessionStorage.setItem(cacheKey, "failed");
           setTimeout(() => navigate("/"), 3000);
         }
       } catch (error) {
@@ -116,70 +179,7 @@ const PhonePeRedirectHandler = () => {
     };
 
     checkPaymentStatus();
-  }, []);
-
-  const finalizeBooking = async (initData) => {
-    if (bookingFinalizedRef.current) return;
-    bookingFinalizedRef.current = true;
-    const { paymentPayload, passType, bookingData } = initData || {};
-
-    try {
-      const response = await createPayment({
-        type: bookingData?.passType || passType,
-        payload: paymentPayload,
-      }).unwrap();
-
-      const isSuccess =
-        response?.responsecode === "0" &&
-        response?.responsemessage?.toLowerCase() === "success";
-
-      if (isSuccess) {
-        enqueueSnackbar("Booking Confirmed!", { variant: "success" });
-        sessionStorage.removeItem("bookingInitData");
-
-        if (bookingData?.additionalFormData) {
-          const payload = bookingData.additionalFormData.map(
-            (userData, index) => {
-              const answerList = Object.entries(userData)
-                .map(([key, value]) => {
-                  const questionId = parseInt(key);
-                  if (isNaN(questionId)) return null;
-                  let answer = Array.isArray(value)
-                    ? value.join(",")
-                    : typeof value === "object" && value?.ImageName
-                    ? value.ImageName
-                    : value;
-                  return {
-                    EventMaster_Questionid: questionId,
-                    Answer: answer,
-                  };
-                })
-                .filter(Boolean);
-
-              return {
-                BookTicketid: index + 1,
-                User: `user_${index + 1}`,
-                AnswerDetailsList: answerList,
-              };
-            }
-          );
-
-          try {
-            const submitRes = await submitEventAnswers(payload).unwrap();
-          } catch (err) {
-            console.error("❌ Error submitting form answers:", err);
-            enqueueSnackbar("Failed to submit attendee form data.", {
-              variant: "warning",
-            });
-          }
-        }
-      }
-    } catch (err) {
-      // console.log("❌ createPayment error:", err);
-      const errorMsg = err?.data?.message || err?.message || "Payment failed!";
-      enqueueSnackbar(`Payment Error: ${errorMsg}`, { variant: "error" });
-    }
-  };
+  }, [merchantTransactionId, redirectPath, navigate, enqueueSnackbar]);
 
   const getStatusUI = () => {
     switch (status) {
@@ -231,11 +231,16 @@ const PhonePeRedirectHandler = () => {
       >
         <Stack spacing={3} alignItems="center">
           <Box component="img" src={images.logo} alt="Logo" />
-
           {icon}
           <Typography variant="h6" fontWeight={600}>
             {text}
           </Typography>
+
+          {isFinalizing && (
+            <Typography variant="caption" color="text.secondary">
+              Finalizing your booking…
+            </Typography>
+          )}
 
           {showConfirmationButtons && (
             <Stack direction="row" spacing={2} mt={2}>

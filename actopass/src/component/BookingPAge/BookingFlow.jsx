@@ -40,7 +40,8 @@ import TicketSelector from "./TicketSelector";
 import { useGetEventMasterQuery } from "../../Redux/Apislice/QuestionForm";
 import EventDynamicForm from "./EventDynamicForm";
 import renderSkeletonForm from "./renderSkeletonForm";
-
+import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
+import { useSelector } from "react-redux";
 const steps = ["Venue", "Date & Time", "Tickets"];
 
 export default function BookingFlow() {
@@ -82,7 +83,7 @@ export default function BookingFlow() {
   const { data: dateTimeData = [], isLoading: isDateTimeLoading } =
     useGetEventsDateTimeQuery(
       selectedVenue && (isSinglePass || isComboPass)
-        ? { eventMasterId: selectedVenue }
+        ? { eventMasterId: selectedVenue || eventData?.EventMasterid }
         : skipToken
     );
 
@@ -90,21 +91,30 @@ export default function BookingFlow() {
   const { data: ticketTypeData = [], isLoading: isTicketTypeLoading } =
     useGetTicketTypeQuery(
       isSinglePass && eventData?.EventMasterid
-        ? { eventMasterId: eventData?.EventMasterid }
+        ? { eventMasterId: selectedVenue || eventData?.EventMasterid }
         : skipToken
     );
-
+  const [trackVisitor] = useTrackVisitorMutation();
+  const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
+    (state) => state.tracking
+  );
   // ✅ Combo Qty - only for Combo Pass
+  // const {
+  //   data: ComboQtyData = [],
+  //   isLoading: isComboQtyLoading,
+  //   error,
+  // } = useGetComboQtyDetailsQuery(
+  //   isComboPass && eventData?.EventMasterid ? selectedVenue : skipToken
+  // );
   const {
     data: ComboQtyData = [],
     isLoading: isComboQtyLoading,
     error,
   } = useGetComboQtyDetailsQuery(
     isComboPass && eventData?.EventMasterid
-      ? eventData?.EventMasterid
+      ? selectedVenue || eventData?.EventMasterid
       : skipToken
   );
-
   // ✅ Combo Type Details - only if Combo Pass and selection made
   const { data: comboTypeDetails, isLoading: isComboTypeLoading } =
     useGetComboTypeDetailsQuery(
@@ -122,10 +132,10 @@ export default function BookingFlow() {
       isSeasonPass && selectedVenue ? selectedVenue : skipToken
     );
 
-  const EventMasterid = eventData?.EventMasterid;
-
   const { data: questions, isLoading: isQuestionListLoading } =
-    useGetEventMasterQuery(EventMasterid ?? skipToken);
+    useGetEventMasterQuery(
+      (selectedVenue || eventData?.EventMasterid) ?? skipToken
+    );
 
   useEffect(() => {
     if (!selectedPass) return;
@@ -200,15 +210,29 @@ export default function BookingFlow() {
     [selectedTickets, ticketData]
   );
 
+  // useEffect(() => {
+  //   if (
+  //     venueData.length > 0 &&
+  //     venueData[0].SubDetails?.length > 0 &&
+  //     !selectedVenue
+  //   ) {
+  //     setSelectedVenue(venueData[0].SubDetails[0].EventMasterid);
+  //   }
+  // }, [venueData, selectedVenue]);
   useEffect(() => {
-    if (
-      venueData.length > 0 &&
-      venueData[0].SubDetails?.length > 0 &&
-      !selectedVenue
-    ) {
-      setSelectedVenue(venueData[0].SubDetails[0].EventMasterid);
+    if (!isVenuesLoading && venueData?.length > 0 && !selectedVenue) {
+      const cityWithVenues = venueData.find(
+        (city) => city.SubDetails?.length > 0
+      );
+      if (cityWithVenues) {
+        const firstVenue = cityWithVenues.SubDetails[0];
+        setSelectedVenue(firstVenue.EventMasterid);
+        setSelectedDate("");
+        setSelectedTime("");
+      }
     }
-  }, [venueData, selectedVenue]);
+  }, [isVenuesLoading, venueData]);
+
   useEffect(() => {
     if (
       selectedPass === "Combo Pass" &&
@@ -321,7 +345,7 @@ export default function BookingFlow() {
     };
 
     const bookingData = {
-      EventMasterid: eventData?.EventMasterid,
+      EventMasterid: selectedVenue,
       passType: selectedPass,
       OrganizerLoginId: eventData?.OrganizerLoginid || 0,
       TotalTicketQty: totalTickets,
@@ -339,7 +363,7 @@ export default function BookingFlow() {
           if (!ticket || qty <= 0) return null;
 
           return {
-            EventMasterid: eventData?.EventMasterid,
+            EventMasterid: selectedVenue,
             OrganizerLoginId: eventData?.OrganizerLoginid || 0,
             quantity: qty,
             TicketTypeid: ticket.TicketTypeid,
@@ -390,7 +414,7 @@ export default function BookingFlow() {
       additionalFormData: formData,
     };
 
-    const eventMasterId = eventData?.EventMasterid;
+    const eventMasterId = selectedVenue;
     if (eventMasterId) {
       navigate(`/event/booking-summary/${eventMasterId}`, {
         state: bookingData,
@@ -451,14 +475,14 @@ export default function BookingFlow() {
   const toggleDateSelection = (date) => {
     const isSelected = selectedDates.includes(date);
 
-    // 👉 Handle Single Day Pass
+    // Handle Single Day Pass
     if (selectedPass === "Single Day Pass") {
       setSelectedDates([date]);
       setSelectedDate(date);
       return;
     }
 
-    // 👉 Handle Combo Pass
+    // Handle Combo Pass
     if (selectedPass === "Combo Pass" && selectedCombo) {
       const limit = selectedCombo?.TicketQty || 1;
 
@@ -470,9 +494,8 @@ export default function BookingFlow() {
       return;
     }
 
-    // 👉 Handle Season Pass (or fallback case)
+    // Handle Season Pass
     if (!selectedPass || selectedPass === "Season Pass") {
-      // Only set eventStartDate once
       if (eventData?.EventStartDate) {
         setSelectedDates([eventData.EventStartDate]);
         setSelectedDate(eventData.EventStartDate);
@@ -495,6 +518,51 @@ export default function BookingFlow() {
       // validation failed, do not close dialog
     }
   };
+
+  useEffect(() => {
+    if (
+      !(selectedVenue || eventData?.EventMasterid) ||
+      !eventData?.OrganizerLoginid
+    )
+      return;
+
+    const commonPayload = {
+      EventMasterId: selectedVenue || eventData?.EventMasterid || 0,
+      DeviceUniqueId,
+      DeviceType,
+      IpAddress,
+      Mobile_LoginId,
+      OrganizerLoginId: eventData?.OrganizerLoginid || 0,
+      IsFinalBooking: false,
+      IsClickOnEvent: false,
+      IsClickOnVenues: false,
+      IsClickOnDateTime: false,
+      IsClickOnTicketType: false,
+    };
+
+    let stepSpecificPayload = { ...commonPayload };
+
+    if (activeStep === 0) {
+      stepSpecificPayload.IsClickOnVenues = true;
+    } else if (activeStep === 1) {
+      stepSpecificPayload.IsClickOnDateTime = true;
+    } else if (activeStep === 2) {
+      stepSpecificPayload.IsClickOnTicketType = true;
+    }
+
+    trackVisitor(stepSpecificPayload);
+  }, [
+    activeStep,
+    selectedVenue,
+    eventData,
+    DeviceUniqueId,
+    DeviceType,
+    IpAddress,
+    Mobile_LoginId,
+  ]);
+  
+  
+
   return (
     <>
       <Box sx={{ px: 0, py: 2 }}>

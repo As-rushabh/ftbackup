@@ -126,7 +126,9 @@ const DateTimeStep = ({
                               ? "contained"
                               : "outlined"
                           }
-                          onClick={() => setSelectedTime(timeObj.DisplayTime)}
+                          onClick={() => {
+                            setSelectedTime(timeObj.DisplayTime);
+                          }}
                         >
                           {timeObj.DisplayTime}
                         </Button>

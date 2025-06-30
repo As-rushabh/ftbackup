@@ -38,7 +38,7 @@ import {
   ThumbUp,
 } from "@mui/icons-material";
 import ListItemButton from "@mui/material/ListItemButton";
-
+import { useSelector } from "react-redux";
 import EmojiObjectsIcon from "@mui/icons-material/EmojiObjects";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
@@ -60,6 +60,7 @@ import { TermsDialog } from "../component/EventDetails/TermsDialog";
 import { NoteAccordion } from "../component/EventDetails/NoteAccordion";
 import TicketOptionDialog from "../component/EventDetails/TicketOptionDialog";
 import EventBooking from "../component/EventDetails/EventBooking";
+import { useTrackVisitorMutation } from "../Redux/Apislice/visitorsTracking";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -145,6 +146,10 @@ export default function EventDetails() {
   const { data, isLoading } = useGetEventsDetailsQuery({ eventMasterId });
   const Eventmaster = data?.[0];
 
+  const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
+    (state) => state.tracking
+  );
+  const [trackVisitor] = useTrackVisitorMutation();
   const handleBookClick = () => {
     const { IsComoboBook, IsSessionPass, IsSingelDayBook } = Eventmaster || {};
     const enabledOptions = [
@@ -158,6 +163,30 @@ export default function EventDetails() {
       setOption(true);
     }
   };
+  useEffect(() => {
+    if (!Eventmaster?.OrganizerLoginid) return;
+
+    trackVisitor({
+      EventMasterId: eventMasterId || 0,
+      DeviceUniqueId,
+      DeviceType,
+      IpAddress,
+      Mobile_LoginId,
+      IsClickOnEvent: true,
+      IsClickOnVenues: false,
+      IsClickOnDateTime: false,
+      IsClickOnTicketType: false,
+      IsFinalBooking: true,
+      OrganizerLoginId: Eventmaster.OrganizerLoginid || 0,
+    });
+  }, [
+    Eventmaster,
+    eventMasterId,
+    DeviceUniqueId,
+    DeviceType,
+    IpAddress,
+    Mobile_LoginId,
+  ]);
 
   // const handleSelect = (option) => {
   //   navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
@@ -333,7 +362,7 @@ export default function EventDetails() {
               cursor: "pointer",
             }}
           >
-            {EventName || "Event Name"}
+            {EventName || "No Event Heading Found"}
           </Typography>
           <ShareMenu />
         </Container>
@@ -705,7 +734,6 @@ export default function EventDetails() {
                   flexWrap: "wrap",
                 }}
               >
-         
                 <EventAccordion
                   EventAddress={EventAddress}
                   MapUrl={MapUrl}

@@ -70,6 +70,7 @@ const VenueStep = ({
                         checked={selectedVenue === venue.EventMasterid}
                         onChange={() => {
                           setSelectedVenue(venue.EventMasterid);
+
                           setSelectedDate("");
                           setSelectedTime("");
                         }}

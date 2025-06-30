@@ -55,33 +55,37 @@ export default function Profile() {
   const [updateMobileNumber] = useUpdateMobileNumberMutation();
   const { data: cities = [], isLoading: citiesLoading } = useGetCityQuery();
   const [originalUser, setOriginalUser] = useState({});
-
   useEffect(() => {
-    if (!user) return;
+ 
+    try {
+      if (!user || cities.length === 0) return;
 
-    const storedUser = user || JSON.parse(localStorage.getItem("user")) || {};
-    const fullName =
-      storedUser?.FullName ||
-      `${storedUser?.FirstName || ""} ${storedUser?.LastName || ""}`.trim();
+      const storedUser = user || JSON.parse(localStorage.getItem("user")) || {};
 
-    const cityName =
-      cities.find((city) => city.CityId === storedUser?.CityId)?.CityName ||
-      storedUser?.CityName ||
-      "";
+      const fullName =
+        storedUser?.FullName ||
+        `${storedUser?.FirstName || ""} ${storedUser?.LastName || ""}`.trim();
 
-    const populatedUser = {
-      ...storedUser,
-      Mobile_Loginid: storedUser?.Mobile_Loginid || "",
-      FullName: fullName,
-      Gender: storedUser?.Gender || "",
-      DOB: storedUser?.DOB || "",
-      CityId: storedUser?.CityId || "",
-      CityName: cityName,
-      Profile_Image_Base64: storedUser?.Profile_Image_Base64 || "",
-    };
+      const cityName =
+        cities.find((city) => city.CityId === storedUser?.CityId)?.CityName ||
+        storedUser?.CityName ||
+        "";
+      const populatedUser = {
+        ...storedUser,
+        Mobile_Loginid: storedUser?.Mobile_Loginid || "",
+        FullName: fullName,
+        Gender: storedUser?.Gender || "",
+        DOB: storedUser?.DOB || "",
+        CityId: storedUser?.CityId || "",
+        CityName: cityName,
+        Profile_Image_Base64: storedUser?.Profile_Image_Base64 || "",
+      };
 
-    setEditableUser(populatedUser);
-    setOriginalUser(populatedUser);
+      setEditableUser(populatedUser);
+      setOriginalUser(populatedUser);
+    } catch (error) {
+      console.error("Error user data:", error);
+    }
   }, [user, cities]);
 
   const handleEditToggle = () => {
@@ -431,10 +435,8 @@ export default function Profile() {
                   }
                   value={
                     cities.find(
-                      (city) => city.CityId === editableUser?.CityId
-                    ) ||
-                    user?.CityName ||
-                    null
+                      (city) => city.CityId === Number(editableUser?.CityId)
+                    ) || null
                   }
                   onChange={(e, newValue) => {
                     handleChange("CityId", newValue?.CityId || "");

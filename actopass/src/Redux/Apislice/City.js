@@ -4,10 +4,10 @@ export const Cityslice = api.injectEndpoints({
   tagTypes: ["City"],
   endpoints: (builder) => ({
     getCity: builder.query({
-      query: () => "api/City",
-      headers: {
-        "x-api-name": "get-city-list",
-      },
+      query: () => ({
+        url: "gateway/citylist",
+        method: "GET",
+      }),
       providesTags: ["City"],
     }),
   }),

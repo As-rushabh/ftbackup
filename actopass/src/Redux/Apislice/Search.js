@@ -4,14 +4,15 @@ export const SearchSlice = api.injectEndpoints({
   endpoints: (builder) => ({
     searchEventsAndCities: builder.query({
       query: ({ pageIndex = 1, pageSize = 10, searchBy = "" }) =>
-        `api/Search/SearchData-EventAndCityWise/${pageIndex}/${pageSize}?searchBy=${encodeURIComponent(
+        `gateway/search/event-city?pageIndex=${pageIndex}&pageSize=${pageSize}&searchBy=${encodeURIComponent(
           searchBy
         )}`,
       providesTags: ["SearchResults"],
     }),
+
     searchCities: builder.query({
       query: ({ pageIndex = 1, pageSize = 10, searchBy = "" }) =>
-        `api/Search/SearchData-CityWise/${pageIndex}/${pageSize}?searchBy=${encodeURIComponent(
+        `gateway/search/city?pageIndex=${pageIndex}&pageSize=${pageSize}&searchBy=${encodeURIComponent(
           searchBy
         )}`,
       providesTags: ["SearchResults"],
@@ -22,4 +23,3 @@ export const SearchSlice = api.injectEndpoints({
 
 export const { useSearchEventsAndCitiesQuery, useSearchCitiesQuery } =
   SearchSlice;
-

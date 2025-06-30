@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  Skeleton,
 } from "@mui/material";
 import PercentIcon from "@mui/icons-material/Percent";
 import { useSnackbar } from "notistack";
@@ -40,9 +41,10 @@ import {
 import { useCreatePaymentMutation } from "../../Redux/Apislice/paymentSlice";
 import CouponDrawer from "./CouponDrawer";
 import { useApplyDiscountMutation } from "../../Redux/Apislice/Discount";
-import { initiatePhonePePayment } from "./PhonePePayment";
+// import { initiatePhonePePayment } from "./PhonePePayment";
 import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm";
 import { setPaymentInitResponse } from "../../Redux/Slice/bookingSlice";
+import useIpAddress from "./useIpAddress";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -54,6 +56,7 @@ const BookingSummary = () => {
   const [selectedCoupon, setSelectedCoupon] = useState(null);
   const [availableCoupons, setAvailableCoupons] = useState([]);
   const [readyToFetchCoupons, setReadyToFetchCoupons] = useState(false);
+  const [loadingCoupons, setLoadingCoupons] = useState(false);
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
   const showLoginModal = useSelector((state) => state.auth.showLoginModal);
@@ -62,7 +65,7 @@ const BookingSummary = () => {
   const navigate = useNavigate();
   const bookingData = location.state || {};
   const { enqueueSnackbar } = useSnackbar();
-
+  const ip = useIpAddress();
   // const reduxBookingData = useSelector((state) => state.booking.bookingData);
   // const bookingData = location.state || reduxBookingData;
   // useEffect(() => {
@@ -70,15 +73,8 @@ const BookingSummary = () => {
   //     dispatch(setBookingData(location.state));
   //   }
   // }, [location.state, reduxBookingData, dispatch]);
-
-  const [ip, setIp] = useState("");
   const [submitEventAnswers] = useSubmitEventAnswersMutation();
-  useEffect(() => {
-    fetch("https://api.ipify.org?format=json")
-      .then((res) => res.json())
-      .then((data) => setIp(data.ip))
-      .catch(() => setIp("Unable to fetch IP"));
-  }, []);
+
 
   const [checkAvailability, { isLoading, isSuccess, isError, data, error }] =
     useCheckAvailabilityMutation();
@@ -120,13 +116,15 @@ const BookingSummary = () => {
 
   useEffect(() => {
     if (
-      !bookingData ||
-      !bookingData.EventMasterid ||
+      !bookingData?.EventMasterid ||
       bookingData.passType !== "Single Day Pass"
-    )
+    ) {
       return;
+    }
 
     const fetchCoupons = async () => {
+      setLoadingCoupons(true);
+
       try {
         const mappedSubDetails =
           bookingData.SubDeatils?.map((ticket) => ({
@@ -150,7 +148,7 @@ const BookingSummary = () => {
           transactionId: "",
           transactionOrderId: "",
           transactionDate: new Date().toISOString(),
-          totalAmount: bookingData.total,
+          totalAmount: bookingData.total || 0,
           TotalBookingAmount: bookingData.total || 0,
           finalAmount: bookingData.total || 0,
           emailId: email || bookingData.EmailId || "",
@@ -169,12 +167,14 @@ const BookingSummary = () => {
         const response = await applyDiscount(payload).unwrap();
         setAvailableCoupons(response);
       } catch (err) {
-        console.error("Failed to fetch coupons", err);
+        console.error("Failed to fetch coupons:", err?.message || err);
+      } finally {
+        setLoadingCoupons(false);
       }
     };
 
     fetchCoupons();
-  }, [bookingData]);
+  }, [bookingData, storedPhone]);
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -250,6 +250,7 @@ const BookingSummary = () => {
       Free_Buy_y_Qty: selectedCoupon.Free_Buy_y_Qty || 0,
     };
   };
+
   const handleProceedToPay = useCallback(async () => {
     if (
       localStorage.getItem("user") === null ||
@@ -258,19 +259,17 @@ const BookingSummary = () => {
       localStorage.setItem("user", JSON.stringify(user));
       localStorage.setItem("isAuthenticated", isAuthenticated);
     }
+
     const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
     const isCombo = bookingData.passType === "Combo Pass";
 
     const isPhoneValid = (value) => /^\d{10}$/.test(value);
     const isEmailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    const canProceed = isAuthenticated && isPhoneValid(phone) && isEmailValid;
-
     const discountPayload = generateDiscountPayload();
 
     if (!isEmailValid) {
       alert("Please enter a valid email.");
-      setClicked(false);
       return;
     }
 
@@ -283,7 +282,7 @@ const BookingSummary = () => {
       return;
     }
 
-    if (!storedPhone && isPhoneValid) {
+    if (!storedPhone && isPhoneValid(phone)) {
       localStorage.setItem("MobileNo", phone);
     }
 
@@ -296,127 +295,78 @@ const BookingSummary = () => {
         total,
         BookingDate,
         passType,
-        ...rest
       } = bookingData;
-
-      const ticketDetails =
-        SubDeatils?.map((ticket) => ({
-          EventMasterid,
-          ticketTypeid: ticket.TicketTypeid,
-          EventMaster_Seatins: ticket.EventMaster_Seatins,
-          comboTypeid: ticket.EventMaster_ComoboTypeid,
-          sessionTypeid: ticket.EventMaster_SessionTypeid,
-          quantity: ticket.BookingQty,
-        })) || [];
+     
+      const ticketDetails = SubDeatils.map((ticket) => ({
+        EventMasterid,
+        ticketTypeid: ticket.TicketTypeid,
+        EventMaster_Seatins: ticket.EventMaster_Seatins,
+        comboTypeid: ticket.EventMaster_ComoboTypeid,
+        sessionTypeid: ticket.EventMaster_SessionTypeid,
+        quantity: ticket.quantity,
+        TicketAmount: ticket.ticketPrice || ticket.amount,
+      }));
+   
 
       let response;
-      switch (bookingData.passType) {
-        case "Session Pass":
-          response = await checkSeasonPass({
-            eventId: EventMasterid,
-            organizerId: OrganizerLoginId,
-            totalTickets: TotalTicketQty || totalTickets,
-            SubDeatils: ticketDetails,
-          }).unwrap();
-          break;
-        case "Combo Pass":
-          response = await checkComboPass({
-            eventId: EventMasterid,
-            organizerId: OrganizerLoginId,
-            date: BookingDate,
-            totalTickets: TotalTicketQty || totalTickets,
-            SubDeatils: ticketDetails,
-          }).unwrap();
-          break;
-        default:
-          response = await checkAvailability({
-            eventId: EventMasterid,
-            orgainerId: OrganizerLoginId,
-            date: BookingDate,
-            totalTickets: TotalTicketQty || totalTickets,
-            SubDeatils: ticketDetails,
-          }).unwrap();
-          break;
+      if (passType === "Session Pass") {
+        response = await checkSeasonPass({
+          eventId: EventMasterid,
+          organizerId: OrganizerLoginId,
+          totalTickets: TotalTicketQty,
+          SubDeatils: ticketDetails,
+        }).unwrap();
+      } else if (passType === "Combo Pass") {
+        response = await checkComboPass({
+          eventId: EventMasterid,
+          organizerId: OrganizerLoginId,
+          date: BookingDate,
+          totalTickets: TotalTicketQty,
+          SubDeatils: ticketDetails,
+        }).unwrap();
+      } else {
+        response = await checkAvailability({
+          eventId: EventMasterid,
+          orgainerId: OrganizerLoginId,
+          date: BookingDate,
+          totalTickets: TotalTicketQty,
+          SubDeatils: ticketDetails,
+        }).unwrap();
       }
+    
 
-      if (response.ResponseCode === 0 && response.IsAvailable) {
-        const phonePeRes = await initiatePhonePePayment({
+      if (response?.ResponseCode !== 0 || !response?.IsAvailable) {
+        enqueueSnackbar(response?.ResponseMessage || "Tickets not available", {
+          variant: "error",
+        });
+        return;
+      }
+      const res = await fetch("/gateway/booking/start-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           mobileNumber: storedPhone || phone,
           name: user?.FullName || "User",
           eventName: bookingData?.eventName || "Event",
           paymentAmount: finalTotal,
-        });
-
-        // Ensure payment URL creation was successful
-        if (phonePeRes?.success && phonePeRes?.redirectUrl) {
-          const {
-            merchantTransactionId,
-            merchantOrderId,
-            transactionDate,
-            redirectUrl,
-          } = phonePeRes;
-
-          const paymentPayload = {
-            EventMasterid,
-            [isCombo ? "BookDate" : "BookingDate"]: BookingDate,
-            MobileNo: storedPhone || phone,
-            TotalTicketQty,
-            SubDeatils: SubDeatils.map((ticket) => ({
-              EventMasterid,
-              BookingQty: ticket.quantity,
-              TicketTypeid: ticket.TicketTypeid,
-              EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
-              TicketAmount: (ticket.ticketPrice ?? 0) * ticket.quantity,
-              GSTPercentage: ticket.GSTPercentage || 0,
-              GstPrice: ticket.GstPrice || 0,
-              WithoutGstPrice: ticket.WithoutGstPrice || 0,
-              EventMaster_Seatins: ticket.EventMaster_Seatins,
-              EventMaster_ComoboTypeid: ticket.EventMaster_ComoboTypeid || 0,
-              EventMaster_SessionTypeid: ticket.EventMaster_SessionTypeid || 0,
-              TicketType: ticket.TicketType,
-            })),
-            TranscationId: merchantTransactionId,
-            Transcation_OrderId: merchantOrderId,
-            TranscationDate: transactionDate,
-            TotalBookingAmount: total || 0,
-            FinalAmount: finalTotal || 0,
-            EmailId: email || bookingData.EmailId || "",
-            PassCreate: true,
-            DeviceType: "shopify",
-            ...discountPayload,
-          };
-
-          sessionStorage.setItem(
-            "bookingInitData",
-            JSON.stringify({
-              paymentPayload,
-              passType,
-              phonePeRes,
-              bookingData,
-            })
-          );
-
-          // dispatch(
-          //   setPaymentInitResponse({
-          //     phonePeRes,
-          //     paymentPayload,
-          //     passType: bookingData?.passType,
-          //     BookingData: bookingData,
-          //   })
-          // );
-
-          window.location.replace(redirectUrl);
+          bookingData,
+          email: email || bookingData.EmailId || "",
+          discountPayload,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.redirectUrl) {
+          window.location.replace(data.redirectUrl);
         }
       } else {
-        enqueueSnackbar(response.ResponseMessage || "Tickets not available", {
-          variant: response.MessageType || "error",
-        });
+        const errText = await res.text();
+        console.error("Backend failed:", errText);
+        alert("Failed to initiate payment.");
       }
     } catch (err) {
-      console.error("Error checking availability:", err);
-      alert(
-        "An error occurred while checking ticket availability. Please try again later."
-      );
+      console.error("ProceedToPay Error:", err);
+      alert("Unexpected error occurred.");
     } finally {
       setClicked(false);
     }
@@ -425,9 +375,9 @@ const BookingSummary = () => {
     user,
     bookingData,
     email,
-    totalTickets,
     dispatch,
-    navigate,
+    finalTotal,
+    clicked,
     selectedCoupon,
   ]);
 
@@ -705,8 +655,25 @@ const BookingSummary = () => {
                     mb: 2,
                   }}
                 />
-
-                {availableCoupons?.length > 0 && (
+                {loadingCoupons ? (
+                  <>
+                    {[1].map((_, i) => (
+                      <Box
+                        key={i}
+                        sx={{
+                          border: "1px dashed",
+                          borderColor: "grey.300",
+                          borderRadius: 3,
+                          p: 2,
+                          mb: 2,
+                          textAlign: "center",
+                        }}
+                      >
+                        <Skeleton variant="text" width="60%" height={20} />
+                      </Box>
+                    ))}
+                  </>
+                ) : availableCoupons?.length > 0 ? (
                   <>
                     <Box
                       sx={{
@@ -791,6 +758,7 @@ const BookingSummary = () => {
                         </Typography>
                       )}
                     </Box>
+
                     <CouponDrawer
                       open={drawerOpen}
                       onClose={() => setDrawerOpen(false)}
@@ -800,7 +768,8 @@ const BookingSummary = () => {
                       onApplyCouponCode={handleApplyCouponCode}
                     />
                   </>
-                )}
+                ) : null}
+
                 <Typography variant="body2" gutterBottom>
                   {bookingData.date
                     .split(", May")

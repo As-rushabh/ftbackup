@@ -1,19 +1,24 @@
 import { configureStore } from "@reduxjs/toolkit";
+import rootReducer from "./rootReducer";
+import { persistStore } from "redux-persist";
+import {
+  FLUSH,
+  REHYDRATE,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+} from "redux-persist";
 import { api } from "./Api";
-import cityReducer from "./Slice/citySlice";
-import authReducer from "./Slice/Authslice";
-import eventFormReducer from "./Slice/eventFormSlice";
-// import paymentReducer from "./Slice/paymentSlice"; 
-import bookingReducer from "./Slice/bookingSlice";
+
 export const store = configureStore({
-  reducer: {
-    [api.reducerPath]: api.reducer,
-    city: cityReducer,
-    auth: authReducer,
-    eventForm: eventFormReducer,
-    // payment: paymentReducer,
-    booking: bookingReducer,
-  },
+  reducer: rootReducer,
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(api.middleware),
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+      },
+    }).concat(api.middleware),
 });
+
+export const persistor = persistStore(store);

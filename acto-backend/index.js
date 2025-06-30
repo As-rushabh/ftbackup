@@ -1,0 +1,603 @@
+require("dotenv").config();
+const express = require("express");
+const app = express();
+
+const fetch = (...args) =>
+  import("node-fetch").then(({ default: fetch }) => fetch(...args));
+
+const bookingRoutes = require("./routes/booking");
+const finalizeRoutes = require("./routes/verify-and-finalize");
+const visitorsTrackingRoutes = require("./routes/visitorsTracking");
+app.use(express.json());
+app.use("/gateway/booking", bookingRoutes);
+app.use("/gateway/finalize", finalizeRoutes);
+app.use("/gateway", visitorsTrackingRoutes);
+
+const PORT = process.env.PORT || 4000;
+//1
+app.get("/gateway/citylist", async (req, res) => {
+  try {
+    const result = await fetch(`${process.env.API_BASE_URL}/api/City`, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    const data = await result.json();
+    res.json(data);
+  } catch (err) {
+    console.error("API Proxy Error:", err);
+    res.status(500).json({ message: "Server Error" });
+  }
+});
+//
+app.get("/gateway/events/:city/:page", async (req, res) => {
+  const { city, page } = req.params;
+
+  try {
+    const url = `${process.env.API_BASE_URL}/api/HomeScreen/AllData_Location_Datewise/${city}/${page}/12`;
+
+    const response = await fetch(url, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Proxy error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+//artist
+app.get("/gateway/artists/:page/:limit", async (req, res) => {
+  try {
+    const { page, limit } = req.params;
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Search/GetAllAsync-Artist/${page}/${limit}`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          // Add auth headers if needed
+        },
+      }
+    );
+    const data = await response.json();
+    res.json(data);
+  } catch (error) {
+    console.error("❌ Proxy error for /gateway/artists:", error);
+    res.status(500).json({ message: "Server Error" });
+  }
+});
+// organizer
+app.get("/gateway/organizer/list", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Search/GetAllAsync-Organizer/1/10`
+    );
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error fetching organizer list:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+// auth
+// Proxy for SearchMobileNo
+const otpStore = new Map();
+
+app.post("/gateway/auth/search-mobile", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Mobile_Login/SearchMobileNo`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
+
+    const data = await response.json();
+
+    const { AuthorizationKey, otp, MobileNo, ...rest } = data;
+
+    if (otp && MobileNo) {
+      otpStore.set(MobileNo, otp.toString());
+    }
+    otpStore.set(MobileNo, otp);
+
+    res.json({
+      ...rest,
+      hasOtp: !!otp,
+      hasAuthorizationKey: !!AuthorizationKey,
+      AuthorizationKey,
+    });
+  } catch (err) {
+    console.error("search-mobile error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+app.post("/gateway/auth/verify-otp", async (req, res) => {
+  const { mobile, otp } = req.body;
+
+  const storedOtp = otpStore.get(mobile);
+
+  if (!storedOtp) {
+    return res
+      .status(400)
+      .json({ success: false, message: "OTP expired or not found" });
+  }
+
+  if (storedOtp.toString() !== otp.toString()) {
+    return res.status(401).json({ success: false, message: "Invalid OTP" });
+  }
+
+  otpStore.delete(mobile);
+  return res.json({ success: true, message: "OTP verified" });
+});
+
+// Proxy for CreateMobileNo
+app.post("/gateway/auth/create-mobile", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Mobile_Login/CreateMobileNo`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("create-mobile error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Proxy for UpdateMobileNo
+app.put("/gateway/auth/update-mobile", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Mobile_Login/UpdateMobileNo`,
+      {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("update-mobile error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Check Availability - Single Day
+app.post("/gateway/availability/single", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Payment/check-availability`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Single day availability error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Check Availability - Season Pass
+app.post("/gateway/availability/season", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Payment/check-availability-seasonpass`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Season pass availability error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Check Availability - Combo Pass
+app.post("/gateway/availability/combo", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Payment/check-availability-combopass`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Combo pass availability error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Event details
+app.get("/gateway/event/details/:eventMasterId", async (req, res) => {
+  const { eventMasterId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/HomeScreen/get_eventmasterbyid/${eventMasterId}`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Event details error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// List of Venues
+app.get("/gateway/venue/list/:organizerId/:eventMasterId", async (req, res) => {
+  const { organizerId, eventMasterId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/ListofVenues/Venues/${organizerId}/${eventMasterId}`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("List of Venues error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Event DateTime
+app.get("/gateway/event/datetime/:eventMasterId", async (req, res) => {
+  const { eventMasterId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/EventDateTime/get_eventmasterbyid/${eventMasterId}`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Event DateTime error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Ticket Types
+app.get("/gateway/ticket/types/:eventMasterId", async (req, res) => {
+  const { eventMasterId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/TicketType/${eventMasterId}`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Ticket Types error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Combo Quantity Details
+app.get("/gateway/combo/qty/:eventMasterId", async (req, res) => {
+  const { eventMasterId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/EventMaster_Session_ComoboType/GetComoboQty_Details/${eventMasterId}`;
+
+  const authHeader = req.headers["authorization"]; 
+
+  try {
+    const response = await fetch(url, {
+      headers: {
+        Authorization: authHeader,
+        Accept: "*/*",
+      },
+    });
+
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Combo Quantity error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+
+// Combo Type Details
+app.get("/gateway/combo/type/:eventMasterId/:TicketQty", async (req, res) => {
+  const { eventMasterId, TicketQty } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/EventMaster_Session_ComoboType/GetComobo_Type_Details/${eventMasterId}/${TicketQty}`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Combo Type error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+}); 
+// Session Type Details
+app.get("/gateway/session/type/:eventMasterId", async (req, res) => {
+  const { eventMasterId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/EventMaster_Session_ComoboType/GetSession_Type_Details/${eventMasterId}`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Session Type Details error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+//questionform
+app.get("/gateway/event/:id", async (req, res) => {
+  const { id } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/HomeScreen/EventMaster/${id}`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("questionform error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Upload base64 image
+app.post("/gateway/event/upload-image", async (req, res) => {
+  const url = `${process.env.API_BASE_URL}/api/HomeScreen/Base64ConvertImage`;
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
+
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Upload base64 image error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Submit multiple answers
+app.post("/gateway/event/submit-answers", async (req, res) => {
+  const url = `${process.env.API_BASE_URL}/api/HomeScreen/EventMaster/Multiple_answer`;
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(req.body),
+    });
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("multiple error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+
+// POST: Apply Discount
+app.post("/gateway/discount/apply", async (req, res) => {
+  try {
+    const response = await fetch(`${process.env.API_BASE_URL}/api/Discount`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error applying discount:", err);
+    res.status(502).json({
+      message: "Failed to apply discount",
+      detail: err.message || "Unknown error",
+    });
+  }
+});
+
+// GET: Upcoming Discounts
+app.get("/gateway/discount/upcoming/:pageIndex/:pageSize", async (req, res) => {
+  const { pageIndex, pageSize } = req.params;
+  const { OrganizerLoginid, EventMasterId } = req.query;
+
+  try {
+    const url = `${process.env.API_BASE_URL}/api/Discount/UpcomingAllDiscount/${pageIndex}/${pageSize}?OrganizerLoginid=${OrganizerLoginid}&EventMasterId=${EventMasterId}`;
+    const response = await fetch(url);
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error fetching upcoming discounts:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// SearchResults
+app.get("/gateway/search/event-city", async (req, res) => {
+  const { pageIndex = 1, pageSize = 10, searchBy = "" } = req.query;
+
+  const url = `${
+    process.env.API_BASE_URL
+  }/api/Search/SearchData-EventAndCityWise/${pageIndex}/${pageSize}?searchBy=${encodeURIComponent(
+    searchBy
+  )}`;
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error in /gateway/search/event-city:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+app.get("/gateway/search/city", async (req, res) => {
+  const { pageIndex = 1, pageSize = 10, searchBy = "" } = req.query;
+
+  const url = `${
+    process.env.API_BASE_URL
+  }/api/Search/SearchData-CityWise/${pageIndex}/${pageSize}?searchBy=${encodeURIComponent(
+    searchBy
+  )}`;
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error in /gateway/search/city:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// tickits get//history//
+app.get("/gateway/tickets/:mobile/:type", async (req, res) => {
+  const { mobile, type } = req.params;
+  const { PageIndex = 1, PageCount = 10 } = req.query;
+
+  const url = `${process.env.API_BASE_URL}/api/BookTicketList/AllTicket/${mobile}/${type}?PageIndex=${PageIndex}&PageCount=${PageCount}`;
+
+  const authHeader = req.headers.authorization; 
+
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: authHeader, 
+      },
+    });
+
+    const contentType = response.headers.get("content-type");
+
+    if (!contentType?.includes("application/json")) {
+      const text = await response.text();
+      console.error("Non-JSON response:", text);
+      return res.status(500).json({ message: "Invalid response from API" });
+    }
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error in /gateway/tickets:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+
+//search event explore page
+app.get("/gateway/search/city-wise/:page/:size", async (req, res) => {
+  const { page, size } = req.params;
+  const searchBy = req.query.searchBy || "";
+  const url = `${
+    process.env.API_BASE_URL
+  }/api/Search/SearchData-CityWise/${page}/${size}?searchBy=${encodeURIComponent(
+    searchBy
+  )}`;
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error in /search/city-wise:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+//payment
+
+// Combo Pass Payment
+app.post("/gateway/payment/combo", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/BookingFlow/BookingFlow_Payment_ComboPass`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Combo payment error:", err);
+    res.status(500).json({ message: "Combo payment server error" });
+  }
+});
+
+// Session Pass Payment
+app.post("/gateway/payment/session", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/BookingFlow/BookingFlow_Payment_SessionPass`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Session payment error:", err);
+    res.status(500).json({ message: "Session payment server error" });
+  }
+});
+
+// Single Day Pass Payment
+app.post("/gateway/payment/single", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/BookingFlow/BookingFlow_Payment_SingleDay`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(req.headers.authorization && {
+            Authorization: req.headers.authorization,
+          }),
+        },
+        body: JSON.stringify(req.body),
+      }
+    );
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Single payment error:", err);
+    res.status(500).json({ message: "Single payment server error" });
+  }
+});
+
+//phone-pay payment
+
+app.listen(PORT, () => {
+  console.log(`✅ Actopass Server started on port http://localhost:${PORT}`);
+});
