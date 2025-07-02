@@ -105,7 +105,7 @@ export default function Events({
       </Grid> */}
 
       {/* <TopEventSlider /> */}
-      
+
       <Grid
         container
         spacing={2}
@@ -116,7 +116,7 @@ export default function Events({
       >
         {isLoading ? (
           Array.from({ length: 4 }).map((_, idx) => (
-            <Grid item xs={12} sm={6} md={4}  lg={3} key={idx}>
+            <Grid item xs={12} sm={6} md={4} lg={3} key={idx}>
               <Skeleton
                 variant="rectangular"
                 animation="wave"
@@ -129,14 +129,14 @@ export default function Events({
           ))
         ) : events.length === 0 ? (
           <Box textAlign="center" sx={{ width: "100%" }}>
-            <Typography variant="h6" color="textSecondary">
+            <Typography variant="h6" color="error.main">
               No events available at the moment.
             </Typography>
           </Box>
         ) : (
           events.map((event) => (
             <Grid item xs={6} sm={6} md={4} lg={3} key={event.eventMasterId}>
-              <EventCard data={event}  />
+              <EventCard data={event} />
             </Grid>
           ))
         )}
@@ -188,11 +188,7 @@ export default function Events({
             <FiArrowRight style={{ fontSize: "1rem" }} />
           </Box>
         )}
-        {events.length === 0 && !isLoading && (
-          <Typography variant="h6" color="textSecondary">
-            No more events available.
-          </Typography>
-        )}
+        
       </Box>
     </>
   );

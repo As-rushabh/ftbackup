@@ -72,7 +72,7 @@ export default function EventCard({ data }) {
           image={data.image || images.nofound}
           alt={data.title || "Image"}
           onError={(e) => {
-            e.target.onerror = null; 
+            e.target.onerror = null;
             e.target.src = images.nofound;
           }}
           sx={{

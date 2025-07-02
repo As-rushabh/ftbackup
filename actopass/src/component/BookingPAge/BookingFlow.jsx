@@ -66,7 +66,7 @@ export default function BookingFlow() {
   const navigate = useNavigate();
 
   const location = useLocation();
-  const { selectedPass, eventData } = location.state || {};
+  const { eventMasterId, selectedPass, eventData } = location.state || {};
 
   const isSinglePass = selectedPass === "Single Day Pass";
   const isComboPass = selectedPass === "Combo Pass";
@@ -75,7 +75,7 @@ export default function BookingFlow() {
   // ✅ Get Venues - common to all passes
   const { data: venueData = [], isLoading: isVenuesLoading } =
     useGetListofVenuesQuery({
-      eventMasterId: eventData?.EventMasterid,
+      eventMasterId: eventMasterId,
       OrganizerLoginid: eventData?.OrganizerLoginid,
     });
 
@@ -83,7 +83,7 @@ export default function BookingFlow() {
   const { data: dateTimeData = [], isLoading: isDateTimeLoading } =
     useGetEventsDateTimeQuery(
       selectedVenue && (isSinglePass || isComboPass)
-        ? { eventMasterId: selectedVenue || eventData?.EventMasterid }
+        ? { eventMasterId: selectedVenue || eventMasterId }
         : skipToken
     );
 
@@ -219,19 +219,32 @@ export default function BookingFlow() {
   //     setSelectedVenue(venueData[0].SubDetails[0].EventMasterid);
   //   }
   // }, [venueData, selectedVenue]);
+  // useEffect(() => {
+  //   if (!isVenuesLoading && venueData?.length > 0 && !selectedVenue) {
+  //     const cityWithVenues = venueData.find(
+  //       (city) => city.SubDetails?.length > 0
+  //     );
+  //     if (cityWithVenues) {
+  //       const firstVenue = cityWithVenues.SubDetails[0];
+  //       setSelectedVenue(firstVenue.EventMasterid);
+  //       setSelectedDate("");
+  //       setSelectedTime("");
+  //     }
+  //   }
+  // }, [isVenuesLoading, venueData]);
   useEffect(() => {
     if (!isVenuesLoading && venueData?.length > 0 && !selectedVenue) {
       const cityWithVenues = venueData.find(
         (city) => city.SubDetails?.length > 0
       );
-      if (cityWithVenues) {
-        const firstVenue = cityWithVenues.SubDetails[0];
+      const firstVenue = cityWithVenues?.SubDetails?.[0];
+      if (firstVenue && firstVenue.EventMasterid !== selectedVenue) {
         setSelectedVenue(firstVenue.EventMasterid);
         setSelectedDate("");
         setSelectedTime("");
       }
     }
-  }, [isVenuesLoading, venueData]);
+  }, [isVenuesLoading, venueData, selectedVenue]);
 
   useEffect(() => {
     if (
@@ -378,18 +391,19 @@ export default function BookingFlow() {
         })
         .filter(Boolean),
 
-      eventName: eventData?.EventName,
       ticketPrice: totalAmount,
       // bookingFee: 41.22,
       // total: totalAmount + 41.22,
       total: totalAmount,
       ticketType: Object.keys(selectedTickets).join(", "),
       ticketQty: totalTickets,
+      eventName: selectedVenueData.EventName,
       venue:
         venueData
           ?.flatMap?.((city) => city.SubDetails)
           ?.find((v) => v.EventMasterid === selectedVenue)?.EventAddress ||
         "N/A",
+
       date: selectedDates.length > 1 ? selectedDates.join(", ") : selectedDate,
       time: selectedTime,
       eventStartDate: eventData?.EventStartDate,
@@ -416,8 +430,11 @@ export default function BookingFlow() {
 
     const eventMasterId = selectedVenue;
     if (eventMasterId) {
-      navigate(`/event/booking-summary/${eventMasterId}`, {
-        state: bookingData,
+      navigate("/event/booking-summary", {
+        state: {
+          eventMasterId,
+          ...bookingData,
+        },
       });
 
       // Reset states after navigation
@@ -538,6 +555,7 @@ export default function BookingFlow() {
       IsClickOnVenues: false,
       IsClickOnDateTime: false,
       IsClickOnTicketType: false,
+      UpdateTrackingIds: "",
     };
 
     let stepSpecificPayload = { ...commonPayload };
@@ -546,8 +564,17 @@ export default function BookingFlow() {
       stepSpecificPayload.IsClickOnVenues = true;
     } else if (activeStep === 1) {
       stepSpecificPayload.IsClickOnDateTime = true;
+      stepSpecificPayload.UpdateTrackingIds =
+        eventData.EventMasterId == selectedVenue
+          ? ""
+          : `${eventData?.EventMasterid},${selectedVenue}`;
     } else if (activeStep === 2) {
       stepSpecificPayload.IsClickOnTicketType = true;
+      stepSpecificPayload.IsClickOnDateTime = true;
+      stepSpecificPayload.UpdateTrackingIds =
+        eventData.EventMasterId == selectedVenue
+          ? ""
+          : `${eventData?.EventMasterid},${selectedVenue}`;
     }
 
     trackVisitor(stepSpecificPayload);
@@ -561,9 +588,15 @@ export default function BookingFlow() {
     Mobile_LoginId,
   ]);
 
-  const selectedVenueData = venueData
-    ?.flatMap((city) => city.SubDetails || [])
-    ?.find((event) => event.EventMasterid === selectedVenue);
+  // const selectedVenueData = venueData
+  //   ?.flatMap((city) => city.SubDetails || [])
+  //   ?.find((event) => event.EventMasterid === selectedVenue);
+
+  const selectedVenueData = useMemo(() => {
+    return venueData
+      ?.flatMap((city) => city.SubDetails)
+      ?.find((v) => v.EventMasterid === selectedVenue);
+  }, [venueData, selectedVenue]);
 
   return (
     <>

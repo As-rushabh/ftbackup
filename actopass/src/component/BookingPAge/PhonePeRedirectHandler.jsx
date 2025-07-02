@@ -59,8 +59,6 @@ const PhonePeRedirectHandler = () => {
 
         // TRACK VISITOR FOR FINAL BOOKING
         trackVisitor({
-          // EventMasterId: bookingData?.EventMasterid || 0,
-          // OrganizerLoginId: bookingData?.OrganizerLoginid || 0,
           ...result.trackingInfo,
           DeviceUniqueId,
           DeviceType,
@@ -162,13 +160,19 @@ const PhonePeRedirectHandler = () => {
         if (paymentStatus === "COMPLETED") {
           setStatus("success");
           await finalizeBackendBooking();
-          setTimeout(() => navigate(redirectPath), 6000);
+          setTimeout(() => {
+            navigate(redirectPath, { replace: true });
+          }, 5000);
         } else if (paymentStatus === "PENDING") {
           setStatus("pending");
-          setTimeout(() => navigate("/"), 3000);
+          setTimeout(() => {
+            navigate("/", { replace: true });
+          }, 3000);
         } else {
           setStatus("failed");
-          setTimeout(() => navigate("/"), 3000);
+          setTimeout(() => {
+            navigate("/", { replace: true });
+          }, 3000);
         }
       } catch (error) {
         console.error("Error verifying payment status:", error);

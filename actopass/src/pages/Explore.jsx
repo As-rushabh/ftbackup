@@ -99,12 +99,15 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
       </>
     );
   }
-
+  if (!event) {
+    return null;
+  }
   return (
     <Card onClick={() => onClick(event.EventMasterid)} sx={styles.card}>
       <CardMedia
         component="img"
         image={event.EventMainImage || images.nofound}
+        onError={(e) => (e.target.src = images.nofound)}
         alt={event.EventName}
         sx={styles.cardMedia}
       />
@@ -256,7 +259,7 @@ const Explore = () => {
           sx={{ width: "100%", maxWidth: 350, mx: "auto" }}
         />
         <Typography color="error" mt={2}>
-          Something went wrong. Please try again later.
+          No events found for <strong>{selectedCity}</strong>.
         </Typography>
       </Box>
     );
@@ -329,27 +332,28 @@ const Explore = () => {
             : "0 events found"}
         </Typography>
 
-        {/* {isError && renderErrorState()}
-        {!isLoading && allEvents.length === 0 && !isError && renderEmptyState()} */}
-        {isError}
-        {!isLoading && allEvents.length === 0 && !isError}
+        {isError && renderErrorState()}
+        {!isLoading && allEvents.length === 0 && !isError && renderEmptyState()}
+        {/* {isError}
+        {!isLoading && allEvents.length === 0 && !isError} */}
         <Grid container spacing={2} mb={5}>
-          {(isLoading ? Array.from({ length: PAGE_SIZE }) : allEvents).map(
-            (event, index) => (
-              <Grid
-                item
-                size={{ xs: 12, sm: 6, md: 3 }}
-                key={index}
-                sx={styles.gridItem}
-              >
-                <EventCard
-                  event={event}
-                  isLoading={isLoading}
-                  onClick={handleClick}
-                />
-              </Grid>
-            )
-          )}
+          {(isLoading
+            ? Array.from({ length: PAGE_SIZE })
+            : allEvents.filter(Boolean)
+          ).map((event, index) => (
+            <Grid
+              item
+              size={{ xs: 12, sm: 6, md: 3 }}
+              key={index}
+              sx={styles.gridItem}
+            >
+              <EventCard
+                event={event}
+                isLoading={isLoading}
+                onClick={handleClick}
+              />
+            </Grid>
+          ))}
         </Grid>
 
         {isFetching && page > INITIAL_PAGE && renderLoadingIndicator()}

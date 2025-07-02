@@ -8,6 +8,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import EventHeading from "../Eventsection/EventHeading";
 import { useGetartistQuery } from "../../Redux/Apislice/Artist";
+import { images } from "../image";
 
 const artist1 = "Meet the Popular Artists You Love";
 const artist2 = "Popular";
@@ -20,6 +21,7 @@ export default function Artistslider() {
   const [limit] = useState(10);
   const [artistList, setArtistList] = useState([]);
   const [hasFetchedAll, setHasFetchedAll] = useState(false);
+
   const {
     data: fetchedArtists = [],
     isLoading,
@@ -39,12 +41,11 @@ export default function Artistslider() {
     );
 
     if (fetchedArtists.length < limit) {
-      setHasFetchedAll(true); 
+      setHasFetchedAll(true);
     }
 
     isFetchingRef.current = false;
   }, [fetchedArtists]);
-  
 
   const handleNext = () => {
     const swiper = swiperRef.current?.swiper;
@@ -180,7 +181,7 @@ export default function Artistslider() {
                         }}
                       >
                         <img
-                          src={artist.ArtistImage}
+                          src={artist.ArtistImage || images.nofound}
                           alt={artist.ArtistName}
                           style={{
                             width: "100%",
@@ -197,6 +198,20 @@ export default function Artistslider() {
                 </SwiperSlide>
               ))}
         </Swiper>
+        {/* No Artist Found Fallback */}
+        {!isLoading && artistList.length === 0 && !error && (
+          <Box textAlign="center" mt={3}>
+            <Box
+              component="img"
+              src={images.nofound}
+              alt="No Artists Found"
+              sx={{ width: "100%", maxWidth: 300, margin: "0 auto" }}
+            />
+            <Typography variant="body1" color="error.main" mt={2}>
+              No artists found at the moment. Please check back later!
+            </Typography>
+          </Box>
+        )}
       </Box>
     </>
   );

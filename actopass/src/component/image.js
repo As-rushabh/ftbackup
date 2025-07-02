@@ -199,11 +199,12 @@ import girlicon from "../images/About/girlicon.png";
 import offerbannerdesk from "../images/OfferImages/DISCOUNTIMAGE.jpg";
 import offerbannerdesknew from "../images/OfferImages/bannerdiscountsoffer.png";
 
+import Ticketoffer from "../images/ticket/Ticket.jpeg";
 export const images = {
   flowericon,
   growicon,
   girlicon,
-
+  Ticketoffer,
   offerbannerdesk,
   offerbannerdesknew,
 

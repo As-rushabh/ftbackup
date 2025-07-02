@@ -7,6 +7,9 @@ import {
   Select,
   FormHelperText,
 } from "@mui/material";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { setCity } from "../../Redux/Slice/citySlice";
 
 const CitySelect = ({
   cities,
@@ -17,35 +20,41 @@ const CitySelect = ({
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  // Handle open state of the dropdown
-  const handleOpen = () => {
-    setIsOpen(true);
-  };
+  const handleOpen = () => setIsOpen(true);
+  const handleClose = () => setIsOpen(false);
 
-  const handleClose = () => {
-    setIsOpen(false);
-  };
-
-  // Filter cities based on the search term
   const filteredCities = cities?.filter((city) =>
     city.CityName.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  useEffect(() => {
-    if (!citiesLoading) {
-      setIsOpen(true);
+  const handleCityChange = (e) => {
+    const selectedId = e.target.value;
+    const selectedCity = cities.find((c) => c.CityId === selectedId);
+    setCityId(selectedId);
+
+    if (selectedCity) {
+      dispatch(setCity(selectedCity.CityName));
+      navigate(`/explore?city=${selectedCity.CityName.toLowerCase()}`);
     }
+  };
+
+  useEffect(() => {
+    if (!citiesLoading) setIsOpen(true);
   }, [citiesLoading]);
 
   return (
     <FormControl fullWidth sx={{ mt: 2 }} error={!cityId && !!registerError}>
       <InputLabel>City</InputLabel>
-
       <Select
         value={cityId}
         label="City"
-        onChange={(e) => setCityId(e.target.value)}
+        onChange={handleCityChange}
+        open={isOpen}
+        onOpen={handleOpen}
+        onClose={handleClose}
         MenuProps={{
           PaperProps: {
             style: {
@@ -55,14 +64,10 @@ const CitySelect = ({
           },
         }}
         displayEmpty
-        open={isOpen}
-        onOpen={handleOpen}
-        onClose={handleClose}
       >
-        {/* Show loading or filtered cities */}
         {citiesLoading ? (
           <MenuItem disabled>Loading...</MenuItem>
-        ) : cities?.length > 0 ? (
+        ) : filteredCities.length > 0 ? (
           filteredCities.map((city) => (
             <MenuItem key={city.CityId} value={city.CityId}>
               {city.CityName}
@@ -73,7 +78,6 @@ const CitySelect = ({
         )}
       </Select>
 
-      {/* Show register error if city is not selected */}
       {!cityId && registerError && (
         <FormHelperText>{registerError}</FormHelperText>
       )}

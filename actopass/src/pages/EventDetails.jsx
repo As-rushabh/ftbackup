@@ -222,15 +222,26 @@ export default function EventDetails() {
   });
   const eventData = buildEventData();
 
+  // const handleSelect = (option) => {
+  //   navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
+  //     state: {
+  //       selectedPass: option,
+  //       eventData,
+  //     },
+  //   });
+  //   setOption(false);
+  // };
   const handleSelect = (option) => {
-    navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
+    navigate("/event/booking-flow", {
       state: {
+        eventMasterId: Eventmaster?.EventMasterid,
         selectedPass: option,
         eventData,
       },
     });
     setOption(false);
   };
+  
   if (isLoading || !Eventmaster) {
     return (
       <Container sx={{ py: 4 }}>
@@ -843,7 +854,7 @@ export default function EventDetails() {
               },
             }}
           >
-          { isCombo ? "Select Tickets" : "Book Now" }
+          { isCombo ? "onBookNowClick" : "Book Now" }
           </Button>
         </Box>
       </Grid> */}

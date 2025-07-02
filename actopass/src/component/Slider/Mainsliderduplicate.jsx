@@ -80,7 +80,6 @@ export default function Mainslider() {
     <Box
       sx={{
         mt: 2,
-        mb: 4,
         width: "100%",
         px: { xs: 1, sm: 2 },
         position: "relative",

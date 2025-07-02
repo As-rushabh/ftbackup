@@ -64,7 +64,7 @@ const BookingSummary = () => {
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const location = useLocation();
   const navigate = useNavigate();
-  const bookingData = location.state || {};
+  const bookingData = useMemo(() => location.state, []);
   const { enqueueSnackbar } = useSnackbar();
   const ip = useIpAddress();
   // const reduxBookingData = useSelector((state) => state.booking.bookingData);

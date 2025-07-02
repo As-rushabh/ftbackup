@@ -416,20 +416,20 @@ app.post("/gateway/discount/apply", async (req, res) => {
 });
 
 // GET: Upcoming Discounts
-app.get("/gateway/discount/upcoming/:pageIndex/:pageSize", async (req, res) => {
-  const { pageIndex, pageSize } = req.params;
-  const { OrganizerLoginid, EventMasterId } = req.query;
+  app.get("/gateway/discount/upcoming/:pageIndex/:pageSize", async (req, res) => {
+    const { pageIndex, pageSize } = req.params;
+    const { OrganizerLoginid, EventMasterId } = req.query;
 
-  try {
-    const url = `${process.env.API_BASE_URL}/api/Discount/UpcomingAllDiscount/${pageIndex}/${pageSize}?OrganizerLoginid=${OrganizerLoginid}&EventMasterId=${EventMasterId}`;
-    const response = await fetch(url);
-    const data = await response.json();
-    res.status(response.status).json(data);
-  } catch (err) {
-    console.error("Error fetching upcoming discounts:", err);
-    res.status(500).json({ message: "Server error" });
-  }
-});
+    try {
+      const url = `${process.env.API_BASE_URL}/api/Discount/UpcomingAllDiscount/${pageIndex}/${pageSize}?OrganizerLoginid=${OrganizerLoginid}&EventMasterId=${EventMasterId}`;
+      const response = await fetch(url);
+      const data = await response.json();
+      res.status(response.status).json(data);
+    } catch (err) {
+      console.error("Error fetching upcoming discounts:", err);   
+      res.status(500).json({ message: "Server error" });
+    }
+  });
 
 // SearchResults
 app.get("/gateway/search/event-city", async (req, res) => {
@@ -509,11 +509,13 @@ app.get("/gateway/tickets/:mobile/:type", async (req, res) => {
 app.get("/gateway/search/city-wise/:page/:size", async (req, res) => {
   const { page, size } = req.params;
   const searchBy = req.query.searchBy || "";
+
   const url = `${
     process.env.API_BASE_URL
   }/api/Search/SearchData-CityWise/${page}/${size}?searchBy=${encodeURIComponent(
     searchBy
   )}`;
+
   try {
     const response = await fetch(url, {
       method: "GET",
@@ -521,13 +523,36 @@ app.get("/gateway/search/city-wise/:page/:size", async (req, res) => {
         "Content-Type": "application/json",
       },
     });
+
+    const contentType = response.headers.get("content-type");
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("🔴 Backend API Error:", response.status, errorText);
+      return res.status(response.status).json({
+        message: "API error",
+        status: response.status,
+        error: errorText,
+      });
+    }
+
+    if (!contentType || !contentType.includes("application/json")) {
+      const text = await response.text();
+      console.error("❌ Invalid JSON response:", text);
+      return res.status(500).json({
+        message: "Invalid content-type from API",
+        raw: text,
+      });
+    }
+
     const data = await response.json();
-    res.status(response.status).json(data);
+    res.status(200).json(data);
   } catch (err) {
-    console.error("Error in /search/city-wise:", err);
+    console.error("🔥 Catch block error in /search/city-wise:", err);
     res.status(500).json({ message: "Server error" });
   }
 });
+
 
 //payment
 

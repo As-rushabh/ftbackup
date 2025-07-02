@@ -91,15 +91,20 @@ export default function AppRoutes() {
         { path: "blog/:slug", element: <BlogDetails /> },
         // { path: "event/:eventMasterId", element: <EventDetails /> },
         { path: "event-details", element: <EventDetails /> },
-        { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
+        // { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
+        { path: "event/booking-flow", element: <BookingFlow /> },
+
         { path: "/artist/:id", element: <ArtistDetailsPage /> },
         { path: "/search", element: <SearchPage /> },
         { path: "discounts-offers", element: <DiscountEvents /> },
+        // {
+        //   path: "event/booking-summary/:eventMasterId",
+        //   element: <BookingSummary />,
+        // },
         {
-          path: "event/booking-summary/:eventMasterId",
+          path: "event/booking-summary",
           element: <BookingSummary />,
-        },
-
+        },       
         {
           path: "services",
           element: <ServicesLayout />,
