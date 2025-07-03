@@ -40,10 +40,14 @@ const PhonePeRedirectHandler = () => {
     hasFinalizedRef.current = true;
 
     setIsFinalizing(true);
+    const token = localStorage.getItem("AuthorizationKey") || user?.AuthorizationKey;
     try {
       const response = await fetch("/gateway/finalize/verify-and-finalize", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`, 
+        },
         body: JSON.stringify({ transactionId: merchantTransactionId }),
       });
 

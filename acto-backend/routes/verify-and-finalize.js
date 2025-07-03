@@ -33,19 +33,15 @@ router.post("/verify-and-finalize", async (req, res) => {
         "Content-Type": "application/json",
         "X-VERIFY": xVerify,
         "X-MERCHANT-ID": process.env.MERCHANT_ID,
-      },
+      },  
     });
 
     const verifyResult = await verifyRes.json();
     const status = verifyResult?.data?.state;
     const paymentAmount = Number(verifyResult?.data?.amount) / 100;
 
-
-
     if (status === "COMPLETED") {
       const savedData = global.tempStore?.[transactionId];
-     
-     
 
       if (!savedData || !savedData.bookingData) {
         return res
@@ -96,16 +92,20 @@ router.post("/verify-and-finalize", async (req, res) => {
         DeviceType: "shopify",
         ...discountPayload,
       };
-     const apiUrl =
+      const apiUrl =
         passType === "Combo Pass"
           ? `${process.env.API_BASE_URL}/api/Payment/comboProcessTransaction`
           : passType === "Session Pass"
           ? `${process.env.API_BASE_URL}/api/Payment/sessionProcessTransaction`
           : `${process.env.API_BASE_URL}/api/Payment`;
-
+      const token = req.headers["authorization"]; 
+      
       const finalizeRes = await fetch(apiUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: token,
+        },
         body: JSON.stringify(paymentPayload),
       });
 

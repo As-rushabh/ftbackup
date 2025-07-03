@@ -157,10 +157,15 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                           src={item.OrganizerPhotopath}
                           alt={item.OrganizerName}
                           sx={{
-                            width: "100%",
-                            height: 120,
+                            width: "auto",
+                            height: 100,
+                            maxWidth: "100%",
                             objectFit: "contain",
-                            backgroundColor: "#f5f5f5",
+                            display: "block",
+                            margin: "0 auto",
+                            backgroundColor: "#f9ecff",
+                            padding: "8px",
+                            borderRadius: "8px 8px 0 0",
                           }}
                         />
 

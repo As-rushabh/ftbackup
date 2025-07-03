@@ -99,14 +99,16 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
       }
     );
 
-    const data = await response.json();
+    const data = await response.json();     
+  
 
     const { AuthorizationKey, otp, MobileNo, ...rest } = data;
 
-    if (otp && MobileNo) {
-      otpStore.set(MobileNo, otp.toString());
+    const mobile = req.body?.MobileNo || req.body?.mobile;
+
+    if (otp && mobile) {
+      otpStore.set(mobile.toString(), otp.toString()); 
     }
-    otpStore.set(MobileNo, otp);
 
     res.json({
       ...rest,
@@ -119,10 +121,13 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+
 app.post("/gateway/auth/verify-otp", async (req, res) => {
   const { mobile, otp } = req.body;
+  console.log("Verifying OTP:", otp, "for mobile:", mobile);
 
-  const storedOtp = otpStore.get(mobile);
+  const storedOtp = otpStore.get(mobile.toString());
+
 
   if (!storedOtp) {
     return res
@@ -130,26 +135,89 @@ app.post("/gateway/auth/verify-otp", async (req, res) => {
       .json({ success: false, message: "OTP expired or not found" });
   }
 
-  if (storedOtp.toString() !== otp.toString()) {
+  if (storedOtp !== otp.toString()) {
     return res.status(401).json({ success: false, message: "Invalid OTP" });
   }
 
-  otpStore.delete(mobile);
-  return res.json({ success: true, message: "OTP verified" });
+  // ✅ OTP is valid
+  otpStore.delete(mobile.toString());
+
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Mobile_Login/SearchMobileNo`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ MobileNo: mobile }),
+      }
+    );
+
+    const data = await response.json();
+
+    const isExistingUser = data?.response === "0";
+
+    if (isExistingUser) {
+      return res.json({
+        success: true,
+        message: "OTP verified",
+        isExistingUser: true,
+        user: {
+          MobileNo: data?.MobileNo,
+          Mobile_Loginid: data?.Mobile_Loginid || "",
+          FirstName: data?.FirstName || "",
+          LastName: data?.LastName || "",
+          FullName: data?.FullName || "",
+          Gender: data?.Gender || "",
+          DOB: data?.DOB || "",
+          CityName: data?.CityName || "",
+          CityId: data?.CityId || "",
+          UserCode: data?.UserCode || "",
+          Profile_Image: data?.Profile_Image || "",
+          AuthorizationKey: data?.AuthorizationKey || "",
+          IsKhelaiyaRegistered: data?.IsKhelaiyaRegistered || false,
+        },
+      });
+    } else {
+      return res.json({
+        success: true,
+        message: "OTP verified",
+        isExistingUser: false,
+      });
+    }
+  } catch (err) {
+    console.error("verify-otp error:", err);
+    return res
+      .status(500)
+      .json({ success: false, message: "Server error during verification" });
+  }
 });
+
+
 
 // Proxy for CreateMobileNo
 app.post("/gateway/auth/create-mobile", async (req, res) => {
+  const authHeader = req.headers["authorization"];
   try {
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Mobile_Login/CreateMobileNo`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: authHeader,
+        },
         body: JSON.stringify(req.body),
       }
     );
+
+    if (!response.ok) {
+      const errText = await response.text();
+      console.error("create-mobile failed:", errText);
+      return res.status(response.status).json({ message: errText });
+    }
+
     const data = await response.json();
+    console.log("create-mobile success:", data);
     res.json(data);
   } catch (err) {
     console.error("create-mobile error:", err);
@@ -159,12 +227,16 @@ app.post("/gateway/auth/create-mobile", async (req, res) => {
 
 // Proxy for UpdateMobileNo
 app.put("/gateway/auth/update-mobile", async (req, res) => {
+  const authHeader = req.headers["authorization"];
   try {
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Mobile_Login/UpdateMobileNo`,
       {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: authHeader,
+        },
         body: JSON.stringify(req.body),
       }
     );
@@ -176,60 +248,124 @@ app.put("/gateway/auth/update-mobile", async (req, res) => {
   }
 });
 
+
 // Check Availability - Single Day
 app.post("/gateway/availability/single", async (req, res) => {
+  const authHeader = req.headers["authorization"]; 
   try {
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Payment/check-availability`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: authHeader,
+        },
         body: JSON.stringify(req.body),
       }
     );
-    const data = await response.json();
-    res.json(data);
+
+    const status = response.status;
+    const contentType = response.headers.get("content-type");
+    const rawText = await response.text();
+
+    // Try to parse only if it's valid JSON
+    if (contentType && contentType.includes("application/json")) {
+      const json = JSON.parse(rawText);
+      return res.status(status).json(json);
+    } else {
+      return res.status(500).json({
+        message: "Invalid JSON response from API",
+        status,
+        contentType,
+        rawText,
+      });
+    }
   } catch (err) {
     console.error("Single day availability error:", err);
-    res.status(500).json({ message: "Server error" });
+    res.status(500).json({ message: "Server error", error: err.message });
   }
 });
 
+
 // Check Availability - Season Pass
 app.post("/gateway/availability/season", async (req, res) => {
+  const authHeader = req.headers["authorization"];
+
   try {
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Payment/check-availability-seasonpass`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: authHeader,
+        },
         body: JSON.stringify(req.body),
       }
     );
-    const data = await response.json();
-    res.json(data);
+
+    const status = response.status;
+    const contentType = response.headers.get("content-type");
+    const rawText = await response.text();
+
+    // ✅ Safely parse only valid JSON
+    if (contentType && contentType.includes("application/json")) {
+      const json = JSON.parse(rawText);
+      return res.status(status).json(json);
+    } else {
+      return res.status(500).json({
+        message: "Invalid JSON response from API",
+        status,
+        contentType,
+        rawText,
+      });
+    }
   } catch (err) {
-    console.error("Season pass availability error:", err);
-    res.status(500).json({ message: "Server error" });
+    console.error("❌ Season pass availability error:", err);
+    return res.status(500).json({
+      message: "Server error",
+      error: err.message,
+    });
   }
 });
 
+
 // Check Availability - Combo Pass
 app.post("/gateway/availability/combo", async (req, res) => {
+  const authHeader = req.headers["authorization"];
+
   try {
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Payment/check-availability-combopass`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: authHeader,
+        },
         body: JSON.stringify(req.body),
       }
     );
-    const data = await response.json();
-    res.json(data);
+
+    const status = response.status;
+    const contentType = response.headers.get("content-type");
+    const rawText = await response.text();
+
+    if (contentType && contentType.includes("application/json")) {
+      const json = JSON.parse(rawText);
+      return res.status(status).json(json);
+    } else {
+      return res.status(500).json({
+        message: "Invalid JSON response from API",
+        status,
+        contentType,
+        rawText,
+      });
+    }
   } catch (err) {
     console.error("Combo pass availability error:", err);
-    res.status(500).json({ message: "Server error" });
+    res.status(500).json({ message: "Server error", error: err.message });
   }
 });
 
@@ -426,7 +562,7 @@ app.post("/gateway/discount/apply", async (req, res) => {
       const data = await response.json();
       res.status(response.status).json(data);
     } catch (err) {
-      console.error("Error fetching upcoming discounts:", err);   
+      console.error("Error fetching upcoming discounts:", err); 
       res.status(500).json({ message: "Server error" });
     }
   });

@@ -53,7 +53,7 @@ const styles = {
     width: "100%",
     objectFit: "contain",
     display: "block",
-    objectPosition: "left top",
+    objectPosition: "center center",
   },
   venuePaper: {
     border: "1px solid #e0b3ff",
@@ -84,26 +84,30 @@ const styles = {
 };
 
 const MediaItem = ({ item, isMobile, onClickMedia }) => {
-  const height = isMobile ? "250px" : "400px";
+  const sharedStyles = {
+    width: "99%",
+    height: "auto",
+    maxHeight: isMobile ? "250px" : "500px",
+    objectFit: "contain",
+    borderRadius: 12,
+    aspectRatio: "16 / 9",
+    backgroundColor: "#f5f5f5",
+    cursor: "zoom-in",
+    border: "1px solid rgb(224, 179, 255)",
+  };
 
-  if (item.Event_FileType === "Image") {
-    return (
-      <img
-        src={item.Event_FilePath || images.nofound}
-        alt="venue media"
-        style={{ ...styles.media, height, cursor: "zoom-in" }}
-        onClick={() =>
-          onClickMedia({ type: "Image", src: item.Event_FilePath })
-        }
-        onError={(e) => {
-          e.target.onerror = null;
-          e.target.src = images.nofound;
-        }}
-      />
-    );
-  }
-
-  return (
+  return item.Event_FileType === "Image" ? (
+    <img
+      src={item.Event_FilePath || images.nofound}
+      alt="venue media"
+      style={sharedStyles}
+      onClick={() => onClickMedia({ type: "Image", src: item.Event_FilePath })}
+      onError={(e) => {
+        e.target.onerror = null;
+        e.target.src = images.nofound;
+      }}
+    />
+  ) : (
     <video
       src={item.Event_FilePath || images.nofound}
       autoPlay
@@ -111,8 +115,12 @@ const MediaItem = ({ item, isMobile, onClickMedia }) => {
       loop
       controls
       playsInline
-      style={{ ...styles.media, height, cursor: "zoom-in" }}
-      onClick={() => onClickMedia({ type: "Video", src: item.Event_FilePath })}
+      style={{ ...sharedStyles, backgroundColor: "#000" }}
+      onClick={(e) => {
+        e.target.play();
+        onClickMedia({ type: "Video", src: item.Event_FilePath });
+      }}
+      // onClick={() => onClickMedia({ type: "Video", src: item.Event_FilePath })}
       onError={(e) => {
         e.target.onerror = null;
         e.target.src = images.nofound;
@@ -156,7 +164,11 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
         <AccordionDetails sx={{ px: 0 }}>
           {/* Media Slider */}
           {media.length > 0 && (
-            <Box sx={{ mb: 4 }}>
+            <Box
+              sx={{
+                mb: 4,
+              }}
+            >
               <Typography fontWeight={600} variant="subtitle1" sx={{ mb: 2 }}>
                 Venue Layout
               </Typography>
@@ -164,11 +176,13 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
                 modules={[Navigation, Pagination, Autoplay]}
                 navigation
                 pagination={{ clickable: true }}
-                autoplay={{ delay: 6000, disableOnInteraction: false }}
+                autoplay={{ delay: 8000, disableOnInteraction: false }}
                 loop
                 spaceBetween={20}
                 slidesPerView={1}
-                style={styles.swiper}
+                style={{
+                  ...styles.swiper,
+                }}
                 onSwiper={(swiper) => {
                   swiperRef.current = swiper;
                 }}
@@ -185,6 +199,7 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
                   </SwiperSlide>
                 ))}
               </Swiper>
+              {/* Swiper Navigation Arrows */}
             </Box>
           )}
 

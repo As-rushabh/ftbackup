@@ -20,13 +20,33 @@ export const theme = createTheme({
     overline: { fontFamily: '"DM Sans", sans-serif' },
     span: { fontFamily: '"DM Sans", sans-serif' },
   },
+  // palette: {
+  //   primary: {
+  //     main: "#0056d2",
+  //     light: "#e6f0ff",
+  //   },
+  //   warning: {
+  //     main: "#ff6f00",
+  //   },
+  // },
   palette: {
     primary: {
-      main: "#0056d2",
-      light: "#e6f0ff", 
+      main: "#942FFA",
+      dark: "#6e2bc9",
+      contrastText: "#ffffff",
+    },
+    secondary: {
+      main: "#f9ecff",
+    },
+    success: {
+      main: "#3bb83b",
     },
     warning: {
-      main: "#ff6f00",
+      main: "#fdb3b3",
+    },
+    text: {
+      primary: "#000000",
+      secondary: "#999999",
     },
   },
 });

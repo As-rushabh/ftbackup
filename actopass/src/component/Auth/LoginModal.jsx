@@ -189,44 +189,27 @@ export default function LoginModal() {
         return;
       }
 
-      const isRegistered = loginData?.response === "0";
-
-      const payload = {
-        MobileNo: loginData.MobileNo || "",
-        Mobile_Loginid: loginData.Mobile_Loginid || "",
-        FirstName: loginData.FirstName || "",
-        LastName: loginData.LastName || "",
-        FullName: loginData.FullName || "",
-        Gender: loginData.Gender || "",
-        DOB: loginData.DOB || "",
-        CityName: loginData.CityName || "",
-        CityId: loginData.CityId || "",
-        UserCode: loginData.UserCode || "",
-        Profile_Image: loginData.Profile_Image || "",
-        AuthorizationKey: loginData.AuthorizationKey || "",
-        IsKhelaiyaRegistered: loginData.IsKhelaiyaRegistered,
-      };
-
-      storeUserToLocal(payload);
-      dispatch(setUser(payload));
-
-      if (isRegistered) {
-        dispatch(login(payload));
+      if (res.isExistingUser) {
+       
+        storeUserToLocal(res.user);
+        dispatch(setUser(res.user));
+        dispatch(login(res.user));
         dispatch(closeLoginModal());
         enqueueSnackbar("Login successful!", { variant: "success" });
+        clearForm();
       } else {
+       
         enqueueSnackbar("OTP verified! Please complete registration.", {
           variant: "success",
         });
         setStep("register");
       }
-
-      clearForm();
     } catch (err) {
       setError("Something went wrong. Try again.");
       console.error("OTP verify error:", err);
     }
   };
+  
 
   // const handleVerifyOtp = async () => {
   //   if (otp.length !== 4) {
@@ -323,7 +306,6 @@ export default function LoginModal() {
           FirstName: firstName || "",
           LastName: lastName || "",
           CityId: selectedCity.CityId || "",
-          UserCode: res?.UserCode || "",
           FullName: fullName,
           Gender: gender,
           DOB: formattedDOB,
@@ -484,6 +466,7 @@ export default function LoginModal() {
             </FormControl>
 
             <Autocomplete
+              sx={{ mb: 2 }}
               freeSolo
               options={cities?.map((city) => city.CityName) || []}
               loading={!cities?.length}

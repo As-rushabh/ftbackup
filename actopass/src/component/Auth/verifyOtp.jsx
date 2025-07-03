@@ -1,6 +1,13 @@
-export const verifyOtp = (mobile, otp) =>
-  fetch("/gateway/auth/verify-otp", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ mobile, otp }),
-  }).then((res) => res.json());
+export const verifyOtp = async (mobile, otp) => {
+  try {
+    const response = await fetch("/gateway/auth/verify-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mobile, otp }),
+    });
+    return await response.json();
+  } catch (err) {
+    console.error("verifyOtp error:", err);
+    return { success: false, message: "Network error" };
+  }
+};
