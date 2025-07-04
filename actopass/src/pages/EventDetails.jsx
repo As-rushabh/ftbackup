@@ -26,6 +26,7 @@ import {
   Checkbox,
   useTheme,
   useMediaQuery,
+  Divider,
 } from "@mui/material";
 import {
   CalendarMonth,
@@ -61,6 +62,7 @@ import { NoteAccordion } from "../component/EventDetails/NoteAccordion";
 import TicketOptionDialog from "../component/EventDetails/TicketOptionDialog";
 import EventBooking from "../component/EventDetails/EventBooking";
 import { useTrackVisitorMutation } from "../Redux/Apislice/visitorsTracking";
+import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -145,6 +147,7 @@ export default function EventDetails() {
   const [openOption, setOption] = useState(false);
   const { data, isLoading } = useGetEventsDetailsQuery({ eventMasterId });
   const Eventmaster = data?.[0];
+  const { CityName, MinumPrice } = Eventmaster || {};
 
   const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
     (state) => state.tracking
@@ -241,12 +244,12 @@ export default function EventDetails() {
     });
     setOption(false);
   };
-  
+
   if (isLoading || !Eventmaster) {
     return (
       <Container sx={{ py: 4 }}>
         <Grid container spacing={4}>
-          <Grid item xs={12} md={8}>
+          <Grid item size={{ xs: 12, md: 8 }}>
             <Skeleton variant="text" width="80%" height={40} />
             <Skeleton
               variant="rectangular"
@@ -265,10 +268,10 @@ export default function EventDetails() {
             <Skeleton variant="text" width="100%" height={100} />
           </Grid>
 
-          <Grid item xs={12} md={4}>
+          <Grid item size={{ xs: 12, md: 4 }}>
             <Skeleton variant="rectangular" height={300} />
             <Box mt={4}>
-              <Skeleton variant="rounded" height={120} />
+              <Skeleton variant="rounded" height={300} />
             </Box>
           </Grid>
         </Grid>
@@ -308,44 +311,14 @@ export default function EventDetails() {
 
   return (
     <>
-      {/* <Box
-        maxWidth="100%"
-        sx={{
-          width: "100%",
-          backgroundColor: "white",
-          py: 3,
-          position: "sticky",
-          top: 0,
-          zIndex: 11,
-          boxShadow: "rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px"
-        }}
-      >
-        <Container sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <Typography
-            variant="h5"
-            fontWeight={600}
-            sx={{
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              maxWidth: "100%",
-              cursor: "pointer",
-            }}
-          >
-            {EventName || "Event Name"}
-          </Typography>
-          <ShareMenu />
-        </Container>
-      </Box> */}
-
       {/* Name of Event */}
       <Box
         maxWidth="100%"
         sx={{
           width: "100%",
           backgroundColor: "white",
-          py: 3,
-
+          py: 2,
+          px: 2,
           position: "sticky",
           top: 0,
           zIndex: 11,
@@ -358,289 +331,230 @@ export default function EventDetails() {
         <Container
           sx={{
             display: "flex",
-            justifyContent: "space-between",
             alignItems: "center",
+            justifyContent: "space-between",
           }}
         >
-          <Typography
-            variant="h5"
-            fontWeight={600}
+          {/* LEFT: Thumbnail + Title */}
+          <Box
             sx={{
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              maxWidth: "100%",
-              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              minWidth: 0,
             }}
           >
-            {EventName || "No Event Heading Found"}
-          </Typography>
+            {/* Title */}
+            <Typography
+              variant="h6"
+              fontWeight={600}
+              sx={{
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                maxWidth: "100%",
+                color: "text.primary",
+              }}
+            >
+              {Eventmaster?.EventName || "No Event Title Found"}
+            </Typography>
+          </Box>
+
+          {/* RIGHT: Share Icon */}
           <ShareMenu />
         </Container>
       </Box>
 
-      <Container>
-        <Grid container spacing={2}>
-          {/* Title & Share Button */}
-          {/* <Grid
-            item
-            size={{ xs: 12, md: 12, lg: 12 }}
-            py={2}
-            backgroundColor="white"
-            // position="sticky"
-            // top={0}
-            // zIndex={11}
-          >
-            <Box
-              display="flex"
-              justifyContent="space-between"
-              alignItems="center"
-              sx={
-                {
-                  // position: "sticky",
-                  // top: 40,
-                  // boxShadow: 0,
-                  // backgroundColor: "#fff",
-                  // zIndex: 10,
-                }
-              }
-            >
-              <Tooltip
-                title={EventName}
-                placement="top"
-                componentsProps={{
-                  tooltip: {
-                    sx: {
-                      bgcolor: "#4a4a55",
-                      color: "#f5f5f5",
-                      fontSize: 14,
-                      px: 2,
-                      py: 1,
-                      borderRadius: 1,
-                    },
-                  },
-                }}
-              >
-                <Typography
-                  variant="h5"
-                  fontWeight={600}
-                  sx={{
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    maxWidth: "100%",
-                    cursor: "pointer",
-                  }}
-                >
-                  {EventName || "Event Name"}
-                </Typography>
-              </Tooltip>
-
-              <ShareMenu />
-            </Box>
-          </Grid> */}
-
-          {/* Details Section New */}
-          <Grid
-            item
-            size={{ xs: 12, md: 12, lg: 12 }}
-            sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              position: "relative",
-              marginBottom: "40px",
-            }}
-          >
-            {/* Left Side New */}
-            <Grid
-              item
-              size={{ xs: 12, md: 8, lg: 8 }}
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                flexWrap: "wrap",
-              }}
-            >
-              {/* Event Image New */}
-              <Grid item size={{ xs: 12, md: 5, lg: 5 }}>
+      <Container maxWidth="lg">
+        <Grid container spacing={4}>
+          {/* Left Section */}
+          <Grid item size={{ xs: 12, md: 8 }}>
+            <Grid container spacing={3}>
+              {/* Event Image */}
+              <Grid item size={{ xs: 12, md: 5 }}>
                 <Box
                   component="img"
                   src={EventMainImage || images.nofound}
+                  alt={EventName || "Event Image"}
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src = images.nofound;
                   }}
-                  alt={EventName || "Event Image"}
                   sx={{
                     width: "100%",
-                    // aspectRatio: "16 / 9",
-                    objectFit: "contain",
+                    aspectRatio: "3 / 4",
+                    objectFit: "cover",
                     borderRadius: 2,
-                    // boxShadow: "rgb(141 141 141) -8px 8px 15px",
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+                    backgroundColor: "#f9f9f9",
                   }}
                 />
-                {/* <Box
-                  sx={{
-                    width: "100%",
-                    borderRadius: 2,
-                    overflow: "hidden",
-                  }}
-                >
-                  <img
-                    src={EventMainImage || images.defaultEventImage}
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = images.defaultEventImage;
-                    }}
-                    alt={EventName || "Event Image"}
-                    sx={{
-                      width: "100%",
-                      objectFit: "contain",
-                      display: "block",
-                      boxShadow: "rgb(141 141 141) -8px 8px 15px;",
-                    }}
-                  />
-                </Box> */}
               </Grid>
 
-              {/* Some Event Details New */}
-              <Grid item size={{ xs: 12, md: 7, lg: 7 }}>
-                {/* <Box display="table-caption" gap={1}>
-                  <EventChip
-                    icon={<CalendarMonthIcon />}
-                    label={EventStartDate}
-                  />
-                  {EventDaysType !== "single" && EventEndDate && (
-                    <EventChip
-                      icon={<CompareArrowsIcon />}
-                      label={EventEndDate}
-                    />
-                  )}
-                  <EventChip
-                    icon={<AccessTimeIcon />}
-                    label={Event_Time_Duration}
-                  />
-                </Box>
-                <EventBooking
-                  Event_Time_Duration={Event_Time_Duration}
-                  EventAddress={EventAddress}
-                  MoreInformation={MoreInformation}
-                  Eventmaster={Eventmaster}
-                /> */}
+              {/* Event Info */}
+              <Grid item size={{ xs: 12, md: 7 }}>
+                <Stack spacing={2}>
+                  {/* Event Name */}
+                  <Typography variant="h5" fontWeight={700}>
+                    {EventName || "Event Name"}
+                  </Typography>
 
-                {/* <EventInfoCard
-                  EventStartDate={EventStartDate}
-                  EventEndDate={EventEndDate}
-                  Event_Time_Duration={Event_Time_Duration}
-                  EventAddress={EventAddress}
-                  Eventmaster={Eventmaster}
-                  EventDaysType={EventDaysType}
-                  BookingOptions={{
-                    IsSingelDayBook: Eventmaster?.IsSingelDayBook,
-                    IsComoboBook: Eventmaster?.IsComoboBook,
-                    IsSessionPass: Eventmaster?.IsSessionPass,
-                  }}
-                  onBookNowClick={handleBookClick}
-                />
-                <TicketOptionDialog
-                  open={openOption}
-                  onClose={() => setOption(false)}
-                  onSelect={handleSelect}
-                  eventMaster={Eventmaster}
-                /> */}
-
-                {/* <Box mt={0}>
-                  <TicketFeatureCard />
-                </Box> */}
-              </Grid>
-
-              {/* Like & Intresed New */}
-              <Grid
-                item
-                size={{ xs: 12, md: 12, lg: 12 }}
-                mt={4}
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  flexWrap: "wrap",
-                }}
-              >
-                <Box sx={{ width: "100%" }}>
-                  <Box
-                    display="flex"
-                    justifyContent="space-between"
-                    alignItems="center"
-                    flexWrap="wrap"
-                    gap={2}
-                  >
-                    {Eventmaster?.TagMaster?.length > 0 && (
-                      <Stack direction={{ xs: "row", md: "row" }} spacing={1}>
-                        {Eventmaster.TagMaster.map((tag) => (
-                          <Chip
-                            key={tag.TagMasterId}
-                            label={tag.TagName}
-                            color="primary"
-                            variant="outlined"
-                          />
-                        ))}
+                  {/* Sub-details Compact Layout */}
+                  <Stack spacing={1.5}>
+                    {/* City & Venue */}
+                    {(CityName || EventAddress) && (
+                      <Stack
+                        direction="row"
+                        alignItems="center"
+                        spacing={1}
+                        my={2}
+                        sx={{ flexWrap: "wrap" }}
+                      >
+                        <LocationOnIcon fontSize="small" color="action" />
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {CityName}
+                          {CityName && EventAddress ? " • " : ""}
+                          {EventAddress || "Venue info unavailable"}
+                        </Typography>
                       </Stack>
                     )}
-                    {/* <Stack
-                      direction={{ xs: "column", md: "row" }}
-                      spacing={1}
-                      alignItems="center"
-                    >
-                      <ThumbUp color="primary" />
-                      <Typography>79.2k are interested</Typography>
-                      <Button variant="outlined" size="small">
-                        I'm Interested
-                      </Button>
-                    </Stack> */}
-                  </Box>
-                </Box>
+
+                    {/* More Information + Timing (combined in a single row feel) */}
+                    <Stack direction="row" spacing={1} flexWrap="wrap" my={2}>
+                      {/* More Info Pills */}
+                      {MoreInformation?.length > 0 &&
+                        MoreInformation.map((info) => (
+                          <Stack
+                            key={info.MoreInformationid}
+                            direction="row"
+                            alignItems="center"
+                            spacing={0.6}
+                            sx={{
+                              backgroundColor: "#f9fafb",
+                              px: 1.4,
+                              py: 0.5,
+                              borderRadius: "999px",
+                              boxShadow: "inset 0 0 0 1px #e2e8f0",
+                            }}
+                          >
+                            {info.IconImagePath && (
+                              <Box
+                                component="img"
+                                src={info.IconImagePath}
+                                alt={info.DeatilsMoreInfo}
+                                sx={{
+                                  width: 16,
+                                  height: 16,
+                                  objectFit: "contain",
+                                }}
+                              />
+                            )}
+                            <Typography
+                              variant="caption"
+                              sx={{ color: "#1e293b", fontWeight: 500 }}
+                            >
+                              {info.DeatilsMoreInfo}
+                            </Typography>
+                          </Stack>
+                        ))}                                     
+                    </Stack>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" my={2}>                   
+                      {/* Event Date Chip */}
+                      {(EventStartDate || EventEndDate) && (
+                        <Stack
+                          direction="row"
+                          alignItems="center"
+                          spacing={0.8}
+                          sx={{
+                            backgroundColor: "#f3f4f6",
+                            px: 1.4,
+                            py: 0.5,
+                            borderRadius: "999px",
+                          }}
+                        >
+                          <CalendarMonthIcon
+                            sx={{ fontSize: 18, color: "#a855f7" }}
+                          />
+                          <Typography
+                            variant="caption"
+                            fontWeight={500}
+                            sx={{ color: "#1e293b" }}
+                          >
+                            {EventDaysType === "single" || !EventEndDate
+                              ? EventStartDate
+                              : `${EventStartDate} - ${EventEndDate}`}
+                          </Typography>
+                        </Stack>
+                      )}
+
+                      {/* Duration Chip */}
+                      {Event_Time_Duration && (
+                        <Stack
+                          direction="row"
+                          alignItems="center"
+                          spacing={0.8}
+                          sx={{
+                            backgroundColor: "#f3f4f6",
+                            px: 1.4,
+                            py: 0.5,
+                            borderRadius: "999px",
+                          }}
+                        >
+                          <AccessTimeIcon
+                            sx={{ fontSize: 18, color: "#a855f7" }}
+                          />
+                          <Typography
+                            variant="caption"
+                            fontWeight={500}
+                            sx={{ color: "#1e293b" }}
+                          >
+                            {Event_Time_Duration}
+                          </Typography>
+                        </Stack>
+                      )}
+                    </Stack>
+                  </Stack>
+                </Stack>
               </Grid>
 
-              {/* TIMING SECTION */}
-              <Grid item size={{ xs: 12, md: 12, lg: 12 }}>
-                <Box
-                  display="flex"
-                  gap={1}
-                  flexWrap="wrap"
-                  mt={4}
-                  mb={2}
-                  width="100%"
-                >
-                  <EventChip
-                    icon={<CalendarMonthIcon />}
-                    label={EventStartDate}
-                  />
+              {/* Tags */}
+              {Eventmaster?.TagMaster?.length > 0 && (
+                <Grid item size={{ xs: 12 }}>
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    useFlexGap
+                    flexWrap="wrap"
+                    sx={{
+                      mt: { xs: 1, md: 2 },
+                      mb: { xs: 1, md: 2 },
+                    }}
+                  >
+                    {Eventmaster.TagMaster.map((tag) => (
+                      <Chip
+                        key={tag.TagMasterId}
+                        label={tag.TagName}
+                        sx={{
+                          backgroundColor: "#f4edff",
+                          color: "#7c27d3",
+                          fontWeight: 500,
+                          fontSize: { xs: "12px", md: "13px" },
+                          px: 1.5,
+                          py: 0.5,
+                          borderRadius: "6px",
+                        }}
+                      />
+                    ))}
+                  </Stack>
+                </Grid>
+              )}
 
-                  {EventDaysType !== "single" && EventEndDate && (
-                    <EventChip
-                      icon={<CompareArrowsIcon />}
-                      label={EventEndDate}
-                    />
-                  )}
-
-                  <EventChip
-                    icon={<AccessTimeIcon />}
-                    label={Event_Time_Duration}
-                  />
-                </Box>
-              </Grid>
-
-              {/* Event Description New */}
-              <Grid
-                item
-                size={{ xs: 12, md: 12, lg: 12 }}
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  flexWrap: "wrap",
-                  mt: 1,
-                }}
-              >
+              {/* Description */}
+              <Grid item size={{ xs: 12 }}>
                 <AboutEvent
                   text={EventDescription || "Description not available"}
                   isExpanded={isExpanded}
@@ -648,58 +562,31 @@ export default function EventDetails() {
                 />
               </Grid>
 
-              {/* Artists & Organizers New */}
-              <Grid
-                item
-                size={{ xs: 12, md: 12, lg: 12 }}
-                mt={3}
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  flexWrap: "wrap",
-                }}
-              >
-                {/* Render Artist_Organizer only if data exists */}
-                {Organizer && ArtistMaster && (
+              {/* Artist & Organizer */}
+              {Organizer && ArtistMaster && (
+                <Grid item xs={12}>
                   <Artist_Organizer
                     Organizer={Organizer}
                     ArtistMaster={ArtistMaster}
                   />
-                )}
-              </Grid>
+                </Grid>
+              )}
 
-              {/* Terms & Condition New */}
-              <Grid
-                item
-                size={{ xs: 12, md: 12, lg: 12 }}
-                mt={3}
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  flexWrap: "wrap",
-                }}
-              >
-                {/* Render Artist_Organizer only if data exists */}
-                {TermsConditions && (
+              {/* Terms & Conditions */}
+              {TermsConditions && (
+                <Grid item size={{ xs: 12 }}>
                   <Box
                     display="flex"
-                    width="100%"
-                    maxWidth="100% !important"
                     alignItems="center"
                     sx={{ cursor: "pointer" }}
                     onClick={handleToggle}
-                    mt={0}
-                    mb={2}
                   >
                     <Typography fontWeight={600} variant="h6">
                       Terms & Conditions
                     </Typography>
                     <ChevronRightIcon />
                   </Box>
-                )}
 
-                {/* Render the Dialog only if TermsConditions exists */}
-                {TermsConditions && (
                   <Dialog
                     open={open}
                     onClose={handleToggle}
@@ -708,43 +595,27 @@ export default function EventDetails() {
                     PaperProps={{
                       sx: {
                         borderRadius: 3,
-                        p: 2,
+                        p: 3,
                       },
                     }}
-                    mt={2}
                   >
                     <TermsDialog
                       handleToggle={handleToggle}
                       TermsConditions={TermsConditions}
                     />
                   </Dialog>
-                )}
-              </Grid>
+                </Grid>
+              )}
 
-              {/* Note New */}
-              <Grid
-                item
-                size={{ xs: 12, md: 12, lg: 12 }}
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  flexWrap: "wrap",
-                }}
-              >
-                {/* Render the NoteAccordion only if Note exists */}
-                {Note && <NoteAccordion Note={Note} />}
-              </Grid>
+              {/* Note */}
+              {Note && (
+                <Grid item size={{ xs: 12 }}>
+                  <NoteAccordion Note={Note} />
+                </Grid>
+              )}
 
-              {/* Map New */}
-              <Grid
-                item
-                size={{ xs: 12, md: 12, lg: 12 }}
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  flexWrap: "wrap",
-                }}
-              >
+              {/* Venue Info & Map */}
+              <Grid item size={{ xs: 12 }}>
                 <EventAccordion
                   EventAddress={EventAddress}
                   MapUrl={MapUrl}
@@ -752,112 +623,50 @@ export default function EventDetails() {
                 />
               </Grid>
             </Grid>
+          </Grid>
 
-            {/* Right Side New */}
-            {/* <Grid item size={{ xs: 12, md: 4, lg: 4 }}>
-              <Box sx={{ position: "sticky", top: 100, boxShadow: 0, backgroundColor: "#fff", zIndex: 10, transition: "top 0.5s", height: "max-content" }}>
-                <EventInfoCard
-                  EventStartDate={EventStartDate}
-                  EventEndDate={EventEndDate}
-                  Event_Time_Duration={Event_Time_Duration}
-                  EventAddress={EventAddress}
-                  Eventmaster={Eventmaster}
-                  // MoreInformation={MoreInformation}
-                  EventDaysType={EventDaysType}
-                  BookingOptions={{
-                    IsSingelDayBook: Eventmaster?.IsSingelDayBook,
-                    IsComoboBook: Eventmaster?.IsComoboBook,
-                    IsSessionPass: Eventmaster?.IsSessionPass,
-                  }}
-                  onBookNowClick={handleBookClick}
-                />
-                <TicketOptionDialog
-                  open={openOption}
-                  onClose={() => setOption(false)}
-                  onSelect={handleSelect}
-                  eventMaster={Eventmaster}
-                />
-                <Box mt={4}>
-                  <TicketFeatureCard />
-                </Box>
-              </Box>
-            </Grid> */}
-
-            <Grid item size={{ xs: 12, md: 4, lg: 4 }}>
-              <Box
-                sx={{
-                  position: "sticky",
-                  top: isMdOrLg ? `${top}px` : 0,
-                  boxShadow: 0,
-                  backgroundColor: "#fff",
-                  zIndex: 10,
-                  transition: "top 0.5s",
-                  height: "max-content",
+          {/* Right Sidebar */}
+          <Grid item size={{ xs: 12, md: 4 }}>
+            <Box
+              sx={{
+                position: "sticky",
+                top: isMdOrLg ? `${top}px` : 0,
+                backgroundColor: "#fff",
+                borderRadius: 2,
+                p: 3,
+                backgroundColor: "#f9f9f9",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+              }}
+            >
+              <EventInfoCard
+                EventStartDate={EventStartDate}
+                EventEndDate={EventEndDate}
+                Event_Time_Duration={Event_Time_Duration}
+                EventAddress={EventAddress}
+                Eventmaster={Eventmaster}
+                MoreInformation={MoreInformation}
+                BookingOptions={{
+                  IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+                  IsComoboBook: Eventmaster?.IsComoboBook,
+                  IsSessionPass: Eventmaster?.IsSessionPass,
                 }}
-              >
-                {/* Your existing components */}
-                {/* <EventInfoCard
-                  EventStartDate={EventStartDate}
-                  EventEndDate={EventEndDate}
-                  Event_Time_Duration={Event_Time_Duration}
-                  EventAddress={EventAddress}
-                  Eventmaster={Eventmaster}
-                  EventDaysType={EventDaysType}
-                  BookingOptions={{
-                    IsSingelDayBook: Eventmaster?.IsSingelDayBook,
-                    IsComoboBook: Eventmaster?.IsComoboBook,
-                    IsSessionPass: Eventmaster?.IsSessionPass,
-                  }}
-                  onBookNowClick={handleBookClick}
-                /> */}
-                <EventInfoCard
-                  EventStartDate={EventStartDate}
-                  EventEndDate={EventEndDate}
-                  Event_Time_Duration={Event_Time_Duration}
-                  EventAddress={EventAddress}
-                  Eventmaster={Eventmaster}
-                  MoreInformation={MoreInformation}
-                  BookingOptions={{
-                    IsSingelDayBook: Eventmaster?.IsSingelDayBook,
-                    IsComoboBook: Eventmaster?.IsComoboBook,
-                    IsSessionPass: Eventmaster?.IsSessionPass,
-                  }}
-                  onBookNowClick={handleBookClick}
-                />
-                <TicketOptionDialog
-                  open={openOption}
-                  onClose={() => setOption(false)}
-                  onSelect={handleSelect}
-                  eventMaster={Eventmaster}
-                />
-                <Box mt={4}>
-                  <TicketFeatureCard />
-                </Box>
+                onBookNowClick={handleBookClick}
+              />
+
+              <TicketOptionDialog
+                open={openOption}
+                onClose={() => setOption(false)}
+                onSelect={handleSelect}
+                eventMaster={Eventmaster}
+              />
+
+              <Box mt={4}>
+                <TicketFeatureCard />
               </Box>
-            </Grid>
+            </Box>
           </Grid>
         </Grid>
       </Container>
-
-      {/* Sticky Buy Button */}
-
-      {/* <Grid item size={{ xs: 12, md: 12, lg: 12 }} sx={{ display: { xs: "block", sm: "block", md: "none", lg: "none" }, zIndex: 10, p: 0 }}>
-        <Box sx={{ position: "fixed", bottom: 0, backgroundColor: "white", color: "black", p: 3 }}>
-          <Button
-            variant="contained"
-            size="large"
-            onClick={() => onBookNowClick=(handleBookClick)}
-            sx={{
-              backgroundColor: "#942FFA",
-              "&:hover": {
-                backgroundColor: "#7c27d3",
-              },
-            }}
-          >
-          { isCombo ? "onBookNowClick" : "Book Now" }
-          </Button>
-        </Box>
-      </Grid> */}
     </>
   );
 }
