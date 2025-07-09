@@ -27,13 +27,12 @@ const getDiscountLabel = (offer) => {
 };
 
 const DiscountCard = ({ offer }) => {
-
   const navigate = useNavigate();
   const { EventMasterid } = offer;
 
   const handleCardClick = () => {
     if (EventMasterid) {
-      navigate("/event-details", {
+      navigate(`/event/${EventMasterid}`, {
         state: { eventMasterId: EventMasterid },
       });
     }
@@ -71,7 +70,7 @@ const DiscountCard = ({ offer }) => {
         transition: "transform 0.3s ease",
         display: "flex",
         flexDirection: "column",
-        width:"100%",
+        width: "100%",
         height: "100%",
         "&:hover": {
           transform: "scale(1.02)",
@@ -91,7 +90,7 @@ const DiscountCard = ({ offer }) => {
           borderRadius: 1,
           fontSize: 12,
           fontWeight: 600,
-          zIndex: 2,
+          zIndex: 0,
         }}
       >
         {getDiscountLabel(offer)}

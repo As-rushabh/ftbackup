@@ -51,9 +51,7 @@ const SearchResults = ({
   if (!keyword || isLoading) return null;
   const handleCardClick = (eventId) => {
     setShowResults(false);
-    navigate("/event-details", {
-      state: { eventMasterId: eventId },
-    });
+    navigate(`/event/${eventId}`);
   };
   const handleViewAllClick = () => {
     setShouldNavigate(true);

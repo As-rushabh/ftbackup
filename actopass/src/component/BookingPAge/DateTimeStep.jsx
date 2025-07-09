@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Button, Skeleton, Typography } from "@mui/material";
+import { Box, Button, Skeleton, Typography, useTheme } from "@mui/material";
 
 const DateTimeStep = ({
   isSeasonPass,
@@ -18,11 +18,13 @@ const DateTimeStep = ({
   setSelectedDate,
   setSelectedDates,
 }) => {
-  if (isSeasonPass) return null;
+  const theme = useTheme();
 
+  if (isSeasonPass) return null;
+  const isDisabled = selectedPass === "Session Pass";
   return (
     <>
-      {/* Combo Pass: Select combo quantity */}
+      {/* Combo Quantity */}
       {selectedPass === "Combo Pass" && (
         <>
           <Typography variant="h6" fontWeight="bold" mb={2}>
@@ -36,30 +38,74 @@ const DateTimeStep = ({
                   variant="rectangular"
                   width={120}
                   height={60}
+                  sx={{ borderRadius: 2 }}
                 />
               ))
             ) : ComboQtyData?.length ? (
-              ComboQtyData.map((combo, index) => (
-                <Button
-                  key={index}
-                  variant={selectedCombo === combo ? "contained" : "outlined"}
-                  onClick={() => setSelectedCombo(combo)}
-                  sx={{ px: 4, py: 1, minWidth: 150 }}
-                >
-                  {combo.TicketQty} Tickets
-                </Button>
-              ))
+              ComboQtyData.map((combo, index) => {
+                const isSelected = selectedCombo === combo;
+                return (
+                  <Button
+                    key={index}
+                    variant={isSelected ? "contained" : "outlined"}
+                    onClick={() => setSelectedCombo(combo)}
+                    sx={{
+                      px: 4,
+                      py: 1,
+                      minWidth: 150,
+                      borderColor: isSelected
+                        ? theme.palette.primary.main
+                        : theme.palette.secondary.dark,
+                      backgroundColor: isSelected
+                        ? theme.palette.primary.main
+                        : theme.palette.secondary.main,
+                      color: isSelected
+                        ? theme.palette.primary.contrastText
+                        : theme.palette.primary.main,
+                      fontWeight: 600,
+                      "&:hover": {
+                        backgroundColor: isSelected
+                          ? theme.palette.primary.dark
+                          : theme.palette.secondary.dark,
+                      },
+                    }}
+                  >
+                    {combo.TicketQty} Tickets
+                  </Button>
+                );
+              })
             ) : (
               <Typography>No combo data found</Typography>
             )}
           </Box>
         </>
       )}
+      {isDisabled && (
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          textAlign="center"
+          sx={{ mb: 2 }}
+        >
+          Date & Time selection is fixed for Season Pass and cannot be changed.
+        </Typography>
+      )}
 
-      {/* Date/Time Selection */}
+      {/* Date / Time Selection */}
       {(selectedPass === "Single Day Pass" ||
         (selectedPass === "Combo Pass" && selectedCombo)) && (
-        <>
+        <Box
+          sx={{
+            opacity: isDisabled ? 0.4 : 1,
+            pointerEvents: isDisabled ? "none" : "auto",
+            borderRadius: 2,
+            backgroundColor: isDisabled
+              ? theme.palette.action.hover
+              : "transparent",
+            p: 1,
+            transition: "all 0.3s ease",
+          }}
+        >
           {isDateTimeLoading ? (
             Array.from({ length: 3 }).map((_, i) => (
               <Box key={i} sx={{ mb: 3 }}>
@@ -78,7 +124,17 @@ const DateTimeStep = ({
             ))
           ) : (
             <>
-              <Typography variant="h6" fontWeight="bold" mb={2} mt={2}>
+              <Typography
+                variant="h6"
+                fontWeight="bold"
+                textAlign="left"
+                gutterBottom
+                sx={{
+                  color: theme.palette.text.primary,
+                }}
+                mb={2}
+                mt={2}
+              >
                 Select Date
               </Typography>
               <Box display="flex" gap={2} flexWrap="wrap" mb={3}>
@@ -92,12 +148,27 @@ const DateTimeStep = ({
                         key={date}
                         variant={isSelected ? "contained" : "outlined"}
                         onClick={() => toggleDateSelection(date)}
-                        disabled={
-                          selectedPass !== "Single Day Pass" &&
-                          !isSelected &&
-                          selectedDates.length >=
-                            (selectedCombo?.TicketQty || 1)
-                        }
+                        disabled={isDisabled}
+                        sx={{
+                          px: 3,
+                          py: 1,
+                          borderRadius: 2,
+                          borderColor: isSelected
+                            ? theme.palette.primary.main
+                            : theme.palette.secondary.dark,
+                          backgroundColor: isSelected
+                            ? theme.palette.primary.main
+                            : theme.palette.primary.contrastText,
+                          color: isSelected
+                            ? theme.palette.primary.contrastText
+                            : theme.palette.primary.main,
+                          fontWeight: 600,
+                          "&:hover": {
+                            backgroundColor: isSelected
+                              ? theme.palette.primary.dark
+                              : theme.palette.primary.light,
+                          },
+                        }}
                       >
                         {new Date(date).toLocaleDateString("en-GB", {
                           weekday: "short",
@@ -109,36 +180,63 @@ const DateTimeStep = ({
                   })}
               </Box>
 
-              {/* Show Time options only after all dates selected */}
+              {/* Time Selection */}
               {selectedDates.length === (selectedCombo?.TicketQty || 1) && (
                 <>
-                  <Typography variant="h6" fontWeight="bold" mt={3} mb={1}>
+                  <Typography
+                    variant="h6"
+                    fontWeight="bold"
+                    textAlign="left"
+                    gutterBottom
+                    sx={{
+                      color: theme.palette.text.primary,
+                    }}
+                    mt={3}
+                    mb={1}
+                  >
                     Select Time
                   </Typography>
                   <Box display="flex" gap={2} flexWrap="wrap">
                     {dateTimeData
                       .find((event) => event.EventMasterid === selectedVenue)
-                      ?.EventTime.map((timeObj) => (
-                        <Button
-                          key={timeObj.DisplayTime}
-                          variant={
-                            selectedTime === timeObj.DisplayTime
-                              ? "contained"
-                              : "outlined"
-                          }
-                          onClick={() => {
-                            setSelectedTime(timeObj.DisplayTime);
-                          }}
-                        >
-                          {timeObj.DisplayTime}
-                        </Button>
-                      ))}
+                      ?.EventTime.map((timeObj) => {
+                        const isSelected = selectedTime === timeObj.DisplayTime;
+                        return (
+                          <Button
+                            key={timeObj.DisplayTime}
+                            variant={isSelected ? "contained" : "outlined"}
+                            onClick={() => setSelectedTime(timeObj.DisplayTime)}
+                            sx={{
+                              px: 3,
+                              py: 1,
+                              borderRadius: 2,
+                              borderColor: isSelected
+                                ? theme.palette.primary.main
+                                : theme.palette.secondary.dark,
+                              backgroundColor: isSelected
+                                ? theme.palette.primary.main
+                                : theme.palette.primary.contrastText,
+                              color: isSelected
+                                ? theme.palette.primary.contrastText
+                                : theme.palette.primary.main,
+                              fontWeight: 600,
+                              "&:hover": {
+                                backgroundColor: isSelected
+                                  ? theme.palette.primary.dark
+                                  : theme.palette.primary.light,
+                              },
+                            }}
+                          >
+                            {timeObj.DisplayTime}
+                          </Button>
+                        );
+                      })}
                   </Box>
                 </>
               )}
             </>
           )}
-        </>
+        </Box>
       )}
     </>
   );

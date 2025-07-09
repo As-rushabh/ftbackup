@@ -158,7 +158,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                           alt={item.OrganizerName}
                           sx={{
                             width: "auto",
-                            height: 100,
+                            height: "auto",
                             maxWidth: "100%",
                             objectFit: "contain",
                             display: "block",
@@ -198,7 +198,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                 position: "absolute",
                 top: "50%",
                 left: -20,
-                zIndex: 10,
+                zIndex: 0,
                 cursor: "pointer",
                 fontSize: 24,
                 color: "#333",
@@ -226,7 +226,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                 position: "absolute",
                 top: "50%",
                 right: -20,
-                zIndex: 10,
+                zIndex: 0,
                 cursor: "pointer",
                 fontSize: 24,
                 color: "#333",

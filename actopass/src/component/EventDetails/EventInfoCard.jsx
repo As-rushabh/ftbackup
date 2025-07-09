@@ -31,18 +31,19 @@ export default function EventInfoCard({
 
   return (
     <>
+      {/* Main Card (Only for Desktop) */}
       <Paper
         elevation={2}
         sx={{
           borderRadius: 3,
           p: 3,
-          pb: isMobile ? 10 : 4, 
+          pb: 4,
           backgroundColor: "#fff",
           border: `1px solid ${theme.palette.divider}`,
           position: "relative",
+          display: { xs: "none", sm: "block" }, // Hide on mobile
         }}
       >
-        {/* Info Section */}
         <Stack spacing={2}>
           {/* Event Date */}
           <Stack direction="row" spacing={1} alignItems="center">
@@ -62,7 +63,6 @@ export default function EventInfoCard({
             </Typography>
           </Stack>
 
-          {/* Divider */}
           <Box sx={{ borderTop: "1px solid #e0e0e0", my: 2 }} />
 
           {/* Price Info */}
@@ -83,10 +83,34 @@ export default function EventInfoCard({
               {isCombo ? "Best price guaranteed" : "Best seats available"}
             </Typography>
           </Box>
+
+          {/* ✅ Book Now button inside Paper for Desktop */}
+          <Box>
+            <Button
+              variant="contained"
+              fullWidth
+              size="large"
+              onClick={() => onBookNowClick(BookingOptions)}
+              sx={{
+                borderRadius: 2,
+                py: 1.4,
+                fontWeight: 600,
+                fontSize: "15px",
+                textTransform: "none",
+                backgroundColor: theme.palette.primary.main,
+                color: theme.palette.primary.contrastText,
+                "&:hover": {
+                  backgroundColor: theme.palette.primary.dark,
+                },
+              }}
+            >
+              {isCombo ? "Select Tickets" : "Book Now"}
+            </Button>
+          </Box>
         </Stack>
       </Paper>
 
-      {/* Floating Button only on mobile */}
+      {/* ✅ Floating Button for Mobile only */}
       {isMobile && (
         <Box
           sx={{
@@ -94,59 +118,63 @@ export default function EventInfoCard({
             bottom: 0,
             left: 0,
             width: "100%",
-            zIndex: 1200,
+            zIndex: 1000,
             px: 2,
             py: 1.5,
             backgroundColor: "#fff",
             borderTop: "1px solid #e0e0e0",
           }}
         >
-          <Button
-            variant="contained"
-            fullWidth
-            size="large"
-            onClick={() => onBookNowClick(BookingOptions)}
+          <Box
             sx={{
-              borderRadius: 2,
-              py: 1.4,
-              fontWeight: 600,
-              fontSize: "15px",
-              textTransform: "none",
-              backgroundColor: theme.palette.primary.main,
-              color: theme.palette.primary.contrastText,
-              "&:hover": {
-                backgroundColor: theme.palette.primary.dark,
-              },
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 2,
             }}
           >
-            {isCombo ? "Select Tickets" : "Book Now"}
-          </Button>
-        </Box>
-      )}
+            {/* Price Info */}
+            <Box>
+              <Typography variant="body2" color="text.secondary" mb={0.5}>
+                Price From
+              </Typography>
+              <Typography variant="h6" fontWeight={700}>
+                ₹{Eventmaster?.MinumPrice || 0}
+              </Typography>
+              <Typography
+                fontWeight={600}
+                fontSize="14px"
+                sx={{
+                  color: isCombo ? "#3bb83b" : theme.palette.primary.main,
+                }}
+              >
+                {isCombo ? "Best price guaranteed" : "Best seats available"}
+              </Typography>
+            </Box>
 
-      {/* Inline Button on desktop */}
-      {!isMobile && (
-        <Box mt={2}>
-          <Button
-            variant="contained"
-            fullWidth
-            size="large"
-            onClick={() => onBookNowClick(BookingOptions)}
-            sx={{
-              borderRadius: 2,
-              py: 1.4,
-              fontWeight: 600,
-              fontSize: "15px",
-              textTransform: "none",
-              backgroundColor: theme.palette.primary.main,
-              color: theme.palette.primary.contrastText,
-              "&:hover": {
-                backgroundColor: theme.palette.primary.dark,
-              },
-            }}
-          >
-            {isCombo ? "Select Tickets" : "Book Now"}
-          </Button>
+            {/* Book Button */}
+            <Button
+              variant="contained"
+              size="large"
+              onClick={() => onBookNowClick(BookingOptions)}
+              sx={{
+                borderRadius: 2,
+                py: 1.4,
+                px: 3,
+                fontWeight: 600,
+                fontSize: "15px",
+                textTransform: "none",
+                whiteSpace: "nowrap",
+                backgroundColor: theme.palette.primary.main,
+                color: theme.palette.primary.contrastText,
+                "&:hover": {
+                  backgroundColor: theme.palette.primary.dark,
+                },
+              }}
+            >
+              {isCombo ? "Select Tickets" : "Book Now"}
+            </Button>
+          </Box>
         </Box>
       )}
     </>

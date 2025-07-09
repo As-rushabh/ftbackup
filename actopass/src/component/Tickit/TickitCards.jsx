@@ -17,6 +17,7 @@ import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import { HiOutlineTicket } from "react-icons/hi";
 // import { HiTicket } from "react-icons/hi2";
 import { TbTicket } from "react-icons/tb";
+import { theme } from "../../utils/Fonts";
 function TicketCard({ ticket }) {
   const navigate = useNavigate();
 
@@ -45,30 +46,30 @@ function TicketCard({ ticket }) {
           display: "flex",
           flexDirection: "row",
           borderRadius: 2,
-          boxShadow: "rgb(237, 234, 234) 0px 0px 0px 1px inset",
+          justifyContent: "center",
+          boxShadow: "0 0 0 1px inset rgba(237, 234, 234, 1)",
           p: 2,
           position: "relative",
           gap: 2,
-          flexWrap: "nowrap",
           "&::before, &::after": {
             content: '""',
             position: "absolute",
             transform: "translateY(-50%)",
             width: 24,
             height: 24,
-            bgcolor: "rgb(245, 245, 245)",
+            bgcolor: "custom.venueHoverBg",
             borderRadius: "24px",
             zIndex: 1,
           },
           "&::before": {
-            left: { xs: "24%", sm: "22%", md: "21%" },
+            left: { xs: "24%", sm: "22%", md: "23%" },
             top: 0,
-            boxShadow: "rgb(204, 204, 204) 0px -2px 0px inset",
+            boxShadow: "inset 0 -2px 0 rgba(204, 204, 204, 1)",
           },
           "&::after": {
-            left: { xs: "24%", sm: "22%", md: "21%" },
+            left: { xs: "24%", sm: "22%", md: "23%" },
             bottom: -25,
-            boxShadow: "rgb(204, 204, 204) 0px 2px 0px inset",
+            boxShadow: "inset 0 2px 0 rgba(204, 204, 204, 1)",
           },
         }}
       >
@@ -81,6 +82,7 @@ function TicketCard({ ticket }) {
               md: "25%",
               display: "flex",
               alignItems: "flex-start",
+              flexBasis: { xs: "100%", sm: "30%", md: "25%" },
             },
           }}
         >
@@ -105,6 +107,7 @@ function TicketCard({ ticket }) {
             display: "flex",
             flexDirection: "column",
             borderLeft: "2px dashed rgb(229, 229, 229)",
+            flexBasis: { xs: "100%", sm: "70%", md: "75%" },
             pl: 2,
           }}
         >
@@ -113,14 +116,13 @@ function TicketCard({ ticket }) {
               <Box>
                 <Typography
                   variant="h6"
-                  sx={{ fontSize: { xs: "14px", sm: "20px" } }}
+                  sx={{ fontSize: { xs: 14, sm: 20 }, fontWeight: 600 }}
                 >
                   {EventName}
                 </Typography>
                 <Typography
                   variant="body2"
-                  mt={1}
-                  sx={{ fontSize: { xs: "12px", sm: "14px" } }}
+                  sx={{ fontSize: { xs: 12, sm: 14 }, mt: 0.5 }}
                 >
                   {EventDate} | {EventTime}
                 </Typography>
@@ -156,48 +158,62 @@ function TicketCard({ ticket }) {
               }}
             />
 
-            {SubDetails?.map((item, index) => (
-              <Box key={index} mb={0.5}>
-                <Box
-                  display="flex"
-                  justifyContent="space-between"
-                  alignItems="center"
-                  flexWrap="wrap"
-                  gap={2}
-                  width="100%"
-                >
-                  <Box width="65%" display="flex" alignItems="center" gap={1}>
-                    <HiOutlineTicket size={18} />
-                    <Typography
-                      variant="subtitle1"
-                      fontWeight={600}
-                      sx={{
-                        color: "#333",
-                        fontSize: { xs: "13px", sm: "15px" },
-                      }}
+            {SubDetails?.length > 0 ? (
+              <>
+                {SubDetails.map((item, index) => (
+                  <Box key={index} mb={0.5}>
+                    <Box
+                      display="flex"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      flexWrap="wrap"
+                      gap={2}
+                      width="100%"
                     >
-                      {item.TicketType}
-                    </Typography>
+                      <Box
+                        width="65%"
+                        display="flex"
+                        alignItems="center"
+                        gap={1}
+                      >
+                        <HiOutlineTicket size={18} />
+                        <Typography
+                          variant="subtitle1"
+                          fontWeight={600}
+                          sx={{
+                            color: "#333",
+                            fontSize: { xs: "13px", sm: "15px" },
+                          }}
+                        >
+                          {item.TicketType}
+                        </Typography>
+                      </Box>
+                      <Typography
+                        variant="body2"
+                        width="25%"
+                        textAlign="right"
+                        sx={{
+                          color: "#555",
+                          fontSize: { xs: "12px", sm: "14px" },
+                        }}
+                      >
+                        <strong>{item.BookingTicketQty} Tickets</strong>
+                      </Typography>
+                    </Box>
                   </Box>
-                  <Typography
-                    variant="body2"
-                    width="25%"
-                    textAlign="right"
-                    sx={{ color: "#555", fontSize: { xs: "12px", sm: "14px" } }}
-                  >
-                    <strong>{item.BookingTicketQty} Tickets</strong>
-                  </Typography>
-                </Box>
-              </Box>
-            ))}
+                ))}
 
-            <Divider
-              sx={{
-                my: 1,
-                borderStyle: "dashed",
-                borderColor: "rgba(0, 0, 0, 0.2)",
-              }}
-            />
+                <Divider
+                  sx={{
+                    my: 1,
+                    borderStyle: "dashed",
+                    borderColor: "rgba(0, 0, 0, 0.2)",
+                  }}
+                />
+              </>
+            ) : (
+              "  "
+            )}
 
             <Box display="flex" justifyContent="space-between" flexWrap="wrap">
               <Typography
@@ -226,8 +242,8 @@ function TicketCard({ ticket }) {
                 )}`}
                 size="small"
                 sx={{
-                  backgroundColor: "#e5f2ff",
-                  color: "#007aff",
+                  backgroundColor: theme.palette.primary.light,
+                  color: theme.palette.primary.main,
                   fontWeight: 500,
                   fontSize: "12px",
                 }}
@@ -243,8 +259,8 @@ function TicketCard({ ticket }) {
         item
         md={12}
         spacing={2}
-        sx={{ py: 2, mt: 1 }}
-        alignItems="center"
+        sx={{ py: 0.5, mt: 1 }}
+        alignItems="flex-start"
         justifyContent="space-between"
       >
         <Grid

@@ -35,8 +35,7 @@ const TicketFeatureCard = () => {
       sx={{
         borderRadius: "16px",
         p: { xs: 2, sm: 3 },
-        // maxWidth: 600,
-        mx: "auto",
+        mt: { xs: 0, sm: 3 },
         boxShadow: "none",
         border: "1px solid  #ddd",
       }}

@@ -174,7 +174,7 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
               </Typography>
               <Swiper
                 modules={[Navigation, Pagination, Autoplay]}
-                navigation
+                // navigation
                 pagination={{ clickable: true }}
                 autoplay={{ delay: 8000, disableOnInteraction: false }}
                 loop

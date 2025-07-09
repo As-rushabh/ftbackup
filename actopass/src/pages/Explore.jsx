@@ -93,9 +93,39 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
   if (isLoading) {
     return (
       <>
-        <Skeleton variant="rectangular" height={250} />
-        <Skeleton width="80%" />
-        <Skeleton width="60%" />
+        <Card sx={{ borderRadius: 2, boxShadow: 1 }}>
+          <Skeleton variant="rectangular" height={250} animation="wave" />
+          <CardContent sx={{ padding: "16px 8px" }}>
+            <Skeleton variant="text" height={80} width="80%" animation="wave" />
+            <Box sx={{ display: "flex", gap: 1, mt: 1 }}>
+              <Skeleton
+                variant="rounded"
+                width={50}
+                height={24}
+                animation="wave"
+              />
+              <Skeleton
+                variant="rounded"
+                width={50}
+                height={24}
+                animation="wave"  
+              />
+              <Skeleton
+                variant="rounded"
+                width={50}
+                height={24}
+                animation="wave"
+              />
+            </Box>
+            <Skeleton
+              variant="text"
+              height={20}
+              width="60%"
+              animation="wave"
+              sx={{ mt: 1 }}
+            />
+          </CardContent>
+        </Card>
       </>
     );
   }
@@ -103,7 +133,12 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
     return null;
   }
   return (
-    <Card onClick={() => onClick(event.EventMasterid)} sx={styles.card}>
+    <Card
+      onClick={() => {
+        if (event?.EventMasterid) onClick(event.EventMasterid);
+      }}
+      sx={styles.card}
+    >
       <CardMedia
         component="img"
         image={event.EventMainImage || images.nofound}
@@ -179,10 +214,12 @@ const Explore = () => {
 
   // Handlers
   const handleClick = useCallback(
-    (eventId) => {
-      navigate("/event-details", {
-        state: { eventMasterId: eventId },
-      });
+    (EventMasterid) => {
+      if (EventMasterid) {
+        navigate(`/event/${EventMasterid}`);
+      } else {
+        console.warn("Invalid EventMasterid:", EventMasterid);
+      }
     },
     [navigate]
   );

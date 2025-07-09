@@ -1,12 +1,14 @@
 import { createSlice } from "@reduxjs/toolkit";
 const getInitialAuthState = () => {
   if (typeof window !== "undefined") {
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    const isAuthenticated =
+      localStorage.getItem("isAuthenticated") === "true" ||
+      localStorage.getItem("isAuthenticated") === true;
     return {
       showLoginModal: false,
-      isAuthenticated:
-        localStorage.getItem("isAuthenticated") === true ||
-        localStorage.getItem("isAuthenticated") === "true",
-      user: JSON.parse(localStorage.getItem("user")) || null,
+      isAuthenticated: isAuthenticated || false,
+      user: storedUser || null,
     };
   }
 
@@ -29,17 +31,14 @@ const authSlice = createSlice({
       state.showLoginModal = false;
     },
     login: (state, action) => {
-      // state.isAuthenticated = true;
-      // state.user = { ...(state.user || {}), ...action.payload };
-      // localStorage.setItem("user", JSON.stringify(state.user));
-      // localStorage.setItem("isAuthenticated", "true");
       const userData = action.payload;
       state.isAuthenticated = true;
       state.user = userData;
       localStorage.setItem("user", JSON.stringify(userData));
       localStorage.setItem("isAuthenticated", "true");
+
       if (userData.AuthorizationKey) {
-        localStorage.setItem("AuthorizationKey", userData.AuthorizationKey);
+        sessionStorage.setItem("AuthorizationKey", userData.AuthorizationKey);
       }
     },
 
@@ -48,10 +47,9 @@ const authSlice = createSlice({
       state.user = null;
       localStorage.removeItem("user");
       localStorage.setItem("isAuthenticated", "false");
+      sessionStorage.removeItem("AuthorizationKey");
     },
     setUser: (state, action) => {
-      // state.user = action.payload;
-      // localStorage.setItem("user", JSON.stringify(action.payload));
       const userData = action.payload;
       state.user = userData;
       state.isAuthenticated = true;
@@ -59,7 +57,7 @@ const authSlice = createSlice({
       localStorage.setItem("isAuthenticated", "true");
 
       if (userData.AuthorizationKey) {
-        localStorage.setItem("AuthorizationKey", userData.AuthorizationKey);
+        sessionStorage.setItem("AuthorizationKey", userData.AuthorizationKey);
       }
     },
     clearAuth: (state) => {
@@ -70,6 +68,7 @@ const authSlice = createSlice({
       localStorage.removeItem("isAuthenticated");
       localStorage.removeItem("AuthorizationKey");
       localStorage.removeItem(" ");
+      sessionStorage.removeItem("AuthorizationKey");
     },
   },
 });

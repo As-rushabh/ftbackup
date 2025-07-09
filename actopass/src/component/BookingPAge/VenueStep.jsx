@@ -1,11 +1,7 @@
 import React from "react";
-import {
-  Box,
-  Checkbox,
-  FormControlLabel,
-  Skeleton,
-  Typography,
-} from "@mui/material";
+import { Box, Skeleton, Typography, useTheme } from "@mui/material";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import VideocamIcon from "@mui/icons-material/Videocam";
 
 const VenueStep = ({
   isVenuesLoading,
@@ -15,6 +11,8 @@ const VenueStep = ({
   setSelectedDate,
   setSelectedTime,
 }) => {
+  const theme = useTheme();
+
   return (
     <>
       {isVenuesLoading
@@ -35,66 +33,103 @@ const VenueStep = ({
           ))
         : venueData.map((cityData) => (
             <Box key={cityData.CityId} sx={{ mb: 3 }}>
-              <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+              <Typography
+                variant="h6"
+                fontWeight="bold"
+                textAlign="center"
+                gutterBottom
+                sx={{
+                  color: theme.palette.text.primary,
+                  py: 1,
+                  display: "inline-block",
+                  mx: "auto",
+                }}
+              >
                 {cityData.CityName}
               </Typography>
 
-              {cityData.SubDetails.map((venue) => (
-                <Box
-                  key={venue.EventMasterid}
-                  sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    borderRadius: 2,
-                    p: 2,
-                    mb: 1,
-                    backgroundColor:
-                      selectedVenue === venue.EventMasterid
-                        ? "#dbf0ff"
-                        : "#fff",
-                    border:
-                      selectedVenue === venue.EventMasterid
-                        ? "1px solid #1976d2"
-                        : "1px solid #ddd",
-                    transition: "all 0.2s",
-                    "&:hover": {
-                      boxShadow: "0 4px 20px rgba(0,0,0,0.1)",
-                      backgroundColor: "#f0faff",
-                    },
-                  }}
-                >
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        checked={selectedVenue === venue.EventMasterid}
-                        onChange={() => {
-                          setSelectedVenue(venue.EventMasterid);
+              {cityData.SubDetails.map((venue) => {
+                const isSelected = selectedVenue === venue.EventMasterid;
 
-                          setSelectedDate("");
-                          setSelectedTime("");
-                        }}
-                      />
-                    }
-                    label={
-                      <Box>
-                        <Typography fontWeight="bold">
-                          {venue.EventName}
-                        </Typography>
-                        <Typography variant="subtitle2" color="text.secondary">
-                          {venue.EventFromDate === venue.EventToDate
-                            ? venue.EventFromDate
-                            : `${venue.EventFromDate} to ${venue.EventToDate}`}{" "}
-                          | {venue.Event_Time_Duration}
-                        </Typography>
-                        <Typography variant="caption" color="text.secondary">
-                          {venue.EventAddress}
-                        </Typography>
-                      </Box>
-                    }
-                  />
-                </Box>
-              ))}
+                return (
+                  <Box
+                    key={venue.EventMasterid}
+                    onClick={() => {
+                      setSelectedVenue(venue.EventMasterid);
+                      setSelectedDate("");
+                      setSelectedTime("");
+                    }}
+                    sx={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: 1.5,
+                      p: 1.5,
+                      mb: 1.5,
+                      borderRadius: 2,
+                      cursor: "pointer",
+                      backgroundColor: isSelected
+                        ? theme.palette.secondary.main
+                        : "#f9f9f9",
+                      borderLeft: `4px solid ${
+                        isSelected ? theme.palette.primary.main : "transparent"
+                      }`,
+                      transition: "all 0.3s ease",
+                      "&:hover": {
+                        backgroundColor: isSelected
+                          ? theme.palette.primary.light 
+                          : "#f0f0f0", 
+                      },
+                    }}
+                  >
+                    {/* Left Icon */}
+                    <Box
+                      mt={0.5}
+                      color={
+                        isSelected
+                          ? theme.palette.primary.main
+                          : theme.palette.text.secondary
+                      }
+                    >
+                      {venue.EventType === "Online" ? (
+                        <VideocamIcon fontSize="small" />
+                      ) : (
+                        <LocationOnIcon fontSize="small" />
+                      )}
+                    </Box>
+
+                    {/* Right Text */}
+                    <Box>
+                      <Typography
+                        fontWeight="bold"
+                        fontSize="14px"
+                        color="text.primary"
+                      >
+                        {venue.EventName}
+                      </Typography>
+
+                      <Typography
+                        variant="subtitle2"
+                        color="text.secondary"
+                        fontSize="13px"
+                      >
+                        {venue.EventFromDate === venue.EventToDate
+                          ? venue.EventFromDate
+                          : `${venue.EventFromDate} to ${venue.EventToDate}`}{" "}
+                        | {venue.Event_Time_Duration}
+                      </Typography>
+
+                      <Typography
+                        variant="body2"
+                        color="text.secondary"
+                        fontWeight={isSelected ? 600 : 500}
+                        fontSize="13px"
+                      >
+                        {venue.EventAddress}
+                      </Typography>
+                    </Box>
+                  </Box>
+                );
+              })}
             </Box>
           ))}
     </>

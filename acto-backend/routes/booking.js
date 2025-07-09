@@ -1,29 +1,29 @@
 const express = require("express");
+const authenticateUser = require("../middlewares/authMiddleware");
 const {
   generateUniqueKey,
   generateCustomerUniqueId,
 } = require("../utils/keyUtils");
 const { generateXVerify } = require("../utils/verifyUtils");
-
-const router = express.Router();
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
+const router = express.Router();
 
 router.post("/start-payment", async (req, res) => {
   // if (process.env.NODE_ENV !== "production") {
   //   console.log("🔐 ENV DEBUG:", {
   //     MERCHANT_ID: process.env.MERCHANT_ID,
   //     BASE_URL: process.env.BASE_URL,
-  //     PHONE_PE_PAY_URL: process.env.PHONE_PE_PAY_URL,
+  //     PHONE_PE_PAY_URL: process.env.PHONE_PE_PAY_URL,    
   //   });
   // }
-  const {
+  const { 
     mobileNumber,
     name,
     eventName,  
     paymentAmount,
     bookingData,
-    email,
+    email,      
     discountPayload,
   } = req.body;
 
@@ -81,6 +81,8 @@ router.post("/start-payment", async (req, res) => {
     });
 
     const result = await phonePeResponse.json();
+    console.log("📞 PhonePe payment response:", result);
+    
     if (!result?.success) {
       return res.status(400).json({
         success: false,
@@ -112,6 +114,7 @@ router.post("/start-payment", async (req, res) => {
       merchantTransactionId: txnId,
       transactionDate,
     });
+
   } catch (err) {
     console.error("❌ Start payment error:", err.message);
     return res.status(500).json({

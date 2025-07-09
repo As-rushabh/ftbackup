@@ -75,6 +75,11 @@ export default function Layout() {
     dispatch(openLoginModal());
   };
   const handleLoginModalClose = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("MobileNo");
+    localStorage.removeItem("AuthorizationKey");
+    dispatch(logout());
+    clearForm();
     dispatch(closeLoginModal());
   };
   const menuItemStyles = {
@@ -116,7 +121,6 @@ export default function Layout() {
       dispatch(login(JSON.parse(storedUser)));
     }
   }, [dispatch]);
-
 
   return (
     <>
@@ -233,7 +237,7 @@ export default function Layout() {
                       }
                       sx={{ width: 32, height: 32 }}
                       onError={(e) => {
-                        e.target.onerror = null;              
+                        e.target.onerror = null;
                       }}
                     />
                   ) : (
@@ -281,7 +285,7 @@ export default function Layout() {
                   },
                 }}
               >
-                {isAuthenticated
+                {isAuthenticated && user
                   ? [
                       <MenuItem
                         key="account"
@@ -314,6 +318,7 @@ export default function Layout() {
                           localStorage.removeItem("user");
                           dispatch(logout());
                           dispatch(clearAuth());
+                          localStorage.removeItem("MobileNo");
                           navigate("/");
                           // dispatch(openLoginModal());
                         }}

@@ -9,53 +9,7 @@ import {
 } from "@mui/material";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import { useTheme } from "@mui/material/styles";
-import { useLocation, Link as RouterLink } from "react-router-dom";
-
-const hiddenExactPaths = [
-  "/",
-  "/home",
-  "/about",
-  "/blog",
-  "/faQs",
-  "/terms",
-  "/explore",
-  "/list-your-events",
-  "/your-orders",
-];
-
-const hiddenPathPrefixes = ["/event"];
-
-const breadcrumbNameMap = {
-  home: "Home",
-  explore: "Explore",
-  about: "About",
-  blog: "Blog",
-  "list-your-events": "List Your Events",
-  contact_us: "Contact Us",
-  faQs: "FAQs",
-  terms: "Terms & Conditions",
-  "privacy-policy": "Privacy Policy",
-  "return-policy": "Return Policy",
-  "organisers-terms": "Organisers Terms",
-  services: "Services",
-  rfid: "RFID",
-  venue: "Venue",
-  "printing-service": "Printing Service",
-  food: "Food",
-  parking: "Parking",
-  sponsor: "Sponsor",
-  "artist-inquiry": "Artist Inquiry",
-  "artist-info": "Artist Info",
-  "vendor-regestration": "Vendor Registration",
-  "testimonial-performance": "Testimonial",
-  profile: "Profile",
-  "your-orders": "Your Orders",
-  "booking-flow": "Booking Flow",
-  "booking-summary": "Booking Summary",
-};
-
-const formatSegment = (segment) =>
-  segment.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+import { useLocation, Link as RouterLink, matchPath } from "react-router-dom";
 
 const AppBreadcrumbs = () => {
   const location = useLocation();
@@ -65,39 +19,103 @@ const AppBreadcrumbs = () => {
   const pathnames = location.pathname.split("/").filter((x) => x);
   const currentPath = location.pathname.toLowerCase();
 
+  // Label map for clean breadcrumb names
+  const breadcrumbNameMap = {
+    home: "Home",
+    explore: "Explore",
+    about: "About",
+    blog: "Blog",
+    "list-your-events": "List Your Events",
+    contact_us: "Contact Us",
+    faqs: "FAQs",
+    terms: "Terms & Conditions",
+    "privacy-policy": "Privacy Policy",
+    "return-policy": "Return Policy",
+    "organisers-terms": "Organisers Terms",
+    services: "Services",
+    rfid: "RFID",
+    venue: "Venue",
+    "printing-service": "Printing Service",
+    food: "Food",
+    parking: "Parking",
+    sponsor: "Sponsor",
+    "artist-inquiry": "Artist Inquiry",
+    "artist-info": "Artist Info",
+    "vendor-regestration": "Vendor Registration",
+    "testimonial-performance": "Testimonial",
+    profile: "Profile",
+    "your-orders": "Your Orders",
+    "booking-flow": "Booking Flow",
+    "booking-summary": "Booking Summary",
+    search: "Search",
+    "discounts-offers": "Offers",
+    login: "Login",
+  };
+
+  // Fallback formatter
+  const formatSegment = (segment) =>
+    segment.replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+
+  // Paths to completely hide breadcrumb for
+  const hiddenExactPaths = [
+    "/",
+    "/about",
+    "/blog",
+    "/faqs",
+    "/terms",
+    "/explore",
+    "/list-your-events",
+    "/your-orders",
+    "/contact_us",
+    "/privacy-policy",
+    "/return-policy",
+    "/organisers-terms",
+    "/discounts-offers",
+  ];
+
+  // Paths with dynamic segments
+  const hiddenPatternPaths = [
+    "/event/:eventMasterId/booking-flow",
+    "/event/booking-summary/:eventMasterId",
+  ];
+
+  const hiddenPathPrefixes = []; // optional
+
+  // Hide condition checks
   const isHiddenExact = hiddenExactPaths.includes(currentPath);
+
+  const isHiddenPattern = hiddenPatternPaths.some((pattern) =>
+    matchPath({ path: pattern, end: true }, currentPath)
+  );
+
   const isHiddenPrefix = hiddenPathPrefixes.some((prefix) =>
     currentPath.startsWith(prefix)
   );
 
-  if (isHiddenExact || isHiddenPrefix) return null;
+  // Exit if any condition met
+  if (isHiddenExact || isHiddenPattern || isHiddenPrefix) return null;
 
   return (
     <Container maxWidth="lg">
-      <Box
-        sx={{
-          mt: 3,
-          mb: 0,  
-          px: 1,
-          overflowX: isMobile ? "auto" : "visible",
-        }}
-      >
+      <Box sx={{ mt: 3, px: 1, overflowX: isMobile ? "auto" : "visible" }}>
         <Breadcrumbs
           separator={<NavigateNextIcon fontSize="small" />}
           aria-label="breadcrumb"
           sx={{
             fontSize: 14,
-            "& .MuiBreadcrumbs-separator": { color: "text.secondary" },
+            "& .MuiBreadcrumbs-separator": {
+              color: theme.palette.text.secondary,
+            },
           }}
         >
           <Link
             component={RouterLink}
-            underline="hover"
-            color="inherit"
             to="/"
+            underline="hover"
             sx={{
               fontWeight: 500,
-              "&:hover": { color: "primary.main" },
+              color: theme.palette.text.secondary, // lighter purple (#942FFA)
+              "&:hover": { color: theme.palette.primary.dark }, // darker on hover
             }}
           >
             Home
@@ -106,31 +124,32 @@ const AppBreadcrumbs = () => {
           {pathnames.map((value, index) => {
             const to = `/${pathnames.slice(0, index + 1).join("/")}`;
             const isLast = index === pathnames.length - 1;
-            const lowerValue = value.toLowerCase();
-            const nameFromMap =
-              breadcrumbNameMap[lowerValue] || formatSegment(value);
+            const label =
+              breadcrumbNameMap[value.toLowerCase()] || formatSegment(value);
 
             return isLast ? (
               <Typography
-                color="text.primary"
                 key={to}
-                sx={{ fontWeight: 600 }}
+                sx={{
+                  fontWeight: 700,
+                  color: theme.palette.primary.dark, 
+                }}
               >
-                {nameFromMap}
+                {label}
               </Typography>
             ) : (
               <Link
-                component={RouterLink}
-                underline="hover"
-                color="inherit"
-                to={to}
                 key={to}
+                component={RouterLink}
+                to={to}
+                underline="hover"
                 sx={{
                   fontWeight: 500,
-                  "&:hover": { color: "primary.main" },
+                  color: theme.palette.text.secondary,
+                  "&:hover": { color: theme.palette.primary.dark },
                 }}
               >
-                {nameFromMap}
+                {label}
               </Link>
             );
           })}

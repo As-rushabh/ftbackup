@@ -170,9 +170,7 @@ export default function Mainslider() {
                   <Box
                     component="div"
                     onClick={() => {
-                      navigate("/event-details", {
-                        state: { eventMasterId: slide.EventMasterid },
-                      });
+                      navigate(`/event/${slide.EventMasterid}`);
                     }}
                     sx={{ cursor: "pointer" }}
                   >

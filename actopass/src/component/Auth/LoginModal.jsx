@@ -107,43 +107,9 @@ export default function LoginModal() {
     localStorage.removeItem("AuthorizationKey");
 
     dispatch(logout());
-
     clearForm();
-
     dispatch(closeLoginModal());
   };
-
-  // const handleLogin = async () => {
-  //   setError("");
-  //   if (!/^\d{10}$/.test(mobile)) {
-  //     setError("Enter a valid 10-digit number.");
-  //     return;
-  //   }
-  //   setIsLoading(true);
-  //   try {
-  //     const res = await checkMobileExists(mobile);
-  //     const data = res?.data;
-
-  //     if (data?.AuthorizationKey) {
-  //       dispatch(login(data));
-  //     }
-
-  //     // if (data?.otp) {
-  //     //   setServerOtp(data.otp.toString());
-  //     //   setLoginData(data);
-  //     //   setStep("otp");
-  //     // } else {
-  //     //   enqueueSnackbar("OTP not received. Try again.", {
-  //     //     variant: "warning",
-  //     //   });
-  //     // }
-  //   } catch (err) {
-  //     console.error("Login error:", err);
-  //     setError("Something went wrong. Try again.");
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
 
   const handleLogin = async () => {
     setError("");
@@ -174,7 +140,6 @@ export default function LoginModal() {
       setIsLoading(false);
     }
   };
-
   const handleVerifyOtp = async () => {
     if (otp.length !== 4) {
       setError("Please enter a valid 4-digit OTP.");
@@ -190,15 +155,18 @@ export default function LoginModal() {
       }
 
       if (res.isExistingUser) {
-       
+        // ✅ Store user data and token securely
         storeUserToLocal(res.user);
+        if (res.token) {
+          localStorage.setItem("AuthorizationToken", res.token);
+        }
+
         dispatch(setUser(res.user));
         dispatch(login(res.user));
         dispatch(closeLoginModal());
         enqueueSnackbar("Login successful!", { variant: "success" });
         clearForm();
       } else {
-       
         enqueueSnackbar("OTP verified! Please complete registration.", {
           variant: "success",
         });
@@ -210,58 +178,7 @@ export default function LoginModal() {
     }
   };
   
-
-  // const handleVerifyOtp = async () => {
-  //   if (otp.length !== 4) {
-  //     setError("Please enter a valid 4-digit OTP.");
-  //     return;
-  //   }
-
-  //   if (otp !== serverOtp) {
-  //     setError("Invalid OTP. Please try again.");
-  //     return;
-  //   }
-
-  //   if (!loginData || loginData?.response == "1") {
-  //     setStep("register");
-  //     return;
-  //   }
-
-  //   const isRegistered = loginData?.response === "0";
-
-  //   const payload = {
-  //     MobileNo: loginData.MobileNo || "",
-  //     Mobile_Loginid: loginData.Mobile_Loginid || "",
-  //     FirstName: loginData.FirstName || "",
-  //     LastName: loginData.LastName || "",
-  //     FullName: loginData.FullName || "",
-  //     Gender: loginData.Gender || "",
-  //     DOB: loginData.DOB || "",
-  //     CityName: loginData.CityName || "",
-  //     CityId: loginData.CityId || "",
-  //     UserCode: loginData.UserCode || "",
-  //     Profile_Image: loginData.Profile_Image || "",
-  //     AuthorizationKey: loginData.AuthorizationKey || "",
-  //     IsKhelaiyaRegistered: loginData.IsKhelaiyaRegistered,
-  //   };
-  //   storeUserToLocal(payload);
-  //   dispatch(setUser(payload));
-
-  //   if (isRegistered) {
-  //     // dispatch(login({ phone: storedMobile, name: payload.FullName }));
-  //     dispatch(login(payload));
-  //     dispatch(closeLoginModal());
-  //     enqueueSnackbar("Login successful!", { variant: "success" });
-  //   } else {
-  //     enqueueSnackbar("OTP verified! Please complete registration.", {
-  //       variant: "success",
-  //     });
-  //     setStep("register");
-  //   }
-
-  //   clearForm();
-  // };
-
+  
   const handleRegister = async () => {
     if (!validateForm()) return;
 

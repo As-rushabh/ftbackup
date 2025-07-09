@@ -18,13 +18,16 @@ import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import CloseIcon from "@mui/icons-material/Close";
 import StepIcon from "@mui/material/StepIcon";
-
+import EastIcon from "@mui/icons-material/East";
+import WestIcon from "@mui/icons-material/West";
 import Skeleton from "@mui/material/Skeleton";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { MdCurrencyRupee } from "react-icons/md";
 import { skipToken } from "@reduxjs/toolkit/query";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { motion, AnimatePresence } from "framer-motion";
+import { useDispatch } from "react-redux";
 import {
   useGetComboQtyDetailsQuery,
   useGetComboTypeDetailsQuery,
@@ -42,9 +45,14 @@ import EventDynamicForm from "./EventDynamicForm";
 import renderSkeletonForm from "./renderSkeletonForm";
 import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import { useSelector } from "react-redux";
+import { theme } from "../../utils/Fonts";
+import CustomStepIcon from "./CustomStepIcon";
+import _ from "lodash";
+import { setBookingData } from "../../Redux/Slice/bookingSlice";
 const steps = ["Venue", "Date & Time", "Tickets"];
 
 export default function BookingFlow() {
+  const dispatch = useDispatch();
   const [activeStep, setActiveStep] = useState(0);
   const [selectedVenue, setSelectedVenue] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
@@ -64,9 +72,47 @@ export default function BookingFlow() {
   const [formData, setFormData] = useState([]);
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
-
   const location = useLocation();
-  const { eventMasterId, selectedPass, eventData } = location.state || {};
+  console.log("BookingFlow location state:", location.state);
+
+  const selectedPass = location?.state?.selectedPass;
+  const eventData = location?.state?.eventData;
+  const eventMasterId = eventData?.EventMasterid;
+  // const {
+  //   activeStep,
+  //   selectedVenue,
+  //   selectedPass,
+  //   selectedCombo,
+  //   selectedSession,
+  //   selectedDates,
+  //   selectedTime,
+  //   selectedTickets,
+  // } = useSelector((state) => state.booking);
+  // useEffect(() => {
+  //   if (!selectedPass || !eventData) {
+  //     enqueueSnackbar("Session expired. Redirecting back.", {
+  //       variant: "error",
+  //     });
+  //     navigate("/", { replace: true });
+  //   }
+  // }, [selectedPass, eventData, navigate]);
+
+  // const stateFromNav = useMemo(() => location.state, [location.state]);
+  // const storedSession = useMemo(() => {
+  //   const item = localStorage.getItem("bookingSession");
+  //   return item ? JSON.parse(item) : null;
+  // }, []);
+
+  // // use fallback logic only once
+  // const { selectedPass, eventData } = useMemo(() => {
+  //   return stateFromNav || storedSession || {};
+  // }, [stateFromNav, storedSession]);
+
+  // useEffect(() => {
+  //   if (!selectedPass || !eventData) {
+  //     navigate("/", { replace: true });
+  //   }
+  // }, []);
 
   const isSinglePass = selectedPass === "Single Day Pass";
   const isComboPass = selectedPass === "Combo Pass";
@@ -75,7 +121,7 @@ export default function BookingFlow() {
   // ✅ Get Venues - common to all passes
   const { data: venueData = [], isLoading: isVenuesLoading } =
     useGetListofVenuesQuery({
-      eventMasterId: eventMasterId,
+      eventMasterId: eventData?.EventMasterid,
       OrganizerLoginid: eventData?.OrganizerLoginid,
     });
 
@@ -83,7 +129,7 @@ export default function BookingFlow() {
   const { data: dateTimeData = [], isLoading: isDateTimeLoading } =
     useGetEventsDateTimeQuery(
       selectedVenue && (isSinglePass || isComboPass)
-        ? { eventMasterId: selectedVenue || eventMasterId }
+        ? { eventMasterId: selectedVenue || EventMasterid }
         : skipToken
     );
 
@@ -137,17 +183,39 @@ export default function BookingFlow() {
       (selectedVenue || eventData?.EventMasterid) ?? skipToken
     );
 
+  // useEffect(() => {
+  //   if (!selectedPass) return;
+  //   if (selectedPass === "Single Day Pass" && ticketTypeData) {
+  //     setSingleDayTicketData(ticketTypeData);
+  //   } else if (selectedPass === "Combo Pass" && comboTypeDetails) {
+  //     setComboPassTicketData(comboTypeDetails);
+  //   } else if (selectedPass === "Session Pass" && sessionTypeDetails) {
+  //     setSeasonPassTicketData(sessionTypeDetails);
+  //   }
+  // }, [selectedPass, ticketTypeData, comboTypeDetails, sessionTypeDetails]);
   useEffect(() => {
     if (!selectedPass) return;
-    if (selectedPass === "Single Day Pass" && ticketTypeData) {
+
+    if (
+      selectedPass === "Single Day Pass" &&
+      ticketTypeData &&
+      !_.isEqual(ticketTypeData, singleDayTicketData)
+    ) {
       setSingleDayTicketData(ticketTypeData);
-    } else if (selectedPass === "Combo Pass" && comboTypeDetails) {
+    } else if (
+      selectedPass === "Combo Pass" &&
+      comboTypeDetails &&
+      !_.isEqual(comboTypeDetails, comboPassTicketData)
+    ) {
       setComboPassTicketData(comboTypeDetails);
-    } else if (selectedPass === "Session Pass" && sessionTypeDetails) {
+    } else if (
+      selectedPass === "Session Pass" &&
+      sessionTypeDetails &&
+      !_.isEqual(sessionTypeDetails, seasonPassTicketData)
+    ) {
       setSeasonPassTicketData(sessionTypeDetails);
     }
   }, [selectedPass, ticketTypeData, comboTypeDetails, sessionTypeDetails]);
-
   const rawTicketData =
     selectedPass === "Single Day Pass"
       ? singleDayTicketData
@@ -422,18 +490,18 @@ export default function BookingFlow() {
         })
         .filter(Boolean),
 
-      EventImage: {
-        Event_FilePath: eventData?.EventImage?.Event_FilePath || "No image",
-      },
+      EventImage: eventData?.EventImage || "No image",
       additionalFormData: formData,
     };
 
     const eventMasterId = selectedVenue;
+    // dispatch(setBookingData(bookingData));
+
     if (eventMasterId) {
-      navigate("/event/booking-summary", {
+      navigate(`/event/booking-summary/${eventMasterId}`, {
         state: {
           eventMasterId,
-          ...bookingData,
+          bookingData,
         },
       });
 
@@ -489,29 +557,75 @@ export default function BookingFlow() {
   //     setSelectedDates((prev) => [...prev, date]);
   //   }
   // };
+  // const toggleDateSelection = (date) => {
+  //   const isSelected = selectedDates.includes(date);
+
+  //   // Handle Single Day Pass
+  //   if (selectedPass === "Single Day Pass") {
+  //     setSelectedDates([date]);
+  //     setSelectedDate(date);
+  //     return;
+  //   }
+
+  //   // Handle Combo Pass
+  //   if (selectedPass === "Combo Pass" && selectedCombo) {
+  //     const limit = selectedCombo?.TicketQty || 1;
+
+  //     if (isSelected) {
+  //       setSelectedDates((prev) => prev.filter((d) => d !== date));
+  //     } else if (selectedDates.length < limit) {
+  //       setSelectedDates((prev) => [...prev, date]);
+  //     }
+  //     return;
+  //   }
+
+  //   // Handle Season Pass
+  //   if (!selectedPass || selectedPass === "Season Pass") {
+  //     if (eventData?.EventStartDate) {
+  //       setSelectedDates([eventData.EventStartDate]);
+  //       setSelectedDate(eventData.EventStartDate);
+  //     }
+  //   }
+  // };
+  useEffect(() => {
+    if (selectedPass === "Combo Pass" && selectedCombo?.TicketQty) {
+      const limit = selectedCombo.TicketQty;
+      if (selectedDates.length > limit) {
+        setSelectedDates((prev) => prev.slice(prev.length - limit));
+      }
+    }
+  }, [selectedCombo?.TicketQty]);
+
   const toggleDateSelection = (date) => {
     const isSelected = selectedDates.includes(date);
 
-    // Handle Single Day Pass
+    const limit = selectedCombo?.TicketQty || 1;
+
+    //  Single Day Pass
     if (selectedPass === "Single Day Pass") {
       setSelectedDates([date]);
       setSelectedDate(date);
       return;
     }
 
-    // Handle Combo Pass
+    //  Combo Pass logic
     if (selectedPass === "Combo Pass" && selectedCombo) {
-      const limit = selectedCombo?.TicketQty || 1;
-
       if (isSelected) {
         setSelectedDates((prev) => prev.filter((d) => d !== date));
-      } else if (selectedDates.length < limit) {
-        setSelectedDates((prev) => [...prev, date]);
+      } else {
+        setSelectedDates((prev) => {
+          const updated = [...prev, date];
+
+          if (updated.length > limit) {
+            return updated.slice(updated.length - limit);
+          }
+          return updated;
+        });
       }
       return;
     }
 
-    // Handle Season Pass
+    //  Season Pass fallback
     if (!selectedPass || selectedPass === "Season Pass") {
       if (eventData?.EventStartDate) {
         setSelectedDates([eventData.EventStartDate]);
@@ -598,15 +712,21 @@ export default function BookingFlow() {
       ?.find((v) => v.EventMasterid === selectedVenue);
   }, [venueData, selectedVenue]);
 
+  const stepVariants = {
+    initial: { opacity: 0, x: 50 },
+    animate: { opacity: 1, x: 0 },
+    exit: { opacity: 0, x: -50 },
+    transition: { duration: 0.35, ease: "easeInOut" },
+  };
   return (
     <>
-      <Box sx={{ px: 0, py: 2 }}>
+      <Box sx={{ px: { xs: 1, sm: 2 }, py: { xs: 1.5, sm: 3 } }}>
         <Box
           display="flex"
           alignItems="center"
           justifyContent="space-between"
           mb={2}
-          px={2}
+          px={{ xs: 1, sm: 2 }}
         >
           {/* Left: Logo */}
           <Box display="flex" alignItems="center" gap={1}>
@@ -619,30 +739,34 @@ export default function BookingFlow() {
           </Box>
 
           {/* Center: Back + Title + Cancel */}
-          <Box display="flex" alignItems="center" gap={1}>
+          <Box
+            display="flex"
+            alignItems="center"
+            gap={1}
+            flexShrink={1}
+            maxWidth="60%"
+          >
             {/* Back Arrow */}
-            <IconButton onClick={() => navigate(-1)}>
-              <ArrowBackIosNewIcon />
+            <IconButton onClick={() => navigate(-1)} size="small">
+              <ArrowBackIosNewIcon fontSize="small" />
             </IconButton>
-
-            {/* Event Title */}
-            {/* {eventData?.EventName && (
-              <Typography variant="h6" fontWeight="600" textAlign="center">
-                {eventData.EventName}
-              </Typography>
-            )} */}
+            {/* Title */}
             {selectedVenueData && (
-              <Box>
-                <Typography variant="h6">
-                  {selectedVenueData.EventName}
-                </Typography>
-              </Box>
+              <Typography
+                variant="subtitle1"
+                fontWeight="bold"
+                noWrap
+                sx={{ maxWidth: "100%" }}
+              >
+                {selectedVenueData.EventName}
+              </Typography>
             )}
 
             {/* Cancel Button */}
-            <IconButton onClick={handleCloseClick}>
+            <IconButton onClick={handleCloseClick} size="small">
               <CloseIcon />
             </IconButton>
+            <Box sx={{ width: 32 }} />
             {/* Confirmation Dialog */}
             <Dialog
               open={open}
@@ -686,130 +810,177 @@ export default function BookingFlow() {
           {/* Right spacer to balance layout visually */}
           <Box sx={{ width: 40 }} />
         </Box>
-        <Divider
-          sx={{
-            borderColor: "#0000001f",
-            borderBottomWidth: 1,
-            marginBottom: 5,
-          }}
-        />
-
-        <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 5 }}>
-          {steps.map((label, index) => (
-            <Step key={label}>
-              <StepLabel
-                StepIconComponent={(props) => (
-                  <StepIcon
-                    {...props}
-                    style={{
-                      pointerEvents:
-                        isSeasonPass && index === 1 ? "none" : "auto",
-                      opacity: isSeasonPass && index === 1 ? 0.4 : 1,
-                    }}
-                  />
-                )}
-                optional={
-                  isSeasonPass && index === 1 ? (
-                    <Typography variant="caption" color="textSecondary">
-                      {/* Skipped */}
-                    </Typography>
-                  ) : null
-                }
-              >
-                {label}
-              </StepLabel>
-            </Step>
-          ))}
-        </Stepper>
+        <Divider sx={{ borderColor: "#0000001f", mb: 3 }} />
 
         <Card
-          elevation={4}
+          elevation={6}
           sx={{
-            maxWidth: 610,
+            maxWidth: 700,
             mx: "auto",
-            p: 3,
             borderRadius: 4,
             backgroundColor: "#fff",
+            px: { xs: 2, sm: 4 },
+            py: { xs: 3, sm: 4 },
+            position: "relative",
+            overflow: "visible",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.06)",
+            position: "relative",
+            "&::before": {
+              content: "''",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "8px",
+              background: theme.palette.primary.main,
+              borderTopLeftRadius: "16px",
+              borderTopRightRadius: "16px",
+            },
           }}
         >
-          {/* Step 1: Venue */}
-          {activeStep === 0 && (
-            <VenueStep
-              isVenuesLoading={isVenuesLoading}
-              venueData={venueData}
-              selectedVenue={selectedVenue}
-              setSelectedVenue={setSelectedVenue}
-              setSelectedDate={setSelectedDate}
-              setSelectedTime={setSelectedTime}
-            />
-          )}
+          {/* Stepper */}
+          <Stepper
+            activeStep={activeStep}
+            alternativeLabel
+            sx={{
+              mb: 5,
+              width: "100%",
+              ".MuiStep-root": {
+                flex: 1,
+                maxWidth: "100%",
+              },
+              ".MuiStepLabel-root": {
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              },
+              ".MuiStepLabel-iconContainer": {
+                display: "flex",
+                justifyContent: "center",
+              },
+              ".MuiStepConnector-root": {
+                top: 20, // align connector with center of icon (adjust as needed)
+              },
+              ".MuiStepLabel-label": {
+                fontWeight: 600,
+                color: "#999",
+                mt: 1.5,
+                fontSize: 14,
+                textAlign: "center",
+                transition: "color 0.3s ease",
+              },
+              "& .Mui-active .MuiStepLabel-label, & .Mui-completed .MuiStepLabel-label":
+                {
+                  color: theme.palette.primary.main,
+                },
+            }}
+          >
+            {steps.map((label) => (
+              <Step key={label}>
+                <StepLabel StepIconComponent={CustomStepIcon}>
+                  {label}
+                </StepLabel>
+              </Step>
+            ))}
+          </Stepper>
 
-          {/* Step 2: Date & Time  */}
-          {activeStep === 1 && (
-            <DateTimeStep
-              isSeasonPass={isSeasonPass}
-              selectedPass={selectedPass}
-              selectedCombo={selectedCombo}
-              selectedVenue={selectedVenue}
-              selectedDates={selectedDates}
-              selectedTime={selectedTime}
-              ComboQtyData={ComboQtyData}
-              isComboQtyLoading={isComboQtyLoading}
-              isDateTimeLoading={isDateTimeLoading}
-              dateTimeData={dateTimeData}
-              setSelectedCombo={setSelectedCombo}
-              toggleDateSelection={toggleDateSelection}
-              setSelectedTime={setSelectedTime}
-              setSelectedDate={setSelectedDate}
-              setSelectedDates={setSelectedDates}
-            />
-          )}
-          {/* Step 3: Tickets */}
-          {activeStep === 2 && (
-            <TicketSelector
-              ticketData={ticketData}
-              selectedTickets={selectedTickets}
-              setSelectedTickets={setSelectedTickets}
-              totalTickets={Object.values(selectedTickets).reduce(
-                (sum, qty) => sum + qty,
-                0
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeStep}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              variants={stepVariants}
+              transition={stepVariants.transition}
+            >
+              {activeStep === 0 && (
+                <VenueStep
+                  isVenuesLoading={isVenuesLoading}
+                  venueData={venueData}
+                  selectedVenue={selectedVenue}
+                  setSelectedVenue={setSelectedVenue}
+                  setSelectedDate={setSelectedDate}
+                  setSelectedTime={setSelectedTime}
+                />
               )}
-              isLoading={isTicketTypeLoading}
-              selectedDate={selectedDate}
-              selectedDates={selectedDates}
-              selectedTime={selectedTime}
-              isSeasonPass={isSeasonPass}
-            />
-          )}
+
+              {activeStep === 1 && (
+                <DateTimeStep
+                  isSeasonPass={isSeasonPass}
+                  selectedPass={selectedPass}
+                  selectedCombo={selectedCombo}
+                  selectedVenue={selectedVenue}
+                  selectedDates={selectedDates}
+                  selectedTime={selectedTime}
+                  ComboQtyData={ComboQtyData}
+                  isComboQtyLoading={isComboQtyLoading}
+                  isDateTimeLoading={isDateTimeLoading}
+                  dateTimeData={dateTimeData}
+                  setSelectedCombo={setSelectedCombo}
+                  toggleDateSelection={toggleDateSelection}
+                  setSelectedTime={setSelectedTime}
+                  setSelectedDate={setSelectedDate}
+                  setSelectedDates={setSelectedDates}
+                />
+              )}
+
+              {activeStep === 2 && (
+                <TicketSelector
+                  ticketData={ticketData}
+                  selectedTickets={selectedTickets}
+                  setSelectedTickets={setSelectedTickets}
+                  totalTickets={Object.values(selectedTickets).reduce(
+                    (sum, qty) => sum + qty,
+                    0
+                  )}
+                  isLoading={isTicketTypeLoading}
+                  selectedDate={selectedDate}
+                  selectedDates={selectedDates}
+                  selectedTime={selectedTime}
+                  isSeasonPass={isSeasonPass}
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
 
           {/* Navigation Buttons */}
           <Box mt={4}>
-            <Grid container alignItems="center" justifyContent="space-between">
-              {/* Back Button */}
+            <Grid container justifyContent="space-between" alignItems="center">
               <Grid item>
                 <Button
                   disabled={activeStep === 0}
                   onClick={handleBack}
+                  startIcon={<WestIcon />}
                   sx={{
                     textTransform: "none",
                     fontWeight: 600,
-                    px: 3,
+                    px: 2.5,
                     py: 1,
+                    color:
+                      activeStep === 0
+                        ? theme.palette.text.disabled
+                        : theme.palette.primary.main,
+                    "&:hover": {
+                      color: theme.palette.primary.dark,
+                      "& .MuiSvgIcon-root": {
+                        color: theme.palette.primary.dark,
+                      },
+                    },
                   }}
                 >
                   Previous
                 </Button>
               </Grid>
 
-              {/* Next or Confirm Button */}
               <Grid item>
                 {activeStep < steps.length - 1 ? (
                   <Button
                     variant="contained"
                     disabled={!isStepValid()}
                     onClick={handleNext}
+                    endIcon={<EastIcon />}
                     sx={{
-                      backgroundColor: "#a84fff",
+                      background: theme.palette.primary.main,
                       color: "#fff",
                       borderRadius: "8px",
                       textTransform: "none",
@@ -817,63 +988,48 @@ export default function BookingFlow() {
                       py: 1,
                       fontWeight: 600,
                       "&:hover": {
-                        backgroundColor: "#922edf",
+                        background: theme.palette.primary.dark,
                       },
                     }}
                   >
                     Next
                   </Button>
                 ) : (
-                  <>
-                    {/* Show Total Amount only when booking confirmation is needed */}
-                    {totalTickets > 0 && (
-                      <Box display="flex" alignItems="center" gap={2}>
-                        <Typography fontWeight={600}>
-                          Total:{" "}
-                          <MdCurrencyRupee
-                            style={{ verticalAlign: "middle" }}
-                          />
-                          {Object.entries(selectedTickets)
-                            .reduce((sum, [ticketName, qty]) => {
-                              const ticket = ticketData.find(
-                                (t) => t.name === ticketName
-                              );
-                              return ticket ? sum + ticket.price * qty : sum;
-                            }, 0)
-                            .toLocaleString("en-IN")}
-                        </Typography>
-
-                        <Button
-                          variant="contained"
-                          onClick={handleInitialProceed}
-                          disabled={
-                            (selectedPass === "Single Day Pass" &&
-                              (selectedDates.length !== 1 || !selectedTime)) ||
-                            (selectedPass === "Combo Pass" &&
-                              (selectedDates.length !==
-                                (selectedCombo?.TicketQty || 2) ||
-                                !selectedTime)) ||
-                            (selectedPass === "Season Pass" &&
-                              totalTickets === 0)
-                          }
-                          sx={{
-                            backgroundColor: "#a84fff",
-                            color: "#fff",
-                            borderRadius: "8px",
-                            textTransform: "none",
-                            px: 4,
-                            py: 1,
-                            fontWeight: 600,
-                            "&:hover": {
-                              backgroundColor: "#922edf",
-                            },
-                          }}
-                        >
-                          Proceed
-                        </Button>
-                      </Box>
-                    )}
-                  </>
+                  totalTickets > 0 && (
+                    <Box display="flex" alignItems="center" gap={2}>
+                      <Typography fontWeight={600}>
+                        Total:{" "}
+                        <MdCurrencyRupee style={{ verticalAlign: "middle" }} />
+                        {Object.entries(selectedTickets)
+                          .reduce((sum, [ticketName, qty]) => {
+                            const ticket = ticketData.find(
+                              (t) => t.name === ticketName
+                            );
+                            return ticket ? sum + ticket.price * qty : sum;
+                          }, 0)
+                          .toLocaleString("en-IN")}
+                      </Typography>
+                      <Button
+                        variant="contained"
+                        onClick={handleInitialProceed}
+                        endIcon={<EastIcon />}
+                        sx={{
+                          background: theme.palette.primary.main,
+                          color: "#fff",
+                          borderRadius: "8px",
+                          textTransform: "none",
+                          px: 4,
+                          py: 1,
+                          fontWeight: 600,
+                          "&:hover": {
+                            background: theme.palette.primary.dark,
+                          },
+                        }}
+                      >
+                        Proceed
+                      </Button>
+                    </Box>
+                  )
                 )}
               </Grid>
             </Grid>

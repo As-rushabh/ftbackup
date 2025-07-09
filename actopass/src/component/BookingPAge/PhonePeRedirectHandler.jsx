@@ -18,6 +18,9 @@ import { sha256 } from "js-sha256";
 import { images } from "../image";
 import CONFIG from "../../config";
 import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
+import confetti from "canvas-confetti";
+import { motion } from "framer-motion";
+
 const PhonePeRedirectHandler = () => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -28,6 +31,7 @@ const PhonePeRedirectHandler = () => {
   const hasNotifiedRef = useRef(false);
   const hasFinalizedRef = useRef(false);
   const hasCheckedStatusRef = useRef(false);
+  const hasCelebratedRef = useRef(false);
   const [trackVisitor] = useTrackVisitorMutation();
   const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
     (state) => state.tracking
@@ -40,13 +44,14 @@ const PhonePeRedirectHandler = () => {
     hasFinalizedRef.current = true;
 
     setIsFinalizing(true);
-    const token = localStorage.getItem("AuthorizationKey") || user?.AuthorizationKey;
+    const token =
+      localStorage.getItem("AuthorizationKey") || user?.AuthorizationKey;
     try {
       const response = await fetch("/gateway/finalize/verify-and-finalize", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`, 
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ transactionId: merchantTransactionId }),
       });
@@ -163,7 +168,17 @@ const PhonePeRedirectHandler = () => {
 
         if (paymentStatus === "COMPLETED") {
           setStatus("success");
+          // 🎉 Confetti only once
+          if (!hasCelebratedRef.current) {
+            confetti({
+              particleCount: 150,
+              spread: 100,
+              origin: { y: 0.6 },
+            });
+            hasCelebratedRef.current = true;
+          }
           await finalizeBackendBooking();
+
           setTimeout(() => {
             navigate(redirectPath, { replace: true });
           }, 5000);
@@ -188,6 +203,15 @@ const PhonePeRedirectHandler = () => {
 
     checkPaymentStatus();
   }, [merchantTransactionId, redirectPath, navigate, enqueueSnackbar]);
+  useEffect(() => {
+    if (status === "success") {
+      const redirectTimer = setTimeout(() => {
+        navigate(redirectPath || "/your-orders", { replace: true });
+      }, 5000);
+
+      return () => clearTimeout(redirectTimer);
+    }
+  }, [status, navigate, redirectPath]);
 
   const getStatusUI = () => {
     switch (status) {
@@ -228,43 +252,83 @@ const PhonePeRedirectHandler = () => {
       }}
     >
       <Paper
-        elevation={2}
+        elevation={3}
         sx={{
           p: 4,
           borderRadius: 4,
           width: "100%",
+          maxWidth: 480,
           textAlign: "center",
-          bgcolor: "#fff",
+          bgcolor: "#ffffff",
+          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.08)",
         }}
       >
         <Stack spacing={3} alignItems="center">
-          <Box component="img" src={images.logo} alt="Logo" />
-          {icon}
+          {/* Logo */}
+          <Box
+            component="img"
+            src={images.logo}
+            alt="Actopass Logo"
+            sx={{ height: "auto" }}
+          />
+
+          {/* Status Icon */}
+          <motion.div
+            initial={{ scale: 0, rotate: -90, opacity: 0 }}
+            animate={{ scale: 1, rotate: 0, opacity: 1 }}
+            transition={{ duration: 0.6, type: "spring", stiffness: 120 }}
+          >
+            {icon}
+          </motion.div>
+
+          {/* Title */}
           <Typography variant="h6" fontWeight={600}>
             {text}
           </Typography>
 
+          {/* Finalizing Text */}
           {isFinalizing && (
             <Typography variant="caption" color="text.secondary">
               Finalizing your booking…
             </Typography>
           )}
 
+          {/* Buttons */}
           {showConfirmationButtons && (
-            <Stack direction="row" spacing={2} mt={2}>
+            <Stack direction="row" spacing={2} mt={1}>
               <Button
                 variant="contained"
-                color="success"
+                sx={{
+                  backgroundColor: "#27ae60",
+                  color: "#fff",
+                  fontWeight: 600,
+                  "&:hover": {
+                    backgroundColor: "#219653",
+                  },
+                }}
                 onClick={() => navigate("/your-orders")}
               >
-                View Tickets
+                VIEW TICKETS
               </Button>
-              <Button variant="outlined" onClick={() => navigate("/")}>
-                Continue
+              <Button
+                variant="outlined"
+                sx={{
+                  borderColor: "#c084fc",
+                  color: "#a855f7",
+                  fontWeight: 600,
+                  "&:hover": {
+                    backgroundColor: "#f3e8ff",
+                    borderColor: "#a855f7",
+                  },
+                }}
+                onClick={() => navigate("/")}
+              >
+                CONTINUE
               </Button>
             </Stack>
           )}
 
+          {/* Redirecting Note */}
           {status !== "loading" && (
             <Typography variant="body2" color="text.secondary" mt={1}>
               Redirecting you shortly…

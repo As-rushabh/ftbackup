@@ -14,7 +14,7 @@
 
 /* Event Booking page CSS */
 
-.asSvgIcons svg{
+.asSvgIcons svg {
   fill: #942ffa;
 }
 
@@ -22,7 +22,7 @@
 
 /*  */
 
-.asContainreFluid{
+.asContainreFluid {
   margin-top: 48px;
 }
 
@@ -540,4 +540,9 @@
 
 .MuiChip-icon {
   color: #a84fff !important;
+}
+
+.swiper-wrapper,
+.swiper-slide {
+  z-index: auto !important;
 }

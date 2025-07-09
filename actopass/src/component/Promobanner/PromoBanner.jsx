@@ -41,7 +41,7 @@ const PromoBanner = () => {
             backgroundColor: "rgba(0,0,0,0.4)",
             top: 0,
             left: 0,
-            zIndex: 1,
+            zIndex: 0,
           }}
         />
 

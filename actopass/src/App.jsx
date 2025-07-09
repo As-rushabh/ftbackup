@@ -54,5 +54,19 @@ export default function App() {
     );
   }, [dispatch, ip, user?.Mobile_Loginid]);
 
+  useEffect(() => {
+    const handleStorageChange = (event) => {
+      if (
+        (event.key === "user" && event.newValue === null) ||
+        (event.key === "isAuthenticated" && event.newValue === "false")
+      ) {
+        window.location.reload();
+      }
+    };
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
+  }, []);
+
+ 
   return <AppRoutes />;
 }

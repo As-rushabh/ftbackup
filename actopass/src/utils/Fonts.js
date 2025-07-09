@@ -34,9 +34,11 @@ export const theme = createTheme({
       main: "#942FFA",
       dark: "#6e2bc9",
       contrastText: "#ffffff",
+      light: "#f3e5ff",
     },
     secondary: {
       main: "#f9ecff",
+      dark: "#d6b2e6",
     },
     success: {
       main: "#3bb83b",
@@ -47,6 +49,12 @@ export const theme = createTheme({
     text: {
       primary: "#000000",
       secondary: "#999999",
+    },
+    custom: {
+      venueHoverBg: "#f3e9ff",
+      venueSelectedBg: "#f6e6ff",
+      venueHoverBorder: "#d0a4ff",
+      venueActiveText: "#6e2bc9",
     },
   },
 });

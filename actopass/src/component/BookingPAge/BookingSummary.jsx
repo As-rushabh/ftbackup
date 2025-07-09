@@ -43,7 +43,6 @@ import CouponDrawer from "./CouponDrawer";
 import { useApplyDiscountMutation } from "../../Redux/Apislice/Discount";
 // import { initiatePhonePePayment } from "./PhonePePayment";
 import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm";
-import { setPaymentInitResponse } from "../../Redux/Slice/bookingSlice";
 import useIpAddress from "./useIpAddress";
 import { images } from "../image";
 
@@ -64,8 +63,28 @@ const BookingSummary = () => {
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const location = useLocation();
   const navigate = useNavigate();
-  const bookingData = useMemo(() => location.state, []);
   const { enqueueSnackbar } = useSnackbar();
+  // const reduxBookingData = useSelector((state) => state.booking.bookingData);
+
+  // const bookingData = location.state || reduxBookingData;
+  
+  const [bookingData, setBookingData] = useState(() => {
+    return location?.state?.bookingData || null;
+  });
+
+  useEffect(() => {
+    if (location?.state?.bookingData) {
+      setBookingData(location.state.bookingData);
+    }
+  }, [location?.state?.bookingData]);
+
+  if (!bookingData) {
+    enqueueSnackbar("Booking data missing. Redirecting back.", {
+      variant: "error",
+    });
+    navigate("/", { replace: true });
+    return null;
+  }
   const ip = useIpAddress();
   // const reduxBookingData = useSelector((state) => state.booking.bookingData);
   // const bookingData = location.state || reduxBookingData;
@@ -100,6 +119,7 @@ const BookingSummary = () => {
     GstPrice,
     WithoutGstPrice,
     EventMaster_Seatins,
+    EventImage,
     ...rest
   } = bookingData;
 
@@ -252,14 +272,13 @@ const BookingSummary = () => {
   };
 
   const handleProceedToPay = useCallback(async () => {
-    if (
-      localStorage.getItem("user") === null ||
-      localStorage.getItem("user") === undefined
-    ) {
-      localStorage.setItem("user", JSON.stringify(user));
-      localStorage.setItem("isAuthenticated", isAuthenticated);
+    if (clicked) return;
+    setClicked(true);
+    if (!isAuthenticated || !user?.MobileNo) {
+      dispatch(openLoginModal());
+      setClicked(false);
+      return;
     }
-
     const storedPhone = user?.MobileNo || localStorage.getItem("MobileNo");
     const isCombo = bookingData.passType === "Combo Pass";
 
@@ -270,6 +289,7 @@ const BookingSummary = () => {
 
     if (!isEmailValid) {
       alert("Please enter a valid email.");
+      setClicked(false);
       return;
     }
 
@@ -462,7 +482,7 @@ const BookingSummary = () => {
                 p: { xs: 2, sm: 3 },
                 bgcolor: "#ffffff",
                 borderColor: "#e0e0e0",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
+                boxShadow: "0px 4px 10px rgba(0,0,0,0.04)",
                 borderRadius: 3,
               }}
             >
@@ -484,14 +504,14 @@ const BookingSummary = () => {
                     transition: "transform 0.3s ease-in-out",
                     "&:hover": {
                       transform: "scale(1.01)",
+                      boxShadow: "0px 0px 0px 2px #d0a4ff",
+                      backgroundColor: "#f3e9ff",
                     },
                   }}
                 >
                   <Box
                     component="img"
-                    src={
-                      bookingData?.EventImage?.Event_FilePath || images.nofound
-                    }
+                    src={bookingData?.EventImage || images.nofound}
                     alt={bookingData?.eventName || "Event image"}
                     sx={{
                       width: "100%",
@@ -525,9 +545,9 @@ const BookingSummary = () => {
                   mt={3}
                   p={2}
                   border={1}
-                  borderColor="grey.300"
+                  borderColor="primary.light"
                   borderRadius={2}
-                  bgcolor="#fdfdfd"
+                  bgcolor="rimary.light"
                 >
                   <Typography variant="h6" gutterBottom fontWeight="bold">
                     Contact Details
@@ -650,12 +670,16 @@ const BookingSummary = () => {
                   label="E Ticket"
                   size="small"
                   sx={{
-                    bgcolor: "#f5f5f5",
-                    color: "text.secondary",
+                    bgcolor: "primary.light",
+                    color: "custom.venueActiveText",
                     mt: 1,
                     mb: 2,
+                    fontWeight: 600,
+                    borderRadius: 1.5,
+                    px: 1.5,
                   }}
                 />
+
                 {loadingCoupons ? (
                   <>
                     {[1].map((_, i) => (
@@ -679,7 +703,9 @@ const BookingSummary = () => {
                     <Box
                       sx={{
                         border: "1px dashed",
-                        borderColor: "primary.main",
+                        borderColor: selectedCoupon
+                          ? "primary.main"
+                          : "grey.300",
                         borderRadius: 3,
                         p: 1.2,
                         display: "flex",
@@ -694,7 +720,7 @@ const BookingSummary = () => {
                         "&:hover": {
                           bgcolor: selectedCoupon
                             ? "primary.light"
-                            : "action.hover",
+                            : "grey.100",
                         },
                       }}
                       onClick={() => !selectedCoupon && setDrawerOpen(true)}
@@ -828,7 +854,15 @@ const BookingSummary = () => {
                   </Box> */}
 
                   {/* Total Before Discount */}
-                  <Box display="flex" justifyContent="space-between" mb={1}>
+                  <Box
+                    py={2}
+                    mt={2}
+                    borderRadius={2}
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    // sx={{ border: "1px solid #d0a4ff" }}
+                  >
                     <Typography variant="body2">Total</Typography>
                     <Typography fontWeight={600}>
                       <Rupee amount={bookingData.ticketPrice.toFixed(2)} />
@@ -888,18 +922,29 @@ const BookingSummary = () => {
                 </Box> */}
                 {/* Total Payable */}
                 <Box
-                  bgcolor="#fff3e0"
+                  bgcolor="#f6e6ff"
                   p={2}
                   mt={2}
                   borderRadius={2}
                   display="flex"
                   justifyContent="space-between"
                   alignItems="center"
+                  sx={{
+                    border: "1px solid #d0a4ff",
+                  }}
                 >
-                  <Typography variant="subtitle2" fontWeight="bold">
+                  <Typography
+                    variant="subtitle2"
+                    fontWeight="bold"
+                    color="custom.venueActiveText"
+                  >
                     Amount Payable
                   </Typography>
-                  <Typography variant="h6" fontWeight="bold">
+                  <Typography
+                    variant="h6"
+                    fontWeight="bold"
+                    color="primary.main"
+                  >
                     <Rupee amount={finalTotal.toFixed(2)} />
                   </Typography>
                 </Box>
@@ -953,7 +998,16 @@ const BookingSummary = () => {
                   fullWidth
                   onClick={onProceedClick}
                   disabled={clicked}
-                  sx={{ mt: 2 }}
+                  sx={{
+                    mt: 2,
+                    height: 48,
+                    fontWeight: 600,
+                    bgcolor: "primary.main",
+                    "&:hover": {
+                      bgcolor: "primary.dark",
+                    },
+                    boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.08)",
+                  }}
                 >
                   {clicked ? <CircularProgress size={24} /> : "Proceed to Pay"}
                 </Button>

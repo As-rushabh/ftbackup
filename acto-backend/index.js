@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const app = express();
-
+const jwt = require("jsonwebtoken");
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
 
@@ -99,15 +99,14 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
       }
     );
 
-    const data = await response.json();     
-  
+    const data = await response.json();
 
     const { AuthorizationKey, otp, MobileNo, ...rest } = data;
 
     const mobile = req.body?.MobileNo || req.body?.mobile;
 
     if (otp && mobile) {
-      otpStore.set(mobile.toString(), otp.toString()); 
+      otpStore.set(mobile.toString(), otp.toString());
     }
 
     res.json({
@@ -127,7 +126,6 @@ app.post("/gateway/auth/verify-otp", async (req, res) => {
   console.log("Verifying OTP:", otp, "for mobile:", mobile);
 
   const storedOtp = otpStore.get(mobile.toString());
-
 
   if (!storedOtp) {
     return res
@@ -155,12 +153,13 @@ app.post("/gateway/auth/verify-otp", async (req, res) => {
     const data = await response.json();
 
     const isExistingUser = data?.response === "0";
-
+    const bearerToken = `Bearer ${data?.AuthorizationKey}`;
     if (isExistingUser) {
       return res.json({
         success: true,
         message: "OTP verified",
         isExistingUser: true,
+        bearer: bearerToken,
         user: {
           MobileNo: data?.MobileNo,
           Mobile_Loginid: data?.Mobile_Loginid || "",
@@ -191,8 +190,6 @@ app.post("/gateway/auth/verify-otp", async (req, res) => {
       .json({ success: false, message: "Server error during verification" });
   }
 });
-
-
 
 // Proxy for CreateMobileNo
 app.post("/gateway/auth/create-mobile", async (req, res) => {
@@ -248,10 +245,9 @@ app.put("/gateway/auth/update-mobile", async (req, res) => {
   }
 });
 
-
 // Check Availability - Single Day
 app.post("/gateway/availability/single", async (req, res) => {
-  const authHeader = req.headers["authorization"]; 
+  const authHeader = req.headers["authorization"];
   try {
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Payment/check-availability`,
@@ -286,7 +282,6 @@ app.post("/gateway/availability/single", async (req, res) => {
     res.status(500).json({ message: "Server error", error: err.message });
   }
 });
-
 
 // Check Availability - Season Pass
 app.post("/gateway/availability/season", async (req, res) => {
@@ -329,7 +324,6 @@ app.post("/gateway/availability/season", async (req, res) => {
     });
   }
 });
-
 
 // Check Availability - Combo Pass
 app.post("/gateway/availability/combo", async (req, res) => {
@@ -430,7 +424,7 @@ app.get("/gateway/combo/qty/:eventMasterId", async (req, res) => {
   const { eventMasterId } = req.params;
   const url = `${process.env.API_BASE_URL}/api/EventMaster_Session_ComoboType/GetComoboQty_Details/${eventMasterId}`;
 
-  const authHeader = req.headers["authorization"]; 
+  const authHeader = req.headers["authorization"];
 
   try {
     const response = await fetch(url, {
@@ -448,7 +442,6 @@ app.get("/gateway/combo/qty/:eventMasterId", async (req, res) => {
   }
 });
 
-
 // Combo Type Details
 app.get("/gateway/combo/type/:eventMasterId/:TicketQty", async (req, res) => {
   const { eventMasterId, TicketQty } = req.params;
@@ -461,7 +454,7 @@ app.get("/gateway/combo/type/:eventMasterId/:TicketQty", async (req, res) => {
     console.error("Combo Type error:", err);
     res.status(500).json({ message: "Server error" });
   }
-}); 
+});
 // Session Type Details
 app.get("/gateway/session/type/:eventMasterId", async (req, res) => {
   const { eventMasterId } = req.params;
@@ -530,7 +523,6 @@ app.post("/gateway/event/submit-answers", async (req, res) => {
   }
 });
 
-
 // POST: Apply Discount
 app.post("/gateway/discount/apply", async (req, res) => {
   try {
@@ -552,20 +544,20 @@ app.post("/gateway/discount/apply", async (req, res) => {
 });
 
 // GET: Upcoming Discounts
-  app.get("/gateway/discount/upcoming/:pageIndex/:pageSize", async (req, res) => {
-    const { pageIndex, pageSize } = req.params;
-    const { OrganizerLoginid, EventMasterId } = req.query;
+app.get("/gateway/discount/upcoming/:pageIndex/:pageSize", async (req, res) => {
+  const { pageIndex, pageSize } = req.params;
+  const { OrganizerLoginid, EventMasterId } = req.query;
 
-    try {
-      const url = `${process.env.API_BASE_URL}/api/Discount/UpcomingAllDiscount/${pageIndex}/${pageSize}?OrganizerLoginid=${OrganizerLoginid}&EventMasterId=${EventMasterId}`;
-      const response = await fetch(url);
-      const data = await response.json();
-      res.status(response.status).json(data);
-    } catch (err) {
-      console.error("Error fetching upcoming discounts:", err); 
-      res.status(500).json({ message: "Server error" });
-    }
-  });
+  try {
+    const url = `${process.env.API_BASE_URL}/api/Discount/UpcomingAllDiscount/${pageIndex}/${pageSize}?OrganizerLoginid=${OrganizerLoginid}&EventMasterId=${EventMasterId}`;
+    const response = await fetch(url);
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error fetching upcoming discounts:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
 
 // SearchResults
 app.get("/gateway/search/event-city", async (req, res) => {
@@ -613,14 +605,14 @@ app.get("/gateway/tickets/:mobile/:type", async (req, res) => {
 
   const url = `${process.env.API_BASE_URL}/api/BookTicketList/AllTicket/${mobile}/${type}?PageIndex=${PageIndex}&PageCount=${PageCount}`;
 
-  const authHeader = req.headers.authorization; 
+  const authHeader = req.headers.authorization;
 
   try {
     const response = await fetch(url, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
-        Authorization: authHeader, 
+        Authorization: authHeader,
       },
     });
 
@@ -639,7 +631,6 @@ app.get("/gateway/tickets/:mobile/:type", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
-
 
 //search event explore page
 app.get("/gateway/search/city-wise/:page/:size", async (req, res) => {
@@ -688,7 +679,6 @@ app.get("/gateway/search/city-wise/:page/:size", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
-
 
 //payment
 

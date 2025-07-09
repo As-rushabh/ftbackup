@@ -55,6 +55,36 @@ export default function Navbar() {
     handleMenuClose();
     setDrawerOpen(false);
   };
+  const linkStyle = {
+    position: "relative",
+    display: "inline-block",
+    color: "black",
+    fontSize: "16px",
+    textDecoration: "none",
+    "&:hover": {
+      color: "#A020F0",
+    },
+    "&::after": {
+      content: '""',
+      position: "absolute",
+      width: 0,
+      height: "2px",
+      left: 0,
+      bottom: -2,
+      backgroundColor: "#A020F0",
+      transition: "width 0.3s ease",
+    },
+    "&:hover::after": {
+      width: "100%",
+    },
+  };
+
+  const activeLinkStyle = {
+    color: "#A020F0",
+    "&::after": {
+      width: "100%",
+    },
+  };
 
   const baseStyle = {
     display: "flex",
@@ -420,24 +450,21 @@ export default function Navbar() {
       {/* RIGHT SIDE: Listyourshow and Offers */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
         <NavLink
-          to="/"
+          to="/list-your-show"
           style={{ textDecoration: "none" }}
           children={({ isActive }) => (
-            <Box sx={{ ...baseStyle, ...(isActive ? activeStyle : {}) }}>
-              <Typography variant="body2" sx={{ fontSize: "16px" }}>
-                Listyourshow
-              </Typography>
+            <Box sx={{ ...linkStyle, ...(isActive ? activeLinkStyle : {}) }}>
+              <Typography variant="body2">Listyourshow</Typography>
             </Box>
           )}
         />
+
         <NavLink
           to="/discounts-offers"
           style={{ textDecoration: "none" }}
           children={({ isActive }) => (
-            <Box sx={{ ...baseStyle, ...(isActive ? activeStyle : {}) }}>
-              <Typography variant="body2" sx={{ fontSize: "16px" }}>
-                Offers
-              </Typography>
+            <Box sx={{ ...linkStyle, ...(isActive ? activeLinkStyle : {}) }}>
+              <Typography variant="body2">Offers</Typography>
             </Box>
           )}
         />

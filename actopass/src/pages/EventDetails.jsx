@@ -138,9 +138,9 @@ export default function EventDetails() {
   }, [isMdOrLg]);
   // Scroll effect end
 
-  // const { eventMasterId } = useParams();
-  const location = useLocation();
-  const { eventMasterId } = location.state || {};
+  const { eventMasterId } = useParams();
+  // const location = useLocation();
+  // const { eventMasterId } = location.state || {};
   const navigate = useNavigate();
   const [isExpanded, setIsExpanded] = useState(false);
   const [open, setOpen] = useState(false);
@@ -215,7 +215,7 @@ export default function EventDetails() {
         : Eventmaster?.paymentData?.phonepe,
     },
     questionForm: Eventmaster?.EventMasterQuestionShow,
-    EventImage: Eventmaster?.EventMaster_multipleImage?.[0],
+    EventImage: Eventmaster?.EventMainImage,
     ticketDayType: {
       IsSingelDayBook: Eventmaster?.IsSingelDayBook,
       IsComoboBook: Eventmaster?.IsComoboBook,
@@ -225,25 +225,34 @@ export default function EventDetails() {
   });
   const eventData = buildEventData();
 
+  const handleSelect = (option) => {
+    const eventData = {
+      ...buildEventData(),
+      selectedPass: option,
+    };
+
+    // localStorage.setItem(
+    //   "bookingSession",
+    //   JSON.stringify({ selectedPass: option, eventData })
+    // );
+
+    navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
+      state: { selectedPass: option, eventData },
+    });
+
+    setOption(false);
+  };
+
   // const handleSelect = (option) => {
-  //   navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
+  //   navigate("/event/booking-flow", {
   //     state: {
+  //       eventMasterId: Eventmaster?.EventMasterid,
   //       selectedPass: option,
   //       eventData,
   //     },
   //   });
   //   setOption(false);
   // };
-  const handleSelect = (option) => {
-    navigate("/event/booking-flow", {
-      state: {
-        eventMasterId: Eventmaster?.EventMasterid,
-        selectedPass: option,
-        eventData,
-      },
-    });
-    setOption(false);
-  };
 
   if (isLoading || !Eventmaster) {
     return (
@@ -460,9 +469,9 @@ export default function EventDetails() {
                               {info.DeatilsMoreInfo}
                             </Typography>
                           </Stack>
-                        ))}                                     
+                        ))}
                     </Stack>
-                    <Stack direction="row" spacing={1} flexWrap="wrap" my={2}>                   
+                    <Stack direction="row" spacing={1} flexWrap="wrap" my={2}>
                       {/* Event Date Chip */}
                       {(EventStartDate || EventEndDate) && (
                         <Stack
@@ -633,8 +642,9 @@ export default function EventDetails() {
                 top: isMdOrLg ? `${top}px` : 0,
                 backgroundColor: "#fff",
                 borderRadius: 2,
-                p: 3,
-                backgroundColor: "#f9f9f9",
+                p: { xs: 0, sm: 3 },
+                mb: { xs: 3, md: 0 },
+                backgroundColor: "#f8f9fa",
                 boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
               }}
             >

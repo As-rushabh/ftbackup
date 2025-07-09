@@ -13,16 +13,16 @@ import { useNavigate } from "react-router-dom";
 import { images } from "../image";
 export default function EventCard({ data }) {
   const navigate = useNavigate();
-  // const handleClick = () => {
-  //   if (data.eventMasterId) {
-  //     navigate(`/event/${data.eventMasterId}`);
-  //   }
-  // };
   const handleClick = () => {
-    navigate("/event-details", {
-      state: { eventMasterId: data?.eventMasterId },
-    });
+    if (data.eventMasterId) {
+      navigate(`/event/${data.eventMasterId}`);
+    }
   };
+  // const handleClick = () => {
+  //   navigate(`/event-details/${data?.eventMasterId}`, {
+  //     state: { eventMasterId: data?.eventMasterId },
+  //   });
+  // };
 
   // Format price (you can customize this to your needs)
   const price = Number(data?.price);
