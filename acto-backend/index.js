@@ -107,6 +107,7 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
 
     if (otp && mobile) {
       otpStore.set(mobile.toString(), otp.toString());
+      console.log("Stored OTP:", mobile, otp);
     }
 
     res.json({
@@ -124,6 +125,7 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
 app.post("/gateway/auth/verify-otp", async (req, res) => {
   const { mobile, otp } = req.body;
   const storedOtp = otpStore.get(mobile.toString());
+  console.log("storotp", storedOtp);
 
   if (!storedOtp) {
     return res

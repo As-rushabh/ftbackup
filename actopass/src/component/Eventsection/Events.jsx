@@ -44,7 +44,7 @@ export default function Events({
       let extractedEvents = eventSections
         .flatMap((section) =>
           section.Events?.map((detail) => ({
-            eventMasterId: detail.EventMasterid,
+            EventMasterid: detail.EventMasterid,
             title: detail.EventName || "Untitled Event",
             price: detail.MIN_Price || 0,
             image: detail.EventMainImage,
@@ -179,7 +179,7 @@ export default function Events({
             <Grid
               item
               size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
-              key={event.eventMasterId}
+              key={event.EventMasterid}
             >
               <EventCard data={event} />
             </Grid>

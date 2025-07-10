@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 import { MdCurrencyRupee } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
-import { images } from "../image"; // your local image fallback
+import { images } from "../image"; 
 
 export default function EventCard({ data }) {
   const navigate = useNavigate();
