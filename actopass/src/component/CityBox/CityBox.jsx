@@ -9,12 +9,11 @@ import {
   TextField,
   InputAdornment,
   Snackbar,
-  Alert,
   CircularProgress,
   Popper,
+  Grid,
 } from "@mui/material";
 
-import Grid from "@mui/material/GridLegacy";
 import SearchIcon from "@mui/icons-material/Search";
 import { TbCurrentLocation } from "react-icons/tb";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";

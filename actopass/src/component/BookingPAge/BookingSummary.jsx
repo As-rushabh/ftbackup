@@ -14,11 +14,11 @@ import {
   DialogContent,
   DialogActions,
   Skeleton,
+  Grid,
 } from "@mui/material";
 import PercentIcon from "@mui/icons-material/Percent";
 import { useSnackbar } from "notistack";
 import CircularProgress from "@mui/material/CircularProgress";
-import Grid from "@mui/material/GridLegacy";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { MdEco } from "react-icons/md";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
@@ -475,7 +475,7 @@ const BookingSummary = () => {
       <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
         <Grid container spacing={3} justifyContent="center">
           {/* Left section */}
-          <Grid item xs={12} md={7}>
+          <Grid item size={{ xs: 12, md: 7 }}>
             <Paper
               variant="outlined"
               sx={{
@@ -554,7 +554,7 @@ const BookingSummary = () => {
                   </Typography>
 
                   <Grid container spacing={2}>
-                    <Grid item xs={12} sm={6}>
+                    <Grid item size={{ xs: 12, sm: 6 }}>
                       <TextField
                         label="Phone Number"
                         fullWidth
@@ -575,7 +575,7 @@ const BookingSummary = () => {
                       />
                     </Grid>
 
-                    <Grid item xs={12} sm={6}>
+                    <Grid item size={{ xs: 12, sm: 6 }}>
                       <TextField
                         label="Email (optional)"
                         fullWidth
@@ -602,7 +602,7 @@ const BookingSummary = () => {
           </Grid>
 
           {/* Right summary */}
-          <Grid item xs={12} md={5}>
+          <Grid item size={{ xs: 12, md: 5 }}>
             <Box sx={{ position: "sticky", top: 90 }}>
               <Paper
                 elevation={3}

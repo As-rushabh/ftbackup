@@ -362,7 +362,6 @@ export default function Navbar() {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        px: 2,
         py: 1.5,
       }}
     >

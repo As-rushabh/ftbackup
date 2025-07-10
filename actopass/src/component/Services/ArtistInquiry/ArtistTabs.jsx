@@ -43,7 +43,7 @@ const ArtistTabs = () => {
 
       <Grid container spacing={3} justifyContent="center">
         {filteredArtists.map((artist) => (
-          <Grid item xs={12} sm={6} md={4} lg={3} key={artist.id}>
+          <Grid item size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={artist.id}>
             <ArtistCard artist={artist} />
           </Grid>
         ))}

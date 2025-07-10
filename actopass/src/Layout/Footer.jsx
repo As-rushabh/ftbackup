@@ -36,7 +36,7 @@ export default function Footer() {
       <Container maxWidth="lg">
         <Grid container spacing={4} justifyContent="space-between">
           {/* Resources */}
-          <Grid xs={12} md={3}>
+          <Grid size={{ xs: 12, md: 3 }}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -68,7 +68,7 @@ export default function Footer() {
           </Grid>
 
           {/* Legal */}
-          <Grid xs={12} md={3}>
+          <Grid size={{ xs: 12, md: 3 }}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -100,7 +100,7 @@ export default function Footer() {
           </Grid>
 
           {/* Download & Payments */}
-          <Grid xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"

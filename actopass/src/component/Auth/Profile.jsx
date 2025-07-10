@@ -12,8 +12,9 @@ import {
   MenuItem,
   Autocomplete,
   CircularProgress,
+  Grid,
 } from "@mui/material";
-import Grid from "@mui/material/GridLegacy";
+
 import EditIcon from "@mui/icons-material/Edit";
 import SaveIcon from "@mui/icons-material/Save";
 import CancelIcon from "@mui/icons-material/Cancel";
@@ -56,7 +57,6 @@ export default function Profile() {
   const { data: cities = [], isLoading: citiesLoading } = useGetCityQuery();
   const [originalUser, setOriginalUser] = useState({});
   useEffect(() => {
- 
     try {
       if (!user || cities.length === 0) return;
 
@@ -303,13 +303,13 @@ export default function Profile() {
               )}
             </Box>
           </Box>
-              
+
           <Divider sx={{ my: 2 }} />
 
           <Grid container spacing={3}>
             <Grid
               item
-              xs={12}
+              size={{ xs: 12 }}
               sx={{ display: "flex", justifyContent: "center" }}
             >
               <Box
@@ -361,7 +361,7 @@ export default function Profile() {
               </Box>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid item size={{ xs: 12, md: 6 }}>
               <TextField
                 label="Full Name"
                 value={editableUser?.FullName || ""}
@@ -374,7 +374,7 @@ export default function Profile() {
               />
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid item size={{ xs: 12, md: 6 }}>
               <TextField
                 label="Mobile Number"
                 value={editableUser?.MobileNo || ""}
@@ -386,7 +386,7 @@ export default function Profile() {
               />
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid item size={{ xs: 12, md: 6 }}>
               <TextField
                 select
                 label="Gender"
@@ -405,7 +405,7 @@ export default function Profile() {
               </TextField>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid item size={{ xs: 12, md: 6 }}>
               <TextField
                 type="date"
                 label="Date of Birth"
@@ -422,7 +422,7 @@ export default function Profile() {
               />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid item size={{ xs: 12}}>
               {citiesLoading ? (
                 <CircularProgress size={24} />
               ) : (

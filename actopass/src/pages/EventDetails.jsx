@@ -573,7 +573,7 @@ export default function EventDetails() {
 
               {/* Artist & Organizer */}
               {Organizer && ArtistMaster && (
-                <Grid item xs={12}>
+                <Grid item size={{ xs: 12 }}>
                   <Artist_Organizer
                     Organizer={Organizer}
                     ArtistMaster={ArtistMaster}

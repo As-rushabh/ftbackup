@@ -14,6 +14,7 @@ import {
   Menu,
   Avatar,
   Tooltip,
+  Grid,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
@@ -23,7 +24,7 @@ import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
 import { useNavigate, Outlet, useLocation } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { styled } from "@mui/material/styles";
-import Grid from "@mui/material/GridLegacy";
+
 import Logoimg from "../images/Logo/Logo.png";
 import AppBreadcrumbs from "./AppBreadcrumbs";
 import Stack from "@mui/material/Stack";
@@ -131,7 +132,7 @@ export default function Layout() {
         <Container maxWidth="lg">
           <Grid container spacing={2} py={{ xs: 2, md: 3 }} alignItems="center">
             {/* Logo */}
-            <Grid item xs={6} sm={4} md={2}>
+            <Grid item size={{ xs: 6, md: 2 }}>
               <img
                 onClick={handleLogoClick}
                 src={Logoimg}
@@ -140,7 +141,7 @@ export default function Layout() {
               />
             </Grid>
             {/* Search */}
-            <Grid item xs={12} sm={8} md={7}>
+            <Grid item size={{ xs: 12, md: 7 }}>
               <Box ref={wrapperRef} sx={{ position: "relative" }}>
                 <SearchBar
                   inputValue={inputValue}
@@ -182,8 +183,7 @@ export default function Layout() {
             </Grid>
             <Grid
               item
-              xs={12}
-              md={3}
+              size={{ xs: 12, md: 3 }}     
               sx={{
                 display: "flex",
                 justifyContent: "flex-end",
@@ -351,7 +351,7 @@ export default function Layout() {
         <Box sx={{ width: "100%", backgroundColor: "#f2f2f2" }}>
           <Container maxWidth="lg">
             <Grid container>
-              <Grid item xs={12}>
+              <Grid item size={{ xs: 12 }}>
                 <Navbar />
               </Grid>
             </Grid>
@@ -363,7 +363,7 @@ export default function Layout() {
       {/* PAGE OUTLET */}
       <Box sx={{ backgroundColor: "#fff" }}>
         <Grid container>
-          <Grid item xs={12}>
+          <Grid item size={{ xs: 12 }}>
             <Outlet />
           </Grid>
         </Grid>
@@ -374,7 +374,7 @@ export default function Layout() {
         <Box sx={{ backgroundColor: "#f9f9f9" }}>
           <Container maxWidth="xl" disableGutters>
             <Grid>
-              <Grid item xs={12}>
+              <Grid item size={{ xs: 12 }}>
                 <Footer />
               </Grid>
             </Grid>

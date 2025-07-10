@@ -123,8 +123,6 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
 
 app.post("/gateway/auth/verify-otp", async (req, res) => {
   const { mobile, otp } = req.body;
-  console.log("Verifying OTP:", otp, "for mobile:", mobile);
-
   const storedOtp = otpStore.get(mobile.toString());
 
   if (!storedOtp) {
@@ -214,7 +212,6 @@ app.post("/gateway/auth/create-mobile", async (req, res) => {
     }
 
     const data = await response.json();
-    console.log("create-mobile success:", data);
     res.json(data);
   } catch (err) {
     console.error("create-mobile error:", err);

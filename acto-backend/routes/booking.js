@@ -81,8 +81,7 @@ router.post("/start-payment", async (req, res) => {
     });
 
     const result = await phonePeResponse.json();
-    console.log("📞 PhonePe payment response:", result);
-    
+
     if (!result?.success) {
       return res.status(400).json({
         success: false,

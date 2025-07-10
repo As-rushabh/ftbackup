@@ -45,7 +45,7 @@ const DownloadApp = () => {
         }}
       >
         <Grid container spacing={2} justifyContent="center">
-          <Grid item xs={12} md={6}>
+          <Grid item size={{xs:12,md:6}}>
             <Box textAlign={isMobile ? "center" : "left"} color="#000">
               <Typography
                 variant={isMobile ? "h5" : "h4"}

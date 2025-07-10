@@ -12,10 +12,10 @@ import {
   Button,
   Typography,
   Box,
+  Grid,
 } from "@mui/material";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
-import Grid from "@mui/material/GridLegacy";
 import PersonIcon from "@mui/icons-material/Person";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
@@ -191,7 +191,11 @@ const EventDynamicForm = ({
 
             <Grid container spacing={3}>
               {questions.map((q) => (
-                <Grid item xs={12} md={6} key={q.EventMaster_Questionid}>
+                <Grid
+                  item
+                  size={{ xs: 12, md: 6 }}
+                  key={q.EventMaster_Questionid}
+                >
                   <FormControl
                     fullWidth
                     required={q.RequiredOrNot}

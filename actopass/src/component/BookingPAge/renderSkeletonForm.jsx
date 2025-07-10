@@ -15,7 +15,7 @@ const renderSkeletonForm = () => {
 
       <Grid container spacing={3}>
         {[...Array(4)].map((_, fieldIndex) => (
-          <Grid item xs={12} md={6} key={fieldIndex}>
+          <Grid item size={{ xs: 12, md: 6 }} key={fieldIndex}>
             <Skeleton variant="text" width="80%" height={30} sx={{ mb: 1 }} />
             <Skeleton variant="rectangular" width="100%" height={40} />
           </Grid>

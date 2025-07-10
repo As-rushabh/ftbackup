@@ -155,7 +155,7 @@ export default function DiscountEvents() {
                 </Grid>
               ))
             ) : (
-              <Grid item xs={12}>
+              <Grid item size={{ xs: 12}}>
                 <Typography textAlign="center" color="text.secondary">
                   No offers found.
                 </Typography>
