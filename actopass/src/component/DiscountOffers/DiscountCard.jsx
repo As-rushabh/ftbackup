@@ -73,7 +73,8 @@ const DiscountCard = ({ offer }) => {
         width: "100%",
         height: "100%",
         "&:hover": {
-          transform: "scale(1.02)",
+          transform: "scale(1.03)",
+          boxShadow: "0 8px 20px rgba(0,0,0,0.1)",
         },
       }}
     >
@@ -81,21 +82,20 @@ const DiscountCard = ({ offer }) => {
       <Box
         sx={{
           position: "absolute",
-          top: 10,
-          left: 10,
-          bgcolor: "primary.main",
-          color: "#fff",
-          px: 1.2,
+          top: 12,
+          left: 12,
+          bgcolor: "#ffe082",
+          color: "#4e342e",
+          px: 1.5,
           py: 0.5,
           borderRadius: 1,
           fontSize: 12,
-          fontWeight: 600,
-          zIndex: 0,
+          fontWeight: 700,
+          boxShadow: 1,
         }}
       >
         {getDiscountLabel(offer)}
       </Box>
-
       {/* Main image */}
       <CardMedia
         component="img"
@@ -112,15 +112,16 @@ const DiscountCard = ({ offer }) => {
           src={OrganizerImage}
           alt="brand"
           sx={{
-            width: 36,
-            height: 36,
+            width: 40,
+            height: 40,
             borderRadius: "50%",
             border: "2px solid white",
+            boxShadow: 1,
             position: "absolute",
-            bottom: 150,
-            left: 10,
+            bottom: 138,
+            left: 12,
             bgcolor: "#fff",
-            objectFit: "contain",
+            objectFit: "cover",
           }}
         />
       )}
@@ -129,7 +130,7 @@ const DiscountCard = ({ offer }) => {
         sx={{ flexGrow: 1, display: "flex", flexDirection: "column" }}
       >
         <Stack spacing={1}>
-          <Typography variant="subtitle1" fontWeight={600}>
+          <Typography variant="subtitle1" fontWeight={700} color="text.primary">
             {DiscountType}
           </Typography>
 
@@ -149,7 +150,11 @@ const DiscountCard = ({ offer }) => {
           />
 
           {/* Chips */}
-          <Stack direction="row" spacing={1} flexWrap="wrap">
+          <Box
+            display="flex"
+            flexWrap="wrap"
+            gap={1} // This adds both row & column gaps
+          >
             {DisCountCode && (
               <Chip
                 icon={<DiscountIcon fontSize="small" />}
@@ -165,7 +170,7 @@ const DiscountCard = ({ offer }) => {
                 variant="outlined"
               />
             )}
-          </Stack>
+          </Box>
 
           {/* Validity */}
           <Stack direction="row" spacing={1} alignItems="center" mt={1}>

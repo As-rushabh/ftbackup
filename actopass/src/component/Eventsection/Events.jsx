@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Box, Typography } from "@mui/material";
-import Grid from "@mui/material/GridLegacy";
+import { Box, Typography, Grid } from "@mui/material";
+
 import EventHeading from "./EventHeading";
 import EventHeadingBTN from "./EventHeadingBTN";
 import EventCard from "../EventCard/EventCard";
@@ -40,13 +40,23 @@ export default function Events({
       const eventSections = data.filter(
         (section) => section.SectionName === "RecommendedEventSection"
       );
+
       let extractedEvents = eventSections
         .flatMap((section) =>
           section.Events?.map((detail) => ({
             eventMasterId: detail.EventMasterid,
             title: detail.EventName || "Untitled Event",
-            price: detail.MIN_Price || "Free",
+            price: detail.MIN_Price || 0,
             image: detail.EventMainImage,
+            daysLeft: detail.DaysLeft,
+            eventDays: detail.EventDays,
+            isActive: detail.EventActive,
+            city: detail.CityName,
+            color: detail.RandomColor,
+            OrganizerName: detail.OrganizerName,
+            EventStartDate: detail.EventStartDate,
+            VenueName: detail.VenueName,
+            EventCategory: detail.EventCategory,
           }))
         )
         .filter(Boolean);
@@ -58,6 +68,7 @@ export default function Events({
       setEvents(extractedEvents);
     }
   }, [data, cityName, limit]);
+
   if (!cityName) {
     return <Typography color="error">City not selected.</Typography>;
   }
@@ -87,44 +98,74 @@ export default function Events({
           cityName={cityName}
         />
       )}
-
-      {/* <Grid
-        container
-        spacing={2}
-        mt={2}
-        mb={5}
-        justifyContent="flex-start"
-        sx={{ display: { xs: "none", md: "flex" } }}
-      >
-        {events?.length > 0 &&
-          events.map((event) => (
-            <Grid item xs={12} md={3} lg={3} key={event.id}>
-              <EventCard data={event} />
-            </Grid>
-          ))}
-      </Grid> */}
-
-      {/* <TopEventSlider /> */}
-
-      <Grid
-        container
-        spacing={2}
-        mt={2}
-        mb={2}
-        justifyContent="flex-start"
-        sx={{ display: { md: "flex" } }}
-      >
+      <Grid container spacing={2} mt={2} mb={2} justifyContent="flex-start">
         {isLoading ? (
           Array.from({ length: 4 }).map((_, idx) => (
-            <Grid item xs={12} sm={6} md={4} lg={3} key={idx}>
-              <Skeleton
-                variant="rectangular"
-                animation="wave"
-                height={320}
-                sx={{ borderRadius: 2 }}
-              />
-              <Skeleton variant="text" width="80%" sx={{ mt: 1 }} />
-              <Skeleton variant="text" width="40%" />
+            <Grid item size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={idx}>
+              <Box
+                sx={{
+                  borderRadius: 2,
+                  overflow: "hidden",
+                  bgcolor: "#fff",
+                  boxShadow: "0 4px 10px rgba(0,0,0,0.05)",
+                }}
+              >
+                {/* Image Skeleton with 3:4 aspect ratio */}
+                <Box
+                  sx={{
+                    position: "relative",
+                    width: "100%",
+                    aspectRatio: "3 / 4",
+                    bgcolor: "#eee",
+                  }}
+                >
+                  <Skeleton
+                    variant="rectangular"
+                    width="100%"
+                    height="100%"
+                    sx={{ position: "absolute", top: 0, left: 0 }}
+                  />
+                </Box>
+
+                {/* Content Skeleton */}
+                <Box sx={{ p: 2 }}>
+                  <Skeleton variant="text" width="90%" height={24} />
+                  <Skeleton
+                    variant="text"
+                    width="50%"
+                    height={20}
+                    sx={{ mt: 1 }}
+                  />
+                  <Skeleton
+                    variant="text"
+                    width="60%"
+                    height={18}
+                    sx={{ mt: 1 }}
+                  />
+                  <Skeleton
+                    variant="text"
+                    width="40%"
+                    height={18}
+                    sx={{ mt: 1 }}
+                  />
+
+                  {/* Tags */}
+                  <Box sx={{ mt: 1, display: "flex", gap: 1 }}>
+                    <Skeleton
+                      variant="rectangular"
+                      width={60}
+                      height={24}
+                      sx={{ borderRadius: 8 }}
+                    />
+                    <Skeleton
+                      variant="rectangular"
+                      width={80}
+                      height={24}
+                      sx={{ borderRadius: 8 }}
+                    />
+                  </Box>
+                </Box>
+              </Box>
             </Grid>
           ))
         ) : events.length === 0 ? (
@@ -135,7 +176,11 @@ export default function Events({
           </Box>
         ) : (
           events.map((event) => (
-            <Grid item xs={6} sm={6} md={4} lg={3} key={event.eventMasterId}>
+            <Grid
+              item
+              size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
+              key={event.eventMasterId}
+            >
               <EventCard data={event} />
             </Grid>
           ))
@@ -188,7 +233,6 @@ export default function Events({
             <FiArrowRight style={{ fontSize: "1rem" }} />
           </Box>
         )}
-        
       </Box>
     </>
   );

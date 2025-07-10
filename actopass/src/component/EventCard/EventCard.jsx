@@ -5,122 +5,200 @@ import {
   CardContent,
   Typography,
   Box,
+  Chip,
   Tooltip,
 } from "@mui/material";
-import StarIcon from "@mui/icons-material/Star";
 import { MdCurrencyRupee } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
-import { images } from "../image";
+import { images } from "../image"; // your local image fallback
+
 export default function EventCard({ data }) {
   const navigate = useNavigate();
+
   const handleClick = () => {
-    if (data.eventMasterId) {
-      navigate(`/event/${data.eventMasterId}`);
+    if (data?.EventMasterid) {
+      navigate(`/event/${data.EventMasterid}`);
     }
   };
-  // const handleClick = () => {
-  //   navigate(`/event-details/${data?.eventMasterId}`, {
-  //     state: { eventMasterId: data?.eventMasterId },
-  //   });
-  // };
 
-  // Format price (you can customize this to your needs)
   const price = Number(data?.price);
-
   const formattedPrice = isNaN(price)
     ? "0.00"
-    : new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: "INR",
-      }).format(price);
+    : price.toLocaleString("en-IN", { minimumFractionDigits: 0 });
 
-  const priceWithoutSymbol = formattedPrice.slice(1);
+  const startDate = data?.EventStartDate ? new Date(data.EventStartDate) : null;
+
+  const formattedStartDate =
+    startDate && !isNaN(startDate)
+      ? startDate.toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        })
+      : "11 Jul - 31 Jul, 10AM";
+
   return (
     <Card
       onClick={handleClick}
       sx={{
-        // paddingLeft: "0px !important",
-        // paddingRight: "0px !important",
         width: "100%",
-        // borderRadius: 2,
-        border: "1px solid #dddddd",
-        borderRadius: "8px",
+        borderRadius: "20px",
         overflow: "hidden",
-        boxShadow:
-          "rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px",
+        position: "relative",
+        background: "#fff",
+        cursor: "pointer",
+        transform: "translateY(0px)",
+        opacity: 0,
+        animation: "fadeSlideIn 0.6s ease forwards",
+        animationDelay: `${Math.random() * 0.3}s`,
+        boxShadow: "0 10px 25px rgba(0,0,0,0.08)",
         transition: "transform 0.3s ease, box-shadow 0.3s ease",
         "&:hover": {
-          transform: "scale(1.02)",
-          boxShadow: 4,
+          transform: "translateY(-6px)",
+          boxShadow: "0 14px 30px rgba(0,0,0,0.15)",
         },
-        // overflow: "hidden",
-        // boxShadow: 1,
-        marginBottom: 2,
-        backgroundColor: "#fff",
-        cursor: "pointer",
-        // transition: "transform 0.3s ease, box-shadow 0.3s ease",
-        // "&:hover": {
-        //   transform: "scale(1.02)",
-        //   boxShadow: 4,
-        // },
+        "& .card-img": {
+          transition: "transform 0.5s ease",
+        },
+        "&:hover .card-img": {
+          transform: "scale(1.02)",
+        },
+        "&:hover .overlay": {
+          opacity: 1,
+        },
+        "@keyframes fadeSlideIn": {
+          from: { opacity: 0, transform: "translateY(20px)" },
+          to: { opacity: 1, transform: "translateY(0px)" },
+        },
       }}
     >
-      {/* Poster Image */}
-      <Box sx={{ position: "relative", height: "max-content" }}>
-        <CardMedia
-          component="img"
-          image={data.image || images.nofound}
-          alt={data.title || "Image"}
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src = images.nofound;
-          }}
+      {/* Sold Out Ribbon */}
+      {!data?.isActive && (
+        <Box
           sx={{
-            width: "100%",
-            height: "auto",
-            aspectRatio: "733 / 953",
-            objectFit: "fill",
+            position: "absolute",
+            top: 12,
+            right: -40,
+            background: "#f44336",
+            color: "#fff",
+            px: 1,
+            py: "2px",
+            fontSize: "0.75rem",
+            fontWeight: 700,
+            transform: "rotate(45deg)",
+            width: 120,
+            textAlign: "center",
+            zIndex: 10,
           }}
-        />
-      </Box>
+        >
+          Sold Out
+        </Box>
+      )}
 
-      <CardContent
-        sx={{
-          px: 2,
-          py: 2,
-          paddingBottom: "16px !important",
-          display: "grid",
-          gap: "4px",
+      {/* Image */}
+      <Box
+        component="img"
+        src={data?.image || images.nofound}
+        onError={(e) => {
+          e.target.onerror = null;
+          e.target.src = images.nofound;
         }}
-      >
-        <Tooltip title={data.title}>
+        alt={data?.title || "Event Image"}
+        sx={{
+          height: "100%",
+          width: "100%",
+          objectFit: "cover",
+        }}
+      />
+
+      {/* Card Content */}
+      <CardContent sx={{ pt: 1.5, px: 1.5, pb: 1.2 }}>
+        {/* Start Date */}
+        <Typography
+          variant="caption"
+          sx={{
+            color: "#8b8123",
+            fontSize: "13px",
+            fontWeight: "500",
+            mb: 0.5,
+            display: "block",
+          }}
+        >
+          Starts: {formattedStartDate}
+        </Typography>
+
+        {/* Title */}
+        <Tooltip title={data?.title || "Event Title"} placement="top">
           <Typography
-            variant="h1"
-            fontWeight="bold"
+            variant="subtitle2"
+            fontWeight={600}
             noWrap
-            sx={{
-              fontWeight: 600,
-              fontSize: "0.95rem",
-              color: "#121212",
-              cursor: "default",
-            }}
+            sx={{ fontSize: "0.95rem", mb: 0.5 }}
           >
             {data.title}
           </Typography>
         </Tooltip>
-        <Box sx={{ display: "flex", alignItems: "center", lineHeight: "0px" }}>
-          <MdCurrencyRupee
-            style={{ fontSize: "1rem", marginRight: 0, color: "#777" }}
-          />
+        {/* Venue */}
+        {/* {data?.VenueName && (
           <Typography
             variant="caption"
-            sx={{ color: "#777", fontSize: "1rem" }}
+            sx={{ color: "#6B7280", fontSize: "0.75rem", mt: 0.3 }}
           >
-            {isNaN(price)
-              ? "0.00"
-              : price.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+            {data.VenueName} ||  "Oh!Max Dream World Theme Park, Greater Noida"
           </Typography>
-        </Box>
+        )} */}
+        <Typography
+          variant="caption"
+          sx={{
+            color: "#6B7280",
+            fontSize: "0.75rem",
+            display: "block",
+            mb: 0.5,
+          }}
+        >
+          Oh!Max Dream World Theme Park
+        </Typography>
+        {/* Price */}
+        <Typography
+          sx={{
+            fontWeight: 600,
+            fontSize: "0.9rem",
+            color: "#2E7D32",
+            display: "flex",
+            alignItems: "center",
+            mt: 0.5,
+          }}
+        >
+          <MdCurrencyRupee style={{ fontSize: "1rem", marginRight: 2 }} />
+          {formattedPrice}
+        </Typography>
+
+        {/* Organizer */}
+        {/* {data?.OrganizerName && (
+          <Typography 
+            variant="caption"
+            sx={{ color: "#6B7280", fontSize: "0.75rem", mt: 0.5 }}
+          >
+            By {data.OrganizerName}
+          </Typography>
+        )} */}
+
+        {/* Tags: Category + Days Left */}
+        {/* <Box sx={{ mt: 0.5 }}>
+          <Chip
+            label={data.EventCategory || "Category"}
+            size="small"
+            sx={{
+              mt: 0.5,
+              fontSize: "11px",
+              fontWeight: 500,
+              px: 0.75,
+              height: 24,
+              backgroundColor: "#E3F2FD",
+              color: "#1976D2",
+            }}
+          />
+        </Box> */}
       </CardContent>
     </Card>
   );

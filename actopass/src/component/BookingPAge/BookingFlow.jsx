@@ -720,102 +720,127 @@ export default function BookingFlow() {
   };
   return (
     <>
-      <Box sx={{ px: { xs: 1, sm: 2 }, py: { xs: 1.5, sm: 3 } }}>
+      <Box sx={{ pb: { xs: 1.5, sm: 3 } }}>
         <Box
           display="flex"
           alignItems="center"
           justifyContent="space-between"
           mb={2}
-          px={{ xs: 1, sm: 2 }}
+          sx={{
+            backdropFilter: "blur(10px)",
+            backgroundColor: "rgba(255, 255, 255, 0.8)",
+
+            boxShadow: "0px 8px 40px rgba(0, 0, 0, 0.08)",
+            transition: "all 0.3s ease-in-out",
+            px: 2,
+            py: 1.5,
+            borderColor: "#0000001f",
+          }}
         >
           {/* Left: Logo */}
-          <Box display="flex" alignItems="center" gap={1}>
+          <Box
+            display="flex"
+            alignItems="center"
+            sx={{ minWidth: 80, cursor: "pointer" }}
+            onClick={() => navigate("/")}
+          >
             <Box
               component="img"
               src={images.logo}
               alt="Logo"
-              sx={{ height: "auto", maxWidth: "100%", objectFit: "contain" }}
+              sx={{ height: "auto", objectFit: "contain" }}
             />
           </Box>
 
-          {/* Center: Back + Title + Cancel */}
+          {/* Center: Back + Title */}
           <Box
             display="flex"
             alignItems="center"
+            justifyContent="center"
+            flexGrow={1}
             gap={1}
-            flexShrink={1}
-            maxWidth="60%"
+            sx={{ overflow: "hidden", px: 2 }}
           >
             {/* Back Arrow */}
             <IconButton onClick={() => navigate(-1)} size="small">
               <ArrowBackIosNewIcon fontSize="small" />
             </IconButton>
+
             {/* Title */}
             {selectedVenueData && (
               <Typography
-                variant="subtitle1"
+                variant="h6"
                 fontWeight="bold"
                 noWrap
-                sx={{ maxWidth: "100%" }}
+                sx={{
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                }}
               >
                 {selectedVenueData.EventName}
               </Typography>
             )}
+          </Box>
 
-            {/* Cancel Button */}
+          {/* Right: Close Button */}
+          <Box
+            sx={{ minWidth: 40, display: "flex", justifyContent: "flex-end" }}
+          >
             <IconButton onClick={handleCloseClick} size="small">
               <CloseIcon />
             </IconButton>
-            <Box sx={{ width: 32 }} />
-            {/* Confirmation Dialog */}
-            <Dialog
-              open={open}
-              onClose={handleCancelDismiss}
-              maxWidth="xs"
-              fullWidth
-              PaperProps={{
-                sx: {
-                  boxShadow: "0px 10px 40px rgba(25, 118, 210, 0.2)",
-                  borderRadius: 2,
-                },
-              }}
-            >
-              <DialogTitle sx={{ textAlign: "center" }}>
-                <Typography fontWeight="bold">Cancel Transaction?</Typography>
-              </DialogTitle>
-              <DialogContent>
-                <Typography textAlign="center" color="text.secondary">
-                  Upon canceling, you will be taken to the event detail page.
-                </Typography>
-              </DialogContent>
-              <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
-                <Button
-                  variant="outlined"
-                  color="primary"
-                  onClick={handleCancelConfirm}
-                >
-                  Yes, Cancel
-                </Button>
-                <Button
-                  variant="contained"
-                  color="primary"
-                  onClick={handleCancelDismiss}
-                >
-                  No
-                </Button>
-              </DialogActions>
-            </Dialog>
           </Box>
 
-          {/* Right spacer to balance layout visually */}
-          <Box sx={{ width: 40 }} />
+          {/* Cancel Confirmation Dialog */}
+          <Dialog
+            open={open}
+            onClose={handleCancelDismiss}
+            maxWidth="xs"
+            fullWidth
+            PaperProps={{
+              sx: {
+                boxShadow: "0px 16px 60px rgba(25, 118, 210, 0.3)",
+                borderRadius: 3,
+                animation: "fadeIn 0.25s ease-in-out",
+              },
+            }}
+          >
+            <DialogTitle sx={{ textAlign: "center" }}>
+              <Typography fontWeight="bold">Cancel Transaction?</Typography>
+            </DialogTitle>
+            <DialogContent>
+              <Typography textAlign="center" color="text.secondary">
+                Your progress will be lost. Do you still want to cancel and go
+                back to the event page?
+              </Typography>
+            </DialogContent>
+            <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
+              <Button
+                variant="outlined"
+                color="primary"
+                onClick={handleCancelConfirm}
+              >
+                Yes, Cancel
+              </Button>
+              <Button
+                variant="contained"
+                color="primary"
+                onClick={handleCancelDismiss}
+              >
+                No
+              </Button>
+            </DialogActions>
+          </Dialog>
         </Box>
-        <Divider sx={{ borderColor: "#0000001f", mb: 3 }} />
+
+        {/* <Divider sx={{ borderColor: "#0000001f", mb: 3 }} /> */}
 
         <Card
           elevation={6}
           sx={{
             maxWidth: 700,
+            mt: 5,
             mx: "auto",
             borderRadius: 4,
             backgroundColor: "#fff",

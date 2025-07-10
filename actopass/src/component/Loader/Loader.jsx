@@ -14,7 +14,7 @@ const Loader = () => (
       justifyContent: "center",
       alignItems: "center",
       backgroundColor: "rgba(0, 0, 0, 0.9)",
-      zIndex: 1300,
+      zIndex: 9999,
       overflow: "hidden",
     }}
   >

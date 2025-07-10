@@ -101,7 +101,7 @@ export default function DiscountEvents() {
         <ScrollingText />
       </Container> */}
       <OffersBanner />
-      <Container maxWidth="lg" sx={{ mt: 3 }}>
+      <Container maxWidth="lg" sx={{ mt: 0, mb: 3 }}>
         <Box>
           {/* Search Input */}
           <Box display="flex" justifyContent="center" mb={3}>
@@ -127,10 +127,10 @@ export default function DiscountEvents() {
           </Box>
 
           {/* Filter Tabs */}
-          <OfferFilterTabs
+          {/* <OfferFilterTabs
             activeFilter={activeFilter}
             setActiveFilter={setActiveFilter}
-          />
+          /> */}
           {/* Offer Cards */}
           <Grid container spacing={3}>
             {isLoading ? (

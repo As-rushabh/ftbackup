@@ -7,15 +7,16 @@ import {
   Container,
   Grid,
   Divider,
-  Button,
+  Skeleton,
+  Paper,
 } from "@mui/material";
 import { useGetartistQuery } from "../../Redux/Apislice/Artist";
 
 const ArtistDetailsPage = () => {
   const { id } = useParams();
-  const artistId = id.split("-")[0];
-
+  const artistId = id?.split("-")[0];
   const [pageIndex, setPageIndex] = useState(1);
+
   const {
     data: artists = [],
     isLoading,
@@ -33,107 +34,160 @@ const ArtistDetailsPage = () => {
     }
   }, [artist, artists]);
 
-  if (isLoading) return <Typography>Loading...</Typography>;
+  const renderSkeleton = () => (
+    <Box sx={{ py: 6 }}>
+      <Skeleton variant="rectangular" height={300} />
+      <Container maxWidth="lg">
+        <Grid container spacing={4} sx={{ mt: 3 }}>
+          <Grid item size={{ xs: 12, md: 4 }}>
+            <Skeleton variant="rectangular" height={300} />
+          </Grid>
+          <Grid item size={{ xs: 12, md: 8 }}>
+            <Skeleton variant="text" width="60%" height={40} />
+            <Skeleton variant="text" width="80%" />
+            <Skeleton variant="text" width="50%" />
+            <Skeleton variant="rectangular" height={140} sx={{ mt: 3 }} />
+          </Grid>
+        </Grid>
+      </Container>
+    </Box>
+  );
 
-  if (!artist) return <Typography>Artist not found.</Typography>;
-
-  if (error) return <Typography>Error loading artist data.</Typography>;
+  if (isLoading || !artist) return renderSkeleton();
+  if (error)
+    return <Typography color="error">Error loading artist data.</Typography>;
 
   return (
-    <Box>
-      {/* Header */}
+    <Box sx={{ pt: 2 }}>
+      {/* Hero Section with Blurred Background */}
       <Box
         sx={{
-          background: "linear-gradient(135deg, #7659df, #ad9d9d)",
-          color: "white",
-          py: 6,
-          textAlign: "center",
+          position: "relative",
+          height: "360px",
+          overflow: "hidden",
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            backgroundImage: `url(${artist.ArtistImage})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            filter: "blur(10px) brightness(0.6)",
+            transform: "scale(1.1)", // prevent edge cropping after blur
+            zIndex: 1,
+          },
         }}
       >
-        <Typography variant="h3" fontWeight="bold">
-          Meet the Artist {artist.ArtistName}
-        </Typography>
-        <Typography variant="subtitle1" mt={1}>
-          {artist.ArtistOccupation}
-        </Typography>
-      </Box>
+        {/* Optional Fallback Gradient Overlay */}
+        <Box
+          sx={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            background:
+              "linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8))",
+            zIndex: 2,
+          }}
+        />
 
-      {/* Details Card */}
-      <Box sx={{ bgcolor: "#f9f9f9", py: 6 }}>
-        <Container maxWidth="lg">
-          <Grid container spacing={4} alignItems="center">
-            {/* Artist Image */}
-            <Grid item xs={12} md={4}>
-              <Avatar
-                src={artist.ArtistImage || "/path/to/default/image.jpg"}
-                alt={artist.ArtistName}
-                variant="rounded"
-                sx={{
-                  width: "100%",
-                  height: "300px",
-                  aspectRatio: "3/4",
-                  objectFit: "cover",
-                  borderRadius: 2,
-                  boxShadow: 2,
-                }}
-              />
-            </Grid>
-
-            {/* Artist Info */}
-            <Grid item xs={12} md={8}>
-              <Typography variant="h5" fontWeight="bold" gutterBottom>
-                Artist Details
-              </Typography>
-
-              <Box mt={2}>
-                <Typography sx={{ mb: 1 }}>
-                  <strong>Date of Birth :</strong> {artist.DOB || "-"}
-                </Typography>
-                <Typography sx={{ mb: 1 }}>
-                  <strong>Gender :</strong> {artist.Gender || "-"}
-                </Typography>
-                <Typography sx={{ mb: 1 }}>
-                  <strong>Nationality :</strong> {artist.Nationality || "-"}
-                </Typography>
-                <Typography sx={{ mb: 1 }}>
-                  <strong>Occupation :</strong> {artist.ArtistOccupation || "-"}
-                </Typography>
-                <Typography>
-                  <strong>Religion :</strong> {artist.Religion || "-"}
-                </Typography>
-              </Box>
-            </Grid>
-          </Grid>
-
-          <Divider sx={{ my: 5 }} />
-
-          {/* Biography Section */}
-          <Box>
-            <Typography variant="h6" fontWeight="bold" gutterBottom>
-              About
-            </Typography>
-            <Typography
-              fontSize="1rem"
-              color="text.secondary"
-              sx={{ whiteSpace: "pre-line", textAlign: "justify" }}
-            >
-              {artist.ArtistAbout}
-            </Typography>
-          </Box>
-        </Container>
-      </Box>
-
-      {/* Button to load next page */}
-      {/* <Box mt={2} textAlign="center">
-        <Button
-          variant="contained"
-          color="primary"
-          onClick={() => setPageIndex(pageIndex + 1)}
-          disabled={isLoading}
+        {/* Artist Name centered (optional) */}
+        <Box
+          sx={{
+            position: "relative",
+            zIndex: 3,
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "white",
+            textAlign: "center",
+            px: 2,
+          }}
         >
-          Load More Artists
-        </Button>
-      </Box> */}
+          <Typography variant="h3" fontWeight="bold">
+            {artist.ArtistName}
+          </Typography>
+          <Typography variant="subtitle1" mt={1}>
+            {artist.ArtistOccupation}
+          </Typography>
+        </Box>
+      </Box>
+
+      {/* Floating Avatar and Name */}
+      <Container maxWidth="lg" sx={{ position: "relative", mt: -12 }}>
+        <Paper
+          elevation={3}
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            alignItems: "center",
+            p: 3,
+            borderRadius: 3,
+            bgcolor: "#fff",
+            position: "relative",
+            zIndex: 2,
+          }}
+        >
+          <Avatar
+            src={artist.ArtistImage}
+            alt={artist.ArtistName}
+            variant="rounded"
+            sx={{
+              width: { xs: 120, md: 180 },
+              height: { xs: 160, md: 240 },
+              mr: { md: 4 },
+              mb: { xs: 2, md: 0 },
+              borderRadius: 2,
+              objectFit: "cover",
+              boxShadow: 3,
+            }}
+          />
+          <Box>
+            <Typography variant="h4" fontWeight="bold">
+              {artist.ArtistName}
+            </Typography>
+            <Typography variant="subtitle1" color="text.secondary">
+              {artist.ArtistOccupation}
+            </Typography>
+
+            <Box mt={2}>
+              <Typography>
+                <strong>Gender:</strong> {artist.Gender || "-"}
+              </Typography>
+              <Typography>
+                <strong>DOB:</strong> {artist.DOB || "-"}
+              </Typography>
+              <Typography>
+                <strong>Nationality:</strong> {artist.Nationality || "-"}
+              </Typography>
+              <Typography>
+                <strong>Religion:</strong> {artist.Religion || "-"}
+              </Typography>
+            </Box>
+          </Box>
+        </Paper>
+      </Container>
+
+      {/* Biography Section */}
+      <Container maxWidth="lg" sx={{ py: 6 }}>
+        <Typography variant="h5" fontWeight="bold" gutterBottom>
+          About the Artist
+        </Typography>
+        <Divider sx={{ mb: 2 }} />
+        <Typography
+          variant="body1"
+          color="text.secondary"
+          sx={{ whiteSpace: "pre-line", textAlign: "justify" }}
+        >
+          {artist.ArtistAbout || "No biography available."}
+        </Typography>
+      </Container>
     </Box>
   );
 };
