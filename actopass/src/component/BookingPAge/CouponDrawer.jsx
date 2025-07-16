@@ -42,7 +42,14 @@ export default function CouponDrawer({
 
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
-      <Box sx={{ width: 420, p: 3, bgcolor: "#f9f9fb", minHeight: "100vh" }}>
+      <Box
+        sx={{
+          width: 420,
+          p: 3,
+          bgcolor: theme.palette.background.default,
+          minHeight: "100vh",
+        }}
+      >
         {/* Header */}
         <Box sx={{ display: "flex", justifyContent: "space-between", mb: 3 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
@@ -120,11 +127,14 @@ export default function CouponDrawer({
                 variant="outlined"
                 sx={{
                   backgroundColor:
-                    coupon.Applicable === "No" ? "#f6f6f6" : "#fff",
+                    coupon.Applicable === "No"
+                      ? theme.palette.action.disabledBackground
+                      : theme.palette.background.paper,
                   borderRadius: 2,
-                  boxShadow: "0 2px 6px rgba(0,0,0,0.05)",
+                  boxShadow: coupon.Applicable === "Yes" ? 2 : 0,
                   opacity: coupon.Applicable === "No" ? 0.6 : 1,
                   pointerEvents: coupon.Applicable === "No" ? "none" : "auto",
+                  border: `1px solid ${theme.palette.divider}`,
                 }}
               >
                 <CardContent>
@@ -133,13 +143,15 @@ export default function CouponDrawer({
                     <Typography
                       variant="body2"
                       sx={{
-                        backgroundColor: theme.palette.primary.light,
-                        color: theme.palette.primary.dark,
-                        px: 1.2,
-                        py: 0.3,
-                        borderRadius: 1,
+                        backgroundColor: theme.palette.primary.main,
+                        color: theme.palette.getContrastText(
+                          theme.palette.primary.main
+                        ),
+                        px: 1.5,
+                        py: 0.5,
+                        borderRadius: "4px",
                         fontWeight: 600,
-                        fontSize: 13,
+                        fontSize: "0.75rem",
                       }}
                     >
                       {coupon.DisCountCode}
@@ -152,10 +164,10 @@ export default function CouponDrawer({
 
                   <Typography
                     variant="body2"
-                    color="text.secondary"
                     component="div"
+                    color="text.secondary"
                     dangerouslySetInnerHTML={{ __html: renderHTML }}
-                    sx={{ mb: 1 }}
+                    sx={{ mb: 1, fontSize: "0.875rem", lineHeight: 1.4 }}
                   />
 
                   {showToggle && (
@@ -166,7 +178,10 @@ export default function CouponDrawer({
                         color: theme.palette.primary.main,
                         cursor: "pointer",
                         fontWeight: 500,
-                        "&:hover": { textDecoration: "underline" },
+                        mt: -1,
+                        "&:hover": {
+                          textDecoration: "underline",
+                        },
                       }}
                       onClick={() => handleToggle(coupon.DiscountMasterid)}
                     >
@@ -177,39 +192,36 @@ export default function CouponDrawer({
                   <Divider sx={{ my: 2 }} />
 
                   <Button
-                    variant="outlined"
-                    color="primary"
+                    variant={
+                      coupon.Applicable === "Yes" ? "contained" : "outlined"
+                    }
                     fullWidth
                     size="small"
-                    disabled={coupon.Applicable === "No"}
                     sx={{
                       fontWeight: 600,
-                      borderRadius: 1.5,
+                      borderRadius: 2,
                       textTransform: "none",
                       transition: "all 0.3s ease",
-                      backgroundColor:
-                        coupon.Applicable === "No" ? "#eaeaea" : "transparent",
                       color:
-                        coupon.Applicable === "No"
-                          ? "#888"
-                          : theme.palette.primary.main,
-                      borderColor:
-                        coupon.Applicable === "No"
-                          ? "#ccc"
-                          : theme.palette.primary.main,
-                      cursor:
-                        coupon.Applicable === "No" ? "not-allowed" : "pointer",
+                        coupon.Applicable === "Yes"
+                          ? theme.palette.getContrastText(
+                              theme.palette.primary.main
+                            )
+                          : theme.palette.text.disabled,
+                      backgroundColor:
+                        coupon.Applicable === "Yes"
+                          ? theme.palette.primary.main
+                          : theme.palette.action.disabledBackground,
+                      borderColor: theme.palette.divider,
                       "&:hover": {
                         backgroundColor:
-                          coupon.Applicable === "No"
-                            ? "#eaeaea"
-                            : theme.palette.primary.light,
+                          coupon.Applicable === "Yes"
+                            ? theme.palette.primary.dark
+                            : theme.palette.action.disabledBackground,
                       },
                     }}
                     onClick={() => {
-                      if (coupon.Applicable === "Yes") {
-                        onSelectCoupon(coupon);
-                      }
+                      if (coupon.Applicable === "Yes") onSelectCoupon(coupon);
                     }}
                   >
                     {coupon.Applicable === "No"

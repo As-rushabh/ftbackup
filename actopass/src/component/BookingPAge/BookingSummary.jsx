@@ -541,8 +541,15 @@ const BookingSummary = () => {
     }
   };
 
+  useEffect(() => {
+    const favicon = document.querySelector("link[rel='icon']");
+    if (favicon) {
+      favicon.href = "./src/images/Logo/favicon.png"; 
+    }
+  }, []);
+
   return (
-    <Box sx={{ width: "100%", bgcolor: "#f9f9fb", py: { xs: 2, md: 6 } }}>
+    <Box sx={{ width: "100%", bgcolor: "#f9f9fb", py: { xs: 2, md: 2 } }}>
       <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
         <Grid container spacing={3} justifyContent="center">
           {/* Left section */}
