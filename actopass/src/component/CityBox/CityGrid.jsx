@@ -6,7 +6,6 @@ const CityGrid = ({ allCities, onSelect }) => {
     <Grid container spacing={3} sx={{ mt: 3 }} justifyContent="space-between">
       {allCities.map((city) => (
         <Grid
-          item
           size={{ xs: 6, sm: 2, md: 2 }}
           key={city.name}
           textAlign="center"

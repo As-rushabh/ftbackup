@@ -139,9 +139,13 @@ export default function BookingFlow() {
         : skipToken
     );
   const [trackVisitor] = useTrackVisitorMutation();
-  const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
-    (state) => state.tracking
-  );
+  const {
+    DeviceUniqueId,
+    DeviceType,
+    IpAddress,
+    Mobile_LoginId,
+    VisitorsTrackingId,
+  } = useSelector((state) => state.tracking);
   // ✅ Combo Qty - only for Combo Pass
   // const {
   //   data: ComboQtyData = [],
@@ -648,48 +652,116 @@ export default function BookingFlow() {
     }
   };
 
+  // useEffect(() => {
+  //   if (
+  //     !(selectedVenue || eventData?.EventMasterid) ||
+  //     !eventData?.OrganizerLoginid
+  //   )
+  //     return;
+
+  //   const commonPayload = {
+  //     EventMasterId: selectedVenue || eventData?.EventMasterid || 0,
+  //     DeviceUniqueId,
+  //     DeviceType,
+  //     IpAddress,
+  //     Mobile_LoginId,
+  //     OrganizerLoginId: eventData?.OrganizerLoginid || 0,
+  //     IsFinalBooking: false,
+  //     IsClickOnEvent: false,
+  //     IsClickOnVenues: false,
+  //     IsClickOnDateTime: false,
+  //     IsClickOnTicketType: false,
+  //     UpdateTrackingIds: "",
+  //   };
+
+  //   let stepSpecificPayload = { ...commonPayload };
+
+  //   if (activeStep === 0) {
+  //     stepSpecificPayload.IsClickOnVenues = true;
+  //   } else if (activeStep === 1) {
+  //     stepSpecificPayload.IsClickOnDateTime = true;
+  //     stepSpecificPayload.UpdateTrackingIds =
+  //       eventData.EventMasterId == selectedVenue
+  //         ? ""
+  //         : `${eventData?.EventMasterid},${selectedVenue}`;
+  //   } else if (activeStep === 2) {
+  //     stepSpecificPayload.IsClickOnTicketType = true;
+  //     stepSpecificPayload.IsClickOnDateTime = true;
+  //     stepSpecificPayload.UpdateTrackingIds =
+  //       eventData.EventMasterId == selectedVenue
+  //         ? ""
+  //         : `${eventData?.EventMasterid},${selectedVenue}`;
+  //   }
+
+  //   trackVisitor(stepSpecificPayload);
+  // }, [
+  //   activeStep,
+  //   selectedVenue,
+  //   eventData,
+  //   DeviceUniqueId,
+  //   DeviceType,
+  //   IpAddress,
+  //   Mobile_LoginId,
+  // ]);
+
   useEffect(() => {
     if (
+      ![0, 1, 2].includes(activeStep) ||
       !(selectedVenue || eventData?.EventMasterid) ||
-      !eventData?.OrganizerLoginid
-    )
+      !eventData?.OrganizerLoginid ||
+      !VisitorsTrackingId
+    ) {
       return;
+    }
 
     const commonPayload = {
-      EventMasterId: selectedVenue || eventData?.EventMasterid || 0,
+      VisitorsTrackingId,
+      EventMasterId: selectedVenue || eventData?.EventMasterid,
       DeviceUniqueId,
       DeviceType,
       IpAddress,
       Mobile_LoginId,
-      OrganizerLoginId: eventData?.OrganizerLoginid || 0,
-      IsFinalBooking: false,
-      IsClickOnEvent: false,
+      OrganizerLoginId: eventData?.OrganizerLoginid,
+      IsClickOnEvent: true,
       IsClickOnVenues: false,
       IsClickOnDateTime: false,
       IsClickOnTicketType: false,
-      UpdateTrackingIds: "",
+      IsClickOnCheckout: false,
+      IsFinalBooking: false,
+      ChangeAPI: 3,
+      Details: [],
     };
 
-    let stepSpecificPayload = { ...commonPayload };
+    // Step-based tracking flags
+    const stepSpecificPayload = { ...commonPayload };
 
     if (activeStep === 0) {
       stepSpecificPayload.IsClickOnVenues = true;
     } else if (activeStep === 1) {
+      stepSpecificPayload.IsClickOnVenues = true;
       stepSpecificPayload.IsClickOnDateTime = true;
       stepSpecificPayload.UpdateTrackingIds =
-        eventData.EventMasterId == selectedVenue
+        eventData.EventMasterId === selectedVenue
           ? ""
           : `${eventData?.EventMasterid},${selectedVenue}`;
     } else if (activeStep === 2) {
-      stepSpecificPayload.IsClickOnTicketType = true;
+      stepSpecificPayload.IsClickOnVenues = true;
       stepSpecificPayload.IsClickOnDateTime = true;
+      stepSpecificPayload.IsClickOnTicketType = true;
       stepSpecificPayload.UpdateTrackingIds =
-        eventData.EventMasterId == selectedVenue
+        eventData.EventMasterId === selectedVenue
           ? ""
           : `${eventData?.EventMasterid},${selectedVenue}`;
     }
 
-    trackVisitor(stepSpecificPayload);
+    trackVisitor(stepSpecificPayload)
+      .unwrap()
+      .then((res) => {
+        console.log("Step tracked successfully:", res);
+      })
+      .catch((err) => {
+        console.error("Step tracking failed:", err);
+      });
   }, [
     activeStep,
     selectedVenue,
@@ -698,6 +770,7 @@ export default function BookingFlow() {
     DeviceType,
     IpAddress,
     Mobile_LoginId,
+    VisitorsTrackingId,
   ]);
 
   // const selectedVenueData = venueData
@@ -969,7 +1042,7 @@ export default function BookingFlow() {
           {/* Navigation Buttons */}
           <Box mt={4}>
             <Grid container justifyContent="space-between" alignItems="center">
-              <Grid item>
+              <Grid>
                 <Button
                   disabled={activeStep === 0}
                   onClick={handleBack}
@@ -995,7 +1068,7 @@ export default function BookingFlow() {
                 </Button>
               </Grid>
 
-              <Grid item>
+              <Grid>
                 {activeStep < steps.length - 1 ? (
                   <Button
                     variant="contained"

@@ -10,7 +10,7 @@ const MapEmbed = () => {
         overflow: "hidden",
         borderRadius: 2,
         boxShadow: 3,
-        mb: 2,
+        mb: 0,
       }}
     >
       <iframe

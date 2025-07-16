@@ -8,7 +8,8 @@ const fetch = (...args) =>
 const bookingRoutes = require("./routes/booking");
 const finalizeRoutes = require("./routes/verify-and-finalize");
 const visitorsTrackingRoutes = require("./routes/visitorsTracking");
-app.use(express.json());
+app.use(express.json({ limit: "3mb" }));
+app.use(express.urlencoded({ extended: true, limit: "3mb" }));
 app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
 app.use("/gateway", visitorsTrackingRoutes);
@@ -107,6 +108,7 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
 
     if (otp && mobile) {
       otpStore.set(mobile.toString(), otp.toString());
+      // setTimeout(() => otpStore.delete(mobile.toString()), 3 * 60 * 1000);
       console.log("Stored OTP:", mobile, otp);
     }
 
@@ -122,6 +124,7 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
   }
 });
 
+// ✅ Verify OTP
 app.post("/gateway/auth/verify-otp", async (req, res) => {
   const { mobile, otp } = req.body;
   const storedOtp = otpStore.get(mobile.toString());
@@ -747,6 +750,28 @@ app.post("/gateway/payment/single", async (req, res) => {
 });
 
 //phone-pay payment
+
+//listyourshow api
+app.post("/gateway/list-your-show", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Temp_Organizer_EventWiseing`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(req.body),
+      }
+    );
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("List Your Show submission error:", err);
+    res.status(500).json({ message: "Server error while submitting form" });
+  }
+});
 
 app.listen(PORT, () => {
   console.log(`✅ Actopass Server started on port http://localhost:${PORT}`);

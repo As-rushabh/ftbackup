@@ -50,23 +50,31 @@ const DateTimeStep = ({
                     variant={isSelected ? "contained" : "outlined"}
                     onClick={() => setSelectedCombo(combo)}
                     sx={{
-                      px: 4,
-                      py: 1,
-                      minWidth: 150,
+                      px: 3,
+                      py: 1.2,
+                      borderRadius: "8px",
+                      fontWeight: 600,
+                      fontSize: "0.85rem",
+                      textTransform: "uppercase",
+                      minWidth: 120,
                       borderColor: isSelected
                         ? theme.palette.primary.main
                         : theme.palette.secondary.dark,
                       backgroundColor: isSelected
                         ? theme.palette.primary.main
-                        : theme.palette.secondary.main,
+                        : "#ffffff",
                       color: isSelected
-                        ? theme.palette.primary.contrastText
+                        ? "#ffffff"
                         : theme.palette.primary.main,
-                      fontWeight: 600,
+                      boxShadow: isSelected
+                        ? "0 4px 8px rgba(148, 47, 250, 0.3)"
+                        : "none",
+                      transition: "all 0.3s ease",
                       "&:hover": {
                         backgroundColor: isSelected
                           ? theme.palette.primary.dark
-                          : theme.palette.secondary.dark,
+                          : theme.palette.custom.venueHoverBg,
+                        borderColor: theme.palette.primary.main,
                       },
                     }}
                   >

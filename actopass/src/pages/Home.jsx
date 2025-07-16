@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Slider from "../component/Slider/Slider";
 import Events from "../component/Eventsection/Events";
 import PromoBanner from "../component/Promobanner/PromoBanner";
@@ -11,6 +11,7 @@ import TicketFeatureSection from "../component/TicketFeatureSection/TicketFeatur
 import FooterBanner from "../component/FooterBanner/FooterBanner";
 import DestinationSlider from "../component/Slider/DestinationSlider";
 import Mainslider from "../component/Slider/Mainsliderduplicate";
+import { useTrackVisitorMutation } from "../Redux/Apislice/visitorsTracking";
 export default function Home() {
   const text1 = "Events You Love, Booked Your Way";
   const text2 = "Book It. Love It. ";
@@ -23,6 +24,27 @@ export default function Home() {
   const text9 = "Now!";
   const [showEvents, setShowEvents] = useState(true);
   const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
+  const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
+    (state) => state.tracking
+  );
+  const [trackVisitor] = useTrackVisitorMutation();
+
+  useEffect(() => {
+    const handleTrack = async () => {
+      try {
+        await trackVisitor({
+          DeviceUniqueId,
+          DeviceType,
+          IpAddress,
+          Mobile_LoginId,
+        });
+      } catch (err) {
+        console.error("Tracking failed", err);
+      }
+    };
+
+    handleTrack();
+  }, []);
   return (
     <>
       <Mainslider />

@@ -256,7 +256,7 @@ function TicketCard({ ticket }) {
       {/* Footer Booking Info */}
       <Grid
         container
-        item
+     
         size={{ md: 12 }}
         spacing={2}
         sx={{ py: 0.5, mt: 1 }}
@@ -264,13 +264,13 @@ function TicketCard({ ticket }) {
         justifyContent="space-between"
       >
         <Grid
-          item
+        
           size={{ xs: 12, sm: 12, md: 6 }}
           display="flex"
           gap={2}
           justifyContent="space-between"
         >
-          <Grid item size={{ xs: 12, sm: 4 }}>
+          <Grid size={{ xs: 12, sm: 4 }}>
             <Typography variant="caption" color="text.secondary">
               BOOKING DATE & TIME
             </Typography>
@@ -278,7 +278,7 @@ function TicketCard({ ticket }) {
               Apr 11 2025 09:45PM
             </Typography>
           </Grid>
-          <Grid item size={{ xs: 12, sm: 4 }}>
+          <Grid size={{ xs: 12, sm: 4 }}>
             <Typography variant="caption" color="text.secondary">
               PAYMENT METHOD
             </Typography>
@@ -286,7 +286,7 @@ function TicketCard({ ticket }) {
               Credit/Debit Card
             </Typography>
           </Grid>
-          <Grid item size={{ xs: 12, sm: 4 }}>
+          <Grid size={{ xs: 12, sm: 4 }}>
             <Typography variant="caption" color="text.secondary">
               BOOKING ID
             </Typography>
@@ -296,7 +296,7 @@ function TicketCard({ ticket }) {
           </Grid>
         </Grid>
 
-        <Grid item size={{ xs: 12, sm: 12, md: 6 }}>
+        <Grid size={{ xs: 12, sm: 12, md: 6 }}>
           <Box
             sx={{
               display: "flex",

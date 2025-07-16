@@ -70,6 +70,12 @@ const SearchPage = Loadable(
 );
 const DiscountEvents = Loadable(lazy(() => import("../pages/DiscountEvents")));
 
+const ListYourShowLogin = Loadable(
+  lazy(() => import("../pages/ListYourShowLogin"))
+);
+const ListYourShowForm = Loadable(
+  lazy(() => import("../pages/ListYourShowForm"))
+);
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
@@ -101,10 +107,18 @@ export default function AppRoutes() {
           path: "event/booking-summary/:eventMasterId",
           element: <BookingSummary />,
         },
+        {
+          path: "/list-your-show",
+          element: <ListYourShowLogin />,
+        },
+        {
+          path: "/list-your-show/registerform",
+          element: <ListYourShowForm />,
+        },
         // {
         //   path: "event/booking-summary",
         //   element: <BookingSummary />,
-        // },       
+        // },
         {
           path: "services",
           element: <ServicesLayout />,

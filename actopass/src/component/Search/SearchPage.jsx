@@ -26,7 +26,7 @@ const SearchPage = () => {
 
   const renderSkeletons = () => {
     return Array.from({ length: 8 }).map((_, index) => (
-      <Grid item size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={index}>
+      <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={index}>
         <Card sx={{ borderRadius: 2, overflow: "hidden", boxShadow: 1 }}>
           <Skeleton variant="rectangular" height={240} />
           <CardContent>
@@ -61,7 +61,6 @@ const SearchPage = () => {
           ? renderSkeletons()
           : results.map((event) => (
               <Grid
-                item
                 size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
                 key={event.EventMasterid}
               >

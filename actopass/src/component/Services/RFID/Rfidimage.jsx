@@ -53,14 +53,14 @@ const Rfidimage = () => {
           justifyContent="center"
           mb={5}
         >
-          <Grid item size={{ xs: 12, md: 6 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <img
               src={images.rfidmachine}
               alt="RFID Scan"
               style={{ width: "100%", maxWidth: 500 }}
             />
           </Grid>
-          <Grid item size={{ xs: 12, md: 6 }} style={{ textAlign: "center" }}>
+          <Grid size={{ xs: 12, md: 6 }} style={{ textAlign: "center" }}>
             <Typography variant="h6" fontWeight="bold" gutterBottom>
               What is the purpose of an RFID system, and How does it work?
             </Typography>
@@ -82,7 +82,6 @@ const Rfidimage = () => {
           flexWrap="wrap"
         >
           <Grid
-            item
             size={{ xs: 12, sm: 2 }}
             sx={{
               width: isMobile ? "100%" : "auto",
@@ -98,7 +97,6 @@ const Rfidimage = () => {
           </Grid>
 
           <Grid
-            item
             size={{ xs: 12, sm: 2 }}
             sx={{
               width: isMobile ? "100%" : "auto",
@@ -115,7 +113,6 @@ const Rfidimage = () => {
           </Grid>
 
           <Grid
-            item
             size={{ xs: 12, sm: 2 }}
             sx={{
               width: isMobile ? "100%" : "auto",
@@ -131,7 +128,6 @@ const Rfidimage = () => {
           </Grid>
 
           <Grid
-            item
             size={{ xs: 12, sm: 2 }}
             sx={{
               width: isMobile ? "100%" : "auto",
@@ -148,7 +144,6 @@ const Rfidimage = () => {
           </Grid>
 
           <Grid
-            item
             size={{ xs: 12, sm: 2 }}
             sx={{
               width: isMobile ? "100%" : "auto",

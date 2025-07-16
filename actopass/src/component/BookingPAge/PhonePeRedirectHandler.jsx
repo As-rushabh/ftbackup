@@ -17,7 +17,6 @@ import { useSnackbar } from "notistack";
 import { sha256 } from "js-sha256";
 import { images } from "../image";
 import CONFIG from "../../config";
-import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import confetti from "canvas-confetti";
 import { motion } from "framer-motion";
 
@@ -32,10 +31,6 @@ const PhonePeRedirectHandler = () => {
   const hasFinalizedRef = useRef(false);
   const hasCheckedStatusRef = useRef(false);
   const hasCelebratedRef = useRef(false);
-  const [trackVisitor] = useTrackVisitorMutation();
-  const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
-    (state) => state.tracking
-  );
   const merchantTransactionId = params.get("transactionId");
   const redirectPath = params.get("redirect") || "/your-orders";
 
@@ -62,23 +57,10 @@ const PhonePeRedirectHandler = () => {
           variant: "success",
         });
 
-        const { finalizeResult, additionalFormData } = result;
+        const { finalizeResult, additionalFormData, minimalBookingData } =
+          result;
         const bookTicketId = finalizeResult?.bookticketid;
         const userMobile = user?.MobileNo || localStorage.getItem("MobileNo");
-
-        // TRACK VISITOR FOR FINAL BOOKING
-        trackVisitor({
-          ...result.trackingInfo,
-          DeviceUniqueId,
-          DeviceType,
-          IpAddress,
-          Mobile_LoginId,
-          IsFinalBooking: true,
-          IsClickOnEvent: false,
-          IsClickOnVenues: false,
-          IsClickOnDateTime: false,
-          IsClickOnTicketType: false,
-        });
 
         if (additionalFormData?.length && bookTicketId) {
           const answerList = Object.entries(additionalFormData[0]).map(

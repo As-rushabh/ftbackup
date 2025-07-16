@@ -38,7 +38,7 @@ export default function LogoCenter() {
       <Box sx={{ backgroundColor: "#f6f6f6", py: 6, mb: 6 }}>
         <Container>
           <Grid container justifyContent="space-between" spacing={10}>
-            <Grid item size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -54,7 +54,7 @@ export default function LogoCenter() {
                 <img src={images.logocenter} alt="Google Play" width={"100%"} />
               </Box>
             </Grid>
-            <Grid item size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -97,7 +97,7 @@ export default function LogoCenter() {
       <Box sx={{ mb: 6 }}>
         <Container>
           <Grid container justifyContent="space-evenly" spacing={10}>
-            <Grid item size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -117,7 +117,7 @@ export default function LogoCenter() {
                 />
               </Box>
             </Grid>
-            <Grid item size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -133,7 +133,7 @@ export default function LogoCenter() {
                 <img src={images.logocenter3} alt="App Store" width={"100%"} />
               </Box>
             </Grid>
-            <Grid item size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -198,7 +198,7 @@ export default function LogoCenter() {
       <Box sx={{ mb: 6 }}>
         <Container>
           <Grid container justifyContent="space-evenly" spacing={10}>
-            <Grid item size={{ xs: 12, md: 8 }}>
+            <Grid size={{ xs: 12, md: 8 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -218,7 +218,7 @@ export default function LogoCenter() {
                 />
               </Box>
             </Grid>
-            <Grid item size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -255,7 +255,7 @@ export default function LogoCenter() {
             </Typography>
           </Box>
           <Grid container justifyContent="space-evenly" spacing={10}>
-            <Grid item size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -275,7 +275,7 @@ export default function LogoCenter() {
                 />
               </Box>
             </Grid>
-            <Grid item size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -291,7 +291,7 @@ export default function LogoCenter() {
                 <img src={images.logocenter8} alt="App Store" width={"100%"} />
               </Box>
             </Grid>
-            <Grid item size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -326,7 +326,7 @@ export default function LogoCenter() {
             </Typography>
           </Box>
           <Grid container justifyContent="space-evenly" spacing={10}>
-            <Grid item size={{ xs: 12, md: 3 }}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -346,7 +346,7 @@ export default function LogoCenter() {
                 />
               </Box>
             </Grid>
-            <Grid item size={{ xs: 12, md: 3 }}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -362,7 +362,7 @@ export default function LogoCenter() {
                 <img src={images.logocenter11} alt="App Store" width={"100%"} />
               </Box>
             </Grid>
-            <Grid item size={{ xs: 12, md: 3 }}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -378,7 +378,7 @@ export default function LogoCenter() {
                 <img src={images.logocenter12} alt="App Store" width={"100%"} />
               </Box>
             </Grid>
-            <Grid item size={{ xs: 12, md: 3 }}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -422,7 +422,7 @@ export default function LogoCenter() {
       <Box sx={{ mb: 6 }}>
         <Container>
           <Grid container justifyContent="space-evenly">
-            <Grid item size={{ xs: 12, md: 12 }}>
+            <Grid size={{ xs: 12, md: 12 }}>
               <Box
                 sx={{
                   display: "flex",

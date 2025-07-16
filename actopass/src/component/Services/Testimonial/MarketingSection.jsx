@@ -209,7 +209,7 @@ export default function MarketingSection() {
         >
           {/* Box 1 */}
           <Grid
-            item
+          
             size={{ xs: 12, sm: 3 }}
             sm={3}
             sx={{
@@ -242,7 +242,7 @@ export default function MarketingSection() {
 
           {/* Box 2 */}
           <Grid
-            item
+           
             size={{ xs: 12, sm: 3 }}
             sx={{ paddingLeft: "0px !important", paddingTop: "0px !important" }}
           >
@@ -270,7 +270,7 @@ export default function MarketingSection() {
 
           {/* Box 3 */}
           <Grid
-            item
+          
             size={{ xs: 12, sm: 3 }}
             sx={{ paddingLeft: "0px !important", paddingTop: "0px !important" }}
           >

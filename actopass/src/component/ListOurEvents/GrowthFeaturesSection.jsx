@@ -102,7 +102,11 @@ export default function GrowthFeaturesSection() {
 
         <Grid container spacing={4}>
           {features.map((item, idx) => (
-            <Grid item size={{ xs: 12, sm: 6, md: 4 }} key={idx} justifyContent="center">
+            <Grid
+              size={{ xs: 12, sm: 6, md: 4 }}
+              key={idx}
+              justifyContent="center"
+            >
               <FeatureCard
                 sx={{
                   borderRadius: "25px",

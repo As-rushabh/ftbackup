@@ -6,7 +6,18 @@ require("dotenv").config();
 const router = express.Router();
 
 router.post("/visitors-tracking", async (req, res) => {
-  const url = `${process.env.API_BASE_URL}/api/VisitorsTracking/visitors-tracking`;
+  const { ChangeAPI } = req.body;
+
+  let endpoint = "visitors-tracking";
+
+  if (ChangeAPI === 2) {
+    endpoint = "visitors-tracking-aftereventclick";
+  } else if (ChangeAPI === 3) {
+    endpoint = "update-visitors-tracking-aftereventclick";
+  }
+
+  const url = `${process.env.API_BASE_URL}/api/VisitorsTracking/${endpoint}`;
+
   try {
     const response = await fetch(url, {
       method: "POST",

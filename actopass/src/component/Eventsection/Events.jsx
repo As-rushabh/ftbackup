@@ -101,7 +101,7 @@ export default function Events({
       <Grid container spacing={2} mt={2} mb={2} justifyContent="flex-start">
         {isLoading ? (
           Array.from({ length: 4 }).map((_, idx) => (
-            <Grid item size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={idx}>
+            <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={idx}>
               <Box
                 sx={{
                   borderRadius: 2,
@@ -177,7 +177,6 @@ export default function Events({
         ) : (
           events.map((event) => (
             <Grid
-              item
               size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
               key={event.EventMasterid}
             >

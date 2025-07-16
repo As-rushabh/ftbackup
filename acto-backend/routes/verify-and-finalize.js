@@ -7,6 +7,25 @@ const fetch = (...args) =>
 
 const router = express.Router();
 
+const trackVisitors = async (payload) => {
+  try {
+    const res = await fetch(
+      `${process.env.API_BASE_URL}/api/VisitorsTracking/update-visitors-tracking-aftereventclick`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      }
+    );
+    return await res.json();
+  } catch (err) {
+    console.error("Tracking API failed:", err);
+    return null;
+  }
+};
+
 router.post("/verify-and-finalize", async (req, res) => {
   const { transactionId } = req.body;
 
@@ -33,7 +52,7 @@ router.post("/verify-and-finalize", async (req, res) => {
         "Content-Type": "application/json",
         "X-VERIFY": xVerify,
         "X-MERCHANT-ID": process.env.MERCHANT_ID,
-      },  
+      },
     });
 
     const verifyResult = await verifyRes.json();
@@ -49,7 +68,17 @@ router.post("/verify-and-finalize", async (req, res) => {
           .json({ success: false, message: "Booking data not found" });
       }
 
-      const { bookingData, discountPayload, mobileNumber, email } = savedData;
+      const {
+        bookingData,
+        discountPayload,
+        mobileNumber,
+        email,
+        VisitorsTrackingId,
+        DeviceUniqueId,
+        DeviceType,
+        IpAddress,
+        Mobile_LoginId,
+      } = savedData;
       const {
         EventMasterid,
         SubDeatils,
@@ -98,8 +127,8 @@ router.post("/verify-and-finalize", async (req, res) => {
           : passType === "Session Pass"
           ? `${process.env.API_BASE_URL}/api/Payment/sessionProcessTransaction`
           : `${process.env.API_BASE_URL}/api/Payment`;
-      const token = req.headers["authorization"]; 
-      
+      const token = req.headers["authorization"];
+
       const finalizeRes = await fetch(apiUrl, {
         method: "POST",
         headers: {
@@ -110,21 +139,56 @@ router.post("/verify-and-finalize", async (req, res) => {
       });
 
       const finalizeResult = await finalizeRes.json();
+      // ✅ Track Visitor Data Here (BEFORE res.json)
+      const ticketDetails = bookingData?.ticketDetails || [];
+
+      const Details = ticketDetails.map((ticket) => ({
+        EventMaster_TicketTypeId: ticket?.TicketTypeid,
+        TicketType:
+          passType === "Combo Pass"
+            ? "combo"
+            : passType === "Session Pass"
+            ? "season"
+            : "single",
+        BookingTicketQty: ticket?.quantity,
+        PerTicketAmt: ticket?.ticketPrice,
+      }));
+
+      const trackingRes = await trackVisitors({
+        VisitorsTrackingId,
+        DeviceUniqueId,
+        DeviceType,
+        IpAddress,
+        Mobile_LoginId,
+        EventMasterId: EventMasterid,
+        OrganizerLoginId,
+        IsFinalBooking: true,
+        IsClickOnEvent: true,
+        IsClickOnVenues: true,
+        IsClickOnDateTime: true,
+        IsClickOnTicketType: true,
+        IsClickOnCheckout: true,
+        Details,
+      });
+
+      console.log("📊 Visitor tracking response:", trackingRes);
 
       delete global.tempStore[transactionId];
       return res.json({
         success: true,
+        message: "Payment and booking verified successfully.",
         finalizeResult,
         additionalFormData: bookingData?.additionalFormData || [],
         trackingInfo: {
           EventMasterId: bookingData?.EventMasterid || 0,
           OrganizerLoginId: bookingData?.OrganizerLoginId || 0,
         },
+        minimalBookingData: {
+          passType: bookingData?.passType,
+          ticketDetails: bookingData?.ticketDetails || [],
+        },
+        trackingRes,
       });
-      // return res.json({
-      //   success: true,
-      //   message: "Payment and booking verified successfully.",
-      // });
     } else {
       return res
         .status(400)

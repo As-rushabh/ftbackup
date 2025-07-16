@@ -135,7 +135,7 @@ export default function DiscountEvents() {
           <Grid container spacing={3}>
             {isLoading ? (
               [...Array(6)].map((_, i) => (
-                <Grid item size={{ xs: 12, sm: 6, md: 3 }} key={i}>
+                <Grid size={{ xs: 12, sm: 6, md: 3 }} key={i}>
                   <Skeleton
                     variant="rectangular"
                     height={300}
@@ -146,7 +146,7 @@ export default function DiscountEvents() {
             ) : filteredOffers.length > 0 ? (
               filteredOffers.map((offer) => (
                 <Grid
-                  item
+               
                   size={{ xs: 12, sm: 6, md: 3 }}
                   sx={{ display: "flex" }}
                   key={offer.DiscountMasterid}
@@ -155,7 +155,7 @@ export default function DiscountEvents() {
                 </Grid>
               ))
             ) : (
-              <Grid item size={{ xs: 12}}>
+              <Grid size={{ xs: 12 }}>
                 <Typography textAlign="center" color="text.secondary">
                   No offers found.
                 </Typography>

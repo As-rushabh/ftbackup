@@ -15,42 +15,38 @@ const destinations = [
   {
     id: "1",
     title: "Vadodara",
-    image:
-      "https://actopass.co.in/cdn/shop/files/VADODARA_198x.png?v=1733206481",
+    image: `${images.Vadodara}`,
   },
   {
     id: "2",
     title: "Agra",
-    image: "https://actopass.co.in/cdn/shop/files/AGRA_198x.png?v=1737089615",
+    image: `${images.Agra}`,
   },
   {
     id: "3",
     title: "Goa",
-    image: "https://actopass.co.in/cdn/shop/files/01GOA_198x.png?v=1733125543",
+    image: `${images.goGoa}`,
   },
   {
     id: "4",
     title: "Kanpur",
-    image: "https://actopass.co.in/cdn/shop/files/KANPUR_198x.png?v=1737089615",
+    image: `${images.Kanpur}`,
   },
 
   {
     id: "5",
     title: "Ahemdabad",
-    image:
-      "https://actopass.co.in/cdn/shop/files/01_AHEMDABAD_198x.png?v=1733125543",
+    image: `${images.Ahemdabad}`,
   },
   {
     id: "6",
     title: "Varanasi",
-    image:
-      "https://actopass.co.in/cdn/shop/files/VARANASI_198x.png?v=1737089615",
+    image: `${images.Varanasi}`,
   },
   {
     id: "7",
     title: "Prayagraj",
-    image:
-      "https://actopass.co.in/cdn/shop/files/PRAYAGRAJ_198x.png?v=1737089615",
+    image: `${images.Prayagraj}`,
   },
 ];
 

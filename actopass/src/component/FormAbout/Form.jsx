@@ -27,7 +27,7 @@ export default function Form() {
       sx={{
         border: "1px solid #ddd",
         p: 4,
-        maxWidth: { xs: "100%", sm: "100%", md: "80%"},
+        maxWidth: { xs: "100%", sm: "100%", md: "80%" },
         mx: "auto",
         mt: 6,
         mb: 6,
@@ -38,16 +38,16 @@ export default function Form() {
       </Typography>
 
       <Grid spacing={2} alignItems="center">
-        <Grid item size={{ xs: 12 }} mb={3}>
+        <Grid size={{ xs: 12 }} mb={3}>
           <TextField label="Your Name" fullWidth required />
         </Grid>
 
-        <Grid item size={{ xs: 2.5, md: 8 }} mb={3}>
+        <Grid size={{ xs: 2.5, md: 8 }} mb={3}>
           <TextField label="Your Email" fullWidth required type="email" />
         </Grid>
-        
+
         <Grid container spacing={2} mb={3}>
-          <Grid item size={{ xs: 2 }}>
+          <Grid size={{ xs: 2 }}>
             <FormControl fullWidth required sx={{ width: "100%" }}>
               <InputLabel>Country</InputLabel>
               <Select
@@ -64,7 +64,7 @@ export default function Form() {
             </FormControl>
           </Grid>
 
-          <Grid item size={{ xs: 5 }}>
+          <Grid size={{ xs: 5 }}>
             <TextField
               label="Your Number"
               required
@@ -72,7 +72,7 @@ export default function Form() {
               sx={{ width: "100%" }}
             />
           </Grid>
-          <Grid item size={{ xs: 5 }}>
+          <Grid size={{ xs: 5 }}>
             <TextField
               label="What is the expected event date?"
               type="date"
@@ -83,15 +83,15 @@ export default function Form() {
           </Grid>
         </Grid>
 
-        <Grid item mb={3}>
+        <Grid mb={3}>
           <TextField
             label="Which city are you planning the event in?"
             fullWidth
             required
           />
         </Grid>
-  
-        <Grid item mb={3}>
+
+        <Grid mb={3}>
           <TextField
             label="Event details (please share additional info)"
             fullWidth
@@ -101,7 +101,7 @@ export default function Form() {
           />
         </Grid>
 
-        <Grid item md="auto" mb={3}>
+        <Grid md="auto" mb={3}>
           <Button
             variant="contained"
             sx={{

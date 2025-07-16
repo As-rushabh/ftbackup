@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Box,
   Typography,
@@ -14,19 +14,18 @@ import {
   InputAdornment,
   IconButton,
   Container,
-  useMediaQuery, useTheme
-} from '@mui/material';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import LanguageIcon from '@mui/icons-material/Language';
-import PhoneIcon from '@mui/icons-material/Phone';
-import Visibility from '@mui/icons-material/Visibility';
-import VisibilityOff from '@mui/icons-material/VisibilityOff';
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import LanguageIcon from "@mui/icons-material/Language";
+import PhoneIcon from "@mui/icons-material/Phone";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
 
 export default function InquiryForm() {
-
   const theme = useTheme();
-  const isMobileOrTablet = useMediaQuery(theme.breakpoints.down('md'));
-
+  const isMobileOrTablet = useMediaQuery(theme.breakpoints.down("md"));
 
   const [showPassword, setShowPassword] = React.useState(false);
 
@@ -49,7 +48,6 @@ export default function InquiryForm() {
         <Grid container spacing={4} sx={{ width: "100%" }}>
           {/* Left Side Form */}
           <Grid
-            item
             size={{ xs: 12, md: 6 }}
             sx={{ width: { xs: "100%", md: "48%" } }}
           >
@@ -62,14 +60,12 @@ export default function InquiryForm() {
                 sx={{ width: "100%", justifyContent: "space-between" }}
               >
                 <Grid
-                  item
                   size={{ xs: 12, md: 6 }}
                   sx={{ width: { xs: "100%", md: "48%" } }}
                 >
                   <TextField label="Email" fullWidth variant="outlined" />
                 </Grid>
                 <Grid
-                  item
                   size={{ xs: 12, md: 6 }}
                   sx={{ width: { xs: "100%", md: "48%" } }}
                 >
@@ -107,7 +103,6 @@ export default function InquiryForm() {
 
           {/* Right Side Contact Info */}
           <Grid
-            item
             size={{ xs: 12, md: 6 }}
             sx={{ width: { xs: "100%", md: "48%" } }}
           >
@@ -183,4 +178,3 @@ export default function InquiryForm() {
     </Container>
   );
 }
-

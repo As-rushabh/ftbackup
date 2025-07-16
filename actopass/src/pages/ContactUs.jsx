@@ -7,19 +7,21 @@ import {
   Typography,
   Paper,
   Container,
+  useTheme,
 } from "@mui/material";
 import { Email, Phone, LocationOn, AccessTime } from "@mui/icons-material";
 
 import MapEmbed from "../component/Maps/SimpleMap";
 
 export default function ContactUs() {
+   const theme = useTheme();
   return (
     <>
       <Container maxWidth="lg">
-        <Box sx={{ pb: 5 }}>
+        <Box sx={{ py: 5 }}>
           <Grid container spacing={4}>
             {/* Left Side: Form */}
-            <Grid item size={{ xs: 12, md: 12 }}>
+            <Grid size={{ xs: 12, md: 12 }}>
               <Typography variant="h5" gutterBottom>
                 CONTACT US
               </Typography>
@@ -29,10 +31,10 @@ export default function ContactUs() {
               </Typography>
             </Grid>
 
-            <Grid item size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <Box
                 component="form"
-                sx={{ mt: 3 }}
+                sx={{ mt: 0 }}
                 noValidate
                 autoComplete="off"
               >
@@ -66,7 +68,18 @@ export default function ContactUs() {
                 />
                 <Button
                   variant="contained"
-                  sx={{ background: "#a84fff", borderRadius: 10, py: 2 }}
+                  sx={{
+                    borderRadius: 2,
+                    py: 1.4,
+                    fontWeight: 600,
+                    fontSize: "15px",
+                    textTransform: "none",
+                    backgroundColor: theme.palette.primary.main,
+                    color: theme.palette.primary.contrastText,
+                    "&:hover": {
+                      backgroundColor: theme.palette.primary.dark,
+                    },
+                  }}
                   fullWidth
                 >
                   Submit Contact
@@ -75,35 +88,73 @@ export default function ContactUs() {
             </Grid>
 
             {/* Right Side: Info */}
-            <Grid item size={{ xs: 12, md: 6 }}>
-              <Typography variant="h6" fontWeight="bold">
-                We are ready to lead you into the future of digital world.
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Typography
+                variant="h6"
+                fontWeight="bold"
+                sx={{ color: "#2e2e2e", mb: 1 }}
+              >
+                We are ready to lead you into the future of the digital world.
               </Typography>
-              <Typography sx={{ mt: 1, mb: 2 }}>
+
+              <Typography sx={{ mb: 3, color: "text.secondary" }}>
                 Let’s work together to create game-changing experiences that
                 will take your brand to the next level.
               </Typography>
 
-              <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                <Phone sx={{ mr: 1, color: "#a84fff" }} /> +91 98989 53581
+              {/* Phone */}
+              <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+                <Phone sx={{ mr: 1, color: theme.palette.primary.main }} />
+                <Typography
+                  variant="body1"
+                  fontWeight={500}
+                  color="text.primary"
+                >
+                  +91 98989 53581
+                </Typography>
               </Box>
-              <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                <Email sx={{ mr: 1, color: "#a84fff" }} /> info@actopass.co.in
+
+              {/* Email */}
+              <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+                <Email sx={{ mr: 1, color: theme.palette.primary.main }} />
+                <Typography
+                  variant="body1"
+                  fontWeight={500}
+                  color="text.primary"
+                >
+                  info@actopass.co.in
+                </Typography>
               </Box>
+
+              {/* Address */}
               <Box sx={{ display: "flex", alignItems: "start", mb: 2 }}>
-                <LocationOn sx={{ mr: 1, mt: 0.5, color: "#a84fff" }} />
-                <Typography>
+                <LocationOn
+                  sx={{ mr: 1, mt: 0.5, color: theme.palette.primary.main }}
+                />
+                <Typography variant="body1" color="text.primary">
                   Lift No.2, Office No. T8-11, Nilkanth Business Hub, Opp.
                   D-mart, Causeway Road, Singanpur, Katargam, Surat, Gujarat,
                   India 395004.
                 </Typography>
               </Box>
 
-              <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                <AccessTime sx={{ mr: 1, color: "#a84fff" }} />
+              {/* Hours */}
+              <Box sx={{ display: "flex", alignItems: "flex-start", mb: 2 }}>
+                <AccessTime
+                  sx={{ mr: 1, mt: 0.5, color: theme.palette.primary.main }}
+                />
                 <Box>
-                  <Typography variant="subtitle1">Opening Hours:</Typography>
-                  <Typography>Mon To Fri: 10:00AM – 06:00PM</Typography>
+                  <Typography
+                    variant="subtitle2"
+                    fontWeight={600}
+                    color="text.primary"
+                    sx={{ mb: 0.5 }}
+                  >
+                    Opening Hours:
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Mon to Fri: 10:00 AM – 06:00 PM
+                  </Typography>
                 </Box>
               </Box>
             </Grid>

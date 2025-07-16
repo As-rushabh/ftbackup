@@ -46,8 +46,13 @@ const TicketFeatureCard = () => {
 
       <Grid container spacing={2}>
         {features.map((feature, idx) => (
-          <Grid item size={{ xs: 12, sm: 6 }} key={idx}>
-            <Box display="flex" gap={1.5} justifyContent={"space-between"} flexDirection={"column"}>
+          <Grid size={{ xs: 12, sm: 6 }} key={idx}>
+            <Box
+              display="flex"
+              gap={1.5}
+              justifyContent={"space-between"}
+              flexDirection={"column"}
+            >
               <Box mt={0.5} minWidth="32px" className="asSvgIcons">
                 {feature.icon}
               </Box>

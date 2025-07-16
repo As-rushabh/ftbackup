@@ -8,6 +8,7 @@ import authReducer from "./Slice/Authslice";
 import eventFormReducer from "./Slice/eventFormSlice";
 import bookingReducer from "./Slice/bookingSlice";
 import trackingReducer from "./Slice/trackingSlice";
+import listReducer from "./Slice/listyourshowSlice";
 import { api } from "./Api";
 
 // persist only tracking slice
@@ -21,6 +22,7 @@ const rootReducer = combineReducers({
   city: cityReducer,
   auth: authReducer,
   eventForm: eventFormReducer,
+  list: listReducer,
   booking: bookingReducer,
   tracking: persistReducer(trackingPersistConfig, trackingReducer),
 });

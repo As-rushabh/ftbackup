@@ -14,17 +14,23 @@ router.post("/start-payment", async (req, res) => {
   //   console.log("🔐 ENV DEBUG:", {
   //     MERCHANT_ID: process.env.MERCHANT_ID,
   //     BASE_URL: process.env.BASE_URL,
-  //     PHONE_PE_PAY_URL: process.env.PHONE_PE_PAY_URL,    
+  //     PHONE_PE_PAY_URL: process.env.PHONE_PE_PAY_URL,
   //   });
   // }
-  const { 
+  const {
     mobileNumber,
     name,
-    eventName,  
+    eventName,
     paymentAmount,
     bookingData,
-    email,      
+    email,
     discountPayload,
+
+    VisitorsTrackingId,
+    DeviceUniqueId,
+    DeviceType,
+    IpAddress,
+    Mobile_LoginId,
   } = req.body;
 
   try {
@@ -81,6 +87,7 @@ router.post("/start-payment", async (req, res) => {
     });
 
     const result = await phonePeResponse.json();
+    console.log("phonepay result", result);
 
     if (!result?.success) {
       return res.status(400).json({
@@ -88,7 +95,7 @@ router.post("/start-payment", async (req, res) => {
         message: "PhonePe payment failed",
         result,
       });
-    }   
+    }
 
     const {
       instrumentResponse: { redirectInfo },
@@ -105,6 +112,12 @@ router.post("/start-payment", async (req, res) => {
       email,
       paymentAmount,
       discountPayload,
+
+      VisitorsTrackingId,
+      DeviceUniqueId,
+      DeviceType,
+      IpAddress,
+      Mobile_LoginId,
     };
 
     return res.json({
@@ -113,7 +126,6 @@ router.post("/start-payment", async (req, res) => {
       merchantTransactionId: txnId,
       transactionDate,
     });
-
   } catch (err) {
     console.error("❌ Start payment error:", err.message);
     return res.status(500).json({

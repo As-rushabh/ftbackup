@@ -13,7 +13,7 @@ const blogs = [
     id: "how-to-sell-more-tickets",
     title: "How to Sell More Event Tickets Online",
     image:
-      "https://actopass.co.in/cdn/shop/articles/Blog2_720x.png?v=1740473786",
+      "https://www.fastticket.live/cdn/shop/articles/Blog2_720x.png?v=1740473786",
     date: "April 8, 2025",
     excerpt:
       "Discover top strategies to boost your event ticket sales with digital marketing and platform optimization.",
@@ -23,7 +23,7 @@ const blogs = [
     id: "top-5-event-promotion-hacks",
     title: "Top 5 Event Promotion Hacks",
     image:
-      "https://actopass.co.in/cdn/shop/articles/Blog_7a49ef5c-b0a9-47e5-95ff-a712abb2ceb9_720x.png?v=1739860719",
+      "https://www.fastticket.live/cdn/shop/articles/Blog_7a49ef5c-b0a9-47e5-95ff-a712abb2ceb9_720x.png?v=1739860719",
     date: "April 3, 2025",
     excerpt:
       "Learn the best hacks to reach more attendees and sell out your events in record time.",
@@ -32,7 +32,8 @@ const blogs = [
   {
     id: "top-3-event-promotion-hacks",
     title: "Creating the Perfect Event Experience",
-    image: "https://actopass.co.in/cdn/shop/articles/01_720x.png?v=1735729643",
+    image:
+      "https://www.fastticket.live/cdn/shop/articles/01_720x.png?v=1735729643",
     date: "March 27, 2025",
     excerpt:
       "From ticketing to on-ground planning, here's how to create an unforgettable event.",
@@ -42,7 +43,7 @@ const blogs = [
     id: "top-9-event-promotion-hacks",
     title: "Choosing the Right Venue for Your Event",
     image:
-      "https://actopass.co.in/cdn/shop/articles/Blog_1_720x.png?v=1735113542",
+      "https://www.fastticket.live/cdn/shop/articles/Blog_1_720x.png?v=1735113542",
     date: "March 20, 2025",
     excerpt:
       "A step-by-step guide on how to pick the perfect event venue that suits your audience and goals.",

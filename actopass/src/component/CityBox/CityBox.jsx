@@ -67,7 +67,7 @@ export default function CitySelector({ isExplorePage }) {
   useEffect(() => {
     if (otherCities) {
       if (search === "") {
-        setFilteredCities(otherCities); 
+        setFilteredCities(otherCities);
       } else {
         const filtered = otherCities.filter((c) =>
           c.CityName.toLowerCase().includes(search.toLowerCase())
@@ -272,7 +272,7 @@ export default function CitySelector({ isExplorePage }) {
 
               <Grid container spacing={2} justifyContent="left">
                 {otherCities.slice(0, 30).map((city) => (
-                  <Grid item size={{ xs: 6, sm: 3, md: 2 }} key={city.CityId}>
+                  <Grid size={{ xs: 6, sm: 3, md: 2 }} key={city.CityId}>
                     <Typography
                       onClick={() =>
                         handleSelectCity(city.CityName.toLowerCase())

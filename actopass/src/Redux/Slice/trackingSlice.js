@@ -2,9 +2,10 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   DeviceUniqueId: "",
-  DeviceType: "web", 
+  DeviceType: "web",
   IpAddress: "",
   Mobile_LoginId: 0,
+  VisitorsTrackingId: null,
 };
 
 const trackingSlice = createSlice({
@@ -14,8 +15,14 @@ const trackingSlice = createSlice({
     setTrackingData: (state, action) => {
       return { ...state, ...action.payload };
     },
+    setTrackingId: (state, action) => {
+      state.VisitorsTrackingId = action.payload;
+    },
+    resetTracking: () => initialState,
   },
 });
 
-export const { setTrackingData } = trackingSlice.actions;
+export const { setTrackingData, setTrackingId, resetTracking } =
+  trackingSlice.actions;
+
 export default trackingSlice.reducer;

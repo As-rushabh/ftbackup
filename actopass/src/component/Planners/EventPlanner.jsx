@@ -78,13 +78,9 @@ export default function EventPlanner() {
         <Swiper
           modules={[Navigation, Autoplay]}
           onSwiper={(swiper) => (swiperRef.current = swiper)}
-          autoplay={{
-            delay: 2500,
-            disableOnInteraction: false,
-          }}
-          loop={true}
+          loop={organizersList.length > 5}
+          autoplay={organizersList.length > 5 ? { delay: 2500 } : false}
           spaceBetween={20}
-          slidesPerView={3}
           breakpoints={{
             0: { slidesPerView: 2 },
             600: { slidesPerView: 3 },

@@ -379,7 +379,7 @@ const Explore = () => {
             : allEvents.filter(Boolean)
           ).map((event, index) => (
             <Grid
-              item
+          
               size={{ xs: 12, sm: 6, md: 3 }}
               key={index}
               sx={styles.gridItem}

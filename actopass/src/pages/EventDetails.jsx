@@ -63,6 +63,8 @@ import TicketOptionDialog from "../component/EventDetails/TicketOptionDialog";
 import EventBooking from "../component/EventDetails/EventBooking";
 import { useTrackVisitorMutation } from "../Redux/Apislice/visitorsTracking";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
+import { setTrackingId } from "../Redux/Slice/trackingSlice";
+import { useDispatch } from "react-redux";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -148,7 +150,7 @@ export default function EventDetails() {
   const { data, isLoading } = useGetEventsDetailsQuery({ eventMasterId });
   const Eventmaster = data?.[0];
   const { CityName, MinumPrice } = Eventmaster || {};
-
+  const dispatch = useDispatch();
   const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
     (state) => state.tracking
   );
@@ -166,24 +168,39 @@ export default function EventDetails() {
       setOption(true);
     }
   };
+
   useEffect(() => {
     if (!Eventmaster?.OrganizerLoginid) return;
 
-    trackVisitor({
-      EventMasterId: eventMasterId || 0,
+    const payload = {
+      EventMasterId: eventMasterId,
       DeviceUniqueId,
       DeviceType,
       IpAddress,
       Mobile_LoginId,
       IsClickOnEvent: true,
+      // IsNewCustomer: true,
       IsClickOnVenues: false,
       IsClickOnDateTime: false,
       IsClickOnTicketType: false,
-      IsFinalBooking: true,
-      OrganizerLoginId: Eventmaster.OrganizerLoginid || 0,
-    });
+      IsClickOnCheckout: false,
+      IsFinalBooking: false,
+      OrganizerLoginId: Eventmaster.OrganizerLoginid,
+      ChangeAPI: 2,
+    };
+
+    trackVisitor(payload)
+      .unwrap()
+      .then((res) => {
+        if (res?.id) {
+          dispatch(setTrackingId(res.id));
+        }
+      })
+      .catch((err) => {
+        console.error("Visitor tracking failed:", err);
+      });
   }, [
-    Eventmaster,
+    Eventmaster?.OrganizerLoginid,
     eventMasterId,
     DeviceUniqueId,
     DeviceType,
@@ -258,7 +275,7 @@ export default function EventDetails() {
     return (
       <Container sx={{ py: 4 }}>
         <Grid container spacing={4}>
-          <Grid item size={{ xs: 12, md: 8 }}>
+          <Grid size={{ xs: 12, md: 8 }}>
             <Skeleton variant="text" width="80%" height={40} />
             <Skeleton
               variant="rectangular"
@@ -277,7 +294,7 @@ export default function EventDetails() {
             <Skeleton variant="text" width="100%" height={100} />
           </Grid>
 
-          <Grid item size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Skeleton variant="rectangular" height={300} />
             <Box mt={4}>
               <Skeleton variant="rounded" height={300} />
@@ -377,10 +394,10 @@ export default function EventDetails() {
       <Container maxWidth="lg">
         <Grid container spacing={4}>
           {/* Left Section */}
-          <Grid item size={{ xs: 12, md: 8 }}>
+          <Grid size={{ xs: 12, md: 8 }}>
             <Grid container spacing={3}>
               {/* Event Image */}
-              <Grid item size={{ xs: 12, md: 5 }}>
+              <Grid size={{ xs: 12, md: 5 }}>
                 <Box
                   component="img"
                   src={EventMainImage || images.nofound}
@@ -401,7 +418,7 @@ export default function EventDetails() {
               </Grid>
 
               {/* Event Info */}
-              <Grid item size={{ xs: 12, md: 7 }}>
+              <Grid size={{ xs: 12, md: 7 }}>
                 <Stack spacing={2}>
                   {/* Event Name */}
                   <Typography variant="h5" fontWeight={700}>
@@ -419,7 +436,8 @@ export default function EventDetails() {
                         my={2}
                         sx={{ flexWrap: "wrap" }}
                       >
-                        <LocationOnIcon fontSize="small" color="action" />
+                        {/* <LocationOnIcon fontSize="small" color="action" /> */}
+
                         <Typography
                           variant="body2"
                           color="text.secondary"
@@ -532,7 +550,7 @@ export default function EventDetails() {
 
               {/* Tags */}
               {Eventmaster?.TagMaster?.length > 0 && (
-                <Grid item size={{ xs: 12 }}>
+                <Grid size={{ xs: 12 }}>
                   <Stack
                     direction="row"
                     spacing={1}
@@ -563,7 +581,7 @@ export default function EventDetails() {
               )}
 
               {/* Description */}
-              <Grid item size={{ xs: 12 }}>
+              <Grid size={{ xs: 12 }}>
                 <AboutEvent
                   text={EventDescription || "Description not available"}
                   isExpanded={isExpanded}
@@ -573,7 +591,7 @@ export default function EventDetails() {
 
               {/* Artist & Organizer */}
               {Organizer && ArtistMaster && (
-                <Grid item size={{ xs: 12 }}>
+                <Grid size={{ xs: 12 }}>
                   <Artist_Organizer
                     Organizer={Organizer}
                     ArtistMaster={ArtistMaster}
@@ -583,7 +601,7 @@ export default function EventDetails() {
 
               {/* Terms & Conditions */}
               {TermsConditions && (
-                <Grid item size={{ xs: 12 }}>
+                <Grid size={{ xs: 12 }}>
                   <Box
                     display="flex"
                     alignItems="center"
@@ -618,13 +636,13 @@ export default function EventDetails() {
 
               {/* Note */}
               {Note && (
-                <Grid item size={{ xs: 12 }}>
+                <Grid size={{ xs: 12 }}>
                   <NoteAccordion Note={Note} />
                 </Grid>
               )}
 
               {/* Venue Info & Map */}
-              <Grid item size={{ xs: 12 }}>
+              <Grid size={{ xs: 12 }}>
                 <EventAccordion
                   EventAddress={EventAddress}
                   MapUrl={MapUrl}
@@ -635,7 +653,7 @@ export default function EventDetails() {
           </Grid>
 
           {/* Right Sidebar */}
-          <Grid item size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Box
               sx={{
                 position: "sticky",

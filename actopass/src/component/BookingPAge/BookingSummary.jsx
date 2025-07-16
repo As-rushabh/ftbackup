@@ -45,6 +45,7 @@ import { useApplyDiscountMutation } from "../../Redux/Apislice/Discount";
 import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm";
 import useIpAddress from "./useIpAddress";
 import { images } from "../image";
+import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -58,19 +59,29 @@ const BookingSummary = () => {
   const [readyToFetchCoupons, setReadyToFetchCoupons] = useState(false);
   const [loadingCoupons, setLoadingCoupons] = useState(false);
   const dispatch = useDispatch();
+  const [trackVisitor] = useTrackVisitorMutation();
+  const {
+    DeviceUniqueId,
+    DeviceType,
+    IpAddress,
+    Mobile_LoginId,
+    VisitorsTrackingId,
+  } = useSelector((state) => state.tracking);
   const user = useSelector((state) => state.auth.user);
   const showLoginModal = useSelector((state) => state.auth.showLoginModal);
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+
   const location = useLocation();
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
   // const reduxBookingData = useSelector((state) => state.booking.bookingData);
 
   // const bookingData = location.state || reduxBookingData;
-  
+
   const [bookingData, setBookingData] = useState(() => {
     return location?.state?.bookingData || null;
   });
+  console.log("bookingdata", bookingData);
 
   useEffect(() => {
     if (location?.state?.bookingData) {
@@ -271,6 +282,58 @@ const BookingSummary = () => {
     };
   };
 
+  useEffect(() => {
+    if (!bookingData || !bookingData?.EventMasterid || !VisitorsTrackingId)
+      return;
+
+    const trackingPayload = {
+      VisitorsTrackingId,
+      EventMasterId: bookingData?.EventMasterid,
+      DeviceUniqueId,
+      DeviceType,
+      IpAddress,
+      Mobile_LoginId,
+      OrganizerLoginId: bookingData?.OrganizerLoginId,
+
+      IsClickOnEvent: true,
+      IsClickOnVenues: true,
+      IsClickOnDateTime: true,
+      IsClickOnTicketType: true,
+      IsClickOnCheckout: true,
+      IsFinalBooking: false,
+      ChangeAPI: 3,
+
+      Details:
+        bookingData?.ticketDetails?.map((ticket) => ({
+          EventMaster_TicketTypeId: ticket?.TicketTypeid,
+          TicketType:
+            bookingData?.passType === "Combo Pass"
+              ? "combo"
+              : bookingData?.passType === "Session Pass"
+              ? "season"
+              : "single",
+          BookingTicketQty: ticket?.quantity,
+          PerTicketAmt: ticket?.ticketPrice,
+        })) || [],
+    };
+
+    trackVisitor(trackingPayload)
+      .unwrap()
+      .then((res) => {
+        console.log("Booking summary tracking recorded:", res);
+      })
+      .catch((err) => {
+        console.error("Booking summary tracking failed:", err);
+      });
+  }, [
+    bookingData,
+    DeviceUniqueId,
+    DeviceType,
+    IpAddress,
+    Mobile_LoginId,
+    VisitorsTrackingId,
+  ]);
+
   const handleProceedToPay = useCallback(async () => {
     if (clicked) return;
     setClicked(true);
@@ -370,6 +433,14 @@ const BookingSummary = () => {
           bookingData,
           email: email || bookingData.EmailId || "",
           discountPayload,
+
+          VisitorsTrackingId,
+          // EventMasterId: bookingData?.EventMasterid,
+          DeviceUniqueId,
+          DeviceType,
+          IpAddress,
+          Mobile_LoginId,
+          // OrganizerLoginId: bookingData?.OrganizerLoginId,
         }),
       });
       if (res.ok) {
@@ -475,7 +546,7 @@ const BookingSummary = () => {
       <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
         <Grid container spacing={3} justifyContent="center">
           {/* Left section */}
-          <Grid item size={{ xs: 12, md: 7 }}>
+          <Grid size={{ xs: 12, md: 7 }}>
             <Paper
               variant="outlined"
               sx={{
@@ -554,7 +625,7 @@ const BookingSummary = () => {
                   </Typography>
 
                   <Grid container spacing={2}>
-                    <Grid item size={{ xs: 12, sm: 6 }}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
                       <TextField
                         label="Phone Number"
                         fullWidth
@@ -575,7 +646,7 @@ const BookingSummary = () => {
                       />
                     </Grid>
 
-                    <Grid item size={{ xs: 12, sm: 6 }}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
                       <TextField
                         label="Email (optional)"
                         fullWidth
@@ -602,7 +673,7 @@ const BookingSummary = () => {
           </Grid>
 
           {/* Right summary */}
-          <Grid item size={{ xs: 12, md: 5 }}>
+          <Grid size={{ xs: 12, md: 5 }}>
             <Box sx={{ position: "sticky", top: 90 }}>
               <Paper
                 elevation={3}

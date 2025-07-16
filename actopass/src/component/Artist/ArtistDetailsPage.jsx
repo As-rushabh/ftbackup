@@ -39,10 +39,10 @@ const ArtistDetailsPage = () => {
       <Skeleton variant="rectangular" height={300} />
       <Container maxWidth="lg">
         <Grid container spacing={4} sx={{ mt: 3 }}>
-          <Grid item size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Skeleton variant="rectangular" height={300} />
           </Grid>
-          <Grid item size={{ xs: 12, md: 8 }}>
+          <Grid size={{ xs: 12, md: 8 }}>
             <Skeleton variant="text" width="60%" height={40} />
             <Skeleton variant="text" width="80%" />
             <Skeleton variant="text" width="50%" />
@@ -76,7 +76,7 @@ const ArtistDetailsPage = () => {
             backgroundSize: "cover",
             backgroundPosition: "center",
             filter: "blur(10px) brightness(0.6)",
-            transform: "scale(1.1)", // prevent edge cropping after blur
+            transform: "scale(1.1)",
             zIndex: 1,
           },
         }}

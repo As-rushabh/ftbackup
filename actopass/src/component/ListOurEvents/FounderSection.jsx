@@ -23,7 +23,7 @@ const FounderSection = () => {
         </Typography>
         <Grid container spacing={4} alignItems="center">
           {/* Left Side - Image */}
-          <Grid item size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Box
               sx={{
                 borderRadius: "24px",
@@ -49,7 +49,7 @@ const FounderSection = () => {
           </Grid>
 
           {/* Right Side - Text */}
-          <Grid item size={{ xs: 12, md: 8 }}>
+          <Grid size={{ xs: 12, md: 8 }}>
             <Typography variant="h6" fontWeight={700}>
               Kishan Vaghasiya
             </Typography>

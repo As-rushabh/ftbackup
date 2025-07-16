@@ -18,7 +18,7 @@ export default function OfferFilterTabs({ activeFilter, setActiveFilter }) {
         sx={{ flexWrap: "wrap" }}
       >
         {filterTabs.map((tab) => (
-          <Grid item key={tab.key}>
+          <Grid key={tab.key}>
             <ButtonBase
               onClick={() => setActiveFilter(tab.key)}
               sx={{

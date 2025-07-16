@@ -183,7 +183,7 @@ const TicketSelector = ({
                       ml={1}
                       sx={{ whiteSpace: "nowrap" }}
                     >
-                      | Fast Filling
+                      | Fast Filling – Limited seats left!
                     </Typography>
                   )}
                 </Box>

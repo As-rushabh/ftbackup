@@ -1,627 +1,812 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Dialog,
-  DialogContent,
   DialogTitle,
-  Box,
-  Typography,
+  DialogContent,
   TextField,
   Button,
-  IconButton,
   CircularProgress,
   FormControl,
   InputLabel,
   MenuItem,
   Select,
   FormHelperText,
+  Typography,
   Autocomplete,
-  InputAdornment,
-  Stack,
+  IconButton,
+  Box,
 } from "@mui/material";
-import EditIcon from "@mui/icons-material/Edit";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import EditIcon from "@mui/icons-material/Edit";
 import CloseIcon from "@mui/icons-material/Close";
-import SearchIcon from "@mui/icons-material/Search";
-import CitySelector from "../CityBox/CityBox";
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 import { useDispatch, useSelector } from "react-redux";
-import { useSearchParams, useNavigate } from "react-router-dom";
-import {
-  login,
-  closeLoginModal,
-  setUser,
-  logout,
-} from "../../Redux/Slice/Authslice";
-import { useSnackbar } from "notistack";
+import { closeLoginModal, login, setUser } from "../../Redux/Slice/Authslice";
 import {
   useCheckMobileExistsMutation,
   useCreateMobilenumberMutation,
 } from "../../Redux/Apislice/Auth";
-import { images } from "../image";
 import { useGetCityQuery } from "../../Redux/Apislice/City";
-import CitySelect from "./CitySelect";
 import { verifyOtp } from "./verifyOtp";
+import { useSnackbar } from "notistack";
+import { images } from "../image";
 
 export default function LoginModal() {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const isOpen = useSelector((state) => state.auth.showLoginModal);
   const { enqueueSnackbar } = useSnackbar();
-  const [params] = useSearchParams();
-  // const redirectPath = params.get("redirect") || "/";
 
-  // const handleLoginSuccess = () => {
-  //   navigate(redirectPath);
-  // };
-  const [mobile, setMobile] = useState("");
-  const [otp, setOtp] = useState("");
-  const [serverOtp, setServerOtp] = useState("");
-  const [name, setName] = useState("");
-  const [gender, setGender] = useState("");
-  const [dob, setDob] = useState("");
-  const [selectedCity, setSelectedCity] = useState(null);
-  const [profileImageBase64, setProfileImageBase64] = useState("");
-  const [loginData, setLoginData] = useState(null);
-  const [cityId, setCityId] = useState("");
-  const [error, setError] = useState("");
-  const [registerError, setRegisterError] = useState("");
   const [step, setStep] = useState("login");
   const [isLoading, setIsLoading] = useState(false);
-  const [search, setSearch] = useState("");
+  const [loginData, setLoginData] = useState(null);
+  const [profilePreview, setProfilePreview] = useState("");
+
+  const { data: cityData = [] } = useGetCityQuery();
   const [checkMobileExists] = useCheckMobileExistsMutation();
   const [createMobilenumber] = useCreateMobilenumberMutation();
-  const { data: cityData, isLoading: citiesLoading } = useGetCityQuery();
 
-  const cities = cityData ?? [];
-  const formatCityName = (value) => {
-    if (!value) return "";
-    return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
+  const validationSchemas = {
+    login: Yup.object({
+      mobile: Yup.string()
+        .matches(/^[6-9]\d{9}$/, "Enter a valid 10-digit number")
+        .required("Mobile number is required"),
+    }),
+    otp: Yup.object({
+      otp: Yup.string()
+        .matches(/^\d{4}$/, "Enter a 4-digit OTP")
+        .required("OTP is required"),
+    }),
+    register: Yup.object({
+      name: Yup.string().required("Name is required"),
+      dob: Yup.date().required("DOB is required"),
+      gender: Yup.string().required("Gender is required"),
+      city: Yup.object().nullable().required("Select a valid city"),
+    }),
   };
 
-  const storeUserToLocal = (payload) => {
-    localStorage.setItem("user", JSON.stringify(payload));
-    localStorage.setItem("MobileNo", payload.MobileNo);
-    localStorage.setItem("AuthorizationKey", payload.AuthorizationKey);
-  };
-  const clearForm = () => {
-    setMobile("");
-    setOtp("");
-    setName("");
-    setGender("other");
-    setDob(null);
-    setError("");
-    setRegisterError("");
-    setProfileImageBase64("");
-    setCityId("");
-    setStep("login");
-  };
-  const validateForm = () => {
-    if (!cityId) {
-      setRegisterError("Please select your city.");
-      return false;
-    }
-    setRegisterError("");
-    return true;
-  };
+  const formik = useFormik({
+    initialValues: {
+      mobile: "",
+      otp: "",
+      name: "",
+      dob: null,
+      gender: "",
+      city: null,
+      profileImage: "",
+    },
+    validationSchema: validationSchemas[step],
+    enableReinitialize: true,
+    onSubmit: async (values) => {
+      if (step === "login") await handleLogin(values.mobile);
+      if (step === "otp") await handleOtp(values.otp);
+      if (step === "register") await handleRegister(values);
+    },
+  });
 
-  const handleClose = () => {
-    localStorage.removeItem("user");
-    localStorage.removeItem("MobileNo");
-    localStorage.removeItem("AuthorizationKey");
-
-    dispatch(logout());
-    clearForm();
-    dispatch(closeLoginModal());
-  };
-
-  const handleLogin = async () => {
-    setError("");
-    if (!/^\d{10}$/.test(mobile)) {
-      setError("Enter a valid 10-digit number.");
-      return;
-    }
-
-    setIsLoading(true);
+  const handleLogin = async (mobile) => {
     try {
-      const res = await checkMobileExists(mobile);
-      const data = res?.data;
-      if (data?.AuthorizationKey) {
-        localStorage.setItem("AuthorizationKey", data.AuthorizationKey);
-        dispatch(login(data));
-      }
-
-      if (data?.hasOtp) {
-        setLoginData({ ...data, MobileNo: mobile });
+      setIsLoading(true);
+      const res = await checkMobileExists(mobile).unwrap();
+      if (res?.hasOtp) {
+        setLoginData({ ...res, MobileNo: mobile });
+        if (res?.AuthorizationKey) {
+          localStorage.setItem("AuthorizationKey", res.AuthorizationKey);
+        }
         setStep("otp");
       } else {
-        enqueueSnackbar("OTP not received. Try again.", { variant: "warning" });
+        enqueueSnackbar("OTP not sent. Try again.", { variant: "warning" });
       }
     } catch (err) {
-      console.error("Login error:", err);
-      setError("Something went wrong. Try again.");
+      enqueueSnackbar("Login error. Try again.", { variant: "error" });
     } finally {
       setIsLoading(false);
     }
   };
-  const handleVerifyOtp = async () => {
-    if (otp.length !== 4) {
-      setError("Please enter a valid 4-digit OTP.");
-      return;
-    }
 
+  const handleOtp = async (otp) => {
     try {
+      setIsLoading(true);
       const res = await verifyOtp(loginData?.MobileNo, otp);
-
       if (!res.success) {
-        setError(res.message || "Invalid OTP");
+        enqueueSnackbar(res.message || "Invalid OTP", { variant: "error" });
         return;
       }
 
       if (res.isExistingUser) {
-        // ✅ Store user data and token securely
-        storeUserToLocal(res.user);
-        if (res.token) {
-          localStorage.setItem("AuthorizationToken", res.token);
-        }
-
-        dispatch(setUser(res.user));
-        dispatch(login(res.user));
-        dispatch(closeLoginModal());
+        storeUser(res.user);
         enqueueSnackbar("Login successful!", { variant: "success" });
-        clearForm();
+        handleClose();
       } else {
-        enqueueSnackbar("OTP verified! Please complete registration.", {
+        enqueueSnackbar("OTP verified! Complete your profile", {
           variant: "success",
         });
         setStep("register");
       }
     } catch (err) {
-      setError("Something went wrong. Try again.");
-      console.error("OTP verify error:", err);
-    }
-  };
-
-  const handleRegister = async () => {
-    if (!validateForm()) return;
-
-    setIsLoading(true);
-
-    const firstName = name.trim().split(" ")[0] || "";
-    const lastName = name.trim().split(" ").slice(1).join(" ");
-
-    const formattedDOB = dob ? new Date(dob).toISOString().split("T")[0] : "";
-    const pureBase64 = profileImageBase64?.split(",")[1] || "";
-
-    if (!selectedCity) {
-      setRegisterError("Invalid city selected.");
-      setIsLoading(false);
-      return;
-    }
-
-    const userData = {
-      mobileNo: mobile,
-      firstName,
-      lastName,
-      profileImageBase64: pureBase64,
-      gender,
-      cityId: selectedCity.CityId,
-      userCode: selectedCity.UserCode || "",
-      fullName: name,
-      dob: formattedDOB || null,
-    };
-
-    try {
-      const res = await createMobilenumber(userData).unwrap();
-
-      if (
-        res?.response === "New record" ||
-        res?.response === "Existing record"
-      ) {
-        const fullName = `${firstName} ${lastName}`.trim();
-
-        const payload = {
-          MobileNo: res?.MobileNo,
-          Mobile_Loginid: res?.Mobile_Loginid || "",
-          FirstName: firstName || "",
-          LastName: lastName || "",
-          CityId: selectedCity.CityId || "",
-          FullName: fullName,
-          Gender: gender,
-          DOB: formattedDOB,
-          CityName: selectedCity.CityName,
-          Profile_Image: res?.Profile_Image || "",
-          Profile_Image_Base64: pureBase64,
-          AuthorizationKey: res?.AuthorizationKey || "",
-        };
-
-        storeUserToLocal(payload);
-        dispatch(setUser(payload));
-        dispatch(closeLoginModal());
-
-        enqueueSnackbar("Registration successful!", { variant: "success" });
-        clearForm();
-      } else {
-        setRegisterError("Registration failed.");
-      }
-    } catch (err) {
-      console.error("Registration error:", err);
-      setRegisterError(err?.data?.message || "Something went wrong.");
+      enqueueSnackbar("OTP verification failed", { variant: "error" });
     } finally {
       setIsLoading(false);
     }
   };
 
+  const handleRegister = async (values) => {
+    const [firstName, ...rest] = values.name.trim().split(" ");
+    const lastName = rest.join(" ") || "";
+    const base64 = values.profileImage?.split(",")[1] || "";
+
+    const payload = {
+      mobileNo: values.mobile,
+      firstName,
+      lastName,
+      fullName: values.name,
+      dob: values.dob?.toISOString().split("T")[0],
+      gender: values.gender,
+      cityId: values.city?.CityId,
+      userCode: values.city?.UserCode || "",
+      profileImageBase64: base64,
+    };
+
+    try {
+      setIsLoading(true);
+      const res = await createMobilenumber(payload).unwrap();
+
+      if (res?.AuthorizationKey) {
+        const user = {
+          MobileNo: res.MobileNo,
+          AuthorizationKey: res.AuthorizationKey,
+          FullName: `${firstName} ${lastName}`,
+          FirstName: firstName,
+          LastName: lastName,
+          CityId: values.city?.CityId,
+          CityName: values.city?.CityName,
+          Gender: values.gender,
+          DOB: payload.dob,
+          Profile_Image: res?.Profile_Image || "",
+          Profile_Image_Base64: base64,
+        };
+
+        storeUser(user);
+        enqueueSnackbar("Registration successful!", { variant: "success" });
+        handleClose();
+      } else {
+        enqueueSnackbar("Registration failed!", { variant: "error" });
+      }
+    } catch (err) {
+      enqueueSnackbar("Something went wrong. Try again.", { variant: "error" });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const storeUser = (user) => {
+    localStorage.setItem("user", JSON.stringify(user));
+    localStorage.setItem("MobileNo", user.MobileNo);
+    localStorage.setItem("AuthorizationKey", user.AuthorizationKey);
+    dispatch(setUser(user));
+    dispatch(login(user));
+  };
+
+  const handleClose = () => {
+    dispatch(closeLoginModal());
+    setStep("login");
+    formik.resetForm();
+    setProfilePreview("");
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      formik.setFieldValue("profileImage", reader.result);
+      setProfilePreview(reader.result);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const formatCityName = (name) => {
+    if (!name) return "";
+    return name
+      .toLowerCase()
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  };
+
+  const validateAndUploadImage = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const validTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!validTypes.includes(file.type)) {
+      enqueueSnackbar("Invalid file type. Please upload JPG/PNG/WebP.", {
+        variant: "error",
+      });
+      return;
+    }
+
+    // Optional size check (if required later)
+    const maxSizeInMB = 2;
+    if (file.size > maxSizeInMB * 1024 * 1024) {
+      enqueueSnackbar("Image is too large. Max size is 2MB.", {
+        variant: "error",
+      });
+      return;
+    }
+
+    handleImageUpload(e);
+  };
+
   return (
-    <Dialog
-      open={isOpen}
-      onClose={handleClose}
-      maxWidth="sm"
-      fullWidth
-      PaperProps={{
-        sx: {
-          borderRadius: 8,
-        },
-      }}
-    >
-      <DialogTitle
-        sx={{
-          p: 0,
-          overflow: "hidden",
-        }}
-      >
+    <Dialog open={isOpen} onClose={handleClose} maxWidth="sm" fullWidth>
+      <DialogTitle sx={{ p: 0 }}>
         <Box
           sx={{
-            bgcolor: "primary.main",
-            py: 4,
+            position: "relative",
             textAlign: "center",
             color: "#fff",
-            borderBottom: "1px solid rgba(255,255,255,0.1)",
+            height: 260,
+            overflow: "hidden",
+            background: "linear-gradient(135deg, #4e54c8, #8f94fb)",
           }}
         >
-          <Typography
-            variant="h4"
-            sx={{ fontWeight: 700, letterSpacing: 1, fontSize: "3rem" }}
+          {/* === Animated Wave Background === */}
+          <Box
+            sx={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              width: "100%",
+              height: "100%",
+              zIndex: 0,
+            }}
           >
-            <Box component="img" src={images.logo} alt="Logo" />
-          </Typography>
-          <Typography
-            variant="subtitle2"
-            sx={{ fontWeight: 500, opacity: 0.9, mt: 1 }}
-          >
-            Experience the best in Movies, and Events.
-          </Typography>
+            <svg
+              viewBox="0 0 1440 320"
+              preserveAspectRatio="none"
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+              }}
+            >
+              <path
+                fill="#fff"
+                fillOpacity="0.3"
+                d="M0,160 C480,240 960,80 1440,160 L1440,320 L0,320 Z"
+              >
+                <animate
+                  attributeName="d"
+                  dur="4s"
+                  repeatCount="indefinite"
+                  values="
+            M0,160 C480,240 960,80 1440,160 L1440,320 L0,320 Z;
+            M0,180 C480,140 960,200 1440,180 L1440,320 L0,320 Z;
+            M0,160 C480,240 960,80 1440,160 L1440,320 L0,320 Z"
+                />
+              </path>
+              <path
+                fill="#fff"
+                fillOpacity="0.2"
+                d="M0,200 C600,120 840,280 1440,200 L1440,320 L0,320 Z"
+              >
+                <animate
+                  attributeName="d"
+                  dur="5s"
+                  repeatCount="indefinite"
+                  values="
+            M0,200 C600,120 840,280 1440,200 L1440,320 L0,320 Z;
+            M0,220 C600,200 840,100 1440,220 L1440,320 L0,320 Z;
+            M0,200 C600,120 840,280 1440,200 L1440,320 L0,320 Z"
+                />
+              </path>
+              <path
+                fill="#fff"
+                fillOpacity="0.1"
+                d="M0,240 C400,160 1040,200 1440,240 L1440,320 L0,320 Z"
+              >
+                <animate
+                  attributeName="d"
+                  dur="6s"
+                  repeatCount="indefinite"
+                  values="
+            M0,240 C400,160 1040,200 1440,240 L1440,320 L0,320 Z;
+            M0,260 C400,200 1040,180 1440,260 L1440,320 L0,320 Z;
+            M0,240 C400,160 1040,200 1440,240 L1440,320 L0,320 Z"
+                />
+              </path>
+            </svg>
+          </Box>
 
+          {/* === Logo and Tagline === */}
+          <Box
+            sx={{
+              position: "relative",
+              zIndex: 1,
+              py: 6,
+              px: 3,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
+          >
+            <Box
+              component="img"
+              src={images.logo}
+              alt="Logo"
+              sx={{
+                width: 130,
+                height: "auto",
+                mb: 1,
+                animation: "fadeInZoom 1s ease-in-out",
+              }}
+            />
+            <Typography
+              variant="h4"
+              sx={{
+                fontWeight: 700,
+                letterSpacing: 1,
+                color: "#fff",
+                mb: 1,
+              }}
+            >
+              Welcome to Actopass
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{ fontWeight: 500, opacity: 0.9, color: "primary.dark" }}
+            >
+              Experience the best in Movies and Events
+            </Typography>
+          </Box>
+
+          {/* === Close Button === */}
           <IconButton
             onClick={handleClose}
-            sx={{ position: "absolute", top: 10, right: 10, color: "#fff" }}
+            sx={{
+              position: "absolute",
+              top: 10,
+              right: 10,
+              color: "#fff",
+              zIndex: 2,
+            }}
           >
             <CloseIcon />
           </IconButton>
         </Box>
       </DialogTitle>
-      <Box sx={{ px: 10, py: 3 }}>
-        {step === "login" && (
-          <>
-            <Typography variant="h6" fontWeight={600} mb={1}>
-              {" "}
-              Enter your WhatsApp number
-            </Typography>
-            <Typography component="h6" color="text.secondary" mb={1}>
-              If you don’t have an account yet, we’ll create one for you
-            </Typography>
-            <Box display="flex" gap={1}>
-              <TextField sx={{ width: "15%" }} value="+91" disabled />
-              <TextField
-                fullWidth
-                placeholder="Enter Mobile Number"
-                value={mobile}
-                onChange={(e) => setMobile(e.target.value.replace(/\D/g, ""))}
-                inputProps={{ maxLength: 10 }}
-                error={!!error}
-                helperText={error}
-                type="tel"
-              />
-            </Box>
 
-            <Button
-              fullWidth
-              variant="contained"
-              sx={{
-                mt: 3,
-                fontWeight: 600,
-                py: 1.3,
-                borderRadius: 2,
-                fontSize: "1rem",
-              }}
-              onClick={handleLogin}
-              disabled={mobile.length !== 10 || isLoading}
-            >
-              {isLoading ? <CircularProgress size={24} /> : "Continue"}
-            </Button>
-          </>
-        )}
-
-        {step === "otp" && (
-          <>
-            <Typography variant="h6" fontWeight={600} mb={1}>
-              Enter OTP
-            </Typography>
+      <DialogContent sx={{ position: "relative", overflowY: "visible" }}>
+        {/* === Profile Image with Edit Icon === */}
+        {profilePreview && (
+          <Box
+            sx={{
+              position: "absolute",
+              top: -40,
+              left: "50%",
+              transform: "translateX(-50%)",
+              zIndex: 5,
+            }}
+          >
             <Box
               sx={{
-                display: "flex",
-                flexDirection: "row",
-                flexWrap: "wrap",
-                alignItems: "center",
-                mb: 1,
+                width: 90,
+                height: 90,
+                borderRadius: "50%",
+                overflow: "hidden",
+                border: "4px solid #fff",
+                boxShadow: "0 4px 10px rgba(0,0,0,0.25)",
+                bgcolor: "#fff",
               }}
             >
-              <Typography
-                variant="body2"
-                component="span"
-                color="text.secondary"
-              >
-                We’ve sent a verification code to +91 {mobile}
-              </Typography>
-
-              <Typography
-                variant="body2"
-                component="span"
-                color="success.main"
-                sx={{
-                  cursor: "pointer",
-                  ml: 1,
-                  fontWeight: 500,
-                  display: "inline-flex",
-                  alignItems: "center",
+              <img
+                src={profilePreview}
+                alt="Profile"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
                 }}
-                onClick={() => setStep("login")}
-              >
-                <EditIcon sx={{ fontSize: 16, mr: 0.5 }} />
-                Edit
-              </Typography>
-            </Box>
-
-            <TextField
-              fullWidth
-              type="tel"
-              autoFocus
-              inputMode="numeric"
-              placeholder="Enter OTP"
-              value={otp}
-              onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-              inputProps={{
-                maxLength: 4,
-                inputMode: "numeric",
-                pattern: "\\d*",
-              }}
-              error={!!error}
-              helperText={error}
-            />
-
-            <Button
-              fullWidth
-              variant="contained"
-              sx={{
-                mt: 3,
-                mb: 0.8,
-                fontWeight: 600,
-                py: 1.3,
-                borderRadius: 2,
-                fontSize: "1rem",
-              }}
-              onClick={handleVerifyOtp}
-              disabled={otp.length !== 4}
-            >
-              Verify
-            </Button>
-            <Typography
-              variant="body2"
-              component="span"
-              sx={{
-                cursor: "pointer",
-                color: "primary.dark",
-                "&:hover": { textDecoration: "underline" },
-                size: "small",
-                textAlign: "left",
-              }}
-              onClick={handleLogin}
-              color="primary"
-              style={{ cursor: "pointer" }}
-            >
-              Didn’t get the OTP? Resend
-            </Typography>
-          </>
-        )}
-
-        {step === "register" && (
-          <>
-            <Typography variant="h5" fontWeight={700} mb={2}>
-              Complete your profile
-            </Typography>
-
-            <Stack spacing={2}>
-              {/* Full Name */}
-              <TextField
-                fullWidth
-                label="Full Name"
-                value={name || ""}
-                onChange={(e) => setName(e.target.value)}
-                error={!name && !!registerError}
-                helperText={!name && registerError ? registerError : ""}
               />
-
-              {/* DOB */}
-              {/* <TextField
-                fullWidth
-                label="Date of Birth"
-                type="date"
-                value={dob || ""}
-                onChange={(e) => setDob(e.target.value)}
-                InputLabelProps={{ shrink: true }}
-              /> */}
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DatePicker
-                  label="Date of Birth"
-                  value={dob || null}
-                  onChange={(newValue) => setDob(newValue)}
-                  maxDate={new Date()}
-                  disableFuture
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      error: !!registerError && !dob,
-                      helperText: !dob && registerError ? registerError : "",
-                    },
-                  }}
-                />
-              </LocalizationProvider>
-              {/* Gender */}
-              <FormControl fullWidth error={!gender && !!registerError}>
-                <InputLabel>Gender</InputLabel>
-                <Select
-                  value={gender || ""}
-                  label="Gender"
-                  onChange={(e) => setGender(e.target.value)}
-                >
-                  <MenuItem value="male">Male</MenuItem>
-                  <MenuItem value="female">Female</MenuItem>
-                  <MenuItem value="other">Other</MenuItem>
-                </Select>
-                {!gender && registerError && (
-                  <FormHelperText>{registerError}</FormHelperText>
-                )}
-              </FormControl>
-
-              {/* City Autocomplete */}
-              <Autocomplete
-                freeSolo
-                options={
-                  cities?.map((city) => formatCityName(city.CityName)) || []
-                }
-                loading={!cities?.length}
-                inputValue={search}
-                onInputChange={(event, newInputValue) => {
-                  setSearch(newInputValue);
-
-                  const matchedCity = cities.find(
-                    (c) =>
-                      c.CityName.toLowerCase() === newInputValue.toLowerCase()
-                  );
-
-                  if (matchedCity) {
-                    if (cityId !== matchedCity.CityId) {
-                      setCityId(matchedCity.CityId);
-                    }
-                    if (selectedCity?.CityId !== matchedCity.CityId) {
-                      setSelectedCity(matchedCity);
-                    }
-                  } else {
-                    if (cityId !== "") setCityId("");
-                    if (selectedCity !== null) setSelectedCity(null);
-                  }
-                }}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Search for your city"
-                    variant="outlined"
-                    error={!cityId && !!registerError}
-                    helperText={!cityId && registerError ? registerError : ""}
-                    InputProps={{
-                      ...params.InputProps,
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <SearchIcon color="action" />
-                        </InputAdornment>
-                      ),
-                      style: {
-                        textTransform: "none",
-                      },
-                    }}
-                    sx={{ textTransform: "none" }}
-                  />
-                )}
-              />
-
-              {/* Image Upload */}
-              <Button
-                variant="outlined"
+              <IconButton
                 component="label"
-                fullWidth
-                sx={{ fontWeight: 600, py: 1 }}
+                sx={{
+                  position: "absolute",
+                  bottom: 0,
+                  right: 0,
+                  bgcolor: "secondary.dark",
+                  width: 26,
+                  height: 26,
+                  border: "2px solid white",
+                  p: 0.5,
+                  borderRadius: "50%",
+                  color: "#fff",
+                  boxShadow: 1,
+                  "&:hover": { bgcolor: "primary.dark" },
+                }}
               >
-                Upload Profile Image
+                <EditIcon sx={{ fontSize: 16 }} />
                 <input
                   type="file"
                   hidden
                   accept="image/*"
-                  onChange={(e) => {
-                    const file = e.target.files[0];
-                    if (!file) return;
-
-                    if (!file.type.match("image.*")) {
-                      setRegisterError("Please select an image file");
-                      return;
-                    }
-
-                    if (file.size > 1024 * 1024) {
-                      setRegisterError("Image must be less than 1MB");
-                      return;
-                    }
-
-                    const reader = new FileReader();
-                    reader.onload = () => {
-                      setProfileImageBase64(reader.result);
-                    };
-                    reader.readAsDataURL(file);
-                  }}
+                  onChange={validateAndUploadImage}
                 />
-              </Button>
-
-              {/* Image Preview */}
-              {profileImageBase64 && (
-                <Box textAlign="center">
-                  <img
-                    src={profileImageBase64}
-                    alt="Profile Preview"
-                    style={{
-                      maxWidth: "100%",
-                      maxHeight: 200,
-                      borderRadius: 8,
-                      marginTop: 8,
-                    }}
-                  />
-                </Box>
-              )}
-
-              {/* Error */}
-              {registerError && (
-                <Typography variant="caption" color="error">
-                  {registerError}
-                </Typography>
-              )}
-
-              {/* Submit Button */}
-              <Button
-                fullWidth
-                variant="contained"
-                onClick={handleRegister}
-                disabled={!cityId || isLoading}
+              </IconButton>
+            </Box>
+          </Box>
+        )}
+        <form onSubmit={formik.handleSubmit}>
+          {step === "login" && (
+            <>
+              <Box
                 sx={{
-                  fontWeight: 700,
-                  fontSize: "1rem",
-                  py: 1.2,
-                  borderRadius: 2,
-                  mt: 1,
+                  py: 4,
+                  px: 5,
+                  textAlign: "left",
+                  color: "#fff",
                 }}
               >
-                {isLoading ? <CircularProgress size={24} /> : "Register"}
-              </Button>
-            </Stack>
-          </>
-        )}
-      </Box>
+                <Typography variant="h6" fontWeight={600} color="primary.dark">
+                  Enter your number
+                </Typography>
+                <Typography
+                  variant="body2"
+                  component="span"
+                  color="text.secondary"
+                >
+                  If you don’t have an account yet, we’ll create one for you
+                </Typography>
+                <Box display="flex" gap={1} mt={3}>
+                  <TextField sx={{ width: "15%" }} value="+91" disabled />
+                  <TextField
+                    fullWidth
+                    name="mobile"
+                    label="Mobile"
+                    value={formik.values.mobile}
+                    inputProps={{ maxLength: 10 }}
+                    onChange={formik.handleChange}
+                    error={
+                      formik.touched.mobile && Boolean(formik.errors.mobile)
+                    }
+                    helperText={formik.touched.mobile && formik.errors.mobile}
+                  />
+                </Box>
+                <Button
+                  type="submit"
+                  fullWidth
+                  variant="contained"
+                  sx={{
+                    mt: 3,
+                    fontWeight: 600,
+                    py: 1.3,
+                    borderRadius: 2,
+                    fontSize: "1rem",
+                  }}
+                >
+                  {isLoading ? (
+                    <CircularProgress size={20} sx={{ color: "#fff" }} />
+                  ) : (
+                    "Continue"
+                  )}
+                </Button>
+              </Box>
+            </>
+          )}
+
+          {step === "otp" && (
+            <>
+              <Box
+                sx={{
+                  py: 4,
+                  px: 5,
+                  textAlign: "left",
+                  color: "#fff",
+                }}
+              >
+                <Typography
+                  variant="h6"
+                  fontWeight={600}
+                  mb={1}
+                  color="primary.dark"
+                >
+                  Enter OTP
+                </Typography>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: 1,
+                    mt: 1,
+                    mb: 2,
+                    textAlign: "center",
+                  }}
+                >
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ display: "inline" }}
+                  >
+                    We’ve sent a verification code to&nbsp;
+                    <Box
+                      component="span"
+                      fontWeight={600}
+                      color="text.primary"
+                      display="inline"
+                    >
+                      +91 {loginData?.MobileNo}
+                    </Box>
+                  </Typography>
+
+                  <Typography
+                    variant="body2"
+                    component="span"
+                    onClick={() => setStep("login")}
+                    sx={{
+                      cursor: "pointer",
+                      fontWeight: 500,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      color: "success.main",
+                      "&:hover": { textDecoration: "underline" },
+                    }}
+                  >
+                    <EditIcon sx={{ fontSize: 16, mr: 0.5 }} />
+                    Edit
+                  </Typography>
+                </Box>
+
+                <Box
+                  display="flex"
+                  gap={2}
+                  justifyContent="center"
+                  mt={2}
+                  mb={1}
+                >
+                  {[0, 1, 2, 3].map((index) => (
+                    <TextField
+                      key={index}
+                      autoFocus={index === 0}
+                      inputProps={{
+                        maxLength: 1,
+                        inputMode: "numeric",
+                        style: {
+                          textAlign: "center",
+                          fontSize: "1.2rem",
+                          width: "3rem",
+                          height: "3.5rem",
+                          borderRadius: "8px",
+                          backgroundColor: "#F3F4F6",
+                          color: "#1E293B",
+                          border: "1px solid #CBD5E1",
+                          transition: "all 0.3s ease",
+                        },
+                      }}
+                      sx={{
+                        "& .MuiOutlinedInput-root": {
+                          "&.Mui-focused": {
+                            backgroundColor: "#E0F2FE",
+                            boxShadow: "0 0 0 2px #38BDF8",
+                            borderRadius: "8px",
+                          },
+                          "& input": {
+                            padding: 0,
+                          },
+                        },
+                      }}
+                      name={`otp-${index}`}
+                      value={formik.values.otp?.[index] || ""}
+                      onChange={(e) => {
+                        const val = e.target.value.replace(/\D/g, "");
+                        const otp = formik.values.otp.split("");
+                        otp[index] = val;
+                        formik.setFieldValue("otp", otp.join(""));
+
+                        // Focus next input if not last and valid input
+                        if (val && index < 3) {
+                          const nextInput = document.querySelector(
+                            `input[name=otp-${index + 1}]`
+                          );
+                          nextInput?.focus();
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (
+                          e.key === "Backspace" &&
+                          !formik.values.otp?.[index] &&
+                          index > 0
+                        ) {
+                          const prevInput = document.querySelector(
+                            `input[name=otp-${index - 1}]`
+                          );
+                          prevInput?.focus();
+                        }
+                      }}
+                    />
+                  ))}
+                </Box>
+
+                {formik.touched.otp && formik.errors.otp && (
+                  <Typography
+                    color="error"
+                    variant="caption"
+                    textAlign="center"
+                  >
+                    {formik.errors.otp}
+                  </Typography>
+                )}
+
+                <Button
+                  type="submit"
+                  fullWidth
+                  variant="contained"
+                  sx={{
+                    mt: 1,
+                    mb: 0.8,
+                    fontWeight: 600,
+                    py: 1.3,
+                    borderRadius: 2,
+                    fontSize: "1rem",
+                  }}
+                  disabled={isLoading}
+                >
+                  {isLoading ? (
+                    <CircularProgress size={20} sx={{ color: "#fff" }} />
+                  ) : (
+                    "Verify"
+                  )}
+                </Button>
+                <Box>
+                  <Typography
+                    variant="body2"
+                    component="span"
+                    sx={{
+                      cursor: "pointer",
+                      color: "primary.dark",
+                      "&:hover": { textDecoration: "underline" },
+                      size: "small",
+                      textAlign: "left",
+                    }}
+                    onClick={handleLogin}
+                    color="primary"
+                    style={{ cursor: "pointer" }}
+                  >
+                    Didn’t get the OTP? Resend
+                  </Typography>
+                </Box>
+              </Box>
+            </>
+          )}
+
+          {step === "register" && (
+            <>
+              <Box
+                sx={{
+                  pt: 6,
+                  pb: 0,
+                  px: 5,
+                  textAlign: "left",
+                  color: "#fff",
+                }}
+              >
+                <Typography
+                  variant="h6"
+                  fontWeight={600}
+                  mb={1}
+                  color="primary.dark"
+                >
+                  Complete your profile
+                </Typography>
+
+                <TextField
+                  name="name"
+                  label="Full Name"
+                  value={formik.values.name}
+                  onChange={formik.handleChange}
+                  error={formik.touched.name && Boolean(formik.errors.name)}
+                  helperText={formik.touched.name && formik.errors.name}
+                  fullWidth
+                  sx={{ mb: 2 }}
+                />
+                <LocalizationProvider dateAdapter={AdapterDateFns}>
+                  <DatePicker
+                    label="DOB"
+                    value={formik.values.dob}
+                    onChange={(val) => formik.setFieldValue("dob", val)}
+                    maxDate={new Date()}
+                    slotProps={{
+                      textField: {
+                        fullWidth: true,
+                        error: !!formik.errors.dob,
+                        helperText: formik.errors.dob,
+                      },
+                    }}
+                  />
+                </LocalizationProvider>
+                <FormControl
+                  fullWidth
+                  sx={{ mt: 2 }}
+                  error={formik.touched.gender && Boolean(formik.errors.gender)}
+                >
+                  <InputLabel id="gender-label">Gender</InputLabel>
+                  <Select
+                    labelId="gender-label"
+                    id="gender"
+                    name="gender"
+                    value={formik.values.gender}
+                    label="Gender"
+                    onChange={formik.handleChange}
+                    onBlur={() => formik.setFieldTouched("gender", true)}
+                  >
+                    <MenuItem value="">
+                      <em>Select Gender</em>
+                    </MenuItem>
+                    <MenuItem value="male">Male</MenuItem>
+                    <MenuItem value="female">Female</MenuItem>
+                    <MenuItem value="other">Other</MenuItem>
+                  </Select>
+                  {formik.touched.gender && formik.errors.gender && (
+                    <FormHelperText>{formik.errors.gender}</FormHelperText>
+                  )}
+                </FormControl>
+
+                <Autocomplete
+                  options={cityData}
+                  getOptionLabel={(option) => formatCityName(option.CityName)}
+                  onChange={(e, val) => formik.setFieldValue("city", val)}
+                  onBlur={() => formik.setFieldTouched("city", true)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="City"
+                      error={formik.touched.city && Boolean(formik.errors.city)}
+                      helperText={formik.touched.city && formik.errors.city}
+                      fullWidth
+                      sx={{ mt: 2 }}
+                    />
+                  )}
+                />
+                <Button
+                  variant="outlined"
+                  component="label"
+                  fullWidth
+                  sx={{ mt: 2 }}
+                >
+                  Upload Profile Image
+                  <input
+                    type="file"
+                    hidden
+                    accept="image/*"
+                    onChange={validateAndUploadImage}
+                  />
+                </Button>
+
+                <Button
+                  type="submit"
+                  fullWidth
+                  variant="contained"
+                  sx={{
+                    mt: 3,
+                    mb: 0.8,
+                    fontWeight: 600,
+                    py: 1.3,
+                    borderRadius: 2,
+                    fontSize: "1rem",
+                  }}
+                  disabled={isLoading}
+                >
+                  {isLoading ? <CircularProgress size={20} /> : "Register"}
+                </Button>
+              </Box>
+            </>
+          )}
+        </form>
+      </DialogContent>
     </Dialog>
   );
 }

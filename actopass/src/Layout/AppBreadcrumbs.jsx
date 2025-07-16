@@ -71,6 +71,7 @@ const AppBreadcrumbs = () => {
     "/return-policy",
     "/organisers-terms",
     "/discounts-offers",
+    "/list-your-show",
   ];
 
   // Paths with dynamic segments
@@ -132,7 +133,7 @@ const AppBreadcrumbs = () => {
                 key={to}
                 sx={{
                   fontWeight: 700,
-                  color: theme.palette.primary.dark, 
+                  color: theme.palette.primary.dark,
                 }}
               >
                 {label}

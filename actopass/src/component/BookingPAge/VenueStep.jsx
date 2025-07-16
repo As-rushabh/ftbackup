@@ -62,9 +62,9 @@ const VenueStep = ({
                     sx={{
                       display: "flex",
                       alignItems: "flex-start",
-                      gap: 1.5,
-                      p: 1.5,
-                      mb: 1.5,
+                      gap: 2,
+                      p: 2,
+                      mb:1,
                       borderRadius: 2,
                       cursor: "pointer",
                       backgroundColor: isSelected
@@ -73,11 +73,14 @@ const VenueStep = ({
                       borderLeft: `4px solid ${
                         isSelected ? theme.palette.primary.main : "transparent"
                       }`,
+                      boxShadow: isSelected
+                        ? "0 5px 5px rgba(148, 47, 250, 0.15)"
+                        : "none",
                       transition: "all 0.3s ease",
                       "&:hover": {
                         backgroundColor: isSelected
-                          ? theme.palette.primary.light 
-                          : "#f0f0f0", 
+                          ? theme.palette.primary.light
+                          : theme.palette.custom.venueHoverBg,
                       },
                     }}
                   >
@@ -100,18 +103,14 @@ const VenueStep = ({
                     {/* Right Text */}
                     <Box>
                       <Typography
-                        fontWeight="bold"
-                        fontSize="14px"
+                        fontWeight={700}
+                        fontSize="15px"
                         color="text.primary"
                       >
                         {venue.EventName}
                       </Typography>
 
-                      <Typography
-                        variant="subtitle2"
-                        color="text.secondary"
-                        fontSize="13px"
-                      >
+                      <Typography fontSize="13px" color="text.secondary">
                         {venue.EventFromDate === venue.EventToDate
                           ? venue.EventFromDate
                           : `${venue.EventFromDate} to ${venue.EventToDate}`}{" "}
@@ -119,10 +118,9 @@ const VenueStep = ({
                       </Typography>
 
                       <Typography
-                        variant="body2"
+                        fontSize="13px"
                         color="text.secondary"
                         fontWeight={isSelected ? 600 : 500}
-                        fontSize="13px"
                       >
                         {venue.EventAddress}
                       </Typography>

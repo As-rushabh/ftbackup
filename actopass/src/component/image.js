@@ -200,7 +200,23 @@ import offerbannerdesk from "../images/OfferImages/DISCOUNTIMAGE.jpg";
 import offerbannerdesknew from "../images/OfferImages/bannerdiscountsoffer.png";
 
 import Ticketoffer from "../images/ticket/Ticket.jpeg";
+
+import Vadodara from "../images/Sliderimages/Home-venue-slider/VADODARA_198x.avif";
+import Agra from "../images/Sliderimages/Home-venue-slider/AGRA_198x.png";
+import goGoa from "../images/Sliderimages/Home-venue-slider/Goa.png";
+import Kanpur from "../images/Sliderimages/Home-venue-slider/KANPUR_198x.avif";
+import Ahemdabad from "../images/Sliderimages/Home-venue-slider/01_AHEMDABAD_198x.png";
+import Varanasi from "../images/Sliderimages/Home-venue-slider/VARANASI_198x.png";
+import Prayagraj from "../images/Sliderimages/Home-venue-slider/PRAYAGRAJ_198x.png";
 export const images = {
+  Vadodara,
+  Agra,
+  goGoa,
+  Kanpur,
+  Ahemdabad,
+  Varanasi,
+  Prayagraj,
+
   flowericon,
   growicon,
   girlicon,
