@@ -55,8 +55,7 @@
 //     });
 
 //     const result = await res.json();
-//     console.log("phone pay", result);
-
+//    
 //     if (result?.success) {
 //       const redirect =
 //         result.data.instrumentResponse.redirectInfo.url || redirectUrl;

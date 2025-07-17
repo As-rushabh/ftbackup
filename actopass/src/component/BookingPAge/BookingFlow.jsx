@@ -754,14 +754,7 @@ export default function BookingFlow() {
           : `${eventData?.EventMasterid},${selectedVenue}`;
     }
 
-    trackVisitor(stepSpecificPayload)
-      .unwrap()
-      .then((res) => {
-        console.log("Step tracked successfully:", res);
-      })
-      .catch((err) => {
-        console.error("Step tracking failed:", err);
-      });
+    trackVisitor(stepSpecificPayload).unwrap();
   }, [
     activeStep,
     selectedVenue,

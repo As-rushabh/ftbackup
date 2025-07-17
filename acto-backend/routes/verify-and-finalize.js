@@ -170,9 +170,6 @@ router.post("/verify-and-finalize", async (req, res) => {
         IsClickOnCheckout: true,
         Details,
       });
-
-      console.log("📊 Visitor tracking response:", trackingRes);
-
       delete global.tempStore[transactionId];
       return res.json({
         success: true,

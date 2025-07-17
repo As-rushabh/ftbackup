@@ -9,8 +9,6 @@ const listYourSlice = createSlice({
   reducers: {
     setUser: (state, action) => {
       const { user, source } = action.payload;
-      console.log("userdata", user);
-
       state.user = user;
       state.isAuthenticated = true;
       state.loginSource = source;

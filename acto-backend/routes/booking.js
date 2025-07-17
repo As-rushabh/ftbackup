@@ -10,13 +10,6 @@ const fetch = (...args) =>
 const router = express.Router();
 
 router.post("/start-payment", async (req, res) => {
-  // if (process.env.NODE_ENV !== "production") {
-  //   console.log("🔐 ENV DEBUG:", {
-  //     MERCHANT_ID: process.env.MERCHANT_ID,
-  //     BASE_URL: process.env.BASE_URL,
-  //     PHONE_PE_PAY_URL: process.env.PHONE_PE_PAY_URL,
-  //   });
-  // }
   const {
     mobileNumber,
     name,
@@ -87,8 +80,6 @@ router.post("/start-payment", async (req, res) => {
     });
 
     const result = await phonePeResponse.json();
-    console.log("phonepay result", result);
-
     if (!result?.success) {
       return res.status(400).json({
         success: false,
