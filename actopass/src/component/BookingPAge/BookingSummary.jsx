@@ -46,7 +46,7 @@ import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm
 import useIpAddress from "./useIpAddress";
 import { images } from "../image";
 import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
-
+import { theme } from "../../utils/Fonts";
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -81,7 +81,6 @@ const BookingSummary = () => {
   const [bookingData, setBookingData] = useState(() => {
     return location?.state?.bookingData || null;
   });
-  console.log("bookingdata", bookingData);
 
   useEffect(() => {
     if (location?.state?.bookingData) {
@@ -317,14 +316,7 @@ const BookingSummary = () => {
         })) || [],
     };
 
-    trackVisitor(trackingPayload)
-      .unwrap()
-      .then((res) => {
-        console.log("Booking summary tracking recorded:", res);
-      })
-      .catch((err) => {
-        console.error("Booking summary tracking failed:", err);
-      });
+    trackVisitor(trackingPayload).unwrap();
   }, [
     bookingData,
     DeviceUniqueId,
@@ -492,17 +484,32 @@ const BookingSummary = () => {
     setSelectedCoupon(coupon);
     setDrawerOpen(false);
   };
-
   const handleRemoveCoupon = () => {
     setSelectedCoupon(null);
+    enqueueSnackbar("Coupon removed.", { variant: "info" });
   };
 
+  // const handleApplyCouponCode = (code) => {
+  //   setSelectedCoupon((prev) => ({
+  //     id: Date.now(),
+  //     name: code.toUpperCase(),
+  //   }));
+  // };
   const handleApplyCouponCode = (code) => {
-    setSelectedCoupon((prev) => ({
-      id: Date.now(),
-      name: code.toUpperCase(),
-    }));
+    const match = availableCoupons.find(
+      (coupon) =>
+        coupon.DisCountCode.toLowerCase() === code.trim().toLowerCase()
+    );
+
+    if (match) {
+      setSelectedCoupon(match);
+      enqueueSnackbar("Coupon applied successfully", { variant: "success" });
+      setDrawerOpen(false);
+    } else {
+      enqueueSnackbar("Invalid coupon code", { variant: "error" });
+    }
   };
+
   const submitFormAnswers = async () => {
     const payload = bookingData.additionalFormData.map((userData, index) => {
       const answerList = [];
@@ -544,7 +551,7 @@ const BookingSummary = () => {
   useEffect(() => {
     const favicon = document.querySelector("link[rel='icon']");
     if (favicon) {
-      favicon.href = "./src/images/Logo/favicon.png"; 
+      favicon.href = "./src/images/Logo/favicon.png";
     }
   }, []);
 
@@ -571,20 +578,12 @@ const BookingSummary = () => {
                 {/* Responsive Portrait Container */}
                 <Box
                   sx={{
-                    width: { xs: "300px", sm: "280px" },
-                    aspectRatio: "2 / 3",
+                    width: { xs: "280px", sm: "290px" },
+                    aspectRatio: "3 / 4",
                     maxWidth: "100%",
                     marginBottom: "20px",
                     borderRadius: 3,
                     overflow: "hidden",
-                    backgroundColor: "#fafafa",
-                    boxShadow: 3,
-                    transition: "transform 0.3s ease-in-out",
-                    "&:hover": {
-                      transform: "scale(1.01)",
-                      boxShadow: "0px 0px 0px 2px #d0a4ff",
-                      backgroundColor: "#f3e9ff",
-                    },
                   }}
                 >
                   <Box
@@ -595,6 +594,7 @@ const BookingSummary = () => {
                       width: "100%",
                       height: "100%",
                       objectFit: "cover",
+                      borderBottom: "1px solid #eee",
                       display: "block",
                     }}
                     onError={(e) => {
@@ -729,11 +729,20 @@ const BookingSummary = () => {
                 >
                   ORDER SUMMARY
                 </Typography>
-                <Box display="flex" justifyContent="space-between" mb={2}>
-                  <Typography variant="h6" fontWeight="bold">
-                    {totalTickets}
+                <Box
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  mb={2}
+                >
+                  <Typography
+                    variant="subtitle1"
+                    fontWeight="bold"
+                    color={theme.palette.primary.main}
+                  >
+                    &nbsp;{totalTickets}
                   </Typography>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="text.primary">
                     Tickets
                   </Typography>
                 </Box>
@@ -785,7 +794,8 @@ const BookingSummary = () => {
                           ? "primary.main"
                           : "grey.300",
                         borderRadius: 3,
-                        p: 1.2,
+                        px: 2,
+                        py: 2,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
@@ -805,17 +815,22 @@ const BookingSummary = () => {
                     >
                       {selectedCoupon ? (
                         <Box>
-                          <Typography fontWeight={700} variant="body2">
+                          <Typography
+                            fontWeight={700}
+                            color="primary.main"
+                            sx={{ fontSize: 15, mb: 0.5 }}
+                          >
                             {selectedCoupon.DisCountCode}
                           </Typography>
 
                           <Typography
                             variant="body2"
-                            color="text.secondary"
                             sx={{
                               display: "flex",
                               alignItems: "center",
                               gap: 0.5,
+                              fontWeight: 500,
+                              color: "text.primary",
                             }}
                           >
                             {selectedCoupon.DiscountValueType ===
@@ -830,36 +845,36 @@ const BookingSummary = () => {
                           </Typography>
 
                           <Typography variant="caption" color="text.secondary">
-                            Offer applied on the bill
+                            Offer successfully applied on your bill.
                           </Typography>
                         </Box>
                       ) : (
                         <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 0.1,
-                          }}
+                          sx={{ display: "flex", alignItems: "center", gap: 1 }}
                         >
-                          <LocalOfferIcon color="dark" />
-                          <Typography p={1} fontWeight={600}>
-                            Apply Coupon
-                          </Typography>
+                          <LocalOfferIcon sx={{ color: "primary.main" }} />
+                          <Typography fontWeight={600}>Apply Coupon</Typography>
                         </Box>
                       )}
 
                       {selectedCoupon && (
                         <Typography
                           variant="body2"
-                          fontWeight={700}
-                          color="primary"
-                          sx={{ cursor: "pointer" }}
+                          fontWeight={600}
+                          color="error.main"
+                          sx={{
+                            cursor: "pointer",
+                            transition: "0.2s",
+                            "&:hover": {
+                              textDecoration: "underline",
+                            },
+                          }}
                           onClick={(e) => {
                             e.stopPropagation();
                             handleRemoveCoupon();
                           }}
                         >
-                          REMOVE
+                          Remove
                         </Typography>
                       )}
                     </Box>
@@ -900,15 +915,20 @@ const BookingSummary = () => {
                             justifyContent="space-between"
                             gap={2}
                           >
-                            <Typography variant="body2" sx={{ fontSize: 13 }}>
+                            <Typography
+                              variant="body2"
+                              fontWeight="600"
+                              sx={{ fontSize: 12 }}
+                            >
                               {ticket.ticketName.toUpperCase()} (
                               <CurrencyRupeeIcon
                                 sx={{ fontSize: 12, verticalAlign: "middle" }}
                               />
-                              {ticket.ticketPrice.toLocaleString("en-IN")}×
+                              {ticket.ticketPrice.toLocaleString("en-IN")}
+                              &nbsp;×&nbsp;
                               {ticket.quantity})
                             </Typography>
-                            <Typography fontWeight={600}>
+                            <Typography>
                               <Rupee
                                 amount={ticket.total.toLocaleString("en-IN")}
                               />
@@ -933,15 +953,16 @@ const BookingSummary = () => {
 
                   {/* Total Before Discount */}
                   <Box
-                    py={2}
-                    mt={2}
+                    py={0.5}
                     borderRadius={2}
                     display="flex"
                     justifyContent="space-between"
                     alignItems="center"
                     // sx={{ border: "1px solid #d0a4ff" }}
                   >
-                    <Typography variant="body2">Total</Typography>
+                    <Typography variant="body2" fontWeight={600}>
+                      Total
+                    </Typography>
                     <Typography fontWeight={600}>
                       <Rupee amount={bookingData.ticketPrice.toFixed(2)} />
                     </Typography>
@@ -1012,18 +1033,18 @@ const BookingSummary = () => {
                   }}
                 >
                   <Typography
-                    variant="subtitle2"
+                    variant="subtitle1"
                     fontWeight="bold"
                     color="custom.venueActiveText"
                   >
                     Amount Payable
                   </Typography>
                   <Typography
-                    variant="h6"
-                    fontWeight="bold"
+                    variant="subtitle1"
+                    fontWeight="900"
                     color="primary.main"
                   >
-                    <Rupee amount={finalTotal.toFixed(2)} />
+                    <Rupee fontSize={15} amount={finalTotal.toFixed(2)} />
                   </Typography>
                 </Box>
 

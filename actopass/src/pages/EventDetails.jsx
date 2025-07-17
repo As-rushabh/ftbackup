@@ -407,12 +407,12 @@ export default function EventDetails() {
                     e.target.src = images.nofound;
                   }}
                   sx={{
-                    width: "100%",
                     aspectRatio: "3 / 4",
                     objectFit: "cover",
                     borderRadius: 2,
-                    boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-                    backgroundColor: "#f9f9f9",
+                    width: "100%",
+                    borderBottom: "1px solid #eee",
+                    display: "block",
                   }}
                 />
               </Grid>

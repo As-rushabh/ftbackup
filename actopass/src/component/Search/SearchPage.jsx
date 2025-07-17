@@ -8,10 +8,13 @@ import {
   CardMedia,
   CardContent,
   Grid,
+  Tooltip,
+  Stack,
 } from "@mui/material";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useSearchEventsAndCitiesQuery } from "../../Redux/Apislice/Search";
-
+import { MdCurrencyRupee, MdLocationOn } from "react-icons/md";
+import { theme } from "../../utils/Fonts";
 const SearchPage = () => {
   const [searchParams] = useSearchParams();
   const query = searchParams.get("query") || "";
@@ -26,12 +29,22 @@ const SearchPage = () => {
 
   const renderSkeletons = () => {
     return Array.from({ length: 8 }).map((_, index) => (
-      <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={index}>
+      <Grid size={{ xs: 12, sm: 6, md: 4 }} key={index}>
         <Card sx={{ borderRadius: 2, overflow: "hidden", boxShadow: 1 }}>
-          <Skeleton variant="rectangular" height={240} />
-          <CardContent>
-            <Skeleton height={24} width="80%" />
-            <Skeleton height={20} width="60%" />
+          <Skeleton variant="rectangular" height={340} />
+          <CardContent className="custom-card-content">
+            <Skeleton height={24} width="80%" sx={{ mb: 1 }} />
+            <Skeleton height={20} width="60%" sx={{ mb: 1.5 }} />
+
+            <Stack
+              direction="row"
+              alignItems="center"
+              justifyContent="space-between"
+              mt={1}
+            >
+              <Skeleton variant="text" width="40%" height={20} />
+              <Skeleton variant="text" width="30%" height={20} />
+            </Stack>
           </CardContent>
         </Card>
       </Grid>
@@ -59,99 +72,134 @@ const SearchPage = () => {
       <Grid container spacing={3}>
         {isLoading
           ? renderSkeletons()
-          : results.map((event) => (
-              <Grid
-                size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
-                key={event.EventMasterid}
-              >
-                <Card
-                  onClick={() => navigate(`/event/${event?.EventMasterid}`)}
-                  sx={(theme) => ({
-                    height: "100%",
-                    borderRadius: 3,
-                    boxShadow: theme.shadows[2],
-                    backgroundColor: "#fff",
-                    overflow: "hidden",
-                    display: "flex",
-                    flexDirection: "column",
-                    transition: "all 0.3s ease",
-                    cursor: "pointer",
-                    "&:hover": {
-                      transform: "translateY(-4px)",
-                      boxShadow: theme.shadows[5],
-                    },
-                  })}
+          : results.map((event) => {
+              const image = event?.EventMainImage || "/placeholder.png";
+              const title = event?.EventName || "Untitled Event";
+              const location =
+                event?.AddressLandMark || event?.CityName || "India";
+              const price = Number(
+                event?.MIN_Price || event?.MinumPrice || event?.price || 0
+              ).toLocaleString("en-IN");
+
+              const parsedDate = new Date(event?.UpcomingDate);
+              const shortFormat = !isNaN(parsedDate)
+                ? parsedDate.toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })
+                : "Coming Soon";
+
+              return (
+                <Grid
+                  size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
+                  key={event.EventMasterid}
+                  sx={styles.gridItem}
                 >
-                  <CardMedia
-                    component="img"
-                    image={event.EventMainImage || "/placeholder.png"}
-                    alt={event.EventName}
-                    sx={{
-                      height: 220,
-                      width: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                  <CardContent sx={{ px: 2, pt: 2, pb: 1.5 }}>
-                    <Typography
-                      variant="subtitle1"
-                      fontWeight={700}
-                      sx={{
-                        mb: 0.5,
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        display: "-webkit-box",
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: "vertical",
-                        color: "#1a1a1a",
-                      }}
-                    >
-                      {event.EventName}
-                    </Typography>
+                  <Card
+                    onClick={() => navigate(`/event/${event?.EventMasterid}`)}
+                    sx={styles.card}
+                  >
+                    <CardMedia
+                      component="img"
+                      image={image}
+                      alt={title}
+                      sx={styles.cardMedia}
+                      onError={(e) => (e.target.src = "/placeholder.png")}
+                    />
+                    <CardContent className="custom-card-content">
+                      <Tooltip title={title}>
+                        <Typography sx={styles.eventName}>{title}</Typography>
+                      </Tooltip>
 
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        color: "text.secondary",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 0.5,
-                        fontSize: "0.75rem",
-                      }}
-                    >
-                      {event.CityName}
-                    </Typography>
+                      <Tooltip title={location}>
+                        <Typography sx={styles.address}>
+                          <MdLocationOn size={16} style={{ marginRight: 4 }} />
+                          {location}
+                        </Typography>
+                      </Tooltip>
 
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        color: "text.secondary",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 0.5,
-                        fontSize: "0.75rem",
-                        mt: 0.3,
-                      }}
-                    >
-                      🗓{" "}
-                      {event.UpcomingDate
-                        ? new Date(event.UpcomingDate).toLocaleDateString(
-                            "en-IN",
-                            {
-                              day: "numeric",
-                              month: "short",
-                              year: "numeric",
-                            }
-                          )
-                        : ""}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              </Grid>
-            ))}
+                      <Stack
+                        direction="row"
+                        alignItems="center"
+                        justifyContent="space-between"
+                        mt={1}
+                      >
+                        <Typography sx={styles.price}>Rs. {price}</Typography>
+                        <Typography sx={styles.dateTime}>
+                          {shortFormat}
+                        </Typography>
+                      </Stack>
+                    </CardContent>
+                  </Card>
+                </Grid>
+              );
+            })}
       </Grid>
     </Container>
   );
 };
 
 export default SearchPage;
+
+const styles = {
+  gridItem: {
+    border: "1px solid #eee",
+    borderRadius: "12px",
+    overflow: "hidden",
+    marginTop: "16px",
+    boxShadow: "0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)",
+    transition: "transform 0.25s ease, box-shadow 0.25s ease",
+    "&:hover": {
+      transform: "scale(1.015)",
+      boxShadow: "0 4px 8px rgba(0,0,0,0.1), 0 6px 20px rgba(0,0,0,0.1)",
+    },
+  },
+  card: {
+    width: "100%",
+    overflow: "hidden",
+    boxShadow: "none",
+    cursor: "pointer",
+    backgroundColor: "#fff",
+  },
+  cardMedia: {
+    width: "100%",
+    height: "auto",
+    aspectRatio: "4 / 5",
+    objectFit: "cover",
+    borderBottom: "1px solid #eee",
+  },
+  cardContent: {
+    padding: "12px 16px",
+  },
+  eventName: {
+    fontSize: "1rem",
+    fontWeight: 600,
+    color: theme.palette.primary.main,
+    display: "-webkit-box",
+    WebkitLineClamp: 1,
+    WebkitBoxOrient: "vertical",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    cursor: "default",
+    lineHeight: 1.4,
+    mb: 1,
+  },
+  address: {
+    display: "flex",
+    alignItems: "center",
+    color: theme.palette.text.secondary,
+    fontSize: "0.85rem",
+    mb: 1,
+  },
+  price: {
+    fontWeight: 600,
+    fontSize: "0.95rem",
+    color: theme.palette.text.primary,
+  },
+  dateTime: {
+    fontWeight: 500,
+    fontSize: "0.85rem",
+    color: theme.palette.text.primary,
+  },
+};

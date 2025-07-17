@@ -84,7 +84,7 @@ export default function OffersBannerV2() {
               width: 180,
               height: 180,
               backgroundColor: "#fff",
-              border: "2px dashed rgb(98, 171, 240)",
+              padding: "20px",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -93,18 +93,15 @@ export default function OffersBannerV2() {
               boxShadow: 6,
               animation: "floatUpDown 3s ease-in-out infinite", // Add this line
               transition: "transform 0.3s ease",
-              "&:hover": {
-                transform: "rotate(3deg) scale(1.05)",
-              },
             }}
           >
             <img
               src={images.ticket3d || images.logo}
               alt="Offers"
               style={{
-                width: "85%",
+                width: "100%",
                 height: "auto",
-                objectFit: "contain",
+                objectFit: "cover",
               }}
             />
           </Box>

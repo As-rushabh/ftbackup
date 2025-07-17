@@ -195,6 +195,19 @@ const PhonePeRedirectHandler = () => {
     }
   }, [status, navigate, redirectPath]);
 
+  useEffect(() => {
+    const blockBack = () => {
+      window.history.pushState(null, "", window.location.href);
+    };
+
+    blockBack();
+    window.addEventListener("popstate", blockBack);
+
+    return () => {
+      window.removeEventListener("popstate", blockBack);
+    };
+  }, []);
+
   const getStatusUI = () => {
     switch (status) {
       case "success":

@@ -67,7 +67,7 @@ export const filterTabs = [
 export default function DiscountEvents() {
   const [search, setSearch] = useState("");
   const [activeFilter, setActiveFilter] = useState("");
-
+  const [expandedIndex, setExpandedIndex] = useState(null);
   const { data, isLoading } = useGetUpcomingDiscountsQuery({
     pageIndex: 1,
     pageSize: 100,
@@ -90,6 +90,7 @@ export default function DiscountEvents() {
       return searchMatch && filterMatch;
     });
   }, [offers, search, activeFilter]);
+
   return (
     <>
       {/* <MainOfferBanner />
@@ -144,14 +145,19 @@ export default function DiscountEvents() {
                 </Grid>
               ))
             ) : filteredOffers.length > 0 ? (
-              filteredOffers.map((offer) => (
+              filteredOffers.map((offer, index) => (
                 <Grid
-               
-                  size={{ xs: 12, sm: 6, md: 3 }}
+                  size={{ xs: 12, sm: 6, md: 4 }}
                   sx={{ display: "flex" }}
                   key={offer.DiscountMasterid}
                 >
-                  <DiscountCard offer={offer} />
+                  <DiscountCard
+                    offer={offer}
+                    expanded={expandedIndex === index}
+                    onToggle={() =>
+                      setExpandedIndex(expandedIndex === index ? null : index)
+                    }
+                  />
                 </Grid>
               ))
             ) : (
