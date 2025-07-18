@@ -9,7 +9,7 @@ import Loadable from "../component/Loader/Loadable";
 import LoginModal from "../component/Auth/LoginModal";
 import ProtectedRoute from "./ProtectedRoute";
 import Tickitlayout from "../Layout/Tickitlayout";
-import PhonePeRedirectHandler from "../component/BookingPage/PhonePepedirectHandler.jsx";
+import PhonePeRedirectHandler from "../component/Booking/PhonePepedirectHandler";
 
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
@@ -32,7 +32,7 @@ const OrganisersTerms = Loadable(
 const BlogDetails = Loadable(lazy(() => import("../pages/BlogDetails")));
 const EventDetails = Loadable(lazy(() => import("../pages/EventDetails")));
 const BookingFlow = Loadable(
-  lazy(() => import("../component/BookingPage/BookingFlow"))
+  lazy(() => import("../component/Booking/BookingFlow"))
 );
 const ArtistDetailsPage = Loadable(
   lazy(() => import("../component/Artist/ArtistDetailsPage"))
@@ -58,7 +58,7 @@ const TestimonialPerformance = Loadable(
 );
 
 const BookingSummary = Loadable(
-  lazy(() => import("../component/BookingPage/BookingSummary"))
+  lazy(() => import("../component/Booking/BookingSummary"))
 );
 const Profile = Loadable(lazy(() => import("../component/Auth/Profile")));
 const YourOrders = Loadable(lazy(() => import("../component/Auth/YourOrders")));
