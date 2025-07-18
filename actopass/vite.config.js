@@ -1,18 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import CONFIG from "./src/config";
 
 export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
       "/gateway": {
-        target: `${CONFIG.BACK_URL}`,
+        target: "http://localhost:9000",
         changeOrigin: true,
         secure: false,
       },
       "/UserProfile": {
-        target: `${CONFIG.API_URL}`,
+        target: "https://actopassliveapi.actopass.co.in",
         changeOrigin: true,
         secure: false,
       },

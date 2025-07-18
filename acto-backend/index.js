@@ -14,7 +14,7 @@ app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
 app.use("/gateway", visitorsTrackingRoutes);
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 9000;
 //1
 app.get("/gateway/citylist", async (req, res) => {
   try {
