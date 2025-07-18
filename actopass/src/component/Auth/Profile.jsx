@@ -25,6 +25,7 @@ import { useGetCityQuery } from "../../Redux/Apislice/City";
 import { useNavigate } from "react-router-dom";
 import RequireLoginFallback from "./RequireLoginFallback";
 import { images } from "../image";
+import CONFIG from "../../config";
 
 const VisuallyHiddenInput = styled("input")({
   display: "none",
@@ -40,6 +41,7 @@ export default function Profile() {
   const [profileImage, setProfileImage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isEditable, setIsEditable] = useState(false);
+  const imageUrl = user?.Profile_Image;
   const handleCancel = () => {
     formik.resetForm();
     setIsEditable(false);
@@ -69,25 +71,27 @@ export default function Profile() {
         setIsLoading(true);
         const [firstName, ...rest] = values.FullName.split(" ");
         const payload = {
-          mobileLoginId: user.Mobile_Loginid,
-          firstName,
-          lastName: rest.join(" "),
-          fullName: values.FullName,
-          gender: values.Gender,
-          dob: values.DOB,
-          cityId: Number(values.CityId),
-          profileImageBase64: values.Profile_Image_Base64,
+          Mobile_Loginid: user.Mobile_Loginid,
+          FirstName: firstName,
+          LastName: rest.join(" "),
+          FullName: values.FullName,
+          Gender: values.Gender,
+          DOB: values.DOB,
+          CityId: Number(values.CityId),
+          Profile_Image_Base64: values.Profile_Image_Base64,
         };
         const response = await updateMobileNumber(payload).unwrap();
+
         const updatedUser = {
           ...user,
           ...payload,
-          profileImageBase64: profileImage,
+          Profile_Image: profileImage,
         };
         dispatch(setUser(updatedUser));
         enqueueSnackbar("Profile updated successfully!", {
           variant: "success",
         });
+        setIsEditable(false);
       } catch (err) {
         enqueueSnackbar("Failed to update profile", { variant: "error" });
       } finally {
@@ -111,20 +115,21 @@ export default function Profile() {
         setIsLoading(true);
         const [firstName, ...rest] = formik.values.FullName.split(" ");
         const payload = {
-          mobileLoginId: user.Mobile_Loginid,
-          firstName,
-          lastName: rest.join(" "),
-          fullName: formik.values.FullName,
-          gender: formik.values.Gender,
-          dob: formik.values.DOB,
-          cityId: Number(formik.values.CityId),
-          profileImageBase64: base64Image,
+          Mobile_Loginid: user.Mobile_Loginid,
+          FirstName: firstName,
+          LastName: rest.join(" "),
+          FullName: formik.values.FullName,
+          Gender: formik.values.Gender,
+          DOB: formik.values.DOB,
+          CityId: Number(formik.values.CityId),
+          Profile_Image_Base64: base64Image,
         };
 
         const response = await updateMobileNumber(payload).unwrap();
         const updatedUser = {
           ...user,
           ...payload,
+          Profile_Image: imageUrl,
           Profile_Image_Base64: base64Image,
         };
         dispatch(setUser(updatedUser));
@@ -145,6 +150,28 @@ export default function Profile() {
   if (!isAuthenticated || !user) {
     return <RequireLoginFallback />;
   }
+ useEffect(() => {
+   if (!user?.Profile_Image_Base64 && user?.Profile_Image) {
+     const imagePath = user.Profile_Image.startsWith("/")
+       ? user.Profile_Image
+       : `/${user.Profile_Image}`;
+
+     fetch(`${CONFIG.API_URL}${imagePath}`)
+       .then((res) => {
+         if (!res.ok) throw new Error("Failed to fetch image");
+         return res.blob();
+       })
+       .then((blob) => {
+         const reader = new FileReader();
+         reader.onloadend = () => {
+           const base64data = reader.result.split(",")[1];
+           setProfileImage(base64data);
+         };
+         reader.readAsDataURL(blob);
+       })
+       .catch((err) => console.error("Image fetch error:", err));
+   }
+ }, [user]);
 
   return (
     <Box sx={{ pb: 10, backgroundColor: "#f9f9f9" }}>
@@ -176,6 +203,8 @@ export default function Profile() {
                 ? `data:image/jpeg;base64,${profileImage}`
                 : user?.Profile_Image_Base64
                 ? `data:image/jpeg;base64,${user.Profile_Image_Base64}`
+                : user?.Profile_Image
+                ? user.Profile_Image
                 : `${images.nofound}`
             }
             sx={{
@@ -187,6 +216,7 @@ export default function Profile() {
               backgroundColor: "#fff",
             }}
           />
+
           {/* Edit Icon Overlay */}
           <IconButton
             component="label"
@@ -290,6 +320,7 @@ export default function Profile() {
                 <Grid size={{ xs: 12, md: 6 }}>
                   <TextField
                     fullWidth
+                    id="FullName"
                     name="FullName"
                     label="Full Name"
                     value={formik.values.FullName}
@@ -307,6 +338,7 @@ export default function Profile() {
                 <Grid size={{ xs: 12, md: 6 }}>
                   <TextField
                     fullWidth
+                    id="DOB"
                     type="date"
                     name="DOB"
                     label="Birthday"
@@ -321,6 +353,7 @@ export default function Profile() {
                   <TextField
                     select
                     fullWidth
+                    id="Gender"
                     name="Gender"
                     label="Gender"
                     value={formik.values.Gender}
@@ -352,7 +385,9 @@ export default function Profile() {
                     renderInput={(params) => (
                       <TextField
                         {...params}
+                        id="CityId"
                         label="City"
+                        name="City"
                         error={
                           formik.touched.CityId && Boolean(formik.errors.CityId)
                         }

@@ -1,5 +1,7 @@
 const CONFIG = {
+  BACK_URL: import.meta.env.VITE_BACKEND_URL,
   API_URL: import.meta.env.VITE_API_BASE_URL,
+
   MERCHANT_ID: import.meta.env.VITE_MERCHANT_ID,
   SALT_INDEX: import.meta.env.VITE_SALT_INDEX,
   SALT: import.meta.env.VITE_SALT,
