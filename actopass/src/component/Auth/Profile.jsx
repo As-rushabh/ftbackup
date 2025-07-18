@@ -150,28 +150,30 @@ export default function Profile() {
   if (!isAuthenticated || !user) {
     return <RequireLoginFallback />;
   }
- useEffect(() => {
-   if (!user?.Profile_Image_Base64 && user?.Profile_Image) {
-     const imagePath = user.Profile_Image.startsWith("/")
-       ? user.Profile_Image
-       : `/${user.Profile_Image}`;
+  // useEffect(() => {
+  //   if (!user?.Profile_Image_Base64 && user?.Profile_Image) {
+  //     const imagePath = user.Profile_Image.includes("http")
+  //       ? user.Profile_Image
+  //       : `${CONFIG.API_URL}${user.Profile_Image.startsWith("/") ? "" : "/"}${
+  //           user.Profile_Image
+  //         }`;
 
-     fetch(`${CONFIG.API_URL}${imagePath}`)
-       .then((res) => {
-         if (!res.ok) throw new Error("Failed to fetch image");
-         return res.blob();
-       })
-       .then((blob) => {
-         const reader = new FileReader();
-         reader.onloadend = () => {
-           const base64data = reader.result.split(",")[1];
-           setProfileImage(base64data);
-         };
-         reader.readAsDataURL(blob);
-       })
-       .catch((err) => console.error("Image fetch error:", err));
-   }
- }, [user]);
+  //     fetch(imagePath)
+  //       .then((res) => {
+  //         if (!res.ok) throw new Error("Failed to fetch image");
+  //         return res.blob();
+  //       })
+  //       .then((blob) => {
+  //         const reader = new FileReader();
+  //         reader.onloadend = () => {
+  //           const base64data = reader.result.split(",")[1];
+  //           setProfileImage(base64data);
+  //         };
+  //         reader.readAsDataURL(blob);
+  //       })
+  //       .catch((err) => console.error("Image fetch error:", err));
+  //   }
+  // }, [user]);
 
   return (
     <Box sx={{ pb: 10, backgroundColor: "#f9f9f9" }}>
