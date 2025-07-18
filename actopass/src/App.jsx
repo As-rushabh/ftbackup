@@ -3,7 +3,7 @@ import AppRoutes from "./Routes/AppRoutes";
 import { setUser } from "./Redux/Slice/Authslice";
 import { useDispatch, useSelector } from "react-redux";
 import { setTrackingData } from "./Redux/Slice/trackingSlice";
-import useIpAddress from "./component/BookingPage/useIpAddress";
+import useIpAddress from "./component/BookingPage/UseIpAddress";
 import { v4 as uuidv4 } from "uuid";
 
 export default function App() {
@@ -67,6 +67,5 @@ export default function App() {
     return () => window.removeEventListener("storage", handleStorageChange);
   }, []);
 
- 
   return <AppRoutes />;
 }

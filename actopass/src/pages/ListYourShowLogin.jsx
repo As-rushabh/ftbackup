@@ -19,7 +19,7 @@ import { images } from "../component/image";
 import { useDispatch } from "react-redux";
 import { useCheckMobileExistsMutation } from "../Redux/Apislice/Auth";
 import { setUser } from "../Redux/Slice/listyourshowSlice";
-import { verifyOtp } from "../component/Auth/verifyOtp";
+import { verifyOtp } from "../component/Auth/VerifyOtp";
 import { theme } from "../utils/Fonts";
 
 const validationSchema = Yup.object({

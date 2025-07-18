@@ -29,7 +29,7 @@ import {
   useCreateMobilenumberMutation,
 } from "../../Redux/Apislice/Auth";
 import { useGetCityQuery } from "../../Redux/Apislice/City";
-import { verifyOtp } from "./verifyOtp";
+import { verifyOtp } from "./VerifyOtp";
 import { useSnackbar } from "notistack";
 import { images } from "../image";
 

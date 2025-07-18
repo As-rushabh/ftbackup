@@ -42,7 +42,7 @@ import DateTimeStep from "./DateTimeStep";
 import TicketSelector from "./TicketSelector";
 import { useGetEventMasterQuery } from "../../Redux/Apislice/QuestionForm";
 import EventDynamicForm from "./EventDynamicForm";
-import renderSkeletonForm from "./renderSkeletonForm";
+import renderSkeletonForm from "./RenderSkeletonForm";
 import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import { useSelector } from "react-redux";
 import { theme } from "../../utils/Fonts";

@@ -43,7 +43,7 @@ import CouponDrawer from "./CouponDrawer";
 import { useApplyDiscountMutation } from "../../Redux/Apislice/Discount";
 // import { initiatePhonePePayment } from "./PhonePePayment";
 import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm";
-import useIpAddress from "./useIpAddress";
+import useIpAddress from "./UseIpAddress";
 import { images } from "../image";
 import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import { theme } from "../../utils/Fonts";
