@@ -46,13 +46,13 @@ import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm
 import { images } from "../image";
 import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import { theme } from "../../utils/Fonts";
-import UseIpAddress from "./UseIp";
+import { getIpAddress } from "../../utils/UseIp";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [donationAdded, setDonationAdded] = useState(false);
-  const [clicked, setClicked] = useState(false); 
+  const [clicked, setClicked] = useState(false);
   const [shouldProceed, setShouldProceed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState(null);
@@ -96,7 +96,7 @@ const BookingSummary = () => {
     navigate("/", { replace: true });
     return null;
   }
-  const ip = UseIpAddress();
+  const ip = getIpAddress();
   // const reduxBookingData = useSelector((state) => state.booking.bookingData);
   // const bookingData = location.state || reduxBookingData;
   // useEffect(() => {
