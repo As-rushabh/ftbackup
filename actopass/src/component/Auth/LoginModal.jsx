@@ -29,9 +29,10 @@ import {
   useCreateMobilenumberMutation,
 } from "../../Redux/Apislice/Auth";
 import { useGetCityQuery } from "../../Redux/Apislice/City";
-import { verifyOtp } from "./VerifyOtp";
+
 import { useSnackbar } from "notistack";
 import { images } from "../image";
+import { VerifyOtp } from "./VerifyOtp";
 
 export default function LoginModal() {
   const dispatch = useDispatch();
@@ -108,7 +109,7 @@ export default function LoginModal() {
   const handleOtp = async (otp) => {
     try {
       setIsLoading(true);
-      const res = await verifyOtp(loginData?.MobileNo, otp);
+      const res = await VerifyOtp(loginData?.MobileNo, otp);
       if (!res.success) {
         enqueueSnackbar(res.message || "Invalid OTP", { variant: "error" });
         return;
