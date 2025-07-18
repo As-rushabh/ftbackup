@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const useIpAddress = () => {
+const UseIpAddress = () => {
   const [ipAddress, setIpAddress] = useState("");
 
   useEffect(() => {
@@ -17,4 +17,4 @@ const useIpAddress = () => {
   return ipAddress;
 };
 
-export default useIpAddress;
+export default UseIpAddress;
