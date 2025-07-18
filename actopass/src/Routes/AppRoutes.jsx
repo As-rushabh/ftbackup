@@ -9,7 +9,7 @@ import Loadable from "../component/Loader/Loadable";
 import LoginModal from "../component/Auth/LoginModal";
 import ProtectedRoute from "./ProtectedRoute";
 import Tickitlayout from "../Layout/Tickitlayout";
-import PhonePeRedirectHandler from "../component/BookingPage/PhonePeRedirectHandler";
+import PhonePeRedirectHandler from "../component/BookingPage/PhonePepedirectHandler.jsx";
 
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
