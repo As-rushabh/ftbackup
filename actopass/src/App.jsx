@@ -4,7 +4,7 @@ import { setUser } from "./Redux/Slice/Authslice";
 import { useDispatch, useSelector } from "react-redux";
 import { setTrackingData } from "./Redux/Slice/trackingSlice";
 import { v4 as uuidv4 } from "uuid";
-import UseIpAddress from "./component/BookingPage/useIpAddress";
+import UseIpAddress from "./component/BookingPage/UseIp";
 
 export default function App() {
   const dispatch = useDispatch();
