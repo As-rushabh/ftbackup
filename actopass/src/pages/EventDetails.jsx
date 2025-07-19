@@ -658,7 +658,7 @@ export default function EventDetails() {
               sx={{
                 position: "sticky",
                 top: isMdOrLg ? `${top}px` : 0,
-                backgroundColor: "#fff",
+
                 borderRadius: 2,
                 p: { xs: 0, sm: 3 },
                 mb: { xs: 3, md: 0 },

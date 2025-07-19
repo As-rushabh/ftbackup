@@ -1,4 +1,4 @@
-export const VerifyOtp = async (mobile, otp) => {
+const verifyOtp = async (mobile, otp) => {
   try {
     const response = await fetch("/gateway/auth/verify-otp", {
       method: "POST",
@@ -11,3 +11,5 @@ export const VerifyOtp = async (mobile, otp) => {
     return { success: false, message: "Network error" };
   }
 };
+
+export default verifyOtp;

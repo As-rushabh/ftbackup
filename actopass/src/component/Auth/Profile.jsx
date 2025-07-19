@@ -256,7 +256,6 @@ export default function Profile() {
         <Paper
           elevation={2}
           sx={{
-            borderRadius: 0,
             p: 4,
             borderRadius: "20px",
             position: "relative",

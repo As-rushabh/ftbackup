@@ -61,8 +61,7 @@ export default function Sponsor() {
             overflow: "hidden",
             boxShadow: 3,
             borderRadius: "15px",
-            borderRadius: "15px",
-            borderRadius: "15px",
+
             my: 4,
             px: 2,
             py: 11,
