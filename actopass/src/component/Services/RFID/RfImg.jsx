@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 import { images } from "../../image";
 
-export default function Rfidimg() {
+export default function RfImg() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   return (

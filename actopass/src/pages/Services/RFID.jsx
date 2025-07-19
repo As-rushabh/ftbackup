@@ -1,52 +1,55 @@
-import React from 'react';
-import { Container, Box, Typography, useMediaQuery, useTheme } from '@mui/material';
+import React from "react";
+import {
+  Container,
+  Box,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 // import RFIDFaq from '../../component/Services/RFID/RFIDFaq';
-import FooterBanner from '../../component/FooterBanner/FooterBanner';
-import { images } from '../../component/image';
-import FAQsection from '../../images/Services/CommonFaq/FAQsection';
-import RFIDleft from '../../component/Services/RFID/RFIDleft';
-import RFIDright from '../../component/Services/RFID/RFIDright';
-import InquiryForm from '../../component/Services/InquiryForm';
-import FancyHeading from '../../component/Services/FancyHeading';
-import Rfidimg from '../../component/Services/RFID/rfidimage';
-
+import FooterBanner from "../../component/FooterBanner/FooterBanner";
+import { images } from "../../component/image";
+import FAQsection from "../../images/Services/CommonFaq/FAQsection";
+import RFIDleft from "../../component/Services/RFID/RFIDleft";
+import RFIDright from "../../component/Services/RFID/RFIDright";
+import InquiryForm from "../../component/Services/InquiryForm";
+import FancyHeading from "../../component/Services/FancyHeading";
+import RfImg from "../../component/Services/RFID/RfImg";
 
 export default function RFID() {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const RFIDfaqs = [
     {
-      question: 'What does your company do?',
-      answer: 'We provide innovative tech solutions for businesses.',
+      question: "What does your company do?",
+      answer: "We provide innovative tech solutions for businesses.",
     },
     {
-      question: 'Where are you located?',
-      answer: 'We’re based in San Francisco, CA.',
+      question: "Where are you located?",
+      answer: "We’re based in San Francisco, CA.",
     },
     {
-      question: 'Where are you located?',
-      answer: 'We’re based in San Francisco, CA.',
+      question: "Where are you located?",
+      answer: "We’re based in San Francisco, CA.",
     },
     {
-      question: 'Where are you located?',
-      answer: 'We’re based in San Francisco, CA.',
+      question: "Where are you located?",
+      answer: "We’re based in San Francisco, CA.",
     },
     {
-      question: 'Where are you located?',
-      answer: 'We’re based in San Francisco, CA.',
+      question: "Where are you located?",
+      answer: "We’re based in San Francisco, CA.",
     },
     {
-      question: 'Where are you located?',
-      answer: 'We’re based in San Francisco, CA.',
+      question: "Where are you located?",
+      answer: "We’re based in San Francisco, CA.",
     },
     {
-      question: 'Where are you located?',
-      answer: 'We’re based in San Francisco, CA.',
+      question: "Where are you located?",
+      answer: "We’re based in San Francisco, CA.",
     },
   ];
-
 
   return (
     <>
@@ -121,7 +124,7 @@ export default function RFID() {
         image={images.comprehensiverfidscansolutions}
       />
 
-      <Rfidimg />
+      <RfImg />
 
       {/* <Container> */}
       <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
