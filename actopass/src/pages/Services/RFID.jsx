@@ -3,12 +3,13 @@ import { Container, Box, Typography, useMediaQuery, useTheme } from '@mui/materi
 // import RFIDFaq from '../../component/Services/RFID/RFIDFaq';
 import FooterBanner from '../../component/FooterBanner/FooterBanner';
 import { images } from '../../component/image';
-import Rfidimage from '../../component/Services/RFID/rfidimage';
 import FAQsection from '../../images/Services/CommonFaq/FAQsection';
 import RFIDleft from '../../component/Services/RFID/RFIDleft';
 import RFIDright from '../../component/Services/RFID/RFIDright';
 import InquiryForm from '../../component/Services/InquiryForm';
 import FancyHeading from '../../component/Services/FancyHeading';
+import Rfidimg from '../../component/Services/RFID/rfidimage';
+
 
 export default function RFID() {
   const theme = useTheme();
@@ -120,7 +121,7 @@ export default function RFID() {
         image={images.comprehensiverfidscansolutions}
       />
 
-      <Rfidimage />
+      <Rfidimg />
 
       {/* <Container> */}
       <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
