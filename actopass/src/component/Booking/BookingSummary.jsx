@@ -37,7 +37,7 @@ import {
   useCheckAvailabilityComboPassMutation,
   useCheckAvailabilityMutation,
   useCheckAvailabilitySeasonPassMutation,
-} from "../../Redux/Apislice/checkAvailability";
+} from "../../Redux/Apislice/CheckAvailability";
 import { useCreatePaymentMutation } from "../../Redux/Apislice/paymentSlice";
 import CouponDrawer from "./CouponDrawer";
 import { useApplyDiscountMutation } from "../../Redux/Apislice/Discount";
