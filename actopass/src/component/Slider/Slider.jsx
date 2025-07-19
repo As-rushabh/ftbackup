@@ -6,7 +6,7 @@ import "swiper/css/navigation";
 import { Keyboard, Pagination, Navigation, Autoplay } from "swiper/modules";
 import { IconButton, Box, Skeleton } from "@mui/material";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { styles } from "./slider.module.css";
+import styles from "./slider.module.css";
 import { useSelector } from "react-redux";
 import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
 
