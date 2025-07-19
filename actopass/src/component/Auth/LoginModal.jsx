@@ -32,7 +32,7 @@ import { useGetCityQuery } from "../../Redux/Apislice/City";
 
 import { useSnackbar } from "notistack";
 import { images } from "../image";
-import { VerifyOtp } from "./VerifyOtp";
+import VerifyOtp from "../Otp/VerifyOtp";
 
 export default function LoginModal() {
   const dispatch = useDispatch();

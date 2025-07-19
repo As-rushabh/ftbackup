@@ -19,7 +19,7 @@ import { images } from "../component/image";
 import { useDispatch } from "react-redux";
 import { useCheckMobileExistsMutation } from "../Redux/Apislice/Auth";
 import { setUser } from "../Redux/Slice/listyourshowSlice";
-import { verifyOtp } from "../component/Auth/VerifyOtp";
+import VerifyOtp from "../component/Otp/VerifyOtp";
 import { theme } from "../utils/Fonts";
 
 const validationSchema = Yup.object({
@@ -126,7 +126,7 @@ export default function ListYourShowLogin() {
             return;
           }
 
-          const otpRes = await verifyOtp(values.mobile, values.otp);
+          const otpRes = await VerifyOtp(values.mobile, values.otp);
 
           if (otpRes?.success === true) {
             dispatch(setUser({ user: otpRes.user, source: "listYourShow" }));
