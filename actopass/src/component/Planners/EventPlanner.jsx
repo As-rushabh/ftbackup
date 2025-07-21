@@ -45,6 +45,7 @@ export default function EventPlanner() {
         {/* Custom Nav Arrows */}
         <IconButton
           ref={prevRef}
+          aria-label="Previous slide"
           sx={{
             position: "absolute",
             top: { xs: "40%", sm: "50%", md: "50%" },
@@ -61,6 +62,7 @@ export default function EventPlanner() {
 
         <IconButton
           ref={nextRef}
+          aria-label="Next slide"
           sx={{
             position: "absolute",
             top: { xs: "40%", sm: "50%", md: "50%" },

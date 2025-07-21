@@ -73,6 +73,7 @@ export default function Artistslider() {
       <EventHeading artist1={artist1} artist2={artist2} artist3={artist3} />
       <Box position="relative" sx={{ mt: 5, mb: 5 }}>
         <IconButton
+          aria-label="Previous slide"
           onClick={handlePrev}
           sx={{
             position: "absolute",
@@ -90,6 +91,7 @@ export default function Artistslider() {
 
         <IconButton
           onClick={handleNext}
+          aria-label="Next slide"
           sx={{
             position: "absolute",
             top: { xs: "40%", sm: "50%", md: "50%" },

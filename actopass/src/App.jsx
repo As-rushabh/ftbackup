@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import AppRoutes from "./Routes/AppRoutes";
 import { setUser } from "./Redux/Slice/Authslice";
 import { useDispatch, useSelector } from "react-redux";
@@ -6,11 +6,11 @@ import { setTrackingData } from "./Redux/Slice/trackingSlice";
 import { v4 as uuidv4 } from "uuid";
 import { getIpAddress } from "./utils/UseIp";
 
-
 export default function App() {
   const dispatch = useDispatch();
   const { isAuthenticated, user } = useSelector((state) => state.auth);
-  const ip = getIpAddress();
+  const [ip, setIp] = useState("");
+
   const getDeviceUniqueId = () => {
     let deviceId = localStorage.getItem("deviceUniqueId");
     if (!deviceId) {
@@ -19,6 +19,15 @@ export default function App() {
     }
     return deviceId;
   };
+
+  useEffect(() => {
+    const fetchIP = async () => {
+      const ip = await getIpAddress();
+      setIp(ip);
+    };
+    fetchIP();
+  }, []);
+
   useEffect(() => {
     if (!isAuthenticated) {
       const storedUser = localStorage.getItem("user");
@@ -31,11 +40,12 @@ export default function App() {
       }
     }
   }, [dispatch, isAuthenticated]);
+
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const storedAuth = localStorage.getItem("isAuthenticated");
 
-    if (storedUser && storedAuth == true) {
+    if (storedUser && storedAuth === "true") {
       try {
         dispatch(setUser(JSON.parse(storedUser)));
       } catch (e) {
@@ -43,16 +53,19 @@ export default function App() {
       }
     }
   }, [dispatch]);
+
   useEffect(() => {
-    const deviceId = getDeviceUniqueId();
-    dispatch(
-      setTrackingData({
-        DeviceUniqueId: deviceId,
-        DeviceType: "web",
-        IpAddress: ip,
-        Mobile_LoginId: user?.Mobile_Loginid || 0,
-      })
-    );
+    if (ip) {
+      const deviceId = getDeviceUniqueId();
+      dispatch(
+        setTrackingData({
+          DeviceUniqueId: deviceId,
+          DeviceType: "web",
+          IpAddress: ip,
+          Mobile_LoginId: user?.Mobile_Loginid || 0,
+        })
+      );
+    }
   }, [dispatch, ip, user?.Mobile_Loginid]);
 
   useEffect(() => {
