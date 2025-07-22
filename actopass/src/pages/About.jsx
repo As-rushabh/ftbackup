@@ -3,7 +3,7 @@ import { Grid, Box, Typography, Stack, Paper, Container } from "@mui/material";
 import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
 import { images } from "../component/image";
 import Form from "../component/FormAbout/Form";
-import Seo from "../component/SEO/Seo";
+
 import Mainslider from "../component/Slider/Mainsliderduplicate";
 
 export default function About() {

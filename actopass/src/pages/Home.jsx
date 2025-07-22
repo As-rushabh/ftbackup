@@ -12,7 +12,7 @@ import FooterBanner from "../component/FooterBanner/FooterBanner";
 import DestinationSlider from "../component/Slider/DestinationSlider";
 import Mainslider from "../component/Slider/Mainsliderduplicate";
 import { useTrackVisitorMutation } from "../Redux/Apislice/visitorsTracking";
-import Seo from "../component/SEO/Seo";
+
 
 export default function Home() {
   const text1 = "Events You Love, Booked Your Way";
