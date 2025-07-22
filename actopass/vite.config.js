@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/gateway": {
-        target: "https://fast-ticket.onrender.com",
+        target: "https://actopass-react.onrender.com",
         changeOrigin: true,
         secure: true, 
       },
