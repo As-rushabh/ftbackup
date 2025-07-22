@@ -1,33 +1,39 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const app = express();
-app.use(cors());
 const jwt = require("jsonwebtoken");
+const app = express();
+
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
-const bookingRoutes = require("./routes/booking");
-const finalizeRoutes = require("./routes/verify-and-finalize");
-const visitorsTrackingRoutes = require("./routes/visitorsTracking");
-app.use(express.json({ limit: "3mb" }));
-app.use(express.urlencoded({ extended: true, limit: "3mb" }));
-app.use("/gateway/booking", bookingRoutes);
-app.use("/gateway/finalize", finalizeRoutes);
-app.use("/gateway", visitorsTrackingRoutes);
+
+// ✅ Apply CORS correctly here BEFORE routes
 app.use(
   cors({
-    origin: "https://actopass-rush.onrender.com/",
+    origin: "https://actopass-rush.onrender.com", // 🔁 remove the trailing slash
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
-const PORT = process.env.PORT || 9000;
 
+app.use(express.json({ limit: "3mb" }));
+app.use(express.urlencoded({ extended: true, limit: "3mb" }));
+
+// Routes
+const bookingRoutes = require("./routes/booking");
+const finalizeRoutes = require("./routes/verify-and-finalize");
+const visitorsTrackingRoutes = require("./routes/visitorsTracking");
+
+app.use("/gateway/booking", bookingRoutes);
+app.use("/gateway/finalize", finalizeRoutes);
+app.use("/gateway", visitorsTrackingRoutes);
+
+// Test route
 app.get("/", (req, res) => {
   res.send("FastTicket API is working ✅");
 });
 
-//1
+// Proxy route for city list
 app.get("/gateway/citylist", async (req, res) => {
   try {
     const result = await fetch(`${process.env.API_BASE_URL}/api/City`, {
@@ -43,6 +49,10 @@ app.get("/gateway/citylist", async (req, res) => {
     res.status(500).json({ message: "Server Error" });
   }
 });
+
+const PORT = process.env.PORT || 9000;
+
+
 //
 app.get("/gateway/events/:city/:page", async (req, res) => {
   const { city, page } = req.params;
