@@ -7,7 +7,6 @@ export default defineConfig({
     proxy: {
       "/gateway": {
         target: "http://localhost:9000",
-        // target: "https://fast-ticket.onrender.com",
         changeOrigin: true,
         secure: false,
       },
