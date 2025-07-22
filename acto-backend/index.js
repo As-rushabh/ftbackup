@@ -16,6 +16,7 @@ app.use("/gateway", visitorsTrackingRoutes);
 
 const PORT = process.env.PORT || 9000;
 
+
 app.get("/", (req, res) => {
   res.send("FastTicket API is working ✅");
 });
