@@ -6,9 +6,10 @@ export default defineConfig({
   server: {
     proxy: {
       "/gateway": {
-        target: "https://fast-ticket.onrender.com",
+        target:
+          process.env.VITE_BACKEND_URL || "https://fast-ticket.onrender.com",
         changeOrigin: true,
-        secure: true, 
+        secure: true,
       },
       "/UserProfile": {
         target: "https://actopassliveapi.actopass.co.in",
