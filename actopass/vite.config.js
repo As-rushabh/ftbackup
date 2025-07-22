@@ -8,12 +8,12 @@ export default defineConfig({
       "/gateway": {
         target: "https://fast-ticket.onrender.com",
         changeOrigin: true,
-        secure: false,
+        secure: true, 
       },
       "/UserProfile": {
         target: "https://actopassliveapi.actopass.co.in",
         changeOrigin: true,
-        secure: false,
+        secure: true,
       },
     },
   },
