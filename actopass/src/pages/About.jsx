@@ -42,11 +42,11 @@ export default function About() {
   ];
   return (
     <>
-      <Seo
+      {/* <Seo
         title="About"
         description="This is the Fastticket homepage with all event listings."
         keywords="events, fastticket, tickets, concerts"
-      />
+      /> */}
 
       <Mainslider />
       <Container maxWidth="lg">

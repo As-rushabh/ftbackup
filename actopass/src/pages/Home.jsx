@@ -49,11 +49,11 @@ export default function Home() {
   }, []);
   return (
     <>
-      <Seo
+      {/* <Seo
         title="Home"
         description="This is the Fastticket homepage with all event listings."
         keywords="events, fastticket, tickets, concerts"
-      />
+      /> */}
       <Mainslider />
 
       <Container>
