@@ -16,7 +16,7 @@ app.use("/gateway", visitorsTrackingRoutes);
 app.use(cors());
 app.use(
   cors({
-    origin: "https://fast-ticket.onrender.com",
+    origin: "https://actopass-react.onrender.com",
     credentials: true,
   })
 );
