@@ -22,11 +22,12 @@ export default function Artistslider() {
   const [artistList, setArtistList] = useState([]);
   const [hasFetchedAll, setHasFetchedAll] = useState(false);
 
-  const {
-    data: fetchedArtists = [],
-    isLoading,
-    error,
-  } = useGetartistQuery({ page: pageIndex, limit });
+  const { data, isLoading, error } = useGetartistQuery({
+    page: pageIndex,
+    limit,
+  });
+
+  const fetchedArtists = data?.Artists || [];
 
   const hasMore = useMemo(
     () => fetchedArtists.length === limit,
@@ -67,6 +68,8 @@ export default function Artistslider() {
   const handlePrev = () => {
     swiperRef.current?.swiper?.slidePrev();
   };
+  const isValidImage = (url) =>
+    typeof url === "string" && /\.(jpg|jpeg|png|webp|gif)$/i.test(url);
 
   return (
     <>

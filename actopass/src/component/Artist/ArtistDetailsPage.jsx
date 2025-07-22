@@ -17,22 +17,21 @@ const ArtistDetailsPage = () => {
   const artistId = id?.split("-")[0];
   const [pageIndex, setPageIndex] = useState(1);
 
-  const {
-    data: artists = [],
-    isLoading,
-    error,
-  } = useGetartistQuery({
+  const { data, isLoading, error } = useGetartistQuery({
     page: pageIndex,
     limit: 10,
   });
 
-  const artist = artists.find((a) => a.ArtistMasterid?.toString() === artistId);
+  const artistList = data?.Artists || [];
+  const artist = artistList.find(
+    (a) => a.ArtistMasterid?.toString() === artistId
+  );
 
   useEffect(() => {
-    if (!artist && artists.length > 0) {
+    if (!artist && artistList.length > 0) {
       setPageIndex((prev) => prev + 1);
     }
-  }, [artist, artists]);
+  }, [artist, artistList]);
 
   const renderSkeleton = () => (
     <Box sx={{ py: 6 }}>

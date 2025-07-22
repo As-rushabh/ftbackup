@@ -23,6 +23,7 @@ export default function App() {
   useEffect(() => {
     const fetchIP = async () => {
       const ip = await getIpAddress();
+      dispatch(setTrackingData({ IpAddress: ip }));
       setIp(ip);
     };
     fetchIP();
