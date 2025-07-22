@@ -16,7 +16,7 @@ app.use("/gateway", visitorsTrackingRoutes);
 app.use(cors());
 app.use(
   cors({
-    origin: "https://actopass-react.onrender.com",
+    origin: "https://actopass.onrender.com/",
     credentials: true,
   })
 );
