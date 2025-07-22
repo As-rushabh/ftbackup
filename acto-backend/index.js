@@ -4,7 +4,7 @@ const app = express();
 const jwt = require("jsonwebtoken");
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
-const cors = require("cors");
+// const cors = require("cors");
 const bookingRoutes = require("./routes/booking");
 const finalizeRoutes = require("./routes/verify-and-finalize");
 const visitorsTrackingRoutes = require("./routes/visitorsTracking");
@@ -13,13 +13,13 @@ app.use(express.urlencoded({ extended: true, limit: "3mb" }));
 app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
 app.use("/gateway", visitorsTrackingRoutes);
-app.use(cors());
-app.use(
-  cors({
-    origin: "https://actopass-rush.onrender.com/",
-    credentials: true,
-  })
-);
+// app.use(cors());
+// app.use(
+//   cors({
+//     origin: "https://actopass-rush.onrender.com/",
+//     credentials: true,
+//   })
+// );
 
 const PORT = process.env.PORT || 9000;
 
