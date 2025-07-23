@@ -501,10 +501,7 @@ export default function BookingFlow() {
 
     if (eventMasterId) {
       navigate(`/event/booking-summary/${eventMasterId}`, {
-        state: {
-          eventMasterId,
-          bookingData,
-        },
+        state: { eventMasterId, bookingData },
       });
 
       // Reset states after navigation
@@ -909,7 +906,7 @@ export default function BookingFlow() {
             borderRadius: 4,
             backgroundColor: "#fff",
             px: { xs: 2, sm: 4 },
-            py: { xs: 3, sm: 4 },          
+            py: { xs: 3, sm: 4 },
             overflow: "visible",
             boxShadow: "0 8px 24px rgba(0,0,0,0.06)",
             position: "relative",

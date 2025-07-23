@@ -3,14 +3,14 @@ const express = require("express");
 const cors = require("cors");
 const jwt = require("jsonwebtoken");
 const app = express();
-
+const path = require("path");
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
 
 // ✅ Apply CORS correctly here BEFORE routes
 app.use(
   cors({
-    origin: "https://actopass-rush.onrender.com", 
+    origin: "*",
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
@@ -33,6 +33,8 @@ app.get("/", (req, res) => {
   res.send("FastTicket API is working ✅");
 });
 
+// Static files from React
+
 // Proxy route for city list
 app.get("/gateway/citylist", async (req, res) => {
   try {
@@ -50,9 +52,10 @@ app.get("/gateway/citylist", async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 9000;
+
 
 //
+
 app.get("/gateway/events/:city/:page", async (req, res) => {
   const { city, page } = req.params;
 
@@ -73,6 +76,7 @@ app.get("/gateway/events/:city/:page", async (req, res) => {
   }
 });
 //artist
+
 app.get("/gateway/artists/:page/:limit", async (req, res) => {
   try {
     const { page, limit } = req.params;
@@ -575,7 +579,7 @@ app.get("/gateway/discount/upcoming/:pageIndex/:pageSize", async (req, res) => {
     const data = await response.json();
     res.status(response.status).json(data);
   } catch (err) {
-    console.error("Error fetching upcoming discounts:", err);
+    console.error("Error fetching upcoming discounts", err);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -595,7 +599,7 @@ app.get("/gateway/search/event-city", async (req, res) => {
     const data = await response.json();
     res.status(response.status).json(data);
   } catch (err) {
-    console.error("Error in /gateway/search/event-city:", err);
+    console.error("Error in /gateway/search/event-city", err);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -614,7 +618,7 @@ app.get("/gateway/search/city", async (req, res) => {
     const data = await response.json();
     res.status(response.status).json(data);
   } catch (err) {
-    console.error("Error in /gateway/search/city:", err);
+    console.error("Error in /gateway/search/city", err);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -792,6 +796,13 @@ app.post("/gateway/list-your-show", async (req, res) => {
   }
 });
 
+app.use(express.static(path.join(__dirname, "dist")));
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "dist", "index.html"));
+});
+
+
+const PORT = process.env.PORT || 9000;
 app.listen(PORT, () => {
   console.log(`✅ Actopass Server started on port http://localhost:${PORT}`);
 });
