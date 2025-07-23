@@ -59,7 +59,7 @@ const BookingSummary = () => {
   const [availableCoupons, setAvailableCoupons] = useState([]);
   const [readyToFetchCoupons, setReadyToFetchCoupons] = useState(false);
   const [loadingCoupons, setLoadingCoupons] = useState(false);
-    const [ip, setIp] = useState("");
+  const [ip, setIp] = useState("");
   const dispatch = useDispatch();
   const [trackVisitor] = useTrackVisitorMutation();
   const {
