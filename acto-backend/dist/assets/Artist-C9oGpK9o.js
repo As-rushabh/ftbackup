@@ -1,0 +1,1 @@
+import{m as a}from"./index-BvqD1ZnX.js";const s=a.injectEndpoints({endpoints:i=>({getartist:i.query({query:({page:t=1,limit:r=10})=>`gateway/artists/${t}/${r}`,transformResponse:t=>(t==null?void 0:t.data)||{Artists:[]}})}),overrideExisting:!0}),{useGetartistQuery:n}=s;export{n as u};

@@ -4,7 +4,7 @@
   "description": "Fast Ticket",
   "license": "ISC",
   "author": "",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "dev": "node index.js",

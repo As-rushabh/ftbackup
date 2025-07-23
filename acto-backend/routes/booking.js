@@ -1,14 +1,15 @@
-const express = require("express");
-const authenticateUser = require("../middlewares/authMiddleware");
-const {
+import express from "express";
+
+import {
   generateUniqueKey,
   generateCustomerUniqueId,
-} = require("../utils/keyUtils");
-const { generateXVerify } = require("../utils/verifyUtils");
+} from "../utils/keyUtils.js";
+import { generateXVerify } from "../utils/verifyUtils.js";
+
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
-const router = express.Router();
 
+const router = express.Router();
 router.post("/start-payment", async (req, res) => {
   const {
     mobileNumber,
@@ -126,4 +127,4 @@ router.post("/start-payment", async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

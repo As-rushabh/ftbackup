@@ -1,4 +1,4 @@
-const generateUniqueKey = (mobileNumber, name, paymentAmount) => {
+export const generateUniqueKey = (mobileNumber, name, paymentAmount) => {
   const prefix = "MT";
   const timestamp = Date.now().toString().slice(-8);
   const shortName = name.replace(/[^a-zA-Z0-9]/g, "").substring(0, 5);
@@ -14,7 +14,7 @@ const generateUniqueKey = (mobileNumber, name, paymentAmount) => {
   return rawKey.substring(0, 35);
 };
 
-const generateCustomerUniqueId = (name, mobileNumber, eventName) => {
+export const generateCustomerUniqueId = (name, mobileNumber, eventName) => {
   const shortFirstName = name.replace(/[^a-zA-Z0-9]/g, "").substring(0, 5);
   const eventShortName = eventName.replace(/[^a-zA-Z0-9]/g, "").substring(0, 5);
   const phoneLast4 = mobileNumber.slice(-4);
@@ -29,4 +29,4 @@ const generateCustomerUniqueId = (name, mobileNumber, eventName) => {
   return rawKey.substring(0, 30);
 };
 
-module.exports = { generateUniqueKey, generateCustomerUniqueId };
+

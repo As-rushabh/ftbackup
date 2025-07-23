@@ -1,9 +1,20 @@
-require("dotenv").config();
-const express = require("express");
-const cors = require("cors");
-const jwt = require("jsonwebtoken");
+import dotenv from "dotenv";
+dotenv.config();
+
+import express from "express";
+import cors from "cors";
+import jwt from "jsonwebtoken";
+import path from "path";
+import { fileURLToPath } from "url";
+import bookingRoutes from "./routes/booking.js";
+import finalizeRoutes from "./routes/verify-and-finalize.js";
+import visitorsTrackingRoutes from "./routes/visitorsTracking.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const app = express();
-const path = require("path");
+
+// Optional fetch support
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
 
@@ -15,18 +26,10 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
-app.use(express.static(path.join(__dirname, "dist")));
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "dist", "index.html"));
-});
 app.use(express.json({ limit: "3mb" }));
 app.use(express.urlencoded({ extended: true, limit: "3mb" }));
 
 // Routes
-const bookingRoutes = require("./routes/booking");
-const finalizeRoutes = require("./routes/verify-and-finalize");
-const visitorsTrackingRoutes = require("./routes/visitorsTracking");
-
 app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
 app.use("/gateway", visitorsTrackingRoutes);
@@ -54,8 +57,6 @@ app.get("/gateway/citylist", async (req, res) => {
     res.status(500).json({ message: "Server Error" });
   }
 });
-
-
 
 //
 
@@ -799,12 +800,11 @@ app.post("/gateway/list-your-show", async (req, res) => {
   }
 });
 
+// Serve static React files
 app.use(express.static(path.join(__dirname, "dist")));
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "dist", "index.html"));
-});
-
-
+// app.get("*", (req, res) => {
+//   res.sendFile(path.join(__dirname, "dist", "index.html"));
+// });
 const PORT = process.env.PORT || 9000;
 app.listen(PORT, () => {
   console.log(`✅ Actopass Server started on port http://localhost:${PORT}`);
