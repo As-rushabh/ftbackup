@@ -3,10 +3,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 export const api = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
-    baseUrl:
-      import.meta.env.VITE_API_URL ||
-      "https://actopass-react.onrender.com" ||
-      "/",
+    baseUrl: "/",
     prepareHeaders: (headers, { getState }) => {
       const user = getState()?.auth?.user;
       const token =

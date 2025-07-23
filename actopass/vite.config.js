@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/gateway": {
-        target: "https://actopass-backend.onrender.com/",
+        target: "http://localhost:9000/",
         changeOrigin: true,
         secure: false,
       },
