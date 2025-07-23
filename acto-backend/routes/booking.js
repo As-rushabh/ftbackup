@@ -1,10 +1,10 @@
-import express from "express";
+const express = require("express");
 
-import {
+const {
   generateUniqueKey,
   generateCustomerUniqueId,
-} from "../utils/keyUtils.js";
-import { generateXVerify } from "../utils/verifyUtils.js";
+} = require("../utils/keyUtils");
+const { generateXVerify } = require("../utils/verifyUtils");
 
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
@@ -127,4 +127,4 @@ router.post("/start-payment", async (req, res) => {
   }
 });
 
-export default router;
+module.exports = router;

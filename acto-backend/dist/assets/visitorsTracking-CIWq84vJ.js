@@ -1,1 +1,0 @@
-import{m as o}from"./index-BvqD1ZnX.js";const r=o.injectEndpoints({endpoints:i=>({trackVisitor:i.mutation({query:t=>({url:"/gateway/visitors-tracking",method:"POST",body:t})})}),overrideExisting:!0}),{useTrackVisitorMutation:n}=r;export{n as u};

@@ -1,15 +1,11 @@
-import express from "express";
-import { generateXVerify } from "../utils/verifyUtils.js";
-import dotenv from "dotenv";
-dotenv.config();
-
-
+const express = require("express");
+require("dotenv").config();
+const { generateXVerify } = require("../utils/verifyUtils");
 
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
 
 const router = express.Router();
-
 const trackVisitors = async (payload) => {
   try {
     const res = await fetch(
@@ -202,5 +198,4 @@ router.post("/verify-and-finalize", async (req, res) => {
   }
 });
 
-
-export default router;
+module.exports = router;

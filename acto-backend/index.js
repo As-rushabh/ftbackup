@@ -1,31 +1,30 @@
-import dotenv from "dotenv";
-dotenv.config();
+require("dotenv").config();
 
-import express from "express";
-import cors from "cors";
-import jwt from "jsonwebtoken";
-import path from "path";
-import { fileURLToPath } from "url";
-import bookingRoutes from "./routes/booking.js";
-import finalizeRoutes from "./routes/verify-and-finalize.js";
-import visitorsTrackingRoutes from "./routes/visitorsTracking.js";
+const express = require("express");
+// const cors = require("cors");
+const jwt = require("jsonwebtoken");
+// import path from "path";
+// import { fileURLToPath } from "url";
+const bookingRoutes = require("./routes/booking");
+const finalizeRoutes = require("./routes/verify-and-finalize");
+const visitorsTrackingRoutes = require("./routes/visitorsTracking");
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// const __filename = fileURLToPath(import.meta.url);
+// const __dirname = path.dirname(__filename);
 const app = express();
-
+// app.use(cors());
 // Optional fetch support
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
 
 // ✅ Apply CORS correctly here BEFORE routes
-app.use(
-  cors({
-    origin: "*",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  })
-);
+// app.use(
+//   cors({
+//     origin: "/",
+//     methods: ["GET", "POST", "PUT", "DELETE"],
+//     allowedHeaders: ["Content-Type", "Authorization"],
+//   })
+// );
 app.use(express.json({ limit: "3mb" }));
 app.use(express.urlencoded({ extended: true, limit: "3mb" }));
 
@@ -801,7 +800,7 @@ app.post("/gateway/list-your-show", async (req, res) => {
 });
 
 // Serve static React files
-app.use(express.static(path.join(__dirname, "dist")));
+// app.use(express.static(path.join(__dirname, "dist")));
 // app.get("*", (req, res) => {
 //   res.sendFile(path.join(__dirname, "dist", "index.html"));
 // });

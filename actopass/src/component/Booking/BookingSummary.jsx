@@ -59,6 +59,7 @@ const BookingSummary = () => {
   const [availableCoupons, setAvailableCoupons] = useState([]);
   const [readyToFetchCoupons, setReadyToFetchCoupons] = useState(false);
   const [loadingCoupons, setLoadingCoupons] = useState(false);
+    const [ip, setIp] = useState("");
   const dispatch = useDispatch();
   const [trackVisitor] = useTrackVisitorMutation();
   const {
@@ -82,21 +83,28 @@ const BookingSummary = () => {
   const [bookingData, setBookingData] = useState(() => {
     return location?.state?.bookingData || null;
   });
+  console.log("data", bookingData);
+
+  // useEffect(() => {
+  //   if (!bookingData) {
+  //     enqueueSnackbar("Booking data missing. Redirecting back.", {
+  //       variant: "error",
+  //     });
+  //     navigate("/", { replace: true });
+  //   }
+  // }, [bookingData, enqueueSnackbar, navigate]);
+
+  // if (!bookingData) {
+  //   return null;
+  // }
 
   useEffect(() => {
-    if (location?.state?.bookingData) {
-      setBookingData(location.state.bookingData);
-    }
-  }, [location?.state?.bookingData]);
-
-  if (!bookingData) {
-    enqueueSnackbar("Booking data missing. Redirecting back.", {
-      variant: "error",
-    });
-    navigate("/", { replace: true });
-    return null;
-  }
-  const ip = getIpAddress();
+    const updateTracking = async () => {
+      const ip = await getIpAddress();
+      setIp(ip);
+    };
+    updateTracking();
+  }, []);
   // const reduxBookingData = useSelector((state) => state.booking.bookingData);
   // const bookingData = location.state || reduxBookingData;
   // useEffect(() => {
@@ -476,11 +484,7 @@ const BookingSummary = () => {
       dispatch(openLoginModal());
     }
   };
-  useEffect(() => {
-    if (!bookingData?.eventName) {
-      navigate("/", { replace: true });
-    }
-  }, [bookingData, navigate]);
+
   const handleSelectCoupon = (coupon) => {
     setSelectedCoupon(coupon);
     setDrawerOpen(false);

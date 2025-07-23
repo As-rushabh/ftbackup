@@ -8,7 +8,7 @@ export default defineConfig({
       "/gateway": {
         target: "http://localhost:9000",
         changeOrigin: true,
-        secure: true,
+        secure: false,
       },
       "/UserProfile": {
         target: "https://actopassliveapi.actopass.co.in",
@@ -17,7 +17,7 @@ export default defineConfig({
       },
     },
   },
-  build: {
-    outDir: "dist",
-  },
+  // build: {
+  //   outDir: "dist",
+  // },
 });

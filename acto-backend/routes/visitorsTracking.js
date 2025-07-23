@@ -1,9 +1,7 @@
-import express from "express";
+const express = require("express");
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
-import dotenv from "dotenv";
-dotenv.config();
-
+require("dotenv").config();
 
 const router = express.Router();
 
@@ -37,5 +35,4 @@ router.post("/visitors-tracking", async (req, res) => {
   }
 });
 
-
-export default router;
+module.exports = router;

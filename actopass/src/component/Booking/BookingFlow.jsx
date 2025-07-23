@@ -500,7 +500,7 @@ export default function BookingFlow() {
     // dispatch(setBookingData(bookingData));
 
     if (eventMasterId) {
-      navigate(`/event/booking-summary/${eventMasterId}`, {
+      navigate(`/event/bookingsummary/${eventMasterId}`, {
         state: { eventMasterId, bookingData },
       });
 

@@ -104,7 +104,7 @@ export default function AppRoutes() {
         { path: "/search", element: <SearchPage /> },
         { path: "discounts-offers", element: <DiscountEvents /> },
         {
-          path: "event/booking-summary/:eventMasterId",
+          path: "event/bookingsummary/:eventMasterId",
           element: <BookingSummary />,
         },
         {
