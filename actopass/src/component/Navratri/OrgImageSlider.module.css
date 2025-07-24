@@ -1,0 +1,119 @@
+.orgSliderWrapper {
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+
+.orgTitle {
+    color: #ffffff;
+    margin-top: 20px !important;
+    margin-bottom: 15px !important;
+}
+
+.orgSubheading {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 30px !important;
+}
+
+.orgSliderContainer {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+}
+
+.orgSliderTrack {
+    display: flex;
+    width: max-content;
+    gap: 20px;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-fill-mode: forwards;
+}
+
+.orgScrollLeft {
+    animation-name: orgScrollLeft;
+}
+
+.orgScrollRight {
+    animation-name: orgScrollRight;
+}
+
+@keyframes orgScrollLeft {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes orgScrollRight {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.orgSliderImage {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+    object-fit: cover;
+    background: linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box;
+    border: 3px dashed transparent !important;
+    border-radius: 50% !important;
+    /* padding: 10px;
+    border: 2px dashed #d48900;
+    border-radius: 50%; */
+}
+
+.orgFadeBottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 200px;
+    width: 100%;
+    background: linear-gradient(to top, #481277 10%, transparent 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+@media (max-width: 600px) {
+    .orgSliderImage {
+        width: 100px;
+        height: 100px;
+    }
+
+    .orgTitle {
+        font-size: 24px;
+    }
+
+    .orgSubheading {
+        font-size: 16px;
+    }
+}
+
+.orgFadeLeft,
+.orgFadeRight {
+    position: absolute;
+    top: 0;
+    width: 100px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.orgFadeLeft {
+    left: 0;
+    background: linear-gradient(to right, #481277 0%, transparent 100%);
+}
+
+.orgFadeRight {
+    right: 0;
+    background: linear-gradient(to left, #481277 0%, transparent 100%);
+}
