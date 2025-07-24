@@ -1,0 +1,58 @@
+@font-face {
+    font-family: 'baltster';
+    src: url('../src/component/Navratri/BaltsterRegular.ttf') format('truetype');
+    font-weight: unset;
+}
+
+.wrapper {
+    overflow: hidden;
+    width: 100%;
+    white-space: nowrap;
+    padding: 8px 0;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    rotate: 357deg;
+    margin: 60px 0;
+}
+
+.marquee {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: scroll linear infinite;
+}
+
+.track {
+    display: flex;
+    gap: 50px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.item {
+    flex-shrink: 0;
+    font-family: 'baltster' !important;
+    font-weight: normal;
+    /* font-family: 'Lexend Deca'; */
+    color: #481277;
+    /* font-weight: 500; */
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(0%);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Responsive text */
+@media (max-width: 768px) {
+    .track {
+        font-size: 1.1rem;
+        gap: 30px;
+    }
+}

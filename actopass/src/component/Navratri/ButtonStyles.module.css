@@ -1,0 +1,64 @@
+/* ButtonStyles.module.css */
+
+.navratribtn {
+    --yellow-dark: #c29000;
+    --yellow: #ffd700;
+    --yellow-light: #facc36;
+    --white: #b29808;
+
+    border-radius: 8px;
+    width: 100%;
+    /* height: 48px; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0px 20px;
+    border: none;
+    color: var(--white);
+    position: relative;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+    background-color: var(--yellow-dark);
+    z-index: 0;
+    overflow: hidden;
+}
+
+.navratribtn::before,
+.navratribtn::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    border-radius: 25px;
+    background: linear-gradient(45deg,
+            var(--yellow-dark),
+            var(--yellow),
+            var(--yellow-light),
+            var(--yellow),
+            var(--yellow-dark));
+    background-size: 400%;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    z-index: -1;
+    animation: glowBorder 15s linear infinite;
+}
+
+@keyframes glowBorder {
+    0% {
+        background-position: 0 0;
+    }
+
+    50% {
+        background-position: 400% 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+.navratribtn::after {
+    /* filter: blur(40px); */
+    border-radius: 25px;
+}
