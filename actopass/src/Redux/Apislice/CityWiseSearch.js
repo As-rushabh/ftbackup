@@ -22,6 +22,9 @@
       getEventsDetails: builder.query({
         query: ({ eventMasterId }) => `gateway/event/details/${eventMasterId}`,
       }),
+      getPremiumEvents: builder.query({
+        query: ({ eventMasterId }) => `gateway/premium-event/${eventMasterId}`,
+      }),
 
       getListofVenues: builder.query({
         query: ({ eventMasterId, OrganizerLoginid }) =>
@@ -56,6 +59,7 @@
   export const {
     useGetwiseCityQuery,
     useGetEventsDetailsQuery,
+    useGetPremiumEventsQuery,
     useGetListofVenuesQuery,
     useGetEventsDateTimeQuery,
     useGetTicketTypeQuery,

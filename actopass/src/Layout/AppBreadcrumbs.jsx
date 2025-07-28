@@ -79,6 +79,7 @@ const AppBreadcrumbs = () => {
   const hiddenPatternPaths = [
     "/event/:eventMasterId/booking-flow",
     "/event/booking-summary/:eventMasterId",
+    "/event/:eventMasterId",
   ];
 
   const hiddenPathPrefixes = []; // optional

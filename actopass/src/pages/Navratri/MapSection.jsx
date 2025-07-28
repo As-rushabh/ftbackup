@@ -1,41 +1,40 @@
-import { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Box,
-  Button,
-  Modal,
-  IconButton,
-  useTheme,
-  useMediaQuery,
   Container,
   Typography,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-// import image from "../../images/images"; // ✅ your image file
-import { images } from "../../component/image";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
-const MapSection = () => {
-  const [open, setOpen] = useState(false);
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
+
+/**
+ * Props:
+ * - imageList: Array of objects with { Event_FilePath }
+ */
+const MapSection = ({ imageList = [] }) => {
+  const [isOpen, setIsOpen] = useState(false);
   const theme = useTheme();
+  const [photoIndex, setPhotoIndex] = useState(0);
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+  // Normalize image structure
+  const images = imageList.map((img) => ({
+    src: img.Event_FilePath,
+  }));
 
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
-  const handleOpen = () => setOpen(true);
-  const handleClose = () => setOpen(false);
+  if (!images.length) return null;
 
   return (
     <>
-      <Container maxWidth="lg" sx={{ mt: 8 }}>
+      <Container maxWidth="lg" sx={{ mt: 15 }}>
         <Typography
           variant={isMobile ? "h5" : "h4"}
           align="center"
@@ -50,105 +49,60 @@ const MapSection = () => {
           align="center"
           color="white"
           gutterBottom
-          sx={{ mb: {xs: "40px", md: "40px" }}}
+          sx={{ mb: { xs: "40px", md: "40px" } }}
         >
           Where the Vibes Begin
         </Typography>
       </Container>
 
-      <Container maxWidth="lg">
-        <Box
-          sx={{
-            position: "relative",
-            height: isMobile ? "50vh" : "60vh",
-            overflow: "hidden",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "flex-end",
-          }}
+      <Box
+        sx={{
+          borderRadius: 2,
+          overflow: "hidden",
+          maxWidth: "100%",
+          mb: 4,
+          mt: 4,
+        }}
+      >
+        <Swiper
+          modules={[Pagination]}
+          pagination={{ clickable: true }}
+          spaceBetween={10}
+          slidesPerView={1}
+          loop
+          onSlideChange={(swiper) => setPhotoIndex(swiper.realIndex)}
+          style={{ width: "100%", Height: "auto" }}
         >
-          <Box
-            component="img"
-            src={images.navratrimap}
-            alt="Venue Preview"
-            sx={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              maskImage:
-                "linear-gradient(to bottom, black 60%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, black 60%, transparent 100%)",
-            }}
-          />
+          {images.map((img, index) => (
+            <SwiperSlide key={index}>
+              <img
+                src={img.src}
+                alt={`venue-slide-${index}`}
+                onClick={() => setIsOpen(true)}
+                style={{
+                  width: "100%",
+                  height: "auto",
+                  maxHeight: "450px",
+                  objectFit: "cover",
+                  cursor: "zoom-in",
+                  borderRadius: 8,
 
-          <Button
-            variant="contained"
-            sx={{
-              mt: 2,
-              mb: 4,
-              zIndex: 2,
-              backgroundColor: "#fff",
-              color: "#000",
-              fontWeight: 600,
-              "&:hover": {
-                backgroundColor: "#f5f5f5",
-              },
-            }}
-            onClick={handleOpen}
-          >
-            View Full Map
-          </Button>
-        </Box>
-      </Container>
+                  display: "block",
+                  margin: "0 auto",
+                }}
+              />
+            </SwiperSlide>
+          ))}
+        </Swiper>
 
-      {/* Modal View */}
-      <Modal open={open} onClose={handleClose}>
-        <Box
-          sx={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100vw",
-            height: "100vh",
-            backgroundColor: "rgba(0,0,0,0.95)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 9999,
-          }}
-        >
-          <IconButton
-            onClick={handleClose}
-            sx={{
-              position: "absolute",
-              top: 16,
-              right: 16,
-              color: "#fff",
-              backgroundColor: "rgba(0,0,0,0.5)",
-              "&:hover": {
-                backgroundColor: "rgba(0,0,0,0.7)",
-              },
-            }}
-          >
-            <CloseIcon />
-          </IconButton>
-
-          <Box
-            component="img"
-            src={images.navratrimap}
-            alt="Full Venue Map"
-            sx={{
-              maxWidth: "90%",
-              maxHeight: "90%",
-              objectFit: "contain",
-              borderRadius: 2,
-              boxShadow: 4,
-            }}
-          />
-        </Box>
-      </Modal>
+        <Lightbox
+          open={isOpen}
+          close={() => setIsOpen(false)}
+          slides={images}
+          index={photoIndex}
+          on={{ view: ({ index }) => setPhotoIndex(index) }}
+        />
+      </Box>
     </>
   );
 };

@@ -42,14 +42,17 @@ const PhonePeRedirectHandler = () => {
     const token =
       localStorage.getItem("AuthorizationKey") || user?.AuthorizationKey;
     try {
-      const response = await fetch("/gateway/finalize/verify-and-finalize", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ transactionId: merchantTransactionId }),
-      });
+      const response = await fetch(
+        "/gateway/finalize/verify-and-finalize",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ transactionId: merchantTransactionId }),
+        }
+      );
 
       const result = await response.json();
       if (result?.success) {
@@ -110,81 +113,89 @@ const PhonePeRedirectHandler = () => {
     }
   };
 
-  useEffect(() => {
-    const checkPaymentStatus = async () => {
-      if (!merchantTransactionId || hasCheckedStatusRef.current) return;
-      hasCheckedStatusRef.current = true;
+useEffect(() => {
+  const checkPaymentStatus = async () => {
+    if (!merchantTransactionId || hasCheckedStatusRef.current) return;
+    hasCheckedStatusRef.current = true;
 
-      const { MERCHANT_ID, SALT, SALT_INDEX, PHONE_PE_BASE_URL } = CONFIG;
-      const urlPath = `/pg/v1/status/${MERCHANT_ID}/${merchantTransactionId}`;
-      const xVerify = sha256(urlPath + SALT) + "###" + SALT_INDEX;
+    const { MERCHANT_ID, SALT, SALT_INDEX, PHONE_PE_BASE_URL } = CONFIG;
+    const urlPath = `/pg/v1/status/${MERCHANT_ID}/${merchantTransactionId}`;
+    const xVerify = sha256(urlPath + SALT) + "###" + SALT_INDEX;
 
+    try {
+      const res = await fetch(`${PHONE_PE_BASE_URL}${urlPath}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "X-VERIFY": xVerify,
+          "X-MERCHANT-ID": MERCHANT_ID,
+        },
+      });
+
+      const rawText = await res.text(); 
+      let result;
       try {
-        const res = await fetch(`${PHONE_PE_BASE_URL}${urlPath}`, {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            "X-VERIFY": xVerify,
-            "X-MERCHANT-ID": MERCHANT_ID,
-          },
-        });
-
-        const result = await res.json();
-        const paymentStatus = result?.data?.state;
-
-        if (!hasNotifiedRef.current) {
-          const messageMap = {
-            COMPLETED: ["Payment Successful!", "success"],
-            PENDING: ["Payment is Pending!", "info"],
-            FAILED: ["Payment Failed!", "error"],
-          };
-
-          const [msg, variant] = messageMap[paymentStatus] || [
-            "Unknown Payment Status",
-            "warning",
-          ];
-
-          enqueueSnackbar(msg, { variant });
-          hasNotifiedRef.current = true;
-        }
-
-        if (paymentStatus === "COMPLETED") {
-          setStatus("success");
-          // 🎉 Confetti only once
-          if (!hasCelebratedRef.current) {
-            confetti({
-              particleCount: 150,
-              spread: 100,
-              origin: { y: 0.6 },
-            });
-            hasCelebratedRef.current = true;
-          }
-          await finalizeBackendBooking();
-
-          setTimeout(() => {
-            navigate(redirectPath, { replace: true });
-          }, 5000);
-        } else if (paymentStatus === "PENDING") {
-          setStatus("pending");
-          setTimeout(() => {
-            navigate("/", { replace: true });
-          }, 3000);
-        } else {
-          setStatus("failed");
-          setTimeout(() => {
-            navigate("/", { replace: true });
-          }, 3000);
-        }
-      } catch (error) {
-        console.error("Error verifying payment status:", error);
-        setStatus("failed");
-        enqueueSnackbar("Error verifying payment!", { variant: "error" });
-        setTimeout(() => navigate("/"), 3000);
+        result = JSON.parse(rawText); 
+      } catch (jsonError) {
+        console.error("PhonePe response is not valid JSON:\n", rawText);
+        throw new Error("Invalid JSON response from PhonePe");
       }
-    };
 
-    checkPaymentStatus();
-  }, [merchantTransactionId, redirectPath, navigate, enqueueSnackbar]);
+      const paymentStatus = result?.data?.state;
+
+      if (!hasNotifiedRef.current) {
+        const messageMap = {
+          COMPLETED: ["Payment Successful!", "success"],
+          PENDING: ["Payment is Pending!", "info"],
+          FAILED: ["Payment Failed!", "error"],
+        };
+
+        const [msg, variant] = messageMap[paymentStatus] || [
+          "Unknown Payment Status",
+          "warning",
+        ];
+
+        enqueueSnackbar(msg, { variant });
+        hasNotifiedRef.current = true;
+      }
+
+      if (paymentStatus === "COMPLETED") {
+        setStatus("success");
+
+        if (!hasCelebratedRef.current) {
+          confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+          hasCelebratedRef.current = true;
+        }
+
+        await finalizeBackendBooking();
+
+        setTimeout(() => {
+          navigate(redirectPath, { replace: true });
+        }, 5000);
+      } else if (paymentStatus === "PENDING") {
+        setStatus("pending");
+        setTimeout(() => {
+          navigate("/", { replace: true });
+        }, 3000);
+      } else {
+        setStatus("failed");
+        setTimeout(() => {
+          navigate("/", { replace: true });
+        }, 3000);
+      }
+    } catch (error) {
+      console.error("Error verifying payment status:", error);
+      setStatus("failed");
+      enqueueSnackbar("Error verifying payment!", { variant: "error" });
+      setTimeout(() => navigate("/"), 3000);
+    }
+  };
+
+  checkPaymentStatus();
+}, [merchantTransactionId, redirectPath, navigate, enqueueSnackbar]);
+
+
+
   useEffect(() => {
     if (status === "success") {
       const redirectTimer = setTimeout(() => {

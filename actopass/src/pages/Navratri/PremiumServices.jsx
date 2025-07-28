@@ -1,28 +1,21 @@
-import { Box, Container, Typography, useMediaQuery, useTheme } from "@mui/material";
-import { images } from "../../component/image"; // adjust the path if needed
+import {
+  Box,
+  Container,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 
-const services = [
-  { images: "acdome", label: "AC Dome" },
-  { images: "support", label: "24×7 Support" },
-  { images: "parking", label: "Hassle Parking" },
-  { images: "womensafety", label: "Women Safety" },
-];
+const PremiumServices = ({ services = [] }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-const PremiumServices = () => {
-    const theme = useTheme();
-    const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   return (
     <Box
       sx={{
         backgroundColor: "#481277",
-        pt: {
-          xs: 6,
-          md: 8,
-        },
-        pb: {
-          xs: 2,
-          md: 8,
-        },
+        pt: { xs: 6, md: 8 },
+        pb: { xs: 2, md: 8 },
       }}
     >
       <Container maxWidth="lg">
@@ -57,21 +50,18 @@ const PremiumServices = () => {
             mt: 4,
           }}
         >
-          {services.map((item, index) => (
+          {services.map((item) => (
             <Box
-              key={index}
+              key={item.PerminumServicesid}
               sx={{
                 width: { xs: "46%", sm: "48%", md: "20%" },
                 background:
                   "linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
                 border: "3px solid transparent !important",
                 borderRadius: "25px !important",
-                // borderRadius: "8px",
-                // padding: "8px 24px",
                 padding: "12px 24px",
                 display: "flex",
                 justifyContent: "space-between",
-                // flexDirection: "row",
                 flexDirection: "column",
                 alignItems: "center",
                 backgroundColor: "transparent",
@@ -79,12 +69,12 @@ const PremiumServices = () => {
             >
               <Box
                 component="img"
-                src={images[item.images]}
-                alt={item.label}
+                src={item.Icon}
+                alt={item.ServicesName}
                 sx={{ width: 40, height: 40, mb: 1 }}
               />
-              <Typography variant="subtitle1" color="white">
-                {item.label}
+              <Typography variant="subtitle1" color="white" align="center">
+                {item.ServicesName}
               </Typography>
             </Box>
           ))}

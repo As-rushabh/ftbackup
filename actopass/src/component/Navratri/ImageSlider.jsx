@@ -1,6 +1,4 @@
-// src/components/ImageSlider.jsx
 import React from "react";
-import { images } from "../../component/Navratri/navratriimg";
 import { Box, Typography, useMediaQuery, useTheme } from "@mui/material";
 import styles from "../../component/Navratri/ImageSlider.module.css";
 
@@ -9,21 +7,21 @@ const ImageSlider = ({
   speed = 80,
   title = "",
   subheading = "",
+  images = [],
 }) => {
-  const infiniteImages = [...images, ...images]; // Just duplicate once for smooth loop
+  const infiniteImages = [...images, ...images];
   const isLTR = direction === "ltr";
-
   const directionClass = isLTR ? styles.scrollRight : styles.scrollLeft;
 
   const animationStyle = {
     animationDuration: `${speed}s`,
-    };
-      const theme = useTheme();
-      const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  };
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
-    <Box className={styles.sliderWrapper} sx={{ mb: 2 }}>
-      {/* ✅ Conditionally show title & subheading */}
+    <Box className={styles.sliderWrapper} sx={{ mb: 1 }}>
       {title && (
         <Typography
           variant={isMobile ? "h5" : "h4"}
@@ -46,7 +44,6 @@ const ImageSlider = ({
       )}
 
       <Box className={styles.sliderContainer}>
-        {/* ✅ Apply both sliderTrack and direction class */}
         <Box
           className={`${styles.sliderTrack} ${directionClass}`}
           style={animationStyle}
@@ -62,7 +59,7 @@ const ImageSlider = ({
           ))}
         </Box>
 
-        {/* ✅ Fade only if LTR */}
+        {/* Optional fade if LTR */}
         {isLTR && <Box className={styles.fadeBottom} />}
       </Box>
     </Box>
