@@ -423,40 +423,39 @@ const BookingSummary = () => {
         });
         return;
       }
-      const res = await fetch("/gateway/booking/start-payment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          mobileNumber: storedPhone || phone,
-          name: user?.FullName || "User",
-          eventName: bookingData?.eventName || "Event",
-          paymentAmount: finalTotal,
-          bookingData,
-          email: email || bookingData.EmailId || "",
-          discountPayload,
+      const paymentData = {
+        mobileNumber: storedPhone || phone,
+        name: user?.FullName || "User",
+        eventName: bookingData?.eventName || "Event",
+        paymentAmount: finalTotal,
+        bookingData,
+        email: email || bookingData.EmailId || "",
+        discountPayload,
+        VisitorsTrackingId,
+        DeviceUniqueId,
+        DeviceType,
+        IpAddress,
+        Mobile_LoginId,
+      };
+      try {
+        const res = await createPayment(paymentData).unwrap();
 
-          VisitorsTrackingId,
-          // EventMasterId: bookingData?.EventMasterid,
-          DeviceUniqueId,
-          DeviceType,
-          IpAddress,
-          Mobile_LoginId,
-          // OrganizerLoginId: bookingData?.OrganizerLoginId,
-        }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.redirectUrl) {
-          window.location.replace(data.redirectUrl);
+        if (res?.redirectUrl) {
+          window.location.replace(res.redirectUrl);
+        } else {
+          enqueueSnackbar("Payment failed. Try again.", { variant: "error" });
         }
-      } else {
-        const errText = await res.text();
-        console.error("Backend failed:", errText);
-        alert("Failed to initiate payment.");
+      } catch (err) {
+        console.error("❌ Payment error:", err);
+        enqueueSnackbar(err?.data?.message || "Unexpected error occurred.", {
+          variant: "error",
+        });
       }
     } catch (err) {
       console.error("ProceedToPay Error:", err);
-      alert("Unexpected error occurred.");
+      enqueueSnackbar(err?.data?.message || "Payment failed", {
+        variant: "error",
+      });
     } finally {
       setClicked(false);
     }

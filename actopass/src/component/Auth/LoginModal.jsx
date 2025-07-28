@@ -27,13 +27,12 @@ import { closeLoginModal, login, setUser } from "../../Redux/Slice/Authslice";
 import {
   useCheckMobileExistsMutation,
   useCreateMobilenumberMutation,
+  useVerifyOtpMutation,
 } from "../../Redux/Apislice/Auth";
 import { useGetCityQuery } from "../../Redux/Apislice/City";
 
 import { useSnackbar } from "notistack";
 import { images } from "../image";
-import verifyOtp from "../Otp/VerifyOtp";
-
 
 export default function LoginModal() {
   const dispatch = useDispatch();
@@ -48,6 +47,7 @@ export default function LoginModal() {
   const { data: cityData = [] } = useGetCityQuery();
   const [checkMobileExists] = useCheckMobileExistsMutation();
   const [createMobilenumber] = useCreateMobilenumberMutation();
+  const [verifyOtp] = useVerifyOtpMutation();
 
   const validationSchemas = {
     login: Yup.object({
@@ -110,7 +110,11 @@ export default function LoginModal() {
   const handleOtp = async (otp) => {
     try {
       setIsLoading(true);
-      const res = await verifyOtp(loginData?.MobileNo, otp);
+
+      const res = await verifyOtp({
+        mobile: loginData?.MobileNo,
+        otp: otp,
+      }).unwrap();
       if (!res.success) {
         enqueueSnackbar(res.message || "Invalid OTP", { variant: "error" });
         return;

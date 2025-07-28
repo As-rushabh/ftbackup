@@ -10,7 +10,8 @@ import LoginModal from "../component/Auth/LoginModal";
 import ProtectedRoute from "./ProtectedRoute";
 import Tickitlayout from "../Layout/Tickitlayout";
 import PhonePeRedirectHandler from "../component/Booking/PhonePepedirectHandler";
-
+import Navratridetails from "../pages/Navratri/Navratridetails";
+// import Navratridetails from "../pages/Navratri/Navratridetails";
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
 const About = Loadable(lazy(() => import("../pages/About")));
@@ -76,6 +77,9 @@ const ListYourShowLogin = Loadable(
 const ListYourShowForm = Loadable(
   lazy(() => import("../pages/ListYourShowForm"))
 );
+const NavratriDetails = Loadable(
+  lazy(() => import("../pages/Navratri/Navratridetails"))
+);
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
@@ -96,6 +100,8 @@ export default function AppRoutes() {
         { path: "organisers-terms", element: <OrganisersTerms /> },
         { path: "blog/:slug", element: <BlogDetails /> },
         { path: "event/:eventMasterId", element: <EventDetails /> },
+
+        { path: "navratri/:eventMasterId", element: <Navratridetails /> },
         // { path: "event-details", element: <EventDetails /> },
         { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
         // { path: "event/booking-flow", element: <BookingFlow /> },

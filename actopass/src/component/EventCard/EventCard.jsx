@@ -22,7 +22,9 @@ export default function EventCard({ data }) {
   const navigate = useNavigate();
   const handleClick = () => {
     if (data?.EventMasterid) {
-      navigate(`/event/${data.EventMasterid}`);
+      data.Ispremium
+        ? navigate(`/navratri/${data.EventMasterid}`)
+        : navigate(`/event/${data.EventMasterid}`);
     }
   };
 

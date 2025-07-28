@@ -52,9 +52,16 @@ const SearchResults = ({
   const results = data?.data?.UpcomingEventsView || [];
   if (!keyword || isLoading) return null;
 
-  const handleCardClick = (eventId) => {
+  const handleCardClick = (item) => {
     setShowResults(false);
-    navigate(`/event/${eventId}`);
+
+    if (item?.EventMasterid) {
+      const route = item.Ispremium
+        ? `/navratri/${item.EventMasterid}`
+        : `/event/${item.EventMasterid}`;
+
+      navigate(route);
+    }
   };
 
   const handleViewAllClick = () => {
@@ -106,7 +113,7 @@ const SearchResults = ({
           {results.slice(0, 3).map((item) => (
             <Card
               key={item.EventMasterid}
-              onClick={() => handleCardClick(item.EventMasterid)}
+              onClick={() => handleCardClick(item)}
               sx={{
                 width: "100%",
                 maxWidth: "195px",

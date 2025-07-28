@@ -144,7 +144,11 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
   return (
     <Card
       onClick={() => {
-        if (event?.EventMasterid) onClick(event.EventMasterid);
+        if (event?.EventMasterid) {
+          event.Ispremium
+            ? navigate(`/navratri/${event.EventMasterid}`)
+            : navigate(`/event/${event.EventMasterid}`);
+        }
       }}
       sx={styles.card}
     >

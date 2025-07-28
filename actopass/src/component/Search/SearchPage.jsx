@@ -97,7 +97,14 @@ const SearchPage = () => {
                   sx={styles.gridItem}
                 >
                   <Card
-                    onClick={() => navigate(`/event/${event?.EventMasterid}`)}
+                    onClick={() => {
+                      if (event?.EventMasterid) {
+                        const route = event.Ispremium
+                          ? `/navratri/${event.EventMasterid}`
+                          : `/event/${event.EventMasterid}`;
+                        navigate(route);
+                      }
+                    }}
                     sx={styles.card}
                   >
                     <CardMedia

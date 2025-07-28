@@ -1,14 +1,12 @@
 require("dotenv").config();
-
 const express = require("express");
-// const cors = require("cors");
+const cors = require("cors");
 const jwt = require("jsonwebtoken");
 // import path from "path";
 // import { fileURLToPath } from "url";
 const bookingRoutes = require("./routes/booking");
 const finalizeRoutes = require("./routes/verify-and-finalize");
 const visitorsTrackingRoutes = require("./routes/visitorsTracking");
-
 // const __filename = fileURLToPath(import.meta.url);
 // const __dirname = path.dirname(__filename);
 const app = express();
@@ -16,15 +14,24 @@ const app = express();
 // Optional fetch support
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
-
-// ✅ Apply CORS correctly here BEFORE routes
-// app.use(
-//   cors({
-//     origin: "/",
-//     methods: ["GET", "POST", "PUT", "DELETE"],
-//     allowedHeaders: ["Content-Type", "Authorization"],
-//   })
-// );
+//  Apply CORS correctly here BEFORE routes
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://b8bwjp1w-5173.inc1.devtunnels.ms",
+];
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS: " + origin));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 app.use(express.json({ limit: "3mb" }));
 app.use(express.urlencoded({ extended: true, limit: "3mb" }));
 
@@ -35,8 +42,8 @@ app.use("/gateway", visitorsTrackingRoutes);
 
 // Test route
 app.get("/", (req, res) => {
-  res.send("FastTicket API is working ✅");
-});
+  res.send("FastTicket API is working");
+})
 
 // Static files from React
 
@@ -56,8 +63,6 @@ app.get("/gateway/citylist", async (req, res) => {
     res.status(500).json({ message: "Server Error" });
   }
 });
-
-//
 
 app.get("/gateway/events/:city/:page", async (req, res) => {
   const { city, page } = req.params;
@@ -152,7 +157,7 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
   }
 });
 
-// ✅ Verify OTP
+// Verify OTP
 app.post("/gateway/auth/verify-otp", async (req, res) => {
   const { mobile, otp } = req.body;
   const storedOtp = otpStore.get(mobile.toString());
@@ -395,6 +400,19 @@ app.post("/gateway/availability/combo", async (req, res) => {
 app.get("/gateway/event/details/:eventMasterId", async (req, res) => {
   const { eventMasterId } = req.params;
   const url = `${process.env.API_BASE_URL}/api/HomeScreen/get_eventmasterbyid/${eventMasterId}`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Event details error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+// Event details // NAVRATRI PAGE
+app.get("/gateway/premium-event/:cityId", async (req, res) => {
+  const { cityId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/HomeScreen/PremiumEvent/${cityId}/theme1`;
   try {
     const response = await fetch(url);
     const data = await response.json();
@@ -659,6 +677,37 @@ app.get("/gateway/tickets/:mobile/:type", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+// tickits detail page
+app.get("/gateway/ticket/:ticketId", async (req, res) => {
+  const { ticketId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/BookTicketList/BookTicketid/${ticketId}`;
+
+  const authHeader = req.headers.authorization;
+
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: authHeader,
+      },
+    });
+
+    const contentType = response.headers.get("content-type");
+
+    if (!contentType?.includes("application/json")) {
+      const text = await response.text();
+      console.error("Non-JSON response:", text);
+      return res.status(500).json({ message: "Invalid response from API" });
+    }
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error in /gateway/ticket/:ticketId:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
 
 //search event explore page
 app.get("/gateway/search/city-wise/:page/:size", async (req, res) => {
@@ -806,5 +855,5 @@ app.post("/gateway/list-your-show", async (req, res) => {
 // });
 const PORT = process.env.PORT || 9000;
 app.listen(PORT, () => {
-  console.log(`✅ Actopass Server started on port http://localhost:${PORT}`);
+  console.log(`Actopass Server started on port http://localhost:${PORT}`);
 });

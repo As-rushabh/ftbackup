@@ -19,6 +19,7 @@ import { images } from "../image";
 import CONFIG from "../../config";
 import confetti from "canvas-confetti";
 import { motion } from "framer-motion";
+import { useFinalizeBookingMutation, useSubmitAnswersMutation } from "../../Redux/Apislice/paymentSlice";
 
 const PhonePeRedirectHandler = () => {
   const [params] = useSearchParams();
@@ -33,85 +34,74 @@ const PhonePeRedirectHandler = () => {
   const hasCelebratedRef = useRef(false);
   const merchantTransactionId = params.get("transactionId");
   const redirectPath = params.get("redirect") || "/your-orders";
+const [finalizeBooking] = useFinalizeBookingMutation();
+const [submitAnswers] = useSubmitAnswersMutation();
 
-  const finalizeBackendBooking = async () => {
-    if (hasFinalizedRef.current || !merchantTransactionId) return;
-    hasFinalizedRef.current = true;
+ const finalizeBackendBooking = async () => {
+   if (hasFinalizedRef.current || !merchantTransactionId) return;
+   hasFinalizedRef.current = true;
 
-    setIsFinalizing(true);
-    const token =
-      localStorage.getItem("AuthorizationKey") || user?.AuthorizationKey;
-    try {
-      const response = await fetch(
-        "/gateway/finalize/verify-and-finalize",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ transactionId: merchantTransactionId }),
-        }
-      );
+   setIsFinalizing(true);
+   const token =
+     localStorage.getItem("AuthorizationKey") || user?.AuthorizationKey;
 
-      const result = await response.json();
-      if (result?.success) {
-        enqueueSnackbar("Thank you! Your ticket booking is confirmed.", {
-          variant: "success",
-        });
+   try {
+     const result = await finalizeBooking({
+       transactionId: merchantTransactionId,
+       token,
+     }).unwrap();
 
-        const { finalizeResult, additionalFormData, minimalBookingData } =
-          result;
-        const bookTicketId = finalizeResult?.bookticketid;
-        const userMobile = user?.MobileNo || localStorage.getItem("MobileNo");
+     if (result?.success) {
+       enqueueSnackbar("Thank you! Your ticket booking is confirmed.", {
+         variant: "success",
+       });
 
-        if (additionalFormData?.length && bookTicketId) {
-          const answerList = Object.entries(additionalFormData[0]).map(
-            ([questionId, value]) => {
-              let answer = "";
+       const { finalizeResult, additionalFormData } = result;
+       const bookTicketId = finalizeResult?.bookticketid;
+       const userMobile = user?.MobileNo || localStorage.getItem("MobileNo");
 
-              if (Array.isArray(value)) {
-                answer = value.join(", ");
-              } else if (typeof value === "object" && value?.ImageName) {
-                answer = value.ImageName;
-              } else {
-                answer = value;
-              }
-              return {
-                EventMaster_Questionid: parseInt(questionId),
-                Answer: answer,
-              };
-            }
-          );
+       if (additionalFormData?.length && bookTicketId) {
+         const answerList = Object.entries(additionalFormData[0]).map(
+           ([questionId, value]) => {
+             let answer = "";
 
-          const submitAnswersPayload = [
-            {
-              BookTicketid: bookTicketId,
-              User: userMobile,
-              AnswerDetailsList: answerList,
-            },
-          ];
+             if (Array.isArray(value)) {
+               answer = value.join(", ");
+             } else if (typeof value === "object" && value?.ImageName) {
+               answer = value.ImageName;
+             } else {
+               answer = value;
+             }
+             return {
+               EventMaster_Questionid: parseInt(questionId),
+               Answer: answer,
+             };
+           }
+         );
 
-          await fetch("/gateway/event/submit-answers", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(submitAnswersPayload),
-          });
-        }
-      } else {
-        enqueueSnackbar("Booking failed: " + result.message, {
-          variant: "error",
-        });
-      }
-    } catch (error) {
-      console.error("Finalize booking error:", error);
-      enqueueSnackbar("Server error finalizing booking", { variant: "error" });
-    } finally {
-      setIsFinalizing(false);
-    }
-  };
+         const submitAnswersPayload = [
+           {
+             BookTicketid: bookTicketId,
+             User: userMobile,
+             AnswerDetailsList: answerList,
+           },
+         ];
+
+         await submitAnswers(submitAnswersPayload).unwrap();
+       }
+     } else {
+       enqueueSnackbar("Booking failed: " + result.message, {
+         variant: "error",
+       });
+     }
+   } catch (error) {
+     console.error("Finalize booking error:", error);
+     enqueueSnackbar("Server error finalizing booking", { variant: "error" });
+   } finally {
+     setIsFinalizing(false);
+   }
+ };
+
 
 useEffect(() => {
   const checkPaymentStatus = async () => {

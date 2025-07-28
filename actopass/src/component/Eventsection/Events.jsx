@@ -52,6 +52,7 @@ export default function Events({
             TagName: detail.TagName,
             EventStartDate: detail.EventStartDate,
             UpcomingDate: detail.UpcomingDate,
+            Ispremium: detail.IsPremium,
           }))
         )
         .filter(Boolean);
@@ -63,7 +64,7 @@ export default function Events({
       setEvents(extractedEvents);
     }
   }, [data, cityName, limit]);
-
+  console.log("ev", events);
   if (!cityName) {
     return <Typography color="error">City not selected.</Typography>;
   }
