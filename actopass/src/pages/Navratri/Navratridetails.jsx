@@ -263,32 +263,130 @@ export default function Navratridetails() {
 
   if (isLoading || !Eventmaster) {
     return (
-      <Container sx={{ py: 4 }}>
-        <Grid container spacing={4}>
-          <Grid size={{ xs: 12, md: 8 }}>
-            <Skeleton variant="text" width="80%" height={40} />
+      <Box sx={{ backgroundColor: "#481277", pb: 6 }}>
+        {/* Full Width Lottie Placeholder */}
+        <Skeleton variant="rectangular" width="100%" height={100} />
+
+        <Container maxWidth="lg">
+          {/* Sticky Header Skeleton */}
+          <Box
+            sx={{
+              position: "sticky",
+              top: 0,
+              zIndex: 11,
+              backgroundColor: "#481277",
+              py: 2,
+              px: 2,
+            }}
+          >
+            <Skeleton variant="text" width="40%" height={32} />
+          </Box>
+          <Grid container spacing={4} mt={2}>
+            {/* Event Main Image Skeleton */}
+            <Grid item size={{ xs: 12, md: 5 }}>
+              <Skeleton
+                variant="rectangular"
+                width="100%"
+                sx={{
+                  aspectRatio: "3 / 4",
+                  borderRadius: 4,
+                }}
+                height={500}
+              />
+            </Grid>
+
+            {/* Event Info Skeleton */}
+            <Grid item size={{ xs: 12, md: 7 }}>
+              <Stack spacing={2}>
+                <Skeleton variant="text" width="60%" height={40} />
+                <Skeleton variant="text" width="80%" height={30} />
+                <Skeleton variant="text" width="70%" height={25} />
+                <Skeleton variant="text" width="90%" height={25} />
+                <Stack direction="row" spacing={1} flexWrap="wrap">
+                  {[1, 2, 3].map((i) => (
+                    <Skeleton
+                      key={i}
+                      variant="rounded"
+                      width={100}
+                      height={30}
+                      sx={{ borderRadius: 999 }}
+                    />
+                  ))}
+                </Stack>
+                <Stack direction="row" spacing={1} flexWrap="wrap">
+                  {[1, 2].map((i) => (
+                    <Skeleton
+                      key={i}
+                      variant="rounded"
+                      width={150}
+                      height={30}
+                      sx={{ borderRadius: 999 }}
+                    />
+                  ))}
+                </Stack>
+                <Skeleton variant="text" width="40%" height={30} />
+              </Stack>
+            </Grid>
+          </Grid>
+
+          {/* Navratri Info Card Placeholder */}
+          <Box mt={6}>
             <Skeleton
               variant="rectangular"
-              width="100%"
-              height={360}
-              sx={{ my: 2 }}
+              height={300}
+              sx={{ borderRadius: 4 }}
             />
-            <Box display="flex" gap={1} flexWrap="wrap">
-              {[1, 2, 3].map((i) => (
-                <Skeleton key={i} variant="rounded" width={100} height={32} />
-              ))}
-            </Box>
-            <Skeleton variant="text" width="60%" height={30} sx={{ mt: 3 }} />
-            <Skeleton variant="text" width="100%" height={100} />
-          </Grid>
-          <Grid size={{ xs: 12, md: 4 }}>
-            <Skeleton variant="rectangular" height={300} />
-            <Box mt={4}>
-              <Skeleton variant="rounded" height={300} />
-            </Box>
-          </Grid>
-        </Grid>
-      </Container>
+          </Box>
+
+          {/* Artist Slider */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="30%" height={32} />
+            <Skeleton variant="rectangular" height={180} />
+          </Box>
+
+          {/* Ticket Table */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="30%" height={32} />
+            <Skeleton
+              variant="rectangular"
+              height={200}
+              sx={{ borderRadius: 2 }}
+            />
+          </Box>
+
+          {/* Map Section */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="30%" height={32} />
+            <Skeleton variant="rectangular" height={250} />
+          </Box>
+
+          {/* Sponsors */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="30%" height={32} />
+            <Skeleton variant="rectangular" height={80} />
+          </Box>
+
+          {/* Premium Services */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="30%" height={32} />
+            <Skeleton variant="rectangular" height={160} />
+          </Box>
+
+          {/* FAQs */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="40%" height={36} />
+            <Skeleton variant="text" width="60%" height={26} />
+            {[...Array(3)].map((_, index) => (
+              <Skeleton
+                key={index}
+                variant="rectangular"
+                height={60}
+                sx={{ my: 2, borderRadius: 2 }}
+              />
+            ))}
+          </Box>
+        </Container>
+      </Box>
     );
   }
 
@@ -388,6 +486,7 @@ export default function Navratridetails() {
                           maxWidth: "100%",
                           py: 1,
                           px: 3,
+
                           background:
                             "linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
                           border: "3px solid transparent !important",
@@ -415,7 +514,7 @@ export default function Navratridetails() {
                       </Typography>
 
                       {/* Sub-details */}
-                      <Stack spacing={1.5} sx={{ mt: "12px" }}>
+                      <Stack spacing={1.5} sx={{ mt: "16px" }}>
                         {/* City & Venue */}
                         {(CityName || EventAddress) && (
                           <Stack
@@ -570,6 +669,7 @@ export default function Navratridetails() {
                           IsSessionPass: Eventmaster?.IsSessionPass,
                         }}
                         onBookNowClick={handleBookClick}
+                        sx={{ width: "100%" }}
                       />
 
                       {/* <TicketOptionDialog

@@ -7,7 +7,7 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
-import navratribtn from "./ButtonStyles.module.css";
+import navbtn from "./ButtonStyles.module.css";
 export default function EventInfoCard({
   EventStartDate,
   EventEndDate,
@@ -32,21 +32,18 @@ export default function EventInfoCard({
     <>
       <Box>
         <Button
-          component="button"
+          variant="contained"
+          size="large"
+          onClick={() => onBookNowClick(BookingOptions)}
           sx={{
-            width: { xs: "95%", md: "400px" },
-            maxWidth: "100%",
-            borderRadius: "40px",
-            border: "3px solid #d48900",
-            py: 1,
-            fontSize: "18px",
+            py: 1.4,
             fontFamily: "baltster !important",
             textTransform: "capitalize",
-            color: "#481277",
+            whiteSpace: "nowrap",
+            width: "100%",
+            maxWidth: 600,
           }}
-          className={navratribtn.navratribtn}
-          fullWidth
-          onClick={() => onBookNowClick(BookingOptions)}
+          className={navbtn.navratribtn}
         >
           {isCombo ? "Select Tickets" : "Book Now"}
         </Button>
@@ -102,15 +99,14 @@ export default function EventInfoCard({
               sx={{
                 borderRadius: "40px",
                 border: "3px solid #d48900",
-                py: 1,
-                fontSize: "16px",
+                borderRadius: 2,
+                py: 1.4,
                 fontFamily: "baltster !important",
                 textTransform: "capitalize",
-                color: "#481277",
                 whiteSpace: "nowrap",
                 width: "60%",
               }}
-              className={navratribtn.navratribtn}
+              className={navbtn.navratribtn}
             >
               {isCombo ? "Select Tickets" : "Book Now"}
             </Button>

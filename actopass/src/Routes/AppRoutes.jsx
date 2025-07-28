@@ -10,8 +10,6 @@ import LoginModal from "../component/Auth/LoginModal";
 import ProtectedRoute from "./ProtectedRoute";
 import Tickitlayout from "../Layout/Tickitlayout";
 import PhonePeRedirectHandler from "../component/Booking/PhonePepedirectHandler";
-import Navratridetails from "../pages/Navratri/Navratridetails";
-// import Navratridetails from "../pages/Navratri/Navratridetails";
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
 const About = Loadable(lazy(() => import("../pages/About")));
@@ -32,6 +30,10 @@ const OrganisersTerms = Loadable(
 );
 const BlogDetails = Loadable(lazy(() => import("../pages/BlogDetails")));
 const EventDetails = Loadable(lazy(() => import("../pages/EventDetails")));
+const Navratridetails = Loadable(
+  lazy(() => import("../pages/Navratri/Navratridetails"))
+);
+
 const BookingFlow = Loadable(
   lazy(() => import("../component/Booking/BookingFlow"))
 );
@@ -77,9 +79,7 @@ const ListYourShowLogin = Loadable(
 const ListYourShowForm = Loadable(
   lazy(() => import("../pages/ListYourShowForm"))
 );
-const NavratriDetails = Loadable(
-  lazy(() => import("../pages/Navratri/Navratridetails"))
-);
+
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
@@ -100,12 +100,9 @@ export default function AppRoutes() {
         { path: "organisers-terms", element: <OrganisersTerms /> },
         { path: "blog/:slug", element: <BlogDetails /> },
         { path: "event/:eventMasterId", element: <EventDetails /> },
-
+        //or
         { path: "navratri/:eventMasterId", element: <Navratridetails /> },
-        // { path: "event-details", element: <EventDetails /> },
         { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
-        // { path: "event/booking-flow", element: <BookingFlow /> },
-
         { path: "/artist/:id", element: <ArtistDetailsPage /> },
         { path: "/search", element: <SearchPage /> },
         { path: "discounts-offers", element: <DiscountEvents /> },
@@ -121,10 +118,6 @@ export default function AppRoutes() {
           path: "/list-your-show/registerform",
           element: <ListYourShowForm />,
         },
-        // {
-        //   path: "event/booking-summary",
-        //   element: <BookingSummary />,
-        // },
         {
           path: "services",
           element: <ServicesLayout />,
