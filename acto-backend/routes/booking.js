@@ -25,6 +25,7 @@ router.post("/start-payment", async (req, res) => {
     DeviceType,
     IpAddress,
     Mobile_LoginId,
+    PhonepeDetails,
   } = req.body;
 
   try {

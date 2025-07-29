@@ -83,7 +83,8 @@ const BookingSummary = () => {
   const [bookingData, setBookingData] = useState(() => {
     return location?.state?.bookingData || null;
   });
-  console.log("data", bookingData);
+
+  console.log("bookingsummary", bookingData);
 
   // useEffect(() => {
   //   if (!bookingData) {
@@ -139,6 +140,9 @@ const BookingSummary = () => {
     WithoutGstPrice,
     EventMaster_Seatins,
     EventImage,
+    PaymentGatWayType,
+    PhonepeDetails,
+    RozarPayDetails,
     ...rest
   } = bookingData;
 
@@ -436,6 +440,9 @@ const BookingSummary = () => {
         DeviceType,
         IpAddress,
         Mobile_LoginId,
+        PaymentGatWayType,
+        PhonepeDetails,
+        RozarPayDetails,
       };
       try {
         const res = await createPayment(paymentData).unwrap();

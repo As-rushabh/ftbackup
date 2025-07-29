@@ -75,6 +75,8 @@ export default function BookingFlow() {
   const location = useLocation();
   const selectedPass = location?.state?.selectedPass;
   const eventData = location?.state?.eventData;
+  console.log("eventdata", eventData);
+
   const eventMasterId = eventData?.EventMasterid;
   // const {
   //   activeStep,
@@ -494,6 +496,9 @@ export default function BookingFlow() {
 
       EventImage: eventData?.EventImage || "No image",
       additionalFormData: formData,
+      PaymentGatWayType: eventData?.PaymentGatWayType,
+      PhonepeDetails: eventData?.PhonepeDetails,
+      RozarPayDetails: eventData?.RozarPayDetails,
     };
 
     const eventMasterId = selectedVenue;

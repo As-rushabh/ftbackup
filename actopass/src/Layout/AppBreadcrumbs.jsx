@@ -80,6 +80,7 @@ const AppBreadcrumbs = () => {
     "/event/:eventMasterId/booking-flow",
     "/event/booking-summary/:eventMasterId",
     "/event/:eventMasterId",
+    "/navratri/:eventMasterId",
   ];
 
   const hiddenPathPrefixes = []; // optional

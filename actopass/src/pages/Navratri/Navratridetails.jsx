@@ -259,6 +259,9 @@ export default function Navratridetails() {
       IsSessionPass: Eventmaster?.IsSessionPass,
     },
     EventMasterQuestionShow: Eventmaster?.EventMasterQuestionShow,
+    PaymentGatWayType: Eventmaster?.PaymentGatWayType,
+    PhonepeDetails: Eventmaster?.PhonepeDetails,
+    RozarPayDetails: Eventmaster?.RozarPayDetails,
   });
 
   if (isLoading || !Eventmaster) {
@@ -694,7 +697,7 @@ export default function Navratridetails() {
         {/* Scroll Down Indicator */}
         <Scrolldown />
         {/* Secondary Booking Section */}
-        <Box sx={{ width: "100%", textAlign: "center" }}>
+        <Box>
           <NavratriInfo
             EventStartDate={EventStartDate}
             EventEndDate={EventEndDate}

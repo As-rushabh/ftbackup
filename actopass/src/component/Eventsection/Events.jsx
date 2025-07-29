@@ -64,7 +64,6 @@ export default function Events({
       setEvents(extractedEvents);
     }
   }, [data, cityName, limit]);
-  console.log("ev", events);
   if (!cityName) {
     return <Typography color="error">City not selected.</Typography>;
   }

@@ -21,12 +21,13 @@ const PriceTable = ({ ticketsData = [] }) => {
     <TableContainer
       component={Paper}
       sx={{
-        maxWidth: { xs: "100%", md: "900px" },
+        maxWidth: { xs: "100%", md: "800px" },
         mx: "auto",
         width: { xs: "95%", md: "100%" },
         my: 4,
         borderRadius: "16px",
         overflow: "hidden",
+        margin: "15px auto",
         background:
           "linear-gradient(#38105b, #7531b1) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
         border: "2px solid transparent !important",
