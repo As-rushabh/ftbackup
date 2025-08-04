@@ -1,21 +1,60 @@
 require("dotenv").config();
 const express = require("express");
-const app = express();
-const jwt = require("jsonwebtoken");
-const fetch = (...args) =>
-  import("node-fetch").then(({ default: fetch }) => fetch(...args));
+const cors = require("cors");
+const bodyParser = require("body-parser");
+const path = require("path");
 
+// import path from "path";
+// import { fileURLToPath } from "url";
 const bookingRoutes = require("./routes/booking");
 const finalizeRoutes = require("./routes/verify-and-finalize");
 const visitorsTrackingRoutes = require("./routes/visitorsTracking");
+const rozorpayRoutes = require("./routes/payment");
+// const __filename = fileURLToPath(import.meta.url);
+// const __dirname = path.dirname(__filename);
+const app = express();
+// app.use(cors());
+// Optional fetch support
+const fetch = (...args) =>
+  import("node-fetch").then(({ default: fetch }) => fetch(...args));
+//  Apply CORS correctly here BEFORE routes
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://b8bwjp1w-5173.inc1.devtunnels.ms",
+];
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname)));
+app.use(cors());
+app.use(express.json());
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS: " + origin));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 app.use(express.json({ limit: "3mb" }));
 app.use(express.urlencoded({ extended: true, limit: "3mb" }));
+
+// Routes
 app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
 app.use("/gateway", visitorsTrackingRoutes);
+app.use("/gateway/razorpay", rozorpayRoutes);
 
-const PORT = process.env.PORT || 4000;
-//1
+// Test route
+app.get("/", (req, res) => {
+  res.send("FastTicket API is working");
+});
+
+// Proxy route for city list
 app.get("/gateway/citylist", async (req, res) => {
   try {
     const result = await fetch(`${process.env.API_BASE_URL}/api/City`, {
@@ -31,7 +70,7 @@ app.get("/gateway/citylist", async (req, res) => {
     res.status(500).json({ message: "Server Error" });
   }
 });
-//
+
 app.get("/gateway/events/:city/:page", async (req, res) => {
   const { city, page } = req.params;
 
@@ -52,6 +91,7 @@ app.get("/gateway/events/:city/:page", async (req, res) => {
   }
 });
 //artist
+
 app.get("/gateway/artists/:page/:limit", async (req, res) => {
   try {
     const { page, limit } = req.params;
@@ -124,12 +164,10 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
   }
 });
 
-// ✅ Verify OTP
+// Verify OTP
 app.post("/gateway/auth/verify-otp", async (req, res) => {
   const { mobile, otp } = req.body;
   const storedOtp = otpStore.get(mobile.toString());
-  console.log("storotp", storedOtp);
-
   if (!storedOtp) {
     return res
       .status(400)
@@ -378,6 +416,19 @@ app.get("/gateway/event/details/:eventMasterId", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+// Event details // NAVRATRI PAGE
+app.get("/gateway/premium-event/:cityId", async (req, res) => {
+  const { cityId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/HomeScreen/PremiumEvent/${cityId}/theme1`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Event details error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
 
 // List of Venues
 app.get("/gateway/venue/list/:organizerId/:eventMasterId", async (req, res) => {
@@ -556,7 +607,7 @@ app.get("/gateway/discount/upcoming/:pageIndex/:pageSize", async (req, res) => {
     const data = await response.json();
     res.status(response.status).json(data);
   } catch (err) {
-    console.error("Error fetching upcoming discounts:", err);
+    console.error("Error fetching upcoming discounts", err);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -576,7 +627,7 @@ app.get("/gateway/search/event-city", async (req, res) => {
     const data = await response.json();
     res.status(response.status).json(data);
   } catch (err) {
-    console.error("Error in /gateway/search/event-city:", err);
+    console.error("Error in /gateway/search/event-city", err);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -595,7 +646,7 @@ app.get("/gateway/search/city", async (req, res) => {
     const data = await response.json();
     res.status(response.status).json(data);
   } catch (err) {
-    console.error("Error in /gateway/search/city:", err);
+    console.error("Error in /gateway/search/city", err);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -630,6 +681,37 @@ app.get("/gateway/tickets/:mobile/:type", async (req, res) => {
     res.status(response.status).json(data);
   } catch (err) {
     console.error("Error in /gateway/tickets:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+// tickits detail page
+app.get("/gateway/ticket/:ticketId", async (req, res) => {
+  const { ticketId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/BookTicketList/BookTicketid/${ticketId}`;
+
+  const authHeader = req.headers.authorization;
+
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: authHeader,
+      },
+    });
+
+    const contentType = response.headers.get("content-type");
+
+    if (!contentType?.includes("application/json")) {
+      const text = await response.text();
+      console.error("Non-JSON response:", text);
+      return res.status(500).json({ message: "Invalid response from API" });
+    }
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error in /gateway/ticket/:ticketId:", err);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -773,6 +855,72 @@ app.post("/gateway/list-your-show", async (req, res) => {
   }
 });
 
+// pament api
+
+app.post("/gateway/combo", async (req, res) => {
+  const response = await fetch(
+    `${process.env.API_BASE_URL}/api/Payment/comboProcessTransaction`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    }
+  );
+  const data = await response.json();
+  res.json(data);
+});
+
+app.post("/gateway/session", async (req, res) => {
+  const response = await fetch(
+    `${process.env.API_BASE_URL}/api/Payment/sessionProcessTransaction`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    }
+  );
+  const data = await response.json();
+  res.json(data);
+});
+
+app.post("/gateway/single", async (req, res) => {
+  const response = await fetch(`${process.env.API_BASE_URL}/api/Payment`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(req.body),
+  });
+  const data = await response.json();
+  res.json(data);
+});
+
+////last tracking
+app.post("/gateway/visitors/tracking", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/VisitorsTracking/update-visitors-tracking-aftereventclick`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (error) {
+    console.error("Visitors Tracking API error:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+
+
+// Serve static React files
+// app.use(express.static(path.join(__dirname, "dist")));
+// app.get("*", (req, res) => {
+//   res.sendFile(path.join(__dirname, "dist", "index.html"));
+// });
+const PORT = process.env.PORT || 9000;
 app.listen(PORT, () => {
-  console.log(`✅ Actopass Server started on port http://localhost:${PORT}`);
+  console.log(`Actopass Server started on port http://localhost:${PORT}`);
 });

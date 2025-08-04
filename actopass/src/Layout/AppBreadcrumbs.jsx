@@ -72,12 +72,16 @@ const AppBreadcrumbs = () => {
     "/organisers-terms",
     "/discounts-offers",
     "/list-your-show",
+    "/search",
+    "/payment-success",
   ];
 
   // Paths with dynamic segments
   const hiddenPatternPaths = [
     "/event/:eventMasterId/booking-flow",
     "/event/booking-summary/:eventMasterId",
+    "/event/:eventMasterId",
+    "/navratri/:eventMasterId",
   ];
 
   const hiddenPathPrefixes = []; // optional

@@ -15,9 +15,13 @@ import {
   Skeleton,
   Divider,
   Chip,
+  Stack,
 } from "@mui/material";
+import { theme } from "../utils/Fonts";
+import { MdCurrencyRupee, MdLocationOn } from "react-icons/md";
 import { useGetwiseCityQuery } from "../Redux/Apislice/CityWiseSearch";
 import { setCity } from "../Redux/Slice/citySlice";
+import { parse, format } from "date-fns";
 import { Search } from "@mui/icons-material";
 import CitySelector from "../component/CityBox/CityBox";
 import { images } from "../component/image";
@@ -27,42 +31,8 @@ const PAGE_SIZE = 12;
 const INITIAL_PAGE = 1;
 
 // Styles
+
 const styles = {
-  gridItem: {
-    border: "1px solid #dddddd",
-    borderRadius: "8px",
-    overflow: "hidden",
-    marginTop: "16px",
-    boxShadow:
-      "rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px",
-    transition: "transform 0.3s ease, box-shadow 0.3s ease",
-    "&:hover": {
-      transform: "scale(1.02)",
-      boxShadow: 4,
-    },
-  },
-  card: {
-    width: "100%",
-    overflow: "hidden",
-    boxShadow: "none",
-    cursor: "pointer",
-  },
-  cardMedia: {
-    width: "100%",
-    height: "auto",
-    aspectRatio: "533 / 653",
-    objectFit: "fill",
-  },
-  eventName: {
-    display: "-webkit-box",
-    WebkitLineClamp: 2,
-    WebkitBoxOrient: "vertical",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    maxWidth: "100%",
-    cursor: "default",
-    fontWeight: "bold",
-  },
   tagsContainer: {
     display: "flex",
     gap: 1,
@@ -75,16 +45,63 @@ const styles = {
     borderRadius: "8px",
     padding: "0 4px",
   },
-  address: {
+
+  gridItem: {
+    border: "1px solid #eee",
+    borderRadius: "12px",
+    overflow: "hidden",
+    marginTop: "16px",
+    boxShadow: "0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)",
+    transition: "transform 0.25s ease, box-shadow 0.25s ease",
+    "&:hover": {
+      transform: "scale(1.015)",
+      boxShadow: "0 4px 8px rgba(0,0,0,0.1), 0 6px 20px rgba(0,0,0,0.1)",
+    },
+  },
+  card: {
+    width: "100%",
+    overflow: "hidden",
+    boxShadow: "none",
+    cursor: "pointer",
+    backgroundColor: "#fff",
+  },
+  cardMedia: {
+    width: "100%",
+    height: "auto",
+    aspectRatio: "4 / 5",
+    objectFit: "cover",
+    borderBottom: "1px solid #eee",
+  },
+
+  eventName: {
+    fontSize: "1rem",
+    fontWeight: 600,
+    color: theme.palette.primary.main,
     display: "-webkit-box",
-    WebkitLineClamp: 2,
+    WebkitLineClamp: 1,
     WebkitBoxOrient: "vertical",
     overflow: "hidden",
     textOverflow: "ellipsis",
-    maxWidth: "100%",
     cursor: "default",
-    fontWeight: 400,
-    fontSize: "14px",
+    lineHeight: 1.4,
+    mb: 1,
+  },
+  address: {
+    display: "flex",
+    alignItems: "center",
+    color: theme.palette.text.secondary,
+    fontSize: "0.85rem",
+    mb: 1,
+  },
+  price: {
+    fontWeight: 600,
+    fontSize: "0.95rem",
+    color: theme.palette.text.primary,
+  },
+  dateTime: {
+    fontWeight: 500,
+    fontSize: "0.85rem",
+    color: theme.palette.text.primary,
   },
 };
 
@@ -93,37 +110,21 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
   if (isLoading) {
     return (
       <>
-        <Card sx={{ borderRadius: 2, boxShadow: 1 }}>
-          <Skeleton variant="rectangular" height={250} animation="wave" />
-          <CardContent sx={{ padding: "16px 8px" }}>
-            <Skeleton variant="text" height={80} width="80%" animation="wave" />
-            <Box sx={{ display: "flex", gap: 1, mt: 1 }}>
-              <Skeleton
-                variant="rounded"
-                width={50}
-                height={24}
-                animation="wave"
-              />
-              <Skeleton
-                variant="rounded"
-                width={50}
-                height={24}
-                animation="wave"  
-              />
-              <Skeleton
-                variant="rounded"
-                width={50}
-                height={24}
-                animation="wave"
-              />
-            </Box>
-            <Skeleton
-              variant="text"
-              height={20}
-              width="60%"
-              animation="wave"
-              sx={{ mt: 1 }}
-            />
+        <Card sx={{ borderRadius: 2, overflow: "hidden", boxShadow: 1 }}>
+          <Skeleton variant="rectangular" height={340} />
+          <CardContent className="custom-card-content">
+            <Skeleton height={24} width="80%" sx={{ mb: 1 }} />
+            <Skeleton height={20} width="60%" sx={{ mb: 1.5 }} />
+
+            <Stack
+              direction="row"
+              alignItems="center"
+              justifyContent="space-between"
+              mt={1}
+            >
+              <Skeleton variant="text" width="40%" height={20} />
+              <Skeleton variant="text" width="30%" height={20} />
+            </Stack>
           </CardContent>
         </Card>
       </>
@@ -132,10 +133,22 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
   if (!event) {
     return null;
   }
+  const rawDate = event?.EventStartDate?.trim();
+  const cleanedDateStr = rawDate?.replace(/\s+/g, " ");
+
+  const parsedDate = parse(cleanedDateStr, "MMM d yyyy h:mmaaa", new Date());
+
+  const shortFormat = !isNaN(parsedDate)
+    ? format(parsedDate, "dd MMM yyyy")
+    : "Coming Soon";
   return (
     <Card
       onClick={() => {
-        if (event?.EventMasterid) onClick(event.EventMasterid);
+        if (event?.EventMasterid) {
+          event.Ispremium
+            ? navigate(`/navratri/${event.EventMasterid}`)
+            : navigate(`/event/${event.EventMasterid}`);
+        }
       }}
       sx={styles.card}
     >
@@ -146,11 +159,11 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
         alt={event.EventName}
         sx={styles.cardMedia}
       />
-      <CardContent sx={{ padding: "16px 8px" }}>
+      <CardContent className="custom-card-content">
         <Tooltip title={event.EventName}>
           <Typography sx={styles.eventName}>{event.EventName}</Typography>
         </Tooltip>
-        <Box sx={styles.tagsContainer}>
+        {/* <Box sx={styles.tagsContainer}>
           {event.TAGMASTERID?.split("/")
             .slice(0, 3)
             .map((tag, index) => (
@@ -162,10 +175,26 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
                 sx={styles.tag}
               />
             ))}
-        </Box>
+        </Box> */}
         <Tooltip title={event.AddressLandMark}>
-          <Typography sx={styles.address}>{event.AddressLandMark}</Typography>
+          <Typography variant="body2" sx={styles.address}>
+            <MdLocationOn style={{ marginRight: 4 }} />
+            {event.AddressLandMark}
+          </Typography>
         </Tooltip>
+
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+          mt={1}
+        >
+          <Stack direction="row" alignItems="center" spacing={0.5}>
+            <Typography sx={styles.price}>Rs. {event.MinumPrice}</Typography>
+          </Stack>
+
+          <Typography sx={styles.dateTime}>{shortFormat}</Typography>
+        </Stack>
       </CardContent>
     </Card>
   );
@@ -319,8 +348,8 @@ const Explore = () => {
           alignItems="center"
           mb={2}
         >
-          <Typography variant="h5" fontWeight="bold">
-            Events in Your City
+          <Typography variant="h5" fontWeight="bold" color="primary.main">
+            Events in {selectedCity || "Your City"}
           </Typography>
 
           {/* <Box sx={{ position: "relative" }}>
@@ -379,7 +408,6 @@ const Explore = () => {
             : allEvents.filter(Boolean)
           ).map((event, index) => (
             <Grid
-          
               size={{ xs: 12, sm: 6, md: 3 }}
               key={index}
               sx={styles.gridItem}

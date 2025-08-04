@@ -22,11 +22,12 @@ export default function Artistslider() {
   const [artistList, setArtistList] = useState([]);
   const [hasFetchedAll, setHasFetchedAll] = useState(false);
 
-  const {
-    data: fetchedArtists = [],
-    isLoading,
-    error,
-  } = useGetartistQuery({ page: pageIndex, limit });
+  const { data, isLoading, error } = useGetartistQuery({
+    page: pageIndex,
+    limit,
+  });
+
+  const fetchedArtists = data?.Artists || [];
 
   const hasMore = useMemo(
     () => fetchedArtists.length === limit,
@@ -67,12 +68,15 @@ export default function Artistslider() {
   const handlePrev = () => {
     swiperRef.current?.swiper?.slidePrev();
   };
+  const isValidImage = (url) =>
+    typeof url === "string" && /\.(jpg|jpeg|png|webp|gif)$/i.test(url);
 
   return (
     <>
       <EventHeading artist1={artist1} artist2={artist2} artist3={artist3} />
       <Box position="relative" sx={{ mt: 5, mb: 5 }}>
         <IconButton
+          aria-label="Previous slide"
           onClick={handlePrev}
           sx={{
             position: "absolute",
@@ -90,6 +94,7 @@ export default function Artistslider() {
 
         <IconButton
           onClick={handleNext}
+          aria-label="Next slide"
           sx={{
             position: "absolute",
             top: { xs: "40%", sm: "50%", md: "50%" },

@@ -9,8 +9,8 @@ import Loadable from "../component/Loader/Loadable";
 import LoginModal from "../component/Auth/LoginModal";
 import ProtectedRoute from "./ProtectedRoute";
 import Tickitlayout from "../Layout/Tickitlayout";
-import PhonePeRedirectHandler from "../component/BookingPage/PhonePeRedirectHandler";
-
+import PhonePeRedirectHandler from "../component/Booking/PhonePepedirectHandler";
+import RozorPaymentSuccess from "../component/Booking/RozorPaymentSuccess";
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
 const About = Loadable(lazy(() => import("../pages/About")));
@@ -31,8 +31,12 @@ const OrganisersTerms = Loadable(
 );
 const BlogDetails = Loadable(lazy(() => import("../pages/BlogDetails")));
 const EventDetails = Loadable(lazy(() => import("../pages/EventDetails")));
+const Navratridetails = Loadable(
+  lazy(() => import("../pages/Navratri/Navratridetails"))
+);
+
 const BookingFlow = Loadable(
-  lazy(() => import("../component/BookingPage/BookingFlow"))
+  lazy(() => import("../component/Booking/BookingFlow"))
 );
 const ArtistDetailsPage = Loadable(
   lazy(() => import("../component/Artist/ArtistDetailsPage"))
@@ -58,7 +62,7 @@ const TestimonialPerformance = Loadable(
 );
 
 const BookingSummary = Loadable(
-  lazy(() => import("../component/BookingPage/BookingSummary"))
+  lazy(() => import("../component/Booking/BookingSummary"))
 );
 const Profile = Loadable(lazy(() => import("../component/Auth/Profile")));
 const YourOrders = Loadable(lazy(() => import("../component/Auth/YourOrders")));
@@ -76,6 +80,7 @@ const ListYourShowLogin = Loadable(
 const ListYourShowForm = Loadable(
   lazy(() => import("../pages/ListYourShowForm"))
 );
+
 export default function AppRoutes() {
   const router = createBrowserRouter([
     {
@@ -96,15 +101,14 @@ export default function AppRoutes() {
         { path: "organisers-terms", element: <OrganisersTerms /> },
         { path: "blog/:slug", element: <BlogDetails /> },
         { path: "event/:eventMasterId", element: <EventDetails /> },
-        // { path: "event-details", element: <EventDetails /> },
+        //or
+        { path: "navratri/:eventMasterId", element: <Navratridetails /> },
         { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
-        // { path: "event/booking-flow", element: <BookingFlow /> },
-
         { path: "/artist/:id", element: <ArtistDetailsPage /> },
         { path: "/search", element: <SearchPage /> },
         { path: "discounts-offers", element: <DiscountEvents /> },
         {
-          path: "event/booking-summary/:eventMasterId",
+          path: "event/bookingsummary/:eventMasterId",
           element: <BookingSummary />,
         },
         {
@@ -112,13 +116,13 @@ export default function AppRoutes() {
           element: <ListYourShowLogin />,
         },
         {
-          path: "/list-your-show/registerform",
-          element: <ListYourShowForm />,
+          path: "/payment-success",
+          element: <RozorPaymentSuccess />,
         },
-        // {
-        //   path: "event/booking-summary",
-        //   element: <BookingSummary />,
-        // },
+        {
+          path: "discounts-offers",
+          element: <DiscountEvents />,
+        },
         {
           path: "services",
           element: <ServicesLayout />,
@@ -172,7 +176,7 @@ export default function AppRoutes() {
       path: "/phonepe-redirect",
       element: <PhonePeRedirectHandler />,
     },
-
+   
     {
       path: "*",
       element: <Navigate to="/" />,

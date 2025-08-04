@@ -2,8 +2,9 @@ import React from "react";
 import { Grid, Box, Typography, Stack, Paper, Container } from "@mui/material";
 import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
 import { images } from "../component/image";
-
 import Form from "../component/FormAbout/Form";
+
+import Mainslider from "../component/Slider/Mainsliderduplicate";
 
 export default function About() {
   const questions = [
@@ -20,7 +21,7 @@ export default function About() {
       desc: "We make event management seamless and attending events effortless. Our app–only perks, cutting–edge features, and premium marketing support ensure organizers and attendees get the best value every step of the way.",
     },
   ];
-  
+
   const services = [
     {
       title: "Tailored Event Consultation Services",
@@ -41,6 +42,13 @@ export default function About() {
   ];
   return (
     <>
+      {/* <Seo
+        title="About"
+        description="This is the Fastticket homepage with all event listings."
+        keywords="events, fastticket, tickets, concerts"
+      /> */}
+
+      <Mainslider />
       <Container maxWidth="lg">
         <Box px={{ xs: 2 }} mt={1}>
           {/* Top Quote Section */}
@@ -230,8 +238,7 @@ export default function About() {
             <Grid container spacing={4} justifyContent="center">
               {services.map((service, index) => (
                 <Grid
-                
-                  size={{ xs: 12, sm: 6,md:6,lg:6,xl:6 }}           
+                  size={{ xs: 12, sm: 6, md: 6, lg: 6, xl: 6 }}
                   key={index}
                   textAlign="center"
                 >

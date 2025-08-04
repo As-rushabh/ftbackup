@@ -17,9 +17,12 @@ import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import { images } from "../component/image";
 import { useDispatch } from "react-redux";
-import { useCheckMobileExistsMutation } from "../Redux/Apislice/Auth";
+import {
+  useCheckMobileExistsMutation,
+  useVerifyOtpMutation,
+} from "../Redux/Apislice/Auth";
 import { setUser } from "../Redux/Slice/listyourshowSlice";
-import { verifyOtp } from "../component/Auth/verifyOtp";
+
 import { theme } from "../utils/Fonts";
 
 const validationSchema = Yup.object({
@@ -98,7 +101,7 @@ export default function ListYourShowLogin() {
   const [resending, setResending] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [checkMobile, { isLoading }] = useCheckMobileExistsMutation();
-
+  const [verifyOtp] = useVerifyOtpMutation();
   const formik = useFormik({
     initialValues: {
       mobile: "",
@@ -126,7 +129,8 @@ export default function ListYourShowLogin() {
             return;
           }
 
-          const otpRes = await verifyOtp(values.mobile, values.otp);
+          const otpRes = await verifyOtp({ mobile: values.mobile, otp: values.otp }).unwrap();
+
 
           if (otpRes?.success === true) {
             dispatch(setUser({ user: otpRes.user, source: "listYourShow" }));

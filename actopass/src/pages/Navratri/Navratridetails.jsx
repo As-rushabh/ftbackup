@@ -48,53 +48,35 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
 import CloseIcon from "@mui/icons-material/Close";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-// import { useGetEventsDetailsQuery } from "../Redux/Apislice/CityWiseSearch";
-// import ShareMenu from "../../component/EventDetails/ShareMenu";
 import parse from "html-react-parser";
 import { convert } from "html-to-text";
-// import EventInfoCard from "../../component/EventDetails/EventInfoCard";
-import Artist_Organizer from "../../component/EventDetails/Artist&Organizer";
-import EventAccordion from "../../component/EventDetails/EventAccordion";
-import { TermsDialog } from "../../component/EventDetails/TermsDialog";
-import { NoteAccordion } from "../../component/EventDetails/NoteAccordion";
-import TicketOptionDialog from "../../component/EventDetails/TicketOptionDialog";
-import EventBooking from "../../component/EventDetails/EventBooking";
-import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
-import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
-import { setTrackingId } from "../../Redux/Slice/trackingSlice";
 import { useDispatch } from "react-redux";
+import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import { images } from "../../component/image";
-import TicketFeatureCard from "../../component/EventDetails/TicketFeatureCard";
-import { useGetEventsDetailsQuery } from "../../Redux/Apislice/CityWiseSearch";
-import Navratrithinbanner from "../../component/Navratri/Navratrithinbanner";
+import { useGetPremiumEventsQuery } from "../../Redux/Apislice/CityWiseSearch";
 
-import suvarn from "./Navratri.module.css";
-import CrossMarquee from "./CrossMarquee";
-import NavratriInfo from "../../component/Navratri/NavratriInfo";
+// Custom Components
 import Navratrisharemenu from "../../component/Navratri/Navratrisharemenu";
 import CountdownTimer from "./Navratricountdown";
-import Paylateimg from "./Paylateimg";
 import Scrolldown from "../Navratri/Scrolldown";
 import PremiumServices from "./PremiumServices";
-import { keyframes } from "@emotion/react";
 import PriceTable from "./PriceTable";
 import MapSection from "./MapSection";
 import ImageSlider from "../../component/Navratri/ImageSlider";
 import FAQSection from "../../component/Navratri/NavratriFAQ";
 import OrgImageSlider from "../../component/Navratri/OrgImageSlider";
 import LottieSlider from "../../component/Navratri/LottieSlider";
-import GifSection from "../../component/Navratri/GifSection";
 import FullWidthLottie from "./LottieHeader";
 import KhelaiyaLottie from "../../component/Navratri/KhelaiyaLottie";
-import khelaiyalottiejson from "../../images/NavratriLottie/khelaiya.json"
-// LOTTIE ARTIST SLIDER
-// import SuvarnnavLottieSlider from "../../component/Navratri/SuvarnnavLottieSlider";
-// import animation1 from "../../images/NavratriLottie/purva.json";
-// import animation2 from "../../images/NavratriLottie/rani.json";
-// import animation3 from "../../images/NavratriLottie/ub.json";
-// import animation4 from "../../images/NavratriLottie/purva.json";
-// import animation5 from "../../images/NavratriLottie/purva.json";
-// import animation6 from "../../images/NavratriLottie/purva.json";
+import CrossMarquee from "./CrossMarquee";
+import NavratriInfo from "../../component/Navratri/NavratriInfo";
+
+// Styles
+import suvarn from "./Navratri.module.css";
+
+// Lottie Files
+import khelaiyalottiejson from "../../images/NavratriLottie/khelaiya.json";
+import TicketOptionDialog from "../../component/EventDetails/TicketOptionDialog";
 
 function EventChip({ icon, label }) {
   return (
@@ -102,24 +84,19 @@ function EventChip({ icon, label }) {
       icon={icon}
       label={label}
       sx={{
-        // backgroundColor: "#fff",
         backgroundColor: "#e9e9e9",
         fontWeight: 500,
       }}
     />
   );
 }
+
 function AboutEvent({ text }) {
   const plainText = convert(text || "", { wordwrap: false });
 
   return (
     <Box>
-      <Typography
-        variant="h6"
-        fontWeight={600}
-        gutterBottom
-        // sx={{ fontFamily: "DM Sans, sans-serif" }}
-      >
+      <Typography variant="h6" fontWeight={600} gutterBottom>
         Description
       </Typography>
 
@@ -141,44 +118,78 @@ function AboutEvent({ text }) {
   );
 }
 export default function Navratridetails() {
-  
-  // MARQUEE TEXTS
   const marqueeTexts = [
-    "Suvarn Navratri 2025",
+    "Fast Ticket Navratri 2025",
     "Best Garba Night in Surat",
     "Early Bird Passes Open",
     "Experience the Vibe",
     "Book Your Dandiya Now",
   ];
 
-  const faqData = [
-    {
-      question: "What is your return policy?",
-      answer: "You can return products within 30 days of purchase.",
-    },
-    {
-      question: "Do you offer international shipping?",
-      answer: "Yes, we ship to most countries worldwide.",
-    },
-    {
-      question: "How can I track my order?",
-      answer:
-        "You will receive a tracking link via email once your order ships.",
-    },
-  ];
-
-  // ORGANIZER IMAGES
-  const sampleImages = [
-    "./src/images/Navratriimages/org01.png",
-    "./src/images/Navratriimages/org02.png",
-    "./src/images/Navratriimages/org03.png",
-    "./src/images/Navratriimages/org04.png",
-    "./src/images/Navratriimages/org05.png",
-  ];
-
+  const { eventMasterId } = useParams();
+  const navigate = useNavigate();
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [openOption, setOption] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const theme = useTheme();
+  const isMdOrLg = useMediaQuery(theme.breakpoints.up("md"));
+  const isMdUp = useMediaQuery(theme.breakpoints.up("md"));
+  const [top, setTop] = useState(0);
 
-  React.useEffect(() => {
+  const { data, isLoading } = useGetPremiumEventsQuery({ eventMasterId });
+
+  const eventSection = data?.data?.find(
+    (section) => section?.SectionName === "EventDetails"
+  );
+  const Eventmaster = eventSection?.EventData || {};
+
+  const {
+    EventName,
+    EventMainImage,
+    EventDescription,
+    EventStartDate,
+    EventEndDate,
+    Event_Time_Duration,
+    EventAddress,
+    MapUrl,
+    MoreInformation,
+    EventDaysType,
+    ArtistMaster,
+    Organizer,
+    TermsConditions,
+    Note,
+    CityName,
+    MinumPrice,
+    EventMaster_Venu_multipleImage,
+  } = Eventmaster;
+
+  const ticketSection = data?.data?.find(
+    (section) => section?.SectionName === "TicketDateTime"
+  );
+  ////
+  const venueSection = data?.data?.find(
+    (section) => section.SectionName === "VenuDetailes"
+  );
+  const venueImageUrl = venueSection?.ticketsData?.[0]?.Event_FilePath || "";
+
+  const EventMaster_Sponsor = data?.data?.find(
+    (section) => section?.SectionName === "SponsorDetailes"
+  );
+  const sponsorList = EventMaster_Sponsor?.ticketsData || [];
+
+  const PerminumServices =
+    data?.data?.find((section) => section.SectionName === "PerminumServices")
+      ?.PerminumServices || [];
+  const EventFlashBacks =
+    data?.data?.find((section) => section.SectionName === "EventFlashBack")
+      ?.EventFlashBacks || [];
+
+  const EventFAQs =
+    data?.data?.find((section) => section.SectionName === "EventFAQ")
+      ?.EventFAQs || [];
+  // Scroll effects
+  useEffect(() => {
     const handleScroll = () => {
       const offset = window.scrollY;
       setScrolled(offset > 150);
@@ -188,11 +199,6 @@ export default function Navratridetails() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // scroll effect start
-  const theme = useTheme();
-  const isMdOrLg = useMediaQuery(theme.breakpoints.up("md"));
-  const isMdUp = useMediaQuery(theme.breakpoints.up("md"));
-  const [top, setTop] = useState(0);
   useEffect(() => {
     if (!isMdOrLg) {
       setTop(0);
@@ -205,23 +211,7 @@ export default function Navratridetails() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, [isMdOrLg]);
-  // Scroll effect end
 
-  const { eventMasterId } = useParams();
-  // const location = useLocation();
-  // const { eventMasterId } = location.state || {};
-  const navigate = useNavigate();
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [openOption, setOption] = useState(false);
-  const { data, isLoading } = useGetEventsDetailsQuery({ eventMasterId });
-  const Eventmaster = data?.[0];
-  const { CityName, MinumPrice } = Eventmaster || {};
-  const dispatch = useDispatch();
-  const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
-    (state) => state.tracking
-  );
-  const [trackVisitor] = useTrackVisitorMutation();
   const handleBookClick = () => {
     const { IsComoboBook, IsSessionPass, IsSingelDayBook } = Eventmaster || {};
     const enabledOptions = [
@@ -236,55 +226,18 @@ export default function Navratridetails() {
     }
   };
 
-  useEffect(() => {
-    if (!Eventmaster?.OrganizerLoginid) return;
-
-    const payload = {
-      EventMasterId: eventMasterId,
-      DeviceUniqueId,
-      DeviceType,
-      IpAddress,
-      Mobile_LoginId,
-      IsClickOnEvent: true,
-      // IsNewCustomer: true,
-      IsClickOnVenues: false,
-      IsClickOnDateTime: false,
-      IsClickOnTicketType: false,
-      IsClickOnCheckout: false,
-      IsFinalBooking: false,
-      OrganizerLoginId: Eventmaster.OrganizerLoginid,
-      ChangeAPI: 2,
+  const handleSelect = (option) => {
+    const eventData = {
+      ...buildEventData(),
+      selectedPass: option,
     };
 
-    trackVisitor(payload)
-      .unwrap()
-      .then((res) => {
-        if (res?.id) {
-          dispatch(setTrackingId(res.id));
-        }
-      })
-      .catch((err) => {
-        console.error("Visitor tracking failed:", err);
-      });
-  }, [
-    Eventmaster?.OrganizerLoginid,
-    eventMasterId,
-    DeviceUniqueId,
-    DeviceType,
-    IpAddress,
-    Mobile_LoginId,
-  ]);
+    navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
+      state: { selectedPass: option, eventData },
+    });
 
-  // const handleSelect = (option) => {
-  //   navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
-  //     state: {
-  //       selectedPass: option,
-  //       eventData: buildEventData(),
-  //     },
-  //   });
-
-  //   setOption(false);
-  // };
+    setOption(false);
+  };
 
   const buildEventData = () => ({
     OrganizerLoginid: Eventmaster?.OrganizerLoginid,
@@ -306,116 +259,153 @@ export default function Navratridetails() {
       IsSessionPass: Eventmaster?.IsSessionPass,
     },
     EventMasterQuestionShow: Eventmaster?.EventMasterQuestionShow,
+    PaymentGatWayType: Eventmaster?.PaymentGatWayType,
+    PhonepeDetails: Eventmaster?.PhonepeDetails,
+    RozarPayDetails: Eventmaster?.RozarPayDetails,
   });
-  const eventData = buildEventData();
-
-  const handleSelect = (option) => {
-    const eventData = {
-      ...buildEventData(),
-      selectedPass: option,
-    };
-
-    // localStorage.setItem(
-    //   "bookingSession",
-    //   JSON.stringify({ selectedPass: option, eventData })
-    // );
-
-    navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
-      state: { selectedPass: option, eventData },
-    });
-
-    setOption(false);
-  };
-
-  // const handleSelect = (option) => {
-  //   navigate("/event/booking-flow", {
-  //     state: {
-  //       eventMasterId: Eventmaster?.EventMasterid,
-  //       selectedPass: option,
-  //       eventData,
-  //     },
-  //   });
-  //   setOption(false);
-  // };
 
   if (isLoading || !Eventmaster) {
     return (
-      <Container sx={{ py: 4 }}>
-        <Grid container spacing={4}>
-          <Grid size={{ xs: 12, md: 8 }}>
-            <Skeleton variant="text" width="80%" height={40} />
+      <Box sx={{ backgroundColor: "#481277", pb: 6 }}>
+        {/* Full Width Lottie Placeholder */}
+        <Skeleton variant="rectangular" width="100%" height={100} />
+
+        <Container maxWidth="lg">
+          {/* Sticky Header Skeleton */}
+          <Box
+            sx={{
+              position: "sticky",
+              top: 0,
+              zIndex: 11,
+              backgroundColor: "#481277",
+              py: 2,
+              px: 2,
+            }}
+          >
+            <Skeleton variant="text" width="40%" height={32} />
+          </Box>
+          <Grid container spacing={4} mt={2}>
+            {/* Event Main Image Skeleton */}
+            <Grid size={{ xs: 12, md: 5 }}>
+              <Skeleton
+                variant="rectangular"
+                width="100%"
+                sx={{
+                  aspectRatio: "3 / 4",
+                  borderRadius: 4,
+                }}
+                height={500}
+              />
+            </Grid>
+
+            {/* Event Info Skeleton */}
+            <Grid size={{ xs: 12, md: 7 }}>
+              <Stack spacing={2}>
+                <Skeleton variant="text" width="60%" height={40} />
+                <Skeleton variant="text" width="80%" height={30} />
+                <Skeleton variant="text" width="70%" height={25} />
+                <Skeleton variant="text" width="90%" height={25} />
+                <Stack direction="row" spacing={1} flexWrap="wrap">
+                  {[1, 2, 3].map((i) => (
+                    <Skeleton
+                      key={i}
+                      variant="rounded"
+                      width={100}
+                      height={30}
+                      sx={{ borderRadius: 999 }}
+                    />
+                  ))}
+                </Stack>
+                <Stack direction="row" spacing={1} flexWrap="wrap">
+                  {[1, 2].map((i) => (
+                    <Skeleton
+                      key={i}
+                      variant="rounded"
+                      width={150}
+                      height={30}
+                      sx={{ borderRadius: 999 }}
+                    />
+                  ))}
+                </Stack>
+                <Skeleton variant="text" width="40%" height={30} />
+              </Stack>
+            </Grid>
+          </Grid>
+
+          {/* Navratri Info Card Placeholder */}
+          <Box mt={6}>
             <Skeleton
               variant="rectangular"
-              width="100%"
-              height={360}
-              sx={{ my: 2 }}
+              height={300}
+              sx={{ borderRadius: 4 }}
             />
+          </Box>
 
-            <Box display="flex" gap={1} flexWrap="wrap">
-              {[1, 2, 3].map((i) => (
-                <Skeleton key={i} variant="rounded" width={100} height={32} />
-              ))}
-            </Box>
+          {/* Artist Slider */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="30%" height={32} />
+            <Skeleton variant="rectangular" height={180} />
+          </Box>
 
-            <Skeleton variant="text" width="60%" height={30} sx={{ mt: 3 }} />
-            <Skeleton variant="text" width="100%" height={100} />
-          </Grid>
+          {/* Ticket Table */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="30%" height={32} />
+            <Skeleton
+              variant="rectangular"
+              height={200}
+              sx={{ borderRadius: 2 }}
+            />
+          </Box>
 
-          <Grid size={{ xs: 12, md: 4 }}>
-            <Skeleton variant="rectangular" height={300} />
-            <Box mt={4}>
-              <Skeleton variant="rounded" height={300} />
-            </Box>
-          </Grid>
-        </Grid>
-      </Container>
+          {/* Map Section */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="30%" height={32} />
+            <Skeleton variant="rectangular" height={250} />
+          </Box>
+
+          {/* Sponsors */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="30%" height={32} />
+            <Skeleton variant="rectangular" height={80} />
+          </Box>
+
+          {/* Premium Services */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="30%" height={32} />
+            <Skeleton variant="rectangular" height={160} />
+          </Box>
+
+          {/* FAQs */}
+          <Box mt={6}>
+            <Skeleton variant="text" width="40%" height={36} />
+            <Skeleton variant="text" width="60%" height={26} />
+            {[...Array(3)].map((_, index) => (
+              <Skeleton
+                key={index}
+                variant="rectangular"
+                height={60}
+                sx={{ my: 2, borderRadius: 2 }}
+              />
+            ))}
+          </Box>
+        </Container>
+      </Box>
     );
   }
-
-  const {
-    EventName,
-    EventMainImage,
-    EventDescription,
-    EventStartDate,
-    EventEndDate,
-    Event_Time_Duration,
-    EventAddress,
-    MapUrl,
-    MoreInformation,
-    EventDaysType,
-    ArtistMaster,
-    Organizer,
-    TermsConditions,
-    Note,
-  } = Eventmaster;
-
-  const text = EventDescription || "Description not available";
-
-  const toggleReadMore = () => {
-    setIsExpanded(!isExpanded);
-  };
-  const handleToggle = () => setOpen(!open);
-
-  const isCombo =
-    Eventmaster.IsComoboBook === "true" ||
-    Eventmaster.IsComoboBook === true ||
-    Eventmaster.IsSessionPass === true ||
-    Eventmaster.IsSessionPass === "true";
 
   return (
     <>
       <Box sx={{ backgroundColor: "#481277", pb: 6 }}>
+        {/* Animated Header */}
         <FullWidthLottie />
-        {/* Name of Event */}
+        {/* Sticky Event Name Header */}
         <Box
-          maxWidth="100%"
           className={suvarn.gradientText}
           sx={{
             width: "100%",
             backgroundColor: "#481277 !important",
             pb: 2,
             pt: 2,
-            // px: 2,
             position: "sticky",
             top: 0,
             zIndex: 11,
@@ -432,7 +422,6 @@ export default function Navratridetails() {
               justifyContent: "space-between",
             }}
           >
-            {/* LEFT: Thumbnail + Title */}
             <Box
               sx={{
                 display: "flex",
@@ -441,7 +430,6 @@ export default function Navratridetails() {
                 minWidth: 0,
               }}
             >
-              {/* Title */}
               <Typography
                 variant="h6"
                 fontWeight={600}
@@ -450,28 +438,19 @@ export default function Navratridetails() {
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   maxWidth: "100%",
-                  //   color: "text.primary",
                   color: "white",
                 }}
               >
-                {Eventmaster?.EventName || "No Event Title Found"}
+                {EventName || "No Event Title Found"}
               </Typography>
             </Box>
-
-            {/* RIGHT: Share Icon */}
             <Navratrisharemenu />
           </Container>
         </Box>
-        <Box
-          sx={{
-            // backgroundImage: `url(${images.suvarnfaqbg})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
+        {/* Main Content */}
+        <Box sx={{ backgroundSize: "cover", backgroundPosition: "center" }}>
           <Container maxWidth="lg">
             <Grid container spacing={4}>
-              {/* Left Section */}
               <Grid size={{ xs: 12, md: 12 }} spacing={5} mt={2}>
                 <Grid container spacing={10} rowSpacing={5}>
                   {/* Event Image */}
@@ -489,7 +468,6 @@ export default function Navratridetails() {
                         aspectRatio: "3 / 4",
                         objectFit: "cover",
                         borderRadius: 4,
-                        // boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
                         boxShadow:
                           "rgba(255, 255, 255, 0.35) 0px 10px 15px -3px, rgba(255, 255, 255, 0.31) 0px 4px 6px -2px",
                         backgroundColor: "#f9f9f9",
@@ -501,7 +479,7 @@ export default function Navratridetails() {
                   {/* Event Info */}
                   <Grid size={{ xs: 12, md: 6 }}>
                     <Stack spacing={2}>
-                      {/* vendor name */}
+                      {/* Vendor Name */}
                       <Typography
                         variant={isMdUp ? "h5" : "h6"}
                         fontWeight={700}
@@ -511,35 +489,35 @@ export default function Navratridetails() {
                           maxWidth: "100%",
                           py: 1,
                           px: 3,
+
                           background:
                             "linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
                           border: "3px solid transparent !important",
                           borderRadius: "25px !important",
                           fontWeight: "unset",
-                          // m: { xs: '0 auto !important' },
                           fontFamily: "baltster !important",
                         }}
                       >
-                        Weone's Presenting
-                        {/* {EventName || "Event Name"} */}
+                        {Organizer?.OrganizerCompanyName ||
+                          "Weone's Presenting"}
                       </Typography>
+
+                      {/* Event Title */}
                       <Typography
                         variant={isMdUp ? "h4" : "h5"}
                         fontWeight={700}
                         sx={{
                           lineHeight: "max-content",
                           fontFamily: "baltster !important",
-                          // fontSize: "26px",
                           fontWeight: "unset !important",
                           color: "white",
-                          // letterSpacing: "2px",
                         }}
                       >
                         {EventName || "Event Name"}
                       </Typography>
 
-                      {/* Sub-details Compact Layout -address */}
-                      <Stack spacing={1.5} sx={{ mt: "12px" }}>
+                      {/* Sub-details */}
+                      <Stack spacing={1.5} sx={{ mt: "16px" }}>
                         {/* City & Venue */}
                         {(CityName || EventAddress) && (
                           <Stack
@@ -549,12 +527,9 @@ export default function Navratridetails() {
                             my={2}
                             sx={{ flexWrap: "wrap" }}
                           >
-                            {/* <LocationOnIcon fontSize="small" color="action" /> */}
-
                             <Typography
                               variant="body2"
                               color="white"
-                              // color="text.secondary"
                               sx={{ wordBreak: "break-word" }}
                             >
                               {CityName}
@@ -564,7 +539,7 @@ export default function Navratridetails() {
                           </Stack>
                         )}
 
-                        {/* More Information + Timing (combined in a single row feel) */}
+                        {/* More Information */}
                         <Stack
                           direction="row"
                           spacing={1}
@@ -572,48 +547,44 @@ export default function Navratridetails() {
                           my={2}
                           sx={{ marginTop: "24px !important" }}
                         >
-                          {/* More Info Pills */}
-                          {MoreInformation?.length > 0 &&
-                            MoreInformation.map((info) => (
-                              <Stack
-                                key={info.MoreInformationid}
-                                direction="row"
-                                alignItems="center"
-                                spacing={{ xs: 1, md: 2 }}
-                                sx={{
-                                  // backgroundColor: "#f9fafb",
-                                  // border: "1px solid #fff",
-                                  background:
-                                    "linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
-                                  border: "2px solid transparent !important",
-                                  // borderRadius: "10px !important",
-                                  px: 1.4,
-                                  py: 0.5,
-                                  borderRadius: "999px",
-                                  // boxShadow: "inset 0 0 0 1px #e2e8f0",
-                                }}
+                          {MoreInformation?.map((info) => (
+                            <Stack
+                              key={info.MoreInformationid}
+                              direction="row"
+                              alignItems="center"
+                              spacing={{ xs: 1, md: 2 }}
+                              sx={{
+                                background:
+                                  "linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
+                                border: "2px solid transparent !important",
+                                px: 1.4,
+                                py: 0.5,
+                                borderRadius: "999px",
+                              }}
+                            >
+                              {info.IconImagePath && (
+                                <Box
+                                  component="img"
+                                  src={info.IconImagePath}
+                                  alt={info.DeatilsMoreInfo}
+                                  sx={{
+                                    width: 24,
+                                    height: 24,
+                                    objectFit: "contain",
+                                  }}
+                                />
+                              )}
+                              <Typography
+                                variant="caption"
+                                sx={{ color: "#ffffffff", fontWeight: 500 }}
                               >
-                                {info.IconImagePath && (
-                                  <Box
-                                    component="img"
-                                    src={info.IconImagePath}
-                                    alt={info.DeatilsMoreInfo}
-                                    sx={{
-                                      width: 24,
-                                      height: 24,
-                                      objectFit: "contain",
-                                    }}
-                                  />
-                                )}
-                                <Typography
-                                  variant="caption"
-                                  sx={{ color: "#ffffffff", fontWeight: 500 }}
-                                >
-                                  {info.DeatilsMoreInfo}
-                                </Typography>
-                              </Stack>
-                            ))}
+                                {info.DeatilsMoreInfo}
+                              </Typography>
+                            </Stack>
+                          ))}
                         </Stack>
+
+                        {/* Date & Time */}
                         <Stack
                           direction="row"
                           spacing={1}
@@ -622,19 +593,16 @@ export default function Navratridetails() {
                           my={2}
                           sx={{ marginTop: "24px !important" }}
                         >
-                          {/* Event Date Chip */}
+                          {/* Event Date */}
                           {(EventStartDate || EventEndDate) && (
                             <Stack
                               direction="row"
                               alignItems="center"
                               spacing={{ xs: 1, md: 2 }}
                               sx={{
-                                //   backgroundColor: "#f3f4f6",
-                                //   border: "1px solid #fff",
                                 background:
                                   "linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
                                 border: "2px solid transparent !important",
-                                //   borderRadius: "10px !important",
                                 px: 1.4,
                                 py: 0.5,
                                 borderRadius: "999px",
@@ -655,19 +623,16 @@ export default function Navratridetails() {
                             </Stack>
                           )}
 
-                          {/* Duration Chip */}
+                          {/* Duration */}
                           {Event_Time_Duration && (
                             <Stack
                               direction="row"
                               alignItems="center"
                               spacing={{ xs: 1, md: 2 }}
                               sx={{
-                                //   backgroundColor: "#f3f4f6",
-                                //   border: "1px solid #fff",
                                 background:
                                   "linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
                                 border: "2px solid transparent !important",
-                                //   borderRadius: "10px !important",
                                 px: 1.4,
                                 py: 0.5,
                                 borderRadius: "999px",
@@ -687,21 +652,13 @@ export default function Navratridetails() {
                           )}
                         </Stack>
                       </Stack>
+
+                      {/* Countdown Timer */}
                       <CountdownTimer targetDate="2025-09-22T00:00:00" />
                     </Stack>
-                    <Box
-                      sx={{
-                        // position: "sticky",
-                        // top: isMdOrLg ? `${top}px` : 0,
-                        //   backgroundColor: "#fff",
-                        //   borderRadius: 2,
-                        //   p: { xs: 0, sm: 3 },
-                        mt: 3,
-                        // mb: { xs: 3, md: 0 },
-                        //   backgroundColor: "#f8f9fa",
-                        //   boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-                      }}
-                    >
+
+                    {/* Booking Info */}
+                    <Box sx={{ mt: 3 }}>
                       <NavratriInfo
                         EventStartDate={EventStartDate}
                         EventEndDate={EventEndDate}
@@ -715,95 +672,32 @@ export default function Navratridetails() {
                           IsSessionPass: Eventmaster?.IsSessionPass,
                         }}
                         onBookNowClick={handleBookClick}
+                        sx={{ width: "100%" }}
                       />
 
-                      <TicketOptionDialog
+                      {/* <TicketOptionDialog
                         open={openOption}
                         onClose={() => setOption(false)}
                         onSelect={handleSelect}
                         eventMaster={Eventmaster}
-                      />
-
-                      {/* <Box mt={4}>
-                  <TicketFeatureCard />
-                </Box> */}
+                      /> */}
                     </Box>
                   </Grid>
                 </Grid>
               </Grid>
-
-              {/* Right Sidebar */}
-              {/* <Grid size={{ xs: 12, md: 4 }}>
-              <Box
-                sx={{
-                  position: "sticky",
-                  top: isMdOrLg ? `${top}px` : 0,
-                    backgroundColor: "#fff",
-                    borderRadius: 2,
-                    p: { xs: 0, sm: 3 },
-                    mb: { xs: 3, md: 0 },
-                    backgroundColor: "#f8f9fa",
-                    boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-                }}
-              >
-                <NavratriInfo
-                  EventStartDate={EventStartDate}
-                  EventEndDate={EventEndDate}
-                  Event_Time_Duration={Event_Time_Duration}
-                  EventAddress={EventAddress}
-                  Eventmaster={Eventmaster}
-                  MoreInformation={MoreInformation}
-                  BookingOptions={{
-                    IsSingelDayBook: Eventmaster?.IsSingelDayBook,
-                    IsComoboBook: Eventmaster?.IsComoboBook,
-                    IsSessionPass: Eventmaster?.IsSessionPass,
-                  }}
-                  onBookNowClick={handleBookClick}
-                />
-
-                <TicketOptionDialog
-                  open={openOption}
-                  onClose={() => setOption(false)}
-                  onSelect={handleSelect}
-                  eventMaster={Eventmaster}
-                />
-
-                <Box mt={4}>
-                  <TicketFeatureCard />
-                </Box>
-              </Box>
-            </Grid> */}
             </Grid>
           </Container>
         </Box>
-
-        {/* <GifSection />
-        <KhelaiyaLottie
-          animationData={khelaiyalottiejson}
-          position="absolute"
-          top="90%"
-          left="210px"
-          width={{ xs: 100, sm: 150, md: 200 }}
-          height={{ xs: 100, sm: 150, md: 200 }}
-        />
-        <KhelaiyaLottie
-          animationData={khelaiyalottiejson}
-          position="absolute"
-          top="70%"
-          right="10px"
-          width={{ xs: 100, sm: 150, md: 200 }}
-          height={{ xs: 100, sm: 150, md: 200 }}
-        /> */}
-
-        {/* THIN BANNER */}
-        {/* <Navratrithinbanner /> */}
-        {/* <GifSection /> */}
-        <LottieSlider />
-        <Paylateimg />
-
+        {/* Additional Sections */}
+        {ArtistMaster && (
+          <LottieSlider artists={ArtistMaster} eventMasterId={eventMasterId} />
+        )}
+        {/* Price Table */}
+        <PriceTable ticketsData={ticketSection?.ticketsData || []} />;
+        {/* Scroll Down Indicator */}
         <Scrolldown />
-        <PriceTable />
-        <Box sx={{ width: "100%", textAlign: "center" }}>
+        {/* Secondary Booking Section */}
+        <Box>
           <NavratriInfo
             EventStartDate={EventStartDate}
             EventEndDate={EventEndDate}
@@ -819,38 +713,47 @@ export default function Navratridetails() {
             onBookNowClick={handleBookClick}
           />
         </Box>
-        <MapSection image={images.navratrimap} />
-        {/* Organizer */}
+        {/* Map Section */}
+        <MapSection imageList={EventMaster_Venu_multipleImage} />
+        {/* Sponsors */}
         <OrgImageSlider
           direction="rtl"
-          speed={200} // ← Increase the value to slow it down
+          speed={200}
           title="Sponsors"
           subheading="Meet Our Amazing Sponsors"
+          sponsorList={sponsorList}
         />
-        {/* Premium Service */}
-        <PremiumServices />
-        {/* CROSS MARQUEE */}
+        {/* Premium Services */}
+        <PremiumServices services={PerminumServices} />
+        {/* Cross Marquee */}
         <CrossMarquee
           items={marqueeTexts}
           bgColor="#ffbf00"
           textColor="#000"
           speed={60}
         />
-        {/* Suvarn Flashback */}
+        {/* Flashback Images */}
         <ImageSlider
           direction="rtl"
           speed={80}
-          title="Suvarn Flashback"
-          subheading="Last Year’s Vibe. This Year’s Hype."
+          title="Fast Ticket Flashback"
+          subheading="Last Year's Vibe. This Year's Hype."
+          images={EventFlashBacks.map((item) => item.ImagePath)}
         />
-        <ImageSlider direction="ltr" speed={80} />
-        {/* Faqs */}
+        {/* Venue Images */}
+        <ImageSlider
+          direction="ltr"
+          speed={80}
+          images={EventFlashBacks.map((item) => item.ImagePath)}
+        />
+        {/* FAQs */}
         <FAQSection
           title="Frequently Asked Questions"
           subtitle="Get answers to common queries"
-          faqs={faqData}
+          faqs={EventFAQs}
           backgroundImage={images.suvarnfaqbg}
         />
+        {/* Final Booking Section */}
         <Box sx={{ width: "100%", textAlign: "center" }}>
           <NavratriInfo
             EventStartDate={EventStartDate}
@@ -865,6 +768,12 @@ export default function Navratridetails() {
               IsSessionPass: Eventmaster?.IsSessionPass,
             }}
             onBookNowClick={handleBookClick}
+          />
+          <TicketOptionDialog
+            open={openOption}
+            onClose={() => setOption(false)}
+            onSelect={handleSelect}
+            eventMaster={Eventmaster}
           />
         </Box>
       </Box>

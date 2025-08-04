@@ -208,6 +208,26 @@ import Kanpur from "../images/Sliderimages/Home-venue-slider/KANPUR_198x.avif";
 import Ahemdabad from "../images/Sliderimages/Home-venue-slider/01_AHEMDABAD_198x.png";
 import Varanasi from "../images/Sliderimages/Home-venue-slider/VARANASI_198x.png";
 import Prayagraj from "../images/Sliderimages/Home-venue-slider/PRAYAGRAJ_198x.png";
+
+
+
+
+// NAVRATRI IMAGES
+import navratridecordesk from "../images/Navratriimages/navratridesignbannerdesk.png";
+import navratridecormob from "../images/Navratriimages/navratridesignbannerdesk.png";
+ 
+import garbaemojimen from "../images/Navratriimages/garbaemojimen.png";
+import garbaemojiwoman from "../images/Navratriimages/garbaemojiwoman.png";
+ 
+import paylate from "../images/Navratriimages/paylateimg.png";
+import acdome from "../images/Navratriimages/acdome.png";
+import support from "../images/Navratriimages/support.png";
+import parking from "../images/Navratriimages/parking.png";
+import womensafety from "../images/Navratriimages/womensafety.png";
+ 
+import navratrimap from "../images/Navratriimages/mapimagesuvarn.png";
+ 
+import suvarnfaqbg from "../images/Navratriimages/BG_Dot.png";
 export const images = {
   Vadodara,
   Agra,
@@ -418,4 +438,16 @@ export const images = {
 
   // defaultEventImage,
   // listbg,
+//navratri page image
+  suvarnfaqbg,
+  acdome,
+  support,
+  parking,
+  womensafety,
+  navratrimap,
+  paylate,
+  garbaemojimen,
+  garbaemojiwoman,
+  navratridecordesk,
+  navratridecormob,
 };

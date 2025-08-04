@@ -5,10 +5,9 @@ const CrossMarquee = ({
   items = [],
   bgColor = "#000",
   textColor = "#fff",
-  speed = 20, // seconds
+  speed = 20, 
 }) => {
-  const repeatedItems = [...items, ...items]; // duplicate for seamless loop
-
+  const repeatedItems = [...items, ...items]; 
   return (
     <div className={styles.wrapper} style={{ backgroundColor: bgColor,  }}>
       <div

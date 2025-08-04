@@ -149,6 +149,7 @@ export default function EventDetails() {
   const [openOption, setOption] = useState(false);
   const { data, isLoading } = useGetEventsDetailsQuery({ eventMasterId });
   const Eventmaster = data?.[0];
+  console.log("eventmaster", Eventmaster);
   const { CityName, MinumPrice } = Eventmaster || {};
   const dispatch = useDispatch();
   const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
@@ -208,17 +209,6 @@ export default function EventDetails() {
     Mobile_LoginId,
   ]);
 
-  // const handleSelect = (option) => {
-  //   navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
-  //     state: {
-  //       selectedPass: option,
-  //       eventData: buildEventData(),
-  //     },
-  //   });
-
-  //   setOption(false);
-  // };
-
   const buildEventData = () => ({
     OrganizerLoginid: Eventmaster?.OrganizerLoginid,
     EventId: Eventmaster?.EventMasterid,
@@ -239,6 +229,9 @@ export default function EventDetails() {
       IsSessionPass: Eventmaster?.IsSessionPass,
     },
     EventMasterQuestionShow: Eventmaster?.EventMasterQuestionShow,
+    PaymentGatWayType: Eventmaster?.PaymentGatWayType,
+    PhonepeDetails: Eventmaster?.PhonepeDetails,
+    RozarPayDetails: Eventmaster?.RozarPayDetails,
   });
   const eventData = buildEventData();
 
@@ -259,17 +252,6 @@ export default function EventDetails() {
 
     setOption(false);
   };
-
-  // const handleSelect = (option) => {
-  //   navigate("/event/booking-flow", {
-  //     state: {
-  //       eventMasterId: Eventmaster?.EventMasterid,
-  //       selectedPass: option,
-  //       eventData,
-  //     },
-  //   });
-  //   setOption(false);
-  // };
 
   if (isLoading || !Eventmaster) {
     return (
@@ -320,6 +302,9 @@ export default function EventDetails() {
     Organizer,
     TermsConditions,
     Note,
+    PaymentGatWayType,
+    PhonepeDetails,
+    RozarPayDetails,
   } = Eventmaster;
 
   const text = EventDescription || "Description not available";
@@ -407,12 +392,12 @@ export default function EventDetails() {
                     e.target.src = images.nofound;
                   }}
                   sx={{
-                    width: "100%",
                     aspectRatio: "3 / 4",
                     objectFit: "cover",
                     borderRadius: 2,
-                    boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-                    backgroundColor: "#f9f9f9",
+                    width: "100%",
+                    borderBottom: "1px solid #eee",
+                    display: "block",
                   }}
                 />
               </Grid>
@@ -658,7 +643,7 @@ export default function EventDetails() {
               sx={{
                 position: "sticky",
                 top: isMdOrLg ? `${top}px` : 0,
-                backgroundColor: "#fff",
+
                 borderRadius: 2,
                 p: { xs: 0, sm: 3 },
                 mb: { xs: 3, md: 0 },

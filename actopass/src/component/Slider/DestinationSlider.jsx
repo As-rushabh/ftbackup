@@ -73,6 +73,7 @@ const DestinationSlider = () => {
             {/* Custom Arrows */}
             <IconButton
               ref={prevRef}
+              aria-label="Previous slide"
               sx={{
                 position: "absolute",
                 top: { xs: "40%", sm: "50%", md: "50%" },
@@ -89,6 +90,7 @@ const DestinationSlider = () => {
 
             <IconButton
               ref={nextRef}
+              aria-label="Next slide"
               sx={{
                 position: "absolute",
                 top: { xs: "40%", sm: "50%", md: "50%" },
@@ -134,7 +136,7 @@ const DestinationSlider = () => {
                   <Box textAlign="center">
                     <Avatar
                       src={artist.image}
-                      alt={artist.name}
+                      alt={artist.title}
                       sx={{
                         width: { xs: "160px", sm: "180px", md: "200px" },
                         height: { xs: "160px", sm: "180px", md: "200px" },

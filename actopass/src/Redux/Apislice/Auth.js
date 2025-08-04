@@ -9,7 +9,13 @@ export const authslice = api.injectEndpoints({
         body: { MobileNo: phone },
       }),
     }),
-
+    verifyOtp: builder.mutation({
+      query: ({ mobile, otp }) => ({
+        url: "gateway/auth/verify-otp",
+        method: "POST",
+        body: { mobile, otp },
+      }),
+    }),
     createMobilenumber: builder.mutation({
       query: (userData) => ({
         url: "gateway/auth/create-mobile",
@@ -48,9 +54,9 @@ export const authslice = api.injectEndpoints({
   overrideExisting: true,
 });
 
-
 export const {
   useCheckMobileExistsMutation,
+  useVerifyOtpMutation,
   useCreateMobilenumberMutation,
   useUpdateMobileNumberMutation,
 } = authslice;

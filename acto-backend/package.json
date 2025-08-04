@@ -1,22 +1,25 @@
 {
   "name": "acto-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Fast Ticket",
   "license": "ISC",
   "author": "",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
     "dev": "node index.js",
-    "start": "nodemon index.js"
+    "Actopass": "pm2 start src/index.js -i max --no-autorestart --kill-timeout 120000 --name Actopass"
   },
   "dependencies": {
     "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
     "dotenv": "^16.6.1",
     "express": "^5.1.0",
     "js-sha256": "^0.11.1",
     "jsonwebtoken": "^9.0.2",
     "node-fetch": "^3.3.2",
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.10",
+    "razorpay": "^2.9.6"
   }
 }

@@ -6,10 +6,18 @@ export default defineConfig({
   server: {
     proxy: {
       "/gateway": {
-        target: "http://localhost:4000",
+        target: "http://localhost:9000/",
         changeOrigin: true,
         secure: false,
       },
+      "/UserProfile": {
+        target: "https://actopassliveapi.actopass.co.in",
+        changeOrigin: true,
+        secure: true,
+      },
     },
   },
+  // build: {
+  //   outDir: "dist",
+  // },
 });

@@ -6,8 +6,11 @@ export const api = createApi({
     baseUrl: "/",
     prepareHeaders: (headers, { getState }) => {
       const user = getState()?.auth?.user;
-      const token = user?.AuthorizationKey || sessionStorage.getItem("AuthorizationKey")|| localStorage.getItem("AuthorizationKey");
-   
+      const token =
+        user?.AuthorizationKey ||
+        sessionStorage.getItem("AuthorizationKey") ||
+        localStorage.getItem("AuthorizationKey");
+
       if (!token) {
         return headers;
       }
