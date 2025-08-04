@@ -47,6 +47,7 @@ import { images } from "../image";
 import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import { theme } from "../../utils/Fonts";
 import { getIpAddress } from "../../utils/UseIp";
+import { useHandleRazorpayPayment } from "./useHandleRazorpayPayment";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -62,6 +63,7 @@ const BookingSummary = () => {
   const [ip, setIp] = useState("");
   const dispatch = useDispatch();
   const [trackVisitor] = useTrackVisitorMutation();
+  const { handleRazorpayPayment } = useHandleRazorpayPayment();
   const {
     DeviceUniqueId,
     DeviceType,
@@ -440,17 +442,45 @@ const BookingSummary = () => {
         DeviceType,
         IpAddress,
         Mobile_LoginId,
-        PaymentGatWayType,
-        PhonepeDetails,
-        RozarPayDetails,
+        // PaymentGatWayType,
+        // PhonepeDetails,
+        // RozarPayDetails,
       };
       try {
-        const res = await createPayment(paymentData).unwrap();
+        // if (res?.redirectUrl) {
+        //   window.location.replace(res.redirectUrl);
+        // } else {
+        //   enqueueSnackbar("Payment failed. Try again.", { variant: "error" });
+        // }
 
-        if (res?.redirectUrl) {
-          window.location.replace(res.redirectUrl);
+        if (PaymentGatWayType === "Phonepe1234") {
+          const res = await createPayment(paymentData).unwrap();
+          if (res?.redirectUrl) {
+            window.location.replace(res.redirectUrl);
+          } else {
+            enqueueSnackbar("Payment failed. Try again.", { variant: "error" });
+          }
+        } else if (PaymentGatWayType) {
+          try {
+            await handleRazorpayPayment({
+              amount: finalTotal * 100,
+              mobile: storedPhone || phone,
+              name: user?.FullName || "User",
+              email: email || bookingData.EmailId || "",
+              enqueueSnackbar,
+              bookingData,
+              discountPayload,
+              VisitorsTrackingId,
+            });
+          } catch (error) {
+            enqueueSnackbar(error.message || "Payment failed", {
+              variant: "error",
+            });
+          }
         } else {
-          enqueueSnackbar("Payment failed. Try again.", { variant: "error" });
+          enqueueSnackbar("Invalid or unsupported payment gateway.", {
+            variant: "error",
+          });
         }
       } catch (err) {
         console.error("❌ Payment error:", err);

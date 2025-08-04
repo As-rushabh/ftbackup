@@ -31,9 +31,8 @@ router.post("/verify-and-finalize", async (req, res) => {
   if (!transactionId) {
     return res
       .status(400)
-      .json({ success: false, message: "Missing transaction ID" });
+      .json({ success: false, message: "Missing or invalid transaction data" });
   }
-
   try {
     const verifyUrl = `${process.env.PHONE_PE_VERIFY_URL}/${process.env.MERCHANT_ID}/${transactionId}`;
     const urlPath = `/pg/v1/status/${process.env.MERCHANT_ID}/${transactionId}`;

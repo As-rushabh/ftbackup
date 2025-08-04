@@ -62,7 +62,10 @@ export default function Layout() {
   const handleMenu = (event) => setAnchorEl(event.currentTarget);
   const handleClose = () => setAnchorEl(null);
   const handleLogoClick = () => navigate("/home");
-  const hideLayout = location.pathname.includes("/booking-flow");
+  const hideLayout = ["/booking-flow", "/payment-success"].some((path) =>
+    location.pathname.includes(path)
+  );
+
   const [debouncedValue, setDebouncedValue] = useState("");
   // const user = (() => {
   //   try {

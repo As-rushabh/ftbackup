@@ -10,6 +10,7 @@ import LoginModal from "../component/Auth/LoginModal";
 import ProtectedRoute from "./ProtectedRoute";
 import Tickitlayout from "../Layout/Tickitlayout";
 import PhonePeRedirectHandler from "../component/Booking/PhonePepedirectHandler";
+import RozorPaymentSuccess from "../component/Booking/RozorPaymentSuccess";
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
 const About = Loadable(lazy(() => import("../pages/About")));
@@ -115,8 +116,12 @@ export default function AppRoutes() {
           element: <ListYourShowLogin />,
         },
         {
-          path: "/list-your-show/registerform",
-          element: <ListYourShowForm />,
+          path: "/payment-success",
+          element: <RozorPaymentSuccess />,
+        },
+        {
+          path: "discounts-offers",
+          element: <DiscountEvents />,
         },
         {
           path: "services",
@@ -171,7 +176,7 @@ export default function AppRoutes() {
       path: "/phonepe-redirect",
       element: <PhonePeRedirectHandler />,
     },
-
+   
     {
       path: "*",
       element: <Navigate to="/" />,

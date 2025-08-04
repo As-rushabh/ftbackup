@@ -60,18 +60,18 @@ const MapSection = ({ imageList = [] }) => {
           borderRadius: 2,
           overflow: "hidden",
           maxWidth: "100%",
-          mb: 4,
-          mt: 4,
+          mb: 0,
+          mt: 0,
         }}
       >
         <Swiper
           modules={[Pagination]}
           pagination={{ clickable: true }}
-          spaceBetween={10}
-          slidesPerView={1}
+          spaceBetween={0}
+          slidesPerView={2}
           loop
           onSlideChange={(swiper) => setPhotoIndex(swiper.realIndex)}
-          style={{ width: "100%", Height: "auto" }}
+          style={{ width: "60%", Height: "auto" }}
         >
           {images.map((img, index) => (
             <SwiperSlide key={index}>
@@ -82,11 +82,10 @@ const MapSection = ({ imageList = [] }) => {
                 style={{
                   width: "100%",
                   height: "auto",
-                  maxHeight: "450px",
-                  objectFit: "cover",
+                  maxHeight: "600px",
+                  objectFit: "fill",
                   cursor: "zoom-in",
                   borderRadius: 8,
-
                   display: "block",
                   margin: "0 auto",
                 }}

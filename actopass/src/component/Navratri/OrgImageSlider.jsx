@@ -26,8 +26,8 @@ const OrgImageSlider = ({
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
-    <Container maxWidth="lg" sx={{ pt: { xs: 2, md: 8 } }}>
-      <Box className={styles.orgSliderWrapper} sx={{ mb: 2 }}>
+    <Container maxWidth="lg" sx={{ pt: { xs: 2, md: 0 } }}>
+      <Box className={styles.orgSliderWrapper} sx={{ mb: 0 }}>
         {title && (
           <Typography
             variant={isMobile ? "h5" : "h4"}
@@ -43,7 +43,7 @@ const OrgImageSlider = ({
           </Typography>
         )}
 
-        <Box className={styles.orgSliderContainer} sx={{ pt: 2 }}>
+        <Box className={styles.orgSliderContainer} sx={{ pt: 0 }}>
           <Box
             className={`${styles.orgSliderTrack} ${directionClass}`}
             style={animationStyle}

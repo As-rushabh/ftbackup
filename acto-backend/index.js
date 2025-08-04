@@ -1,12 +1,15 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const jwt = require("jsonwebtoken");
+const bodyParser = require("body-parser");
+const path = require("path");
+
 // import path from "path";
 // import { fileURLToPath } from "url";
 const bookingRoutes = require("./routes/booking");
 const finalizeRoutes = require("./routes/verify-and-finalize");
 const visitorsTrackingRoutes = require("./routes/visitorsTracking");
+const rozorpayRoutes = require("./routes/payment");
 // const __filename = fileURLToPath(import.meta.url);
 // const __dirname = path.dirname(__filename);
 const app = express();
@@ -19,6 +22,11 @@ const allowedOrigins = [
   "http://localhost:5173",
   "https://b8bwjp1w-5173.inc1.devtunnels.ms",
 ];
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname)));
+app.use(cors());
+app.use(express.json());
 app.use(
   cors({
     origin: function (origin, callback) {
@@ -39,13 +47,12 @@ app.use(express.urlencoded({ extended: true, limit: "3mb" }));
 app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
 app.use("/gateway", visitorsTrackingRoutes);
+app.use("/gateway/razorpay", rozorpayRoutes);
 
 // Test route
 app.get("/", (req, res) => {
   res.send("FastTicket API is working");
-})
-
-// Static files from React
+});
 
 // Proxy route for city list
 app.get("/gateway/citylist", async (req, res) => {
@@ -847,6 +854,66 @@ app.post("/gateway/list-your-show", async (req, res) => {
     res.status(500).json({ message: "Server error while submitting form" });
   }
 });
+
+// pament api
+
+app.post("/gateway/combo", async (req, res) => {
+  const response = await fetch(
+    `${process.env.API_BASE_URL}/api/Payment/comboProcessTransaction`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    }
+  );
+  const data = await response.json();
+  res.json(data);
+});
+
+app.post("/gateway/session", async (req, res) => {
+  const response = await fetch(
+    `${process.env.API_BASE_URL}/api/Payment/sessionProcessTransaction`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    }
+  );
+  const data = await response.json();
+  res.json(data);
+});
+
+app.post("/gateway/single", async (req, res) => {
+  const response = await fetch(`${process.env.API_BASE_URL}/api/Payment`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(req.body),
+  });
+  const data = await response.json();
+  res.json(data);
+});
+
+////last tracking
+app.post("/gateway/visitors/tracking", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/VisitorsTracking/update-visitors-tracking-aftereventclick`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (error) {
+    console.error("Visitors Tracking API error:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+
 
 // Serve static React files
 // app.use(express.static(path.join(__dirname, "dist")));

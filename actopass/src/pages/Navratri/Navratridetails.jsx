@@ -286,7 +286,7 @@ export default function Navratridetails() {
           </Box>
           <Grid container spacing={4} mt={2}>
             {/* Event Main Image Skeleton */}
-            <Grid item size={{ xs: 12, md: 5 }}>
+            <Grid size={{ xs: 12, md: 5 }}>
               <Skeleton
                 variant="rectangular"
                 width="100%"
@@ -299,7 +299,7 @@ export default function Navratridetails() {
             </Grid>
 
             {/* Event Info Skeleton */}
-            <Grid item size={{ xs: 12, md: 7 }}>
+            <Grid size={{ xs: 12, md: 7 }}>
               <Stack spacing={2}>
                 <Skeleton variant="text" width="60%" height={40} />
                 <Skeleton variant="text" width="80%" height={30} />

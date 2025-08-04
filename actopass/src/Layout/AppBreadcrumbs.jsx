@@ -73,6 +73,7 @@ const AppBreadcrumbs = () => {
     "/discounts-offers",
     "/list-your-show",
     "/search",
+    "/payment-success",
   ];
 
   // Paths with dynamic segments

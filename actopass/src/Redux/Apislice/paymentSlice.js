@@ -55,6 +55,14 @@ export const paymentSlice = api.injectEndpoints({
         body: payload,
       }),
     }),
+
+    lastTracking: builder.mutation({
+      query: (payload) => ({
+        url: "/gateway/visitors/tracking",
+        method: "POST",
+        body: payload,
+      }),
+    }),
   }),
 
   overrideExisting: true,
@@ -64,4 +72,5 @@ export const {
   useCreatePaymentMutation,
   useFinalizeBookingMutation,
   useSubmitAnswersMutation,
+  useLastTrackingMutation,
 } = paymentSlice;

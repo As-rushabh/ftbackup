@@ -9,6 +9,8 @@ const CONFIG = {
   BASE_URL: import.meta.env.VITE_BASE_URL,
   PHONE_PE_PAY_URL: import.meta.env.VITE_PHONE_PE_PAY_URL,
   PHONE_PE_BASE_URL: import.meta.env.VITE_PHONE_PE_BASE_URL,
+
+  RAZORPAY_KEY_ID: import.meta.env.VITE_RAZORPAY_KEY_ID,
 };
 
 export default CONFIG;
