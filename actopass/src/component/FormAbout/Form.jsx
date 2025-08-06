@@ -11,6 +11,7 @@ import {
   InputLabel,
   FormControl,
 } from "@mui/material";
+import { theme } from "../../utils/Fonts";
 
 const countryCodes = [
   { code: "+91", label: "India" },
@@ -105,15 +106,25 @@ export default function Form() {
           <Button
             variant="contained"
             sx={{
-              backgroundColor: "#000",
-              color: "#fff",
-              fontWeight: "bold",
+              // backgroundColor: "#000",
+              // color: "#fff",
+              // fontWeight: "bold",
               width: "100%",
               px: 4,
-              py: 1.5,
+              // py: 1.5,
               boxShadow: 2,
+              // "&:hover": {
+              //   backgroundColor: "#222",
+              // },
+              borderRadius: 2,
+              py: 1.4,
+              fontWeight: 600,
+              fontSize: "15px",
+              textTransform: "none",
+              backgroundColor: theme.palette.primary.main,
+              color: theme.palette.primary.contrastText,
               "&:hover": {
-                backgroundColor: "#222",
+                backgroundColor: theme.palette.primary.dark,
               },
             }}
           >
@@ -124,7 +135,7 @@ export default function Form() {
 
       <Box mt={3} textAlign="center">
         <Typography variant="body2" color="text.secondary">
-          Sales Forms Powered by Actopass
+          Sales Forms Powered by FastTicket
         </Typography>
       </Box>
     </Box>

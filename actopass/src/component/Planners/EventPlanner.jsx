@@ -36,121 +36,123 @@ export default function EventPlanner() {
 
   return (
     <>
-      <EventHeading
-        planner1={planner1}
-        planner2={planner2}
-        planner3={planner3}
-      />
-      <Box position="relative" sx={{ mt: 5, mb: 5 }}>
-        {/* Custom Nav Arrows */}
-        <IconButton
-          ref={prevRef}
-          aria-label="Previous slide"
-          sx={{
-            position: "absolute",
-            top: { xs: "40%", sm: "50%", md: "50%" },
-            left: { xs: "0px", sm: "20px", md: "40px" },
-            zIndex: 2,
-            transform: "translateY(-50%)",
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
-            color: "white",
-            "&:hover": { backgroundColor: "rgba(0, 0, 0, 0.7)" },
-          }}
-        >
-          <FaChevronLeft />
-        </IconButton>
+      <Box sx={{ mt: { xs: 5, md  : 8 }, mb: { xs: 5, md: 8 } }}>
+        <EventHeading
+          planner1={planner1}
+          planner2={planner2}
+          planner3={planner3}
+        />
+        <Box position="relative" sx={{ mt: 5, mb: 5 }}>
+          {/* Custom Nav Arrows */}
+          <IconButton
+            ref={prevRef}
+            aria-label="Previous slide"
+            sx={{
+              position: "absolute",
+              top: { xs: "40%", sm: "50%", md: "50%" },
+              left: { xs: "0px", sm: "20px", md: "40px" },
+              zIndex: 2,
+              transform: "translateY(-50%)",
+              backgroundColor: "rgba(0, 0, 0, 0.5)",
+              color: "white",
+              "&:hover": { backgroundColor: "rgba(0, 0, 0, 0.7)" },
+            }}
+          >
+            <FaChevronLeft />
+          </IconButton>
 
-        <IconButton
-          ref={nextRef}
-          aria-label="Next slide"
-          sx={{
-            position: "absolute",
-            top: { xs: "40%", sm: "50%", md: "50%" },
-            right: { xs: "0px", sm: "20px", md: "40px" },
-            zIndex: 2,
-            transform: "translateY(-50%)",
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
-            color: "white",
-            "&:hover": { backgroundColor: "rgba(0, 0, 0, 0.7)" },
-          }}
-        >
-          <FaChevronRight />
-        </IconButton>
+          <IconButton
+            ref={nextRef}
+            aria-label="Next slide"
+            sx={{
+              position: "absolute",
+              top: { xs: "40%", sm: "50%", md: "50%" },
+              right: { xs: "0px", sm: "20px", md: "40px" },
+              zIndex: 2,
+              transform: "translateY(-50%)",
+              backgroundColor: "rgba(0, 0, 0, 0.5)",
+              color: "white",
+              "&:hover": { backgroundColor: "rgba(0, 0, 0, 0.7)" },
+            }}
+          >
+            <FaChevronRight />
+          </IconButton>
 
-        <Swiper
-          modules={[Navigation, Autoplay]}
-          onSwiper={(swiper) => (swiperRef.current = swiper)}
-          loop={organizersList.length > 5}
-          autoplay={organizersList.length > 5 ? { delay: 2500 } : false}
-          spaceBetween={20}
-          breakpoints={{
-            0: { slidesPerView: 2 },
-            600: { slidesPerView: 3 },
-            900: { slidesPerView: 4 },
-            1200: { slidesPerView: 5 },
-          }}
-        >
-          {isLoading
-            ? Array.from({ length: 5 }).map((_, index) => (
-                <SwiperSlide key={index}>
-                  <Box
-                    textAlign="center"
-                    sx={{
-                      backgroundColor: "#f0f0f0",
-                      borderRadius: "10px",
-                      overflow: "hidden",
-                      height: 200,
-                      p: 1,
-                    }}
-                  >
-                    <Skeleton
-                      variant="rectangular"
-                      width="100%"
-                      height="100%"
-                      animation="wave"
-                    />
-                    <Skeleton
-                      width="60%"
-                      height={20}
-                      sx={{ margin: "8px auto" }}
-                    />
-                  </Box>
-                </SwiperSlide>
-              ))
-            : organizersList.map((organizer) => (
-                <SwiperSlide key={organizer.organizerId}>
-                  <Box
-                    textAlign="center"
-                    sx={{
-                      backgroundColor: "#f0f0f0",
-                      // borderRadius: "10px",
-                      borderRadius: "50%",
-                      overflow: "hidden",
-                      margin: "0 auto",
-                      // height: 200,
-                      width: { xs: "160px", sm: "180px", md: "200px" },
-                      height: { xs: "160px", sm: "180px", md: "200px" },
-                    }}
-                  >
-                    <img
-                      src={organizer.PHOTOPATH}
-                      alt={organizer.CompanyName}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        transition: "transform 0.3s ease",
-                        cursor: "pointer",
-                        display: "block",
+          <Swiper
+            modules={[Navigation, Autoplay]}
+            onSwiper={(swiper) => (swiperRef.current = swiper)}
+            loop={organizersList.length > 5}
+            autoplay={organizersList.length > 5 ? { delay: 2500 } : false}
+            spaceBetween={20}
+            breakpoints={{
+              0: { slidesPerView: 2 },
+              600: { slidesPerView: 3 },
+              900: { slidesPerView: 4 },
+              1200: { slidesPerView: 5 },
+            }}
+          >
+            {isLoading
+              ? Array.from({ length: 5 }).map((_, index) => (
+                  <SwiperSlide key={index}>
+                    <Box
+                      textAlign="center"
+                      sx={{
+                        backgroundColor: "#f0f0f0",
+                        borderRadius: "10px",
+                        overflow: "hidden",
+                        height: 200,
+                        p: 1,
                       }}
-                    />
-                    <Typography mt={1} fontSize="0.9rem">
-                      {organizer.CompanyName}
-                    </Typography>
-                  </Box>
-                </SwiperSlide>
-              ))}
-        </Swiper>
+                    >
+                      <Skeleton
+                        variant="rectangular"
+                        width="100%"
+                        height="100%"
+                        animation="wave"
+                      />
+                      <Skeleton
+                        width="60%"
+                        height={20}
+                        sx={{ margin: "8px auto" }}
+                      />
+                    </Box>
+                  </SwiperSlide>
+                ))
+              : organizersList.map((organizer) => (
+                  <SwiperSlide key={organizer.organizerId}>
+                    <Box
+                      textAlign="center"
+                      sx={{
+                        backgroundColor: "#f0f0f0",
+                        // borderRadius: "10px",
+                        borderRadius: "50%",
+                        overflow: "hidden",
+                        margin: "0 auto",
+                        // height: 200,
+                        width: { xs: "160px", sm: "180px", md: "200px" },
+                        height: { xs: "160px", sm: "180px", md: "200px" },
+                      }}
+                    >
+                      <img
+                        src={organizer.PHOTOPATH}
+                        alt={organizer.CompanyName}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          transition: "transform 0.3s ease",
+                          cursor: "pointer",
+                          display: "block",
+                        }}
+                      />
+                      <Typography mt={1} fontSize="0.9rem">
+                        {organizer.CompanyName}
+                      </Typography>
+                    </Box>
+                  </SwiperSlide>
+                ))}
+          </Swiper>
+        </Box>
       </Box>
     </>
   );

@@ -15,19 +15,19 @@ export default function LogoCenter() {
             </Typography>
             <Typography variant="body1" gutterBottom>
               To our valued Partners, Clients and Team members, This guide is
-              for anyone who wants to use Actopass's brand assets in their
+              for anyone who wants to use FastTicket's brand assets in their
               marketing or advertising materials.
             </Typography>
             <Typography variant="body1" gutterBottom>
               The guidelines contained in this manual outline the general rules
-              for proper and consistent application of Actopass's brand assets,
-              and showcasing Actopass content.
+              for proper and consistent application of FastTicket's brand assets,
+              and showcasing FastTicket content.
             </Typography>
             <Typography variant="body1">
               Consistent use of these assets helps the general public to easily
-              recognize references to Actopass and protect the brand's
+              recognize references to FastTicket and protect the brand's
               trademarks. It is important that your marketing materials use
-              Actopass standards, and use the brand's approved assets correctly.
+              FastTicket standards, and use the brand's approved assets correctly.
               This guide will help you meet those standards.
             </Typography>
           </Box>
@@ -74,17 +74,17 @@ export default function LogoCenter() {
         </Container>
       </Box>
 
-      {/* Actopass Main Logo usage guide */}
+      {/* FastTicket Main Logo usage guide */}
       <Container maxWidth="lg" sx={{ maxWidth: 1200, mb: 6 }}>
         <Box>
           {/* Welcome Section */}
           <Box>
             <Typography variant="h5" fontWeight="bold" gutterBottom>
-              Actopass Main Logo usage guide
+              FastTicket Main Logo usage guide
             </Typography>
             <Typography variant="body1">Clear Space</Typography>
             <Typography variant="body1" gutterBottom>
-              To preserve the integrity of the Actopass Logo, always maintain a
+              To preserve the integrity of the FastTicket Logo, always maintain a
               minimum clear space around the logo. This clear space insulates
               our Logo from distracting visual elements, such as other logos,
               copy, illustrations or photography.
@@ -163,7 +163,7 @@ export default function LogoCenter() {
             </Typography>
             <Typography variant="body1" gutterBottom>
               To ensure accurate and consistent use, never alter, rotate,
-              embellish or attempt to recreate the Actopass Logo. The
+              embellish or attempt to recreate the FastTicket Logo. The
               proportions and shape of the Thumb Icon should never be altered
               for any reason. To resize, hold the “Shift” key in most software
               programs to maintain the proportions while scaling up or down.
@@ -183,10 +183,10 @@ export default function LogoCenter() {
               Size
             </Typography>
             <Typography variant="body1" gutterBottom>
-              Consistency is the key. Always make sure that Actopass Logo is
+              Consistency is the key. Always make sure that FastTicket Logo is
               reproduced in a legible size and that they do not appear
               subordinate to any other partner logo included on the creative
-              executions. Similarly, do not present the Actopass Logo in a way
+              executions. Similarly, do not present the FastTicket Logo in a way
               that makes it the most distinctive or prominent feature of what
               you’re creating.
             </Typography>
@@ -398,13 +398,13 @@ export default function LogoCenter() {
         </Container>
       </Box>
 
-      {/* Actopass Main logo: Wrong Placement on banners and flyers */}
+      {/* FastTicket Main logo: Wrong Placement on banners and flyers */}
       <Container maxWidth="lg" sx={{ mb: 6 }}>
         <Box>
           {/* Welcome Section */}
           <Box sx={{ maxWidth: 1200 }}>
             <Typography variant="h5" fontWeight="bold" gutterBottom>
-              Actopass Main logo: Wrong
+              FastTicket Main logo: Wrong
             </Typography>
             <Typography variant="h5" fontWeight="bold" gutterBottom>
               Placement on banners and flyers

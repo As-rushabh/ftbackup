@@ -37,7 +37,7 @@ export default function ArtistInfo() {
   ];
   return (
     
-    <div>
+    <>
       {/* <Container sx={{ textAlign: 'left'}}>
         <FancyHeading sx={{ textAlign: 'left'}}
           subtitle="Lorem ipsum dolor sit amet, consectetur"
@@ -48,6 +48,6 @@ export default function ArtistInfo() {
       <FAQsection faqs={ArtistInfofaqs} />
 
       <FooterBanner/>
-    </div>
+    </>
   )
 }

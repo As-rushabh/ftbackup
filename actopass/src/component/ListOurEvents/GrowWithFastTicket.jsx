@@ -205,7 +205,7 @@ const getPaperStyles = (bgcolor, height) => ({
   position: "relative",
 });
 
-const GrowWithActopass = () => {
+const GrowWithFastTicket = () => {
   return (
     <Box
       sx={{
@@ -222,7 +222,7 @@ const GrowWithActopass = () => {
               fontWeight="bold"
               sx={{ textAlign: "left" }}
             >
-              Grow <br /> with Actopass
+              Grow <br /> with FastTicket
             </Typography>
 
             {/* Curved Arrow */}
@@ -319,7 +319,7 @@ const GrowWithActopass = () => {
                   bottom: 0,
                   left: "50%",
                   transform: "translateX(-50%)",
-                  width: { xs: "100px", sm: "120px", md: "160px" }
+                  width: { xs: "100px", sm: "120px", md: "160px" },
                 }}
               />
             </Paper>
@@ -330,5 +330,5 @@ const GrowWithActopass = () => {
   );
 };
 
-export default GrowWithActopass;
+export default GrowWithFastTicket;
 

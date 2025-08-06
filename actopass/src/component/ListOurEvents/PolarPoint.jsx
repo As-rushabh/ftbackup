@@ -61,8 +61,14 @@ export default function PolarPoint() {
             <div className="circle"></div>
             <div className="center-logo">
               <img
-                src="https://cdn.shopify.com/s/files/1/0889/3576/0194/files/03_bf34356f-04ae-4d10-92f8-093ba873b12d.png?v=1733982277"
+                src={images.logoicon}
                 alt="Center Logo"
+                style={{
+                  maxWidth: "120px",
+                  maxHeight: "70px",
+                  height: "auto",
+                  width: "auto",
+                }}
               />
             </div>
           </div>

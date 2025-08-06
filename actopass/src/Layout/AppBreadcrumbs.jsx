@@ -102,7 +102,7 @@ const AppBreadcrumbs = () => {
 
   return (
     <Container maxWidth="lg">
-      <Box sx={{ mt: 3, px: 1, overflowX: isMobile ? "auto" : "visible" }}>
+      <Box sx={{ my: 2, px: 1, overflowX: isMobile ? "auto" : "visible" }}>
         <Breadcrumbs
           separator={<NavigateNextIcon fontSize="small" />}
           aria-label="breadcrumb"

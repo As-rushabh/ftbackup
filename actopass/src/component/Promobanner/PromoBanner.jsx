@@ -19,7 +19,8 @@ const PromoBanner = () => {
   return (
     <Container disableGutters maxWidth={false}>
       <Box
-        mt={5}
+        mt={8}
+        mb={8}
         sx={{
           backgroundImage: `url(${isMobile ? mobileImage : desktopImage})`,
           backgroundSize: "cover",

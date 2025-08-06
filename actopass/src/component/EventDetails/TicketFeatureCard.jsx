@@ -41,7 +41,7 @@ const TicketFeatureCard = () => {
       }}
     >
       <Typography variant="h6" fontWeight="bold" gutterBottom>
-        Actopass Your Reliable Ticket Partner
+        FastTicket Your Reliable Ticket Partner
       </Typography>
 
       <Grid container spacing={2}>

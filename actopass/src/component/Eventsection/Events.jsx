@@ -70,111 +70,113 @@ export default function Events({
 
   return (
     <>
-      {showEvents ? (
-        <EventHeading
-          text1={text1}
-          text2={text2}
-          text3={text3}
-          text4={text4}
-          text5={text5}
-          text6={text6}
-        />
-      ) : (
-        <EventHeadingBTN
-          text1={text1}
-          text2={text2}
-          text3={text3}
-          text4={text4}
-          text5={text5}
-          text6={text6}
-          text7={text7}
-          text8={text8}
-          text9={text9}
-          cityName={cityName}
-        />
-      )}
-      <Grid container spacing={2} mt={2} mb={2} justifyContent="flex-start">
-        {isLoading ? (
-          Array.from({ length: 8 }).map((_, idx) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={idx}>
-              <Card sx={{ borderRadius: 2, overflow: "hidden", boxShadow: 1 }}>
-                <Skeleton variant="rectangular" height={340} />
-                <CardContent className="custom-card-content">
-                  <Skeleton height={24} width="80%" sx={{ mb: 1 }} />
-                  <Skeleton height={20} width="60%" sx={{ mb: 1.5 }} />
-
-                  <Stack
-                    direction="row"
-                    alignItems="center"
-                    justifyContent="space-between"
-                    mt={1}
-                  >
-                    <Skeleton variant="text" width="40%" height={20} />
-                    <Skeleton variant="text" width="30%" height={20} />
-                  </Stack>
-                </CardContent>
-              </Card>
-            </Grid>
-          ))
-        ) : !isLoading && events.length === 0 ? (
-          <Box textAlign="center" sx={{ width: "100%" }}>
-            <Typography variant="h6" color="error.main">
-              No events available at the moment.
-            </Typography>
-          </Box>
+      <Box sx={{ mt: { xs: 5, md: 8 }, mb: { xs: 5, md: 8 } }}>
+        {showEvents ? (
+          <EventHeading
+            text1={text1}
+            text2={text2}
+            text3={text3}
+            text4={text4}
+            text5={text5}
+            text6={text6}
+          />
         ) : (
-          events.map((event) => (
-            <EventCard key={event.EventMasterid} data={event} />
-          ))
+          <EventHeadingBTN
+            text1={text1}
+            text2={text2}
+            text3={text3}
+            text4={text4}
+            text5={text5}
+            text6={text6}
+            text7={text7}
+            text8={text8}
+            text9={text9}
+            cityName={cityName}
+          />
         )}
-      </Grid>
+        <Grid container spacing={2} mt={2} mb={2} justifyContent="flex-start">
+          {isLoading ? (
+            Array.from({ length: 8 }).map((_, idx) => (
+              <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={idx}>
+                <Card sx={{ borderRadius: 2, boxShadow: 1 }}>
+                  <Skeleton variant="rectangular" height={340} />
+                  <CardContent className="custom-card-content">
+                    <Skeleton height={24} width="80%" sx={{ mb: 1 }} />
+                    <Skeleton height={20} width="60%" sx={{ mb: 1.5 }} />
 
-      {/* More Events Button */}
-      <Box textAlign="center" mt={1} mb={4}>
-        {!isLoading && events.length > 11 && (
-          <Box
-            component="button"
-            onClick={() => navigate(`/explore?city=${cityName}`)}
-            sx={{
-              position: "relative",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 1,
-              px: 4,
-              py: 1.2,
-              fontSize: "0.9rem",
-              fontWeight: 500,
-              background: "linear-gradient(135deg, #6D5DFB 0%, #46C2FF 100%)",
-              color: "#fff",
-              border: "none",
-              borderRadius: "10px",
-              cursor: "pointer",
-              overflow: "hidden",
-              transition: "box-shadow 0.3s ease-in-out",
-              boxShadow: "0 4px 12px rgba(109, 93, 251, 0.3)",
-              "&:hover": {
-                boxShadow: "0 6px 18px rgba(109, 93, 251, 0.45)",
-              },
-              "&::after": {
-                content: '""',
-                position: "absolute",
-                top: 0,
-                left: "-100%",
-                width: "100%",
-                height: "100%",
-                background:
-                  "linear-gradient(120deg, rgba(255,255,255,0.3), rgba(255,255,255,0))",
-                transition: "all 0.4s ease-in-out",
-              },
-              "&:hover::after": {
-                left: "100%",
-              },
-            }}
-          >
-            View More Events
-            <FiArrowRight style={{ fontSize: "1rem" }} />
-          </Box>
-        )}
+                    <Stack
+                      direction="row"
+                      alignItems="center"
+                      justifyContent="space-between"
+                      mt={1}
+                    >
+                      <Skeleton variant="text" width="40%" height={20} />
+                      <Skeleton variant="text" width="30%" height={20} />
+                    </Stack>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))
+          ) : !isLoading && events.length === 0 ? (
+            <Box textAlign="center" sx={{ width: "100%" }}>
+              <Typography variant="h6" color="error.main">
+                No events available at the moment.
+              </Typography>
+            </Box>
+          ) : (
+            events.map((event) => (
+              <EventCard key={event.EventMasterid} data={event} />
+            ))
+          )}
+        </Grid>
+
+        {/* More Events Button */}
+        <Box textAlign="center" mt={1} mb={4}>
+          {!isLoading && events.length > 11 && (
+            <Box
+              component="button"
+              onClick={() => navigate(`/explore?city=${cityName}`)}
+              sx={{
+                position: "relative",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 1,
+                px: 4,
+                py: 1.2,
+                fontSize: "0.9rem",
+                fontWeight: 500,
+                background: "linear-gradient(135deg, #6D5DFB 0%, #46C2FF 100%)",
+                color: "#fff",
+                border: "none",
+                borderRadius: "10px",
+                cursor: "pointer",
+                overflow: "hidden",
+                transition: "box-shadow 0.3s ease-in-out",
+                boxShadow: "0 4px 12px rgba(109, 93, 251, 0.3)",
+                "&:hover": {
+                  boxShadow: "0 6px 18px rgba(109, 93, 251, 0.45)",
+                },
+                "&::after": {
+                  content: '""',
+                  position: "absolute",
+                  top: 0,
+                  left: "-100%",
+                  width: "100%",
+                  height: "100%",
+                  background:
+                    "linear-gradient(120deg, rgba(255,255,255,0.3), rgba(255,255,255,0))",
+                  transition: "all 0.4s ease-in-out",
+                },
+                "&:hover::after": {
+                  left: "100%",
+                },
+              }}
+            >
+              View More Events
+              <FiArrowRight style={{ fontSize: "1rem" }} />
+            </Box>
+          )}
+        </Box>
       </Box>
     </>
   );

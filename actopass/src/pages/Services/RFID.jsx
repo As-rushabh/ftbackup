@@ -69,7 +69,7 @@ export default function RFID() {
             overflow: "hidden",
             boxShadow: 3,
             borderRadius: "15px",
-            my: 4,
+            mb: 4,
             px: 2,
             py: 11,
           }}
@@ -86,7 +86,7 @@ export default function RFID() {
             }}
           >
             <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
-              Welcome to our world-class event ticketing solution! At Actopass,
+              Welcome to our world-class event ticketing solution! At FastTicket,
               we are the industry leaders in providing exceptional ticketing
               services and marketing solutions for events and attractions. With
               our comprehensive suite of tools and expertise, we ensure your

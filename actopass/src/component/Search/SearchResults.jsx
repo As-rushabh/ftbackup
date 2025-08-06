@@ -56,7 +56,7 @@ const SearchResults = ({
     setShowResults(false);
 
     if (item?.EventMasterid) {
-      const route = item.Ispremium
+      const route = item.IsPremium
         ? `/navratri/${item.EventMasterid}`
         : `/event/${item.EventMasterid}`;
 
@@ -117,6 +117,7 @@ const SearchResults = ({
               sx={{
                 width: "100%",
                 maxWidth: "195px",
+                border: "1px solid #e8acfbff",
                 borderRadius: 2,
                 boxShadow: theme.shadows[1],
                 overflow: "hidden",
@@ -137,7 +138,7 @@ const SearchResults = ({
                 sx={{
                   width: "100%",
                   height: "auto",
-                  aspectRatio: "3 / 3",
+                  // aspectRatio: "3 / 3",
                   objectFit: "cover",
                 }}
               />

@@ -61,7 +61,7 @@ export default function PrintingService() {
             overflow: "hidden",
             boxShadow: 3,
             borderRadius: "15px",
-            my: 4,
+            mb: 4,
             px: 2,
             py: 15,
           }}

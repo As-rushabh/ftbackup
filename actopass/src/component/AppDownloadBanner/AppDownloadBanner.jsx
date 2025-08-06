@@ -12,7 +12,8 @@ const DownloadApp = () => {
       sx={{
         position: "relative",
         width: "100%",
-        mt: 5,
+        mt: { xs: 5, md: 8 },
+        mb: { xs: 5, md: 8 },
         borderRadius: "25px !important",
         overflow: "hidden",
       }}
@@ -45,7 +46,7 @@ const DownloadApp = () => {
         }}
       >
         <Grid container spacing={2} justifyContent="center">
-          <Grid size={{ xs: 12, md: 6 }}>
+          <Grid size={{ xs: 12, md: 12 }}>
             <Box textAlign={isMobile ? "center" : "left"} color="#000">
               <Typography
                 variant={isMobile ? "h5" : "h4"}
@@ -54,7 +55,7 @@ const DownloadApp = () => {
               >
                 Download the app
               </Typography>
-              <Typography variant="body1" mb={3}>
+              <Typography variant="body1" mb={2}>
                 Be the first to enjoy app-only benefits <br />
                 and special offers
               </Typography>
@@ -67,7 +68,7 @@ const DownloadApp = () => {
                 flexWrap="wrap"
               >
                 <a
-                  href="https://play.google.com/store"
+                  href="https://play.google.com/store/apps/details?id=com.actopass&amp;pcampaignid=web_share"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -79,7 +80,7 @@ const DownloadApp = () => {
                   />
                 </a>
                 <a
-                  href="https://www.apple.com/app-store/"
+                  href="https://apps.apple.com/in/app/fast-tickets/id6504971466"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

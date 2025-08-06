@@ -13,14 +13,14 @@ export default function OrganisersTerms() {
                     </Typography>
 
                     <Typography variant="h5" fontWeight="bold" gutterBottom sx={{ mb: 5 }}>
-                        Actopass Merchant Terms & Conditions
+                        FastTicket Merchant Terms & Conditions
                     </Typography>
                     
                     <Typography variant="h5" fontWeight="bold" gutterBottom sx={{ mb: 2 }}>
                         1. Introduction
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
-                        Welcome to Actopass Merchant Services! These terms and conditions govern your use of the Actopass platform as a merchant. By accessing or utilizing our platform, you agree to comply with these terms.
+                        Welcome to FastTicket Merchant Services! These terms and conditions govern your use of the FastTicket platform as a merchant. By accessing or utilizing our platform, you agree to comply with these terms.
                     </Typography>
 
                     <Typography variant="h5" fontWeight="bold" gutterBottom sx={{ mb: 2 }}>
@@ -29,16 +29,16 @@ export default function OrganisersTerms() {
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
                         <ol style={{ listStyleType: 'none', paddingLeft: 0 }}>
                             <li>
-                            - Merchants must create and maintain an account on Actopass with accurate and updated information.
+                            - Merchants must create and maintain an account on FastTicket with accurate and updated information.
                             </li>
                             <li >
                             - All information provided will be managed in accordance with our Privacy Policy.
                             </li>
                             <li>
-                            - By sharing your details with Actopass, you consent to their internal use for platform-related operations.
+                            - By sharing your details with FastTicket, you consent to their internal use for platform-related operations.
                             </li>
                             <li>
-                            - Merchants are solely responsible for using Actopass software and services to manage and host their events effectively.
+                            - Merchants are solely responsible for using FastTicket software and services to manage and host their events effectively.
                             </li>
                         </ol>
                     </Typography>
@@ -49,13 +49,13 @@ export default function OrganisersTerms() {
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
                         <ol style={{ listStyleType: 'none', paddingLeft: 0 }}>
                             <li>
-                            - Merchants must provide authentic, complete, and accurate details for each event hosted on Actopass.
+                            - Merchants must provide authentic, complete, and accurate details for each event hosted on FastTicket.
                             </li>
                             <li >
-                            - Any updates to event details, pricing, or features after publication are the sole responsibility of the merchant. Actopass will provide support within agreed-upon guidelines.
+                            - Any updates to event details, pricing, or features after publication are the sole responsibility of the merchant. FastTicket will provide support within agreed-upon guidelines.
                             </li>
                             <li>
-                            - Merchants have full control over ticket pricing and offers. Actopass will not be liable for any discounts or promotions set by merchants.
+                            - Merchants have full control over ticket pricing and offers. FastTicket will not be liable for any discounts or promotions set by merchants.
                             </li>
                         </ol>
                     </Typography>
@@ -66,13 +66,13 @@ export default function OrganisersTerms() {
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
                         <ol style={{ listStyleType: 'none', paddingLeft: 0 }}>
                             <li>
-                            - Actopass may promote events hosted on its platform, with featured promotion subject to special charges or performance-based criteria.
+                            - FastTicket may promote events hosted on its platform, with featured promotion subject to special charges or performance-based criteria.
                             </li>
                             <li >
-                            - Merchants are responsible for managing their ticket sales through online or manual channels. While Actopass provides support, data management and sales records are the merchant's responsibility.
+                            - Merchants are responsible for managing their ticket sales through online or manual channels. While FastTicket provides support, data management and sales records are the merchant's responsibility.
                             </li>
                             <li>
-                            - Merchants must restrict access to their Actopass merchant account to authorized personnel only.
+                            - Merchants must restrict access to their FastTicket merchant account to authorized personnel only.
                             </li>
                         </ol>
                     </Typography>
@@ -83,19 +83,19 @@ export default function OrganisersTerms() {
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
                         <ol style={{ listStyleType: 'none', paddingLeft: 0 }}>
                             <li>
-                            - Actopass charges convenience fees, including internet handling charges, as per the pricing plans.
+                            - FastTicket charges convenience fees, including internet handling charges, as per the pricing plans.
                             </li>
                             <li>
-                            - Additional services or products listed on Actopass can be purchased as required.
+                            - Additional services or products listed on FastTicket can be purchased as required.
                             </li>
                             <li>
                             - All charges and services are subject to applicable government taxes.
                             </li>
                             <li>
-                            - Actopass deducts convenience fees, GST, and other applicable charges directly from ticketing revenue. Any additional GST or TDS charges are the merchant's responsibility.
+                            - FastTicket deducts convenience fees, GST, and other applicable charges directly from ticketing revenue. Any additional GST or TDS charges are the merchant's responsibility.
                             </li>
                             <li>
-                            - Payments for Actopass services are non-refundable. Actopass reserves the right to deduct pending dues from future ticketing revenues.
+                            - Payments for FastTicket services are non-refundable. FastTicket reserves the right to deduct pending dues from future ticketing revenues.
                             </li>
                         </ol>
                     </Typography>
@@ -106,10 +106,10 @@ export default function OrganisersTerms() {
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
                         <ol style={{ listStyleType: 'none', paddingLeft: 0 }}>
                             <li>
-                            - Actopass’s software and credentials are exclusively reserved for event hosting and ticketing. Unauthorized sharing, copying, or distribution is prohibited.
+                            - FastTicket’s software and credentials are exclusively reserved for event hosting and ticketing. Unauthorized sharing, copying, or distribution is prohibited.
                             </li>
                             <li>
-                            - Merchants may use Actopass branding, including its logo, for event promotion with prior written approval from Actopass.
+                            - Merchants may use FastTicket branding, including its logo, for event promotion with prior written approval from FastTicket.
                             </li>
                         </ol>
                     </Typography>
@@ -120,10 +120,10 @@ export default function OrganisersTerms() {
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
                         <ol style={{ listStyleType: 'none', paddingLeft: 0 }}>
                             <li>
-                            - Actopass reserves the right to suspend or terminate a merchant's account in case of a violation of these terms and conditions.
+                            - FastTicket reserves the right to suspend or terminate a merchant's account in case of a violation of these terms and conditions.
                             </li>
                             <li>
-                            - Merchants are responsible for issuing refunds in the event of cancellations or postponements. Actopass will not be liable for such refunds.
+                            - Merchants are responsible for issuing refunds in the event of cancellations or postponements. FastTicket will not be liable for such refunds.
                             </li>
                         </ol>
                     </Typography>
@@ -134,13 +134,13 @@ export default function OrganisersTerms() {
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
                         <ol style={{ listStyleType: 'none', paddingLeft: 0 }}>
                             <li>
-                            - Actopass may update these terms and conditions at any time. Merchants are encouraged to review them periodically.
+                            - FastTicket may update these terms and conditions at any time. Merchants are encouraged to review them periodically.
                             </li>
                             <li>
                             - We value merchant feedback and welcome suggestions for improving these terms.<br />
-                                By using Actopass, you agree to abide by these terms and conditions. For any inquiries or assistance, please contact us at <br />
-                                <Link href="mailto:info@actopass.co.in" underline="hover" sx={{ color: 'black' }}>
-                                    info@actopass.co.in
+                                By using FastTicket, you agree to abide by these terms and conditions. For any inquiries or assistance, please contact us at <br />
+                                <Link href="mailto:info@info@fastticket.live" underline="hover" sx={{ color: 'black' }}>
+                                    info@info@fastticket.live
                                 </Link>
                             </li>
                         </ol>

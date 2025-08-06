@@ -226,7 +226,7 @@ const RozorPaymentSuccess = () => {
           <Box
             component="img"
             src={images.logo}
-            alt="Actopass Logo"
+            alt="FastTicket Logo"
             sx={{ height: "auto" }}
           />
 

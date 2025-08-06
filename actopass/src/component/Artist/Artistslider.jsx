@@ -73,150 +73,152 @@ export default function Artistslider() {
 
   return (
     <>
-      <EventHeading artist1={artist1} artist2={artist2} artist3={artist3} />
-      <Box position="relative" sx={{ mt: 5, mb: 5 }}>
-        <IconButton
-          aria-label="Previous slide"
-          onClick={handlePrev}
-          sx={{
-            position: "absolute",
-            top: { xs: "40%", sm: "50%", md: "50%" },
-            left: { xs: "0px", sm: "20px", md: "40px" },
-            zIndex: 2,
-            transform: "translateY(-50%)",
-            backgroundColor: "rgba(255, 255, 255, 0.5)",
-            color: "black",
-            "&:hover": { backgroundColor: "rgba(255, 255, 255, 0.7)" },
-          }}
-        >
-          <FaChevronLeft />
-        </IconButton>
+      <Box sx={{ mt: { xs: 5, md: 8 }, mb: { xs: 5, md: 8 } }}>
+        <EventHeading artist1={artist1} artist2={artist2} artist3={artist3} />
+        <Box position="relative" sx={{ mt: 5, mb: 5 }}>
+          <IconButton
+            aria-label="Previous slide"
+            onClick={handlePrev}
+            sx={{
+              position: "absolute",
+              top: { xs: "40%", sm: "50%", md: "50%" },
+              left: { xs: "0px", sm: "20px", md: "40px" },
+              zIndex: 2,
+              transform: "translateY(-50%)",
+              backgroundColor: "rgba(255, 255, 255, 0.5)",
+              color: "black",
+              "&:hover": { backgroundColor: "rgba(255, 255, 255, 0.7)" },
+            }}
+          >
+            <FaChevronLeft />
+          </IconButton>
 
-        <IconButton
-          onClick={handleNext}
-          aria-label="Next slide"
-          sx={{
-            position: "absolute",
-            top: { xs: "40%", sm: "50%", md: "50%" },
-            right: { xs: "0px", sm: "20px", md: "40px" },
-            zIndex: 2,
-            transform: "translateY(-50%)",
-            backgroundColor: "rgba(255, 255, 255, 0.5)",
-            color: "black",
-            "&:hover": { backgroundColor: "rgba(255, 255, 255, 0.7)" },
-          }}
-        >
-          <FaChevronRight />
-        </IconButton>
+          <IconButton
+            onClick={handleNext}
+            aria-label="Next slide"
+            sx={{
+              position: "absolute",
+              top: { xs: "40%", sm: "50%", md: "50%" },
+              right: { xs: "0px", sm: "20px", md: "40px" },
+              zIndex: 2,
+              transform: "translateY(-50%)",
+              backgroundColor: "rgba(255, 255, 255, 0.5)",
+              color: "black",
+              "&:hover": { backgroundColor: "rgba(255, 255, 255, 0.7)" },
+            }}
+          >
+            <FaChevronRight />
+          </IconButton>
 
-        <Swiper
-          ref={swiperRef}
-          modules={[Navigation, Autoplay]}
-          autoplay={{
-            delay: 3000,
-            disableOnInteraction: false,
-          }}
-          loop={hasFetchedAll}
-          spaceBetween={20}
-          slidesPerView={5}
-          breakpoints={{
-            0: { slidesPerView: 2 },
-            600: { slidesPerView: 3 },
-            900: { slidesPerView: 4 },
-            1200: { slidesPerView: 5 },
-          }}
-          onSlideChange={({ activeIndex }) => {
-            const remaining = artistList.length - activeIndex;
+          <Swiper
+            ref={swiperRef}
+            modules={[Navigation, Autoplay]}
+            autoplay={{
+              delay: 3000,
+              disableOnInteraction: false,
+            }}
+            loop={hasFetchedAll}
+            spaceBetween={20}
+            slidesPerView={5}
+            breakpoints={{
+              0: { slidesPerView: 2 },
+              600: { slidesPerView: 3 },
+              900: { slidesPerView: 4 },
+              1200: { slidesPerView: 5 },
+            }}
+            onSlideChange={({ activeIndex }) => {
+              const remaining = artistList.length - activeIndex;
 
-            if (remaining <= 5 && !hasFetchedAll && !isFetchingRef.current) {
-              isFetchingRef.current = true;
-              setPageIndex((prev) => prev + 1);
-            }
-          }}
-        >
-          {isLoading
-            ? Array.from({ length: 5 }).map((_, index) => (
-                <SwiperSlide key={index}>
-                  <Box textAlign="center">
-                    <Box
-                      sx={{
-                        width: 200,
-                        height: 200,
-                        margin: "0 auto",
-                        borderRadius: "50%",
-                        overflow: "hidden",
-                      }}
-                    >
-                      <Skeleton
-                        variant="circular"
-                        width={200}
-                        height={200}
-                        animation="wave"
-                      />
-                    </Box>
-                    <Skeleton
-                      width="60%"
-                      height={24}
-                      sx={{ margin: "8px auto" }}
-                    />
-                  </Box>
-                </SwiperSlide>
-              ))
-            : artistList.map((artist) => (
-                <SwiperSlide key={artist.ArtistMasterid}>
-                  <Box textAlign="center">
-                    <Link
-                      to={`/artist/${
-                        artist.ArtistMasterid
-                      }-${artist.ArtistName.replace(
-                        /\s+/g,
-                        "-"
-                      ).toLowerCase()}`}
-                    >
+              if (remaining <= 5 && !hasFetchedAll && !isFetchingRef.current) {
+                isFetchingRef.current = true;
+                setPageIndex((prev) => prev + 1);
+              }
+            }}
+          >
+            {isLoading
+              ? Array.from({ length: 5 }).map((_, index) => (
+                  <SwiperSlide key={index}>
+                    <Box textAlign="center">
                       <Box
                         sx={{
-                          width: { xs: "160px", sm: "180px", md: "200px" },
-                          height: { xs: "160px", sm: "180px", md: "200px" },
+                          width: 200,
+                          height: 200,
                           margin: "0 auto",
                           borderRadius: "50%",
                           overflow: "hidden",
-                          cursor: "pointer",
-                          transition: "transform 0.3s ease",
-                          "&:hover": { transform: "scale(1.01)" },
                         }}
                       >
-                        <img
-                          src={artist.ArtistImage || images.nofound}
-                          alt={artist.ArtistName}
-                          style={{
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "cover",
-                          }}
+                        <Skeleton
+                          variant="circular"
+                          width={200}
+                          height={200}
+                          animation="wave"
                         />
                       </Box>
-                    </Link>
-                    <Typography mt={1} fontSize="0.9rem">
-                      {artist.ArtistName}
-                    </Typography>
-                  </Box>
-                </SwiperSlide>
-              ))}
-        </Swiper>
-        {/* No Artist Found Fallback */}
-        {!isLoading && artistList.length === 0 && !error && (
-          <Box textAlign="center" mt={3}>
-            <Box
-              component="img"
-              src={images.nofound}
-              alt="No Artists Found"
-              sx={{ width: "100%", maxWidth: 300, margin: "0 auto" }}
-            />
-            <Typography variant="body1" color="error.main" mt={2}>
-              No artists found at the moment. Please check back later!
-            </Typography>
-          </Box>
-        )}
+                      <Skeleton
+                        width="60%"
+                        height={24}
+                        sx={{ margin: "8px auto" }}
+                      />
+                    </Box>
+                  </SwiperSlide>
+                ))
+              : artistList.map((artist) => (
+                  <SwiperSlide key={artist.ArtistMasterid}>
+                    <Box textAlign="center">
+                      <Link
+                        to={`/artist/${
+                          artist.ArtistMasterid
+                        }-${artist.ArtistName.replace(
+                          /\s+/g,
+                          "-"
+                        ).toLowerCase()}`}
+                      >
+                        <Box
+                          sx={{
+                            width: { xs: "160px", sm: "180px", md: "200px" },
+                            height: { xs: "160px", sm: "180px", md: "200px" },
+                            margin: "0 auto",
+                            borderRadius: "50%",
+                            overflow: "hidden",
+                            cursor: "pointer",
+                            transition: "transform 0.3s ease",
+                            "&:hover": { transform: "scale(1.01)" },
+                          }}
+                        >
+                          <img
+                            src={artist.ArtistImage || images.nofound}
+                            alt={artist.ArtistName}
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "cover",
+                            }}
+                          />
+                        </Box>
+                      </Link>
+                      <Typography mt={1} fontSize="0.9rem">
+                        {artist.ArtistName}
+                      </Typography>
+                    </Box>
+                  </SwiperSlide>
+                ))}
+          </Swiper>
+          {/* No Artist Found Fallback */}
+          {!isLoading && artistList.length === 0 && !error && (
+            <Box textAlign="center" mt={3}>
+              <Box
+                component="img"
+                src={images.nofound}
+                alt="No Artists Found"
+                sx={{ width: "100%", maxWidth: 300, margin: "0 auto" }}
+              />
+              <Typography variant="body1" color="error.main" mt={2}>
+                No artists found at the moment. Please check back later!
+              </Typography>
+            </Box>
+          )}
+        </Box>
       </Box>
     </>
   );

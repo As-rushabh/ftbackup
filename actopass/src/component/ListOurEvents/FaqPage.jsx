@@ -15,9 +15,9 @@ import RemoveIcon from "@mui/icons-material/Remove";
 const faqData = {
   general: [
     {
-      question: "How can I contact Actopass?",
+      question: "How can I contact FastTicket?",
       answer:
-        "Feel free to write to us at help@actopass.co.in with any queries. Include: Your registered mobile number and email ID The event in question A brief description of your query What should I do if my booking is incomplete? We sincerely apologize for any inconvenience. If your booking fails during payment, please notify us at help@actopass.co.in, and we'll resolve the issue promptly.",
+        "Feel free to write to us at info@fastticket.live with any queries. Include: Your registered mobile number and email ID The event in question A brief description of your query What should I do if my booking is incomplete? We sincerely apologize for any inconvenience. If your booking fails during payment, please notify us at info@fastticket.live, and we'll resolve the issue promptly.",
     },
     {
       question: "Can I exchange mytickets?",
@@ -27,12 +27,12 @@ const faqData = {
     {
       question: "Where do I collect mytickets?",
       answer:
-        "On the day of the event, bring your e-ticket (received via email) and a valid ID to the venue box office to collect your physical pass. Some events may not offer a pick-up option on the event day. Check event details and communications sent to your registered mobile and email. For additional assistance, contact us at help@actopass.co.in.",
+        "On the day of the event, bring your e-ticket (received via email) and a valid ID to the venue box office to collect your physical pass. Some events may not offer a pick-up option on the event day. Check event details and communications sent to your registered mobile and email. For additional assistance, contact us at info@fastticket.live.",
     },
     {
       question: "Do I need a print out of my e-ticket?",
       answer:
-        "Not necessarily—simply show your e-ticket on your phone via the Actopass profile. Note: Certain events may require physical tickets. Check the event’s terms and conditions for specifics.",
+        "Not necessarily—simply show your e-ticket on your phone via the FastTicket profile. Note: Certain events may require physical tickets. Check the event’s terms and conditions for specifics.",
     },
     {
       question: "What is a digital ticket?",
@@ -42,7 +42,7 @@ const faqData = {
     {
       question: "Where can I findevent entry timings?",
       answer:
-        "Visit the event description page: Go to www.actopass.co.in. Search for the event name. Click the event to view the details.What does 'Coming Soon' mean? Tickets are not yet live for the event.",
+        "Visit the event description page: Go to https://www.fastticket.live/. Search for the event name. Click the event to view the details.What does 'Coming Soon' mean? Tickets are not yet live for the event.",
     },
     {
       question: "Want notifications?",
@@ -54,15 +54,15 @@ const faqData = {
     {
       question: "What if my money is debited, but I have no tickets?",
       answer:
-        "If your booking was successful, check your Actopass profile under 'Tickets'. You can resend your e-ticket to your email orreceive a WhatsApp notification if enabled. If you don’t see your booking, follow these steps: Stay calm. Email help@actopass.co.in with your registered mobile numberand email ID. We’ll investigate and resolve the issue promptly. Note: Ad-blockers may interfere with bookings. I can’t process the payment. Try a hard refresh: Windows: Press Ctrl + Shift + R Mac: Press Cmd + Shift + R Still facing issues? Use the latest version of Google Chrome. If the issue persists, email us at help@actopass.co.in.",
+        "If your booking was successful, check your FastTicket profile under 'Tickets'. You can resend your e-ticket to your email orreceive a WhatsApp notification if enabled. If you don’t see your booking, follow these steps: Stay calm. Email info@fastticket.live with your registered mobile numberand email ID. We’ll investigate and resolve the issue promptly. Note: Ad-blockers may interfere with bookings. I can’t process the payment. Try a hard refresh: Windows: Press Ctrl + Shift + R Mac: Press Cmd + Shift + R Still facing issues? Use the latest version of Google Chrome. If the issue persists, email us at info@fastticket.live.",
     },
     {
       question: "What happens if my transaction fails but money is debited?",
       answer:
-        "Refunds are auto-processed within 5–7 business days to theoriginal payment method. If not, email us at help@actopass.co.in, and we’ll assist further.",
+        "Refunds are auto-processed within 5–7 business days to theoriginal payment method. If not, email us at info@fastticket.live, and we’ll assist further.",
     },
     {
-      question: "What payment methods are available on Actopass?",
+      question: "What payment methods are available on FastTicket?",
       answer:
         "We accept: Debit cards, Credit cards, UPI, Net banking, EMI payments. Your transactions are secured with encrypted technology.",
     },
@@ -79,17 +79,17 @@ const faqData = {
     {
       question: "How do I confirm a successful ticket purchase?",
       answer:
-        "You’ll receive: An email and WhatsApp notification with ticket details. Your e-ticket in the 'Tickets' section of your Actopass profile.",
+        "You’ll receive: An email and WhatsApp notification with ticket details. Your e-ticket in the 'Tickets' section of your FastTicket profile.",
     },
     {
       question: "What if I don’t receive my refund for a failed booking?",
       answer:
-        "Refunds are processed within 5–7 business days. If you don’t receive the refund: Check your profile under 'Tickets' for updates. Look for a refund confirmation email with a reference number(RRN) for tracking with your bank. If unresolved, contact us at help@actopass.co.in for further assistance.",
+        "Refunds are processed within 5–7 business days. If you don’t receive the refund: Check your profile under 'Tickets' for updates. Look for a refund confirmation email with a reference number(RRN) for tracking with your bank. If unresolved, contact us at info@fastticket.live for further assistance.",
     },
     {
       question: "What happens if the event is canceled?",
       answer:
-        "Refunds are initiated automatically for canceled events. You’ll receive confirmation via email. Refunds are processed within 5–7 business days and can be tracked through: 'My Profile' > 'Tickets' on Actopass. Bank statements under 'actopass.co.in' or 'Actoscript.' For unresolved issues, contact help@actopass.co.in .",
+        "Refunds are initiated automatically for canceled events. You’ll receive confirmation via email. Refunds are processed within 5–7 business days and can be tracked through: 'My Profile' > 'Tickets' on FastTicket. Bank statements under 'fastticket.live' or 'Actoscript.' For unresolved issues, contact info@fastticket.live .",
     },
   ],
 };

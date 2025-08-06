@@ -3,7 +3,8 @@ import slide2 from "../images/Events/slide2.webp";
 import slide3 from "../images/Events/slide3.webp";
 import slide4 from "../images/Events/slide4.webp";
 import logo from "../images/Logo/Logo.png";
-import logoabt from "../images/Logo/Group_1000003215_small.avif";
+import logoabt from "../images/Logo/Logo.png";
+import logoicon from "../images/Logo/logoicon.png";
 import backwave from "../images/wavebootom.webp";
 import chatonline from "../images/chatonline.png";
 import backwav1 from "../images/Mask_group_1920x.png";
@@ -22,7 +23,7 @@ import ASSETS from "../images/ListOurEvents/ASSETS.png";
 import GROW from "../images/ListOurEvents/GROW.png";
 import girl from "../images/ListOurEvents/girl.png";
 import founder from "../images/ListOurEvents/00KISHAN_VAGHASIYA.webp";
-import Companys from "../images/ListOurEvents/ACTO_ACTOPASSLOGO.avif";
+import Companys from "../images/ListOurEvents/ACTO_ACTOPASSLOGO.png";
 
 import faviconct from "../images/ListOurEvents/03_bf34356f-04ae-4d10-92f8-093ba873b12d.webp";
 
@@ -395,6 +396,7 @@ export const images = {
   vactor2,
   vactor3,
   logoabt,
+  logoicon,
   service1,
   service2,
   service3,

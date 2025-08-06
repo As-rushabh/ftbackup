@@ -96,9 +96,9 @@ export default function EventCard({ data }) {
 
 const styles = {
   gridItem: {
-    border: "1px solid #eee",
+    // border: "1px solid #eee",
     borderRadius: "12px",
-    overflow: "hidden",
+    // overflow: "hidden",
     marginTop: "16px",
     boxShadow: "0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)",
     transition: "transform 0.25s ease, box-shadow 0.25s ease",
@@ -106,6 +106,8 @@ const styles = {
       transform: "scale(1.015)",
       boxShadow: "0 4px 8px rgba(0,0,0,0.1), 0 6px 20px rgba(0,0,0,0.1)",
     },
+    border: "1px solid #e8acfbff",
+    overflow: "hidden"
   },
   card: {
     width: "100%",

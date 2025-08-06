@@ -15,9 +15,9 @@ const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
 const About = Loadable(lazy(() => import("../pages/About")));
 const Blog = Loadable(lazy(() => import("../pages/Blog")));
-const ListYourEvents = Loadable(
-  lazy(() => import("../pages/List_Your_Events"))
-);
+// const ListYourEvents = Loadable(
+//   lazy(() => import("../pages/List_Your_Events"))
+// );
 const ContactUs = Loadable(lazy(() => import("../pages/ContactUs")));
 const FaQs = Loadable(lazy(() => import("../pages/FaQs")));
 const LogoCenter = Loadable(lazy(() => import("../pages/LogoCenter")));
@@ -91,7 +91,7 @@ export default function AppRoutes() {
         { path: "explore", element: <Explore /> },
         { path: "about", element: <About /> },
         { path: "blog", element: <Blog /> },
-        { path: "list-your-events", element: <ListYourEvents /> },
+        // { path: "list-your-events", element: <ListYourEvents /> },
         { path: "contact_us", element: <ContactUs /> },
         { path: "faQs", element: <FaQs /> },
         { path: "logo-center", element: <LogoCenter /> },

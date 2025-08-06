@@ -69,7 +69,7 @@ const DestinationSlider = () => {
       >
         <Container>
           <EventHeading place1={place1} place2={place2} place3={place3} />
-          <Box position="relative" sx={{ mt: 5 }}>
+          <Box position="relative" sx={{ mt: 5, mb: 3 }}>
             {/* Custom Arrows */}
             <IconButton
               ref={prevRef}

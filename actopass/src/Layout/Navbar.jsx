@@ -152,11 +152,11 @@ export default function Navbar() {
       label: "Blog",
       icon: <ArticleOutlinedIcon fontSize="small" />,
     },
-    {
-      to: "/list-your-events",
-      label: "List Your Events",
-      icon: <EventNoteOutlinedIcon fontSize="small" />,
-    },
+    // {
+    //   to: "/list-your-events",
+    //   label: "List Your Events",
+    //   icon: <EventNoteOutlinedIcon fontSize="small" />,
+    // },
   ];
 
   const servicesItems = [

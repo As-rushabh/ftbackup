@@ -145,7 +145,7 @@ export default function InquiryForm() {
                 sx={{ mb: 2 }}
               >
                 <LanguageIcon color="action" />
-                <Typography variant="body2">http://www.actopass</Typography>
+                <Typography variant="body2">info@fastticket.live</Typography>
               </Stack>
 
               <Divider sx={{ my: 2 }} />

@@ -28,7 +28,7 @@ export default function MarketingSection() {
             sx={{ my: 2, fontWeight: 600 }}
           >
             Track overall marketing performance with advanced analytics for
-            Actopass Marketing Automation
+            FastTicket Marketing Automation
           </Typography>
           <Typography
             variant={isMobile ? "body1" : "h6"}
@@ -167,7 +167,7 @@ export default function MarketingSection() {
             >
               <Typography variant="h5" sx={{ my: 2 }}>
                 What are the key functionalities service industries should look
-                for in a Actopass?
+                for in a FastTicket?
               </Typography>
               <Box component="ul" sx={{ listStyle: "none", p: 0, mb: "20px" }}>
                 {[
