@@ -16,6 +16,8 @@ import {
   Skeleton,
   Grid,
 } from "@mui/material";
+import Backdrop from "@mui/material/Backdrop";
+
 import PercentIcon from "@mui/icons-material/Percent";
 import { useSnackbar } from "notistack";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -74,6 +76,7 @@ const BookingSummary = () => {
   const user = useSelector((state) => state.auth.user);
   const showLoginModal = useSelector((state) => state.auth.showLoginModal);
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const [isVerifying, setIsVerifying] = useState(false);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -471,6 +474,11 @@ const BookingSummary = () => {
               bookingData,
               discountPayload,
               VisitorsTrackingId,
+              DeviceUniqueId,
+              DeviceType,
+              IpAddress,
+              Mobile_LoginId,
+              setIsVerifying,
             });
           } catch (error) {
             enqueueSnackbar(error.message || "Payment failed", {
@@ -597,440 +605,463 @@ const BookingSummary = () => {
   }, []);
 
   return (
-    <Box sx={{ width: "100%", bgcolor: "#f9f9fb", py: { xs: 2, md: 2 } }}>
-      <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
-        <Grid container spacing={3} justifyContent="center">
-          {/* Left section */}
-          <Grid size={{ xs: 12, md: 7 }}>
-            <Paper
-              variant="outlined"
-              sx={{
-                p: { xs: 2, sm: 3 },
-                bgcolor: "#ffffff",
-                borderColor: "#e0e0e0",
-                boxShadow: "0px 4px 10px rgba(0,0,0,0.04)",
-                borderRadius: 3,
-              }}
-            >
-              <Box mb={3}>
-                <Typography variant="h6" fontWeight={700} gutterBottom>
-                  {bookingData?.eventName}
-                </Typography>
-                {/* Responsive Portrait Container */}
-                <Box
-                  sx={{
-                    width: { xs: "280px", sm: "290px" },
-                    aspectRatio: "3 / 4",
-                    maxWidth: "100%",
-                    marginBottom: "20px",
-                    borderRadius: 3,
-                    overflow: "hidden",
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src={bookingData?.EventImage || images.nofound}
-                    alt={bookingData?.eventName || "Event image"}
-                    sx={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      borderBottom: "1px solid #eee",
-                      display: "block",
-                    }}
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = images.nofound;
-                    }}
-                  />
-                </Box>
+    <>
+      {isVerifying && (
+        <Backdrop
+          open
+          sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
+        >
+          <CircularProgress color="inherit" />
+        </Backdrop>
+      )}
 
-                <Typography variant="body2" color="text.secondary" gutterBottom>
-                  {bookingData?.venue}
-                </Typography>
-                <Typography variant="body2" color="text.primary" gutterBottom>
-                  {bookingData.date
-                    ?.split(", May")
-                    .map((part, index) =>
-                      index === 0 ? part.trim() : `May ${part.trim()}`
-                    )
-                    .join(" | ") ?? bookingData?.eventStartDate}
-                  {bookingData.time ? `, ${bookingData.time}` : ""}
-                </Typography>
-              </Box>
-
-              {isAuthenticated && (
-                <Box
-                  mt={3}
-                  p={2}
-                  border={1}
-                  borderColor="primary.light"
-                  borderRadius={2}
-                  bgcolor="rimary.light"
-                >
-                  <Typography variant="h6" gutterBottom fontWeight="bold">
-                    Contact Details
-                  </Typography>
-
-                  <Grid container spacing={2}>
-                    <Grid size={{ xs: 12, sm: 6 }}>
-                      <TextField
-                        label="Phone Number"
-                        fullWidth
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        margin="dense"
-                        type="tel"
-                        inputProps={{ maxLength: 15 }}
-                        error={phone.length > 0 && !/^\d{10}$/.test(phone)}
-                        helperText={
-                          phone.length > 0 && !/^\d{10}$/.test(phone)
-                            ? "Please enter a valid 10-digit phone number."
-                            : " "
-                        }
-                        disabled={Boolean(user?.MobileNo)}
-                        variant="outlined"
-                        size="small"
-                      />
-                    </Grid>
-
-                    <Grid size={{ xs: 12, sm: 6 }}>
-                      <TextField
-                        label="Email (optional)"
-                        fullWidth
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        margin="dense"
-                        type="email"
-                        variant="outlined"
-                        size="small"
-                        error={
-                          !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-                        }
-                        helperText={
-                          !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-                            ? "Please enter a valid email."
-                            : ""
-                        }
-                      />
-                    </Grid>
-                  </Grid>
-                </Box>
-              )}
-            </Paper>
-          </Grid>
-
-          {/* Right summary */}
-          <Grid size={{ xs: 12, md: 5 }}>
-            <Box sx={{ position: "sticky", top: 90 }}>
+      <Box sx={{ width: "100%", bgcolor: "#f9f9fb", py: { xs: 2, md: 2 } }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
+          <Grid container spacing={3} justifyContent="center">
+            {/* Left section */}
+            <Grid size={{ xs: 12, md: 7 }}>
               <Paper
-                elevation={3}
-                sx={(theme) => ({
-                  boxShadow: `inset 0 0 0 1px ${theme.palette.divider}`,
-                  maxWidth: 430,
-                  mx: "auto",
-                  py: 3,
-                  px: 2.5,
+                variant="outlined"
+                sx={{
+                  p: { xs: 2, sm: 3 },
+                  bgcolor: "#ffffff",
+                  borderColor: "#e0e0e0",
+                  boxShadow: "0px 4px 10px rgba(0,0,0,0.04)",
                   borderRadius: 3,
-                  bgcolor: theme.palette.background.paper,
-                  position: "relative",
-                  overflow: "hidden",
-                  "&::before, &::after": {
-                    content: '""',
-                    position: "absolute",
-                    top: "35%",
-                    transform: "translateY(-50%)",
-                    width: 30,
-                    height: 30,
-                    bgcolor: "#f9f9fb",
-                    borderRadius: "24px",
-                    boxShadow: `inset 0px 2px 0px ${theme.palette.divider}`,
-                    zIndex: 1,
-                  },
-                  "&::before": {
-                    left: -15,
-                    boxShadow: "rgb(172, 169, 169) -1px 0px 5px inset",
-                  },
-                  "&::after": {
-                    right: -15,
-                    boxShadow: "rgb(172, 169, 169) 1px 0px 5px inset",
-                  },
-                })}
+                }}
               >
-                <Typography
-                  variant="subtitle2"
-                  color="text.secondary"
-                  gutterBottom
-                  sx={{
-                    borderBottom: "1px solid #ddd",
-                    pb: 1,
-                    mb: 2,
-                    fontWeight: 600,
-                  }}
-                >
-                  ORDER SUMMARY
-                </Typography>
-                <Box
-                  display="flex"
-                  justifyContent="space-between"
-                  alignItems="center"
-                  mb={2}
+                <Box mb={3}>
+                  <Typography variant="h6" fontWeight={700} gutterBottom>
+                    {bookingData?.eventName}
+                  </Typography>
+                  {/* Responsive Portrait Container */}
+                  <Box
+                    sx={{
+                      width: { xs: "280px", sm: "290px" },
+                      aspectRatio: "3 / 4",
+                      maxWidth: "100%",
+                      marginBottom: "20px",
+                      borderRadius: 3,
+                      overflow: "hidden",
+                    }}
+                  >
+                    <Box
+                      component="img"
+                      src={bookingData?.EventImage || images.nofound}
+                      alt={bookingData?.eventName || "Event image"}
+                      sx={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        borderBottom: "1px solid #eee",
+                        display: "block",
+                      }}
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = images.nofound;
+                      }}
+                    />
+                  </Box>
+
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    gutterBottom
+                  >
+                    {bookingData?.venue}
+                  </Typography>
+                  <Typography variant="body2" color="text.primary" gutterBottom>
+                    {bookingData.date
+                      ?.split(", May")
+                      .map((part, index) =>
+                        index === 0 ? part.trim() : `May ${part.trim()}`
+                      )
+                      .join(" | ") ?? bookingData?.eventStartDate}
+                    {bookingData.time ? `, ${bookingData.time}` : ""}
+                  </Typography>
+                </Box>
+
+                {isAuthenticated && (
+                  <Box
+                    mt={3}
+                    p={2}
+                    border={1}
+                    borderColor="primary.light"
+                    borderRadius={2}
+                    bgcolor="rimary.light"
+                  >
+                    <Typography variant="h6" gutterBottom fontWeight="bold">
+                      Contact Details
+                    </Typography>
+
+                    <Grid container spacing={2}>
+                      <Grid size={{ xs: 12, sm: 6 }}>
+                        <TextField
+                          label="Phone Number"
+                          fullWidth
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          margin="dense"
+                          type="tel"
+                          inputProps={{ maxLength: 15 }}
+                          error={phone.length > 0 && !/^\d{10}$/.test(phone)}
+                          helperText={
+                            phone.length > 0 && !/^\d{10}$/.test(phone)
+                              ? "Please enter a valid 10-digit phone number."
+                              : " "
+                          }
+                          disabled={Boolean(user?.MobileNo)}
+                          variant="outlined"
+                          size="small"
+                        />
+                      </Grid>
+
+                      <Grid size={{ xs: 12, sm: 6 }}>
+                        <TextField
+                          label="Email (optional)"
+                          fullWidth
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          margin="dense"
+                          type="email"
+                          variant="outlined"
+                          size="small"
+                          error={
+                            !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+                          }
+                          helperText={
+                            !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+                              ? "Please enter a valid email."
+                              : ""
+                          }
+                        />
+                      </Grid>
+                    </Grid>
+                  </Box>
+                )}
+              </Paper>
+            </Grid>
+
+            {/* Right summary */}
+            <Grid size={{ xs: 12, md: 5 }}>
+              <Box sx={{ position: "sticky", top: 90 }}>
+                <Paper
+                  elevation={3}
+                  sx={(theme) => ({
+                    boxShadow: `inset 0 0 0 1px ${theme.palette.divider}`,
+                    maxWidth: 430,
+                    mx: "auto",
+                    py: 3,
+                    px: 2.5,
+                    borderRadius: 3,
+                    bgcolor: theme.palette.background.paper,
+                    position: "relative",
+                    overflow: "hidden",
+                    "&::before, &::after": {
+                      content: '""',
+                      position: "absolute",
+                      top: "35%",
+                      transform: "translateY(-50%)",
+                      width: 30,
+                      height: 30,
+                      bgcolor: "#f9f9fb",
+                      borderRadius: "24px",
+                      boxShadow: `inset 0px 2px 0px ${theme.palette.divider}`,
+                      zIndex: 1,
+                    },
+                    "&::before": {
+                      left: -15,
+                      boxShadow: "rgb(172, 169, 169) -1px 0px 5px inset",
+                    },
+                    "&::after": {
+                      right: -15,
+                      boxShadow: "rgb(172, 169, 169) 1px 0px 5px inset",
+                    },
+                  })}
                 >
                   <Typography
-                    variant="subtitle1"
-                    fontWeight="bold"
-                    color={theme.palette.primary.main}
+                    variant="subtitle2"
+                    color="text.secondary"
+                    gutterBottom
+                    sx={{
+                      borderBottom: "1px solid #ddd",
+                      pb: 1,
+                      mb: 2,
+                      fontWeight: 600,
+                    }}
                   >
-                    &nbsp;{totalTickets}
+                    ORDER SUMMARY
                   </Typography>
-                  <Typography variant="caption" color="text.primary">
-                    Tickets
+                  <Box
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    mb={2}
+                  >
+                    <Typography
+                      variant="subtitle1"
+                      fontWeight="bold"
+                      color={theme.palette.primary.main}
+                    >
+                      &nbsp;{totalTickets}
+                    </Typography>
+                    <Typography variant="caption" color="text.primary">
+                      Tickets
+                    </Typography>
+                  </Box>
+                  <Typography variant="subtitle1" fontWeight="bold">
+                    {bookingData.eventName}
                   </Typography>
-                </Box>
-                <Typography variant="subtitle1" fontWeight="bold">
-                  {bookingData.eventName}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {bookingData.venue}
-                </Typography>
-                <Chip
-                  icon={<ConfirmationNumberIcon fontSize="small" />}
-                  label="E Ticket"
-                  size="small"
-                  sx={{
-                    bgcolor: "primary.light",
-                    color: "custom.venueActiveText",
-                    mt: 1,
-                    mb: 2,
-                    fontWeight: 600,
-                    borderRadius: 1.5,
-                    px: 1.5,
-                  }}
-                />
+                  <Typography variant="body2" color="text.secondary">
+                    {bookingData.venue}
+                  </Typography>
+                  <Chip
+                    icon={<ConfirmationNumberIcon fontSize="small" />}
+                    label="E Ticket"
+                    size="small"
+                    sx={{
+                      bgcolor: "primary.light",
+                      color: "custom.venueActiveText",
+                      mt: 1,
+                      mb: 2,
+                      fontWeight: 600,
+                      borderRadius: 1.5,
+                      px: 1.5,
+                    }}
+                  />
 
-                {loadingCoupons ? (
-                  <>
-                    {[1].map((_, i) => (
+                  {loadingCoupons ? (
+                    <>
+                      {[1].map((_, i) => (
+                        <Box
+                          key={i}
+                          sx={{
+                            border: "1px dashed",
+                            borderColor: "grey.300",
+                            borderRadius: 3,
+                            p: 2,
+                            mb: 2,
+                            textAlign: "center",
+                          }}
+                        >
+                          <Skeleton variant="text" width="60%" height={20} />
+                        </Box>
+                      ))}
+                    </>
+                  ) : availableCoupons?.length > 0 ? (
+                    <>
                       <Box
-                        key={i}
                         sx={{
                           border: "1px dashed",
-                          borderColor: "grey.300",
+                          borderColor: selectedCoupon
+                            ? "primary.main"
+                            : "grey.300",
                           borderRadius: 3,
-                          p: 2,
+                          px: 2,
+                          py: 2,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
                           mb: 2,
-                          textAlign: "center",
-                        }}
-                      >
-                        <Skeleton variant="text" width="60%" height={20} />
-                      </Box>
-                    ))}
-                  </>
-                ) : availableCoupons?.length > 0 ? (
-                  <>
-                    <Box
-                      sx={{
-                        border: "1px dashed",
-                        borderColor: selectedCoupon
-                          ? "primary.main"
-                          : "grey.300",
-                        borderRadius: 3,
-                        px: 2,
-                        py: 2,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        mb: 2,
-                        bgcolor: selectedCoupon
-                          ? "primary.light"
-                          : "background.paper",
-                        transition: "all 0.3s ease-in-out",
-                        cursor: selectedCoupon ? "default" : "pointer",
-                        "&:hover": {
                           bgcolor: selectedCoupon
                             ? "primary.light"
-                            : "grey.100",
-                        },
-                      }}
-                      onClick={() => !selectedCoupon && setDrawerOpen(true)}
-                    >
-                      {selectedCoupon ? (
-                        <Box>
-                          <Typography
-                            fontWeight={700}
-                            color="primary.main"
-                            sx={{ fontSize: 15, mb: 0.5 }}
-                          >
-                            {selectedCoupon.DisCountCode}
-                          </Typography>
+                            : "background.paper",
+                          transition: "all 0.3s ease-in-out",
+                          cursor: selectedCoupon ? "default" : "pointer",
+                          "&:hover": {
+                            bgcolor: selectedCoupon
+                              ? "primary.light"
+                              : "grey.100",
+                          },
+                        }}
+                        onClick={() => !selectedCoupon && setDrawerOpen(true)}
+                      >
+                        {selectedCoupon ? (
+                          <Box>
+                            <Typography
+                              fontWeight={700}
+                              color="primary.main"
+                              sx={{ fontSize: 15, mb: 0.5 }}
+                            >
+                              {selectedCoupon.DisCountCode}
+                            </Typography>
 
-                          <Typography
-                            variant="body2"
+                            <Typography
+                              variant="body2"
+                              sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 0.5,
+                                fontWeight: 500,
+                                color: "text.primary",
+                              }}
+                            >
+                              {selectedCoupon.DiscountValueType ===
+                              "Percentage" ? (
+                                `${selectedCoupon.DiscountValue_PerCentage}% Off`
+                              ) : (
+                                <>
+                                  <CurrencyRupeeIcon fontSize="inherit" />
+                                  {selectedCoupon.DiscountValue_Amount} Off
+                                </>
+                              )}
+                            </Typography>
+
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                            >
+                              Offer successfully applied on your bill.
+                            </Typography>
+                          </Box>
+                        ) : (
+                          <Box
                             sx={{
                               display: "flex",
                               alignItems: "center",
-                              gap: 0.5,
-                              fontWeight: 500,
-                              color: "text.primary",
+                              gap: 1,
                             }}
                           >
-                            {selectedCoupon.DiscountValueType ===
-                            "Percentage" ? (
-                              `${selectedCoupon.DiscountValue_PerCentage}% Off`
-                            ) : (
-                              <>
-                                <CurrencyRupeeIcon fontSize="inherit" />
-                                {selectedCoupon.DiscountValue_Amount} Off
-                              </>
-                            )}
-                          </Typography>
-
-                          <Typography variant="caption" color="text.secondary">
-                            Offer successfully applied on your bill.
-                          </Typography>
-                        </Box>
-                      ) : (
-                        <Box
-                          sx={{ display: "flex", alignItems: "center", gap: 1 }}
-                        >
-                          <LocalOfferIcon sx={{ color: "primary.main" }} />
-                          <Typography fontWeight={600}>Apply Coupon</Typography>
-                        </Box>
-                      )}
-
-                      {selectedCoupon && (
-                        <Typography
-                          variant="body2"
-                          fontWeight={600}
-                          color="error.main"
-                          sx={{
-                            cursor: "pointer",
-                            transition: "0.2s",
-                            "&:hover": {
-                              textDecoration: "underline",
-                            },
-                          }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleRemoveCoupon();
-                          }}
-                        >
-                          Remove
-                        </Typography>
-                      )}
-                    </Box>
-
-                    <CouponDrawer
-                      open={drawerOpen}
-                      onClose={() => setDrawerOpen(false)}
-                      coupons={availableCoupons}
-                      selectedCoupon={selectedCoupon}
-                      onSelectCoupon={handleSelectCoupon}
-                      onApplyCouponCode={handleApplyCouponCode}
-                    />
-                  </>
-                ) : null}
-
-                <Typography variant="body2" gutterBottom>
-                  {bookingData.date
-                    .split(", May")
-                    .map((part, index) =>
-                      index === 0 ? part.trim() : `May ${part.trim()}`
-                    )
-                    .join(" | ") || bookingData?.eventStartDate}
-                  {bookingData.time ? `, ${bookingData.time}` : ""}
-                </Typography>
-                <Divider sx={{ my: 2 }} />
-                {/* Ticket list */}
-                {bookingData.ticketDetails?.some((t) => t.quantity > 0) && (
-                  <Box mb={2}>
-                    {bookingData.ticketDetails
-                      .filter((ticket) => ticket.quantity > 0)
-                      .map((ticket, index, arr) => (
-                        <Box
-                          key={index}
-                          mb={index !== arr.length - 1 ? 1.5 : 0}
-                        >
-                          <Box
-                            display="flex"
-                            justifyContent="space-between"
-                            gap={2}
-                          >
-                            <Typography
-                              variant="body2"
-                              fontWeight="600"
-                              sx={{ fontSize: 12 }}
-                            >
-                              {ticket.ticketName.toUpperCase()} (
-                              <CurrencyRupeeIcon
-                                sx={{ fontSize: 12, verticalAlign: "middle" }}
-                              />
-                              {ticket.ticketPrice.toLocaleString("en-IN")}
-                              &nbsp;×&nbsp;
-                              {ticket.quantity})
-                            </Typography>
-                            <Typography>
-                              <Rupee
-                                amount={ticket.total.toLocaleString("en-IN")}
-                              />
+                            <LocalOfferIcon sx={{ color: "primary.main" }} />
+                            <Typography fontWeight={600}>
+                              Apply Coupon
                             </Typography>
                           </Box>
+                        )}
 
-                          {index !== arr.length - 1 && (
-                            <Divider sx={{ my: 1 }} />
-                          )}
-                        </Box>
-                      ))}
-                  </Box>
-                )}
-                <Divider sx={{ my: 2 }} />
-                <Stack spacing={1}>
-                  {/* <Box display="flex" justifyContent="space-between">
+                        {selectedCoupon && (
+                          <Typography
+                            variant="body2"
+                            fontWeight={600}
+                            color="error.main"
+                            sx={{
+                              cursor: "pointer",
+                              transition: "0.2s",
+                              "&:hover": {
+                                textDecoration: "underline",
+                              },
+                            }}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleRemoveCoupon();
+                            }}
+                          >
+                            Remove
+                          </Typography>
+                        )}
+                      </Box>
+
+                      <CouponDrawer
+                        open={drawerOpen}
+                        onClose={() => setDrawerOpen(false)}
+                        coupons={availableCoupons}
+                        selectedCoupon={selectedCoupon}
+                        onSelectCoupon={handleSelectCoupon}
+                        onApplyCouponCode={handleApplyCouponCode}
+                      />
+                    </>
+                  ) : null}
+
+                  <Typography variant="body2" gutterBottom>
+                    {bookingData.date
+                      .split(", May")
+                      .map((part, index) =>
+                        index === 0 ? part.trim() : `May ${part.trim()}`
+                      )
+                      .join(" | ") || bookingData?.eventStartDate}
+                    {bookingData.time ? `, ${bookingData.time}` : ""}
+                  </Typography>
+                  <Divider sx={{ my: 2 }} />
+                  {/* Ticket list */}
+                  {bookingData.ticketDetails?.some((t) => t.quantity > 0) && (
+                    <Box mb={2}>
+                      {bookingData.ticketDetails
+                        .filter((ticket) => ticket.quantity > 0)
+                        .map((ticket, index, arr) => (
+                          <Box
+                            key={index}
+                            mb={index !== arr.length - 1 ? 1.5 : 0}
+                          >
+                            <Box
+                              display="flex"
+                              justifyContent="space-between"
+                              gap={2}
+                            >
+                              <Typography
+                                variant="body2"
+                                fontWeight="600"
+                                sx={{ fontSize: 12 }}
+                              >
+                                {ticket.ticketName.toUpperCase()} (
+                                <CurrencyRupeeIcon
+                                  sx={{ fontSize: 12, verticalAlign: "middle" }}
+                                />
+                                {ticket.ticketPrice.toLocaleString("en-IN")}
+                                &nbsp;×&nbsp;
+                                {ticket.quantity})
+                              </Typography>
+                              <Typography>
+                                <Rupee
+                                  amount={ticket.total.toLocaleString("en-IN")}
+                                />
+                              </Typography>
+                            </Box>
+
+                            {index !== arr.length - 1 && (
+                              <Divider sx={{ my: 1 }} />
+                            )}
+                          </Box>
+                        ))}
+                    </Box>
+                  )}
+                  <Divider sx={{ my: 2 }} />
+                  <Stack spacing={1}>
+                    {/* <Box display="flex" justifyContent="space-between">
                     <Typography variant="body2">Sub Total</Typography> 
                     <Typography variant="body2" fontWeight="bold">
                       <Rupee amount={bookingData.ticketPrice} />
                     </Typography>                 
                   </Box> */}
 
-                  {/* Total Before Discount */}
-                  <Box
-                    py={0.5}
-                    borderRadius={2}
-                    display="flex"
-                    justifyContent="space-between"
-                    alignItems="center"
-                    // sx={{ border: "1px solid #d0a4ff" }}
-                  >
-                    <Typography variant="body2" fontWeight={600}>
-                      Total
-                    </Typography>
-                    <Typography fontWeight={600}>
-                      <Rupee amount={bookingData.ticketPrice.toFixed(2)} />
-                    </Typography>
-                  </Box>
-
-                  {/* Discount Row */}
-                  {discountAmount > 0 && (
-                    <Box display="flex" justifyContent="space-between" mb={1}>
-                      <Typography variant="body2" color="error">
-                        Discount
+                    {/* Total Before Discount */}
+                    <Box
+                      py={0.5}
+                      borderRadius={2}
+                      display="flex"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      // sx={{ border: "1px solid #d0a4ff" }}
+                    >
+                      <Typography variant="body2" fontWeight={600}>
+                        Total
                       </Typography>
-                      <Typography fontWeight={600} color="error">
-                        - <Rupee amount={discountAmount.toFixed(2)} />
+                      <Typography fontWeight={600}>
+                        <Rupee amount={bookingData.ticketPrice.toFixed(2)} />
                       </Typography>
                     </Box>
-                  )}
 
-                  {/* <Box display="flex" justifyContent="space-between">
+                    {/* Discount Row */}
+                    {discountAmount > 0 && (
+                      <Box display="flex" justifyContent="space-between" mb={1}>
+                        <Typography variant="body2" color="error">
+                          Discount
+                        </Typography>
+                        <Typography fontWeight={600} color="error">
+                          - <Rupee amount={discountAmount.toFixed(2)} />
+                        </Typography>
+                      </Box>
+                    )}
+
+                    {/* <Box display="flex" justifyContent="space-between">
                       <Typography variant="body2">+ Booking Fees</Typography>
                       <Typography variant="body2" fontWeight="bold">
                         <Rupee amount={bookingData.bookingFee.toFixed(2)} />
                       </Typography>
                     </Box> */}
-                </Stack>
+                  </Stack>
 
-                {/* Donation Section */}
-                {/* <Box bgcolor="#f8f8f8" p={2} borderRadius={1.5} mt={2}>
+                  {/* Donation Section */}
+                  {/* <Box bgcolor="#f8f8f8" p={2} borderRadius={1.5} mt={2}>
                   <Box
                     display="flex"
                     justifyContent="space-between"
@@ -1060,46 +1091,46 @@ const BookingSummary = () => {
                     {donationAdded ? "Remove Donation" : "Add ₹1"}
                   </Button>
                 </Box> */}
-                {/* Total Payable */}
-                <Box
-                  bgcolor="#f6e6ff"
-                  p={2}
-                  mt={2}
-                  borderRadius={2}
-                  display="flex"
-                  justifyContent="space-between"
-                  alignItems="center"
-                  sx={{
-                    border: "1px solid #d0a4ff",
-                  }}
-                >
-                  <Typography
-                    variant="subtitle1"
-                    fontWeight="bold"
-                    color="custom.venueActiveText"
+                  {/* Total Payable */}
+                  <Box
+                    bgcolor="#f6e6ff"
+                    p={2}
+                    mt={2}
+                    borderRadius={2}
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{
+                      border: "1px solid #d0a4ff",
+                    }}
                   >
-                    Amount Payable
-                  </Typography>
+                    <Typography
+                      variant="subtitle1"
+                      fontWeight="bold"
+                      color="custom.venueActiveText"
+                    >
+                      Amount Payable
+                    </Typography>
+                    <Typography
+                      variant="subtitle1"
+                      fontWeight="900"
+                      color="primary.main"
+                    >
+                      <Rupee fontSize={15} amount={finalTotal.toFixed(2)} />
+                    </Typography>
+                  </Box>
+
                   <Typography
-                    variant="subtitle1"
-                    fontWeight="900"
-                    color="primary.main"
+                    variant="caption"
+                    display="block"
+                    textAlign="center"
+                    color="text.secondary"
+                    mt={2}
                   >
-                    <Rupee fontSize={15} amount={finalTotal.toFixed(2)} />
+                    Your IP Address: {ip || "Loading..."}
                   </Typography>
-                </Box>
 
-                <Typography
-                  variant="caption"
-                  display="block"
-                  textAlign="center"
-                  color="text.secondary"
-                  mt={2}
-                >
-                  Your IP Address: {ip || "Loading..."}
-                </Typography>
-
-                {/* <Button
+                  {/* <Button
                   fullWidth
                   variant="contained"
                   color="primary"
@@ -1120,7 +1151,7 @@ const BookingSummary = () => {
                 >
                   Proceed to Pay
                 </Button> */}
-                {/* <Button
+                  {/* <Button
                   variant="contained"
                   color="primary"
                   fullWidth
@@ -1133,29 +1164,33 @@ const BookingSummary = () => {
                     ? "Checking Availability..."
                     : "Proceed to Pay"}
                 </Button> */}
-                <Button
-                  variant="contained"
-                  fullWidth
-                  onClick={onProceedClick}
-                  disabled={clicked}
-                  sx={{
-                    mt: 2,
-                    height: 48,
-                    fontWeight: 600,
-                    bgcolor: "primary.main",
-                    "&:hover": {
-                      bgcolor: "primary.dark",
-                    },
-                    boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.08)",
-                  }}
-                >
-                  {clicked ? <CircularProgress size={24} /> : "Proceed to Pay"}
-                </Button>
-              </Paper>
-            </Box>
-          </Grid>
-          {/* Login Modal */}
-          {/* <Dialog
+                  <Button
+                    variant="contained"
+                    fullWidth
+                    onClick={onProceedClick}
+                    disabled={clicked}
+                    sx={{
+                      mt: 2,
+                      height: 48,
+                      fontWeight: 600,
+                      bgcolor: "primary.main",
+                      "&:hover": {
+                        bgcolor: "primary.dark",
+                      },
+                      boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.08)",
+                    }}
+                  >
+                    {clicked ? (
+                      <CircularProgress size={24} />
+                    ) : (
+                      "Proceed to Pay"
+                    )}
+                  </Button>
+                </Paper>
+              </Box>
+            </Grid>
+            {/* Login Modal */}
+            {/* <Dialog
             open={showLoginModal}
             onClose={() => dispatch(closeLoginModal())}
           >
@@ -1167,14 +1202,15 @@ const BookingSummary = () => {
               <Button onClick={() => dispatch(closeLoginModal())}>Cancel</Button>
             </DialogActions>
           </Dialog> */}
-          {/* {showLoginModal && <LoginModal phone={phone} setPhone={setPhone} />} */}
-          <LoginModal
-            open={showLoginModal}
-            onClose={() => dispatch(closeLoginModal())}
-          />
-        </Grid>
-      </Container>
-    </Box>
+            {/* {showLoginModal && <LoginModal phone={phone} setPhone={setPhone} />} */}
+            <LoginModal
+              open={showLoginModal}
+              onClose={() => dispatch(closeLoginModal())}
+            />
+          </Grid>
+        </Container>
+      </Box>
+    </>
   );
 };
 

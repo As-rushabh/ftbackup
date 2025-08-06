@@ -77,7 +77,8 @@ import suvarn from "./Navratri.module.css";
 // Lottie Files
 import khelaiyalottiejson from "../../images/NavratriLottie/khelaiya.json";
 import TicketOptionDialog from "../../component/EventDetails/TicketOptionDialog";
-
+import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
+import { setTrackingId } from "../../Redux/Slice/trackingSlice";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -136,9 +137,11 @@ export default function Navratridetails() {
   const isMdOrLg = useMediaQuery(theme.breakpoints.up("md"));
   const isMdUp = useMediaQuery(theme.breakpoints.up("md"));
   const [top, setTop] = useState(0);
-
+  const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
+    (state) => state.tracking
+  );
   const { data, isLoading } = useGetPremiumEventsQuery({ eventMasterId });
-
+  const dispatch = useDispatch();
   const eventSection = data?.data?.find(
     (section) => section?.SectionName === "EventDetails"
   );
@@ -211,7 +214,7 @@ export default function Navratridetails() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, [isMdOrLg]);
-
+  const [trackVisitor] = useTrackVisitorMutation();
   const handleBookClick = () => {
     const { IsComoboBook, IsSessionPass, IsSingelDayBook } = Eventmaster || {};
     const enabledOptions = [
@@ -225,6 +228,45 @@ export default function Navratridetails() {
       setOption(true);
     }
   };
+
+  useEffect(() => {
+    if (!Eventmaster?.OrganizerLoginid) return;
+
+    const payload = {
+      EventMasterId: eventMasterId,
+      DeviceUniqueId,
+      DeviceType,
+      IpAddress,
+      Mobile_LoginId,
+      IsClickOnEvent: true,
+      // IsNewCustomer: true,
+      IsClickOnVenues: false,
+      IsClickOnDateTime: false,
+      IsClickOnTicketType: false,
+      IsClickOnCheckout: false,
+      IsFinalBooking: false,
+      OrganizerLoginId: Eventmaster.OrganizerLoginid,
+      ChangeAPI: 2,
+    };
+
+    trackVisitor(payload)
+      .unwrap()
+      .then((res) => {
+        if (res?.id) {
+          dispatch(setTrackingId(res.id));
+        }
+      })
+      .catch((err) => {
+        console.error("Visitor tracking failed:", err);
+      });
+  }, [
+    Eventmaster?.OrganizerLoginid,
+    eventMasterId,
+    DeviceUniqueId,
+    DeviceType,
+    IpAddress,
+    Mobile_LoginId,
+  ]);
 
   const handleSelect = (option) => {
     const eventData = {

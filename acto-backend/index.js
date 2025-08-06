@@ -611,6 +611,19 @@ app.get("/gateway/discount/upcoming/:pageIndex/:pageSize", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+// GET: Blog GetAll
+app.get("/gateway/discount/blog/:pageIndex/:pageSize", async (req, res) => {
+  const { pageIndex, pageSize } = req.params;
+  try {
+    const url = `${process.env.API_BASE_URL}/api/Search/GetAllAsync-Blog/${pageIndex}/${pageSize}`;
+    const response = await fetch(url);
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error fetching blog", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
 
 // SearchResults
 app.get("/gateway/search/event-city", async (req, res) => {
@@ -912,8 +925,6 @@ app.post("/gateway/visitors/tracking", async (req, res) => {
     res.status(500).json({ message: "Internal server error" });
   }
 });
-
-
 
 // Serve static React files
 // app.use(express.static(path.join(__dirname, "dist")));

@@ -1,6 +1,8 @@
 import CONFIG from "../../config";
 
 export const useHandleRazorpayPayment = () => {
+
+
   const handleRazorpayPayment = async ({
     amount,
     mobile,
@@ -9,8 +11,12 @@ export const useHandleRazorpayPayment = () => {
     bookingData,
     discountPayload,
     enqueueSnackbar,
-
     VisitorsTrackingId,
+    DeviceUniqueId,
+    DeviceType,
+    IpAddress,
+    Mobile_LoginId,
+    setIsVerifying,
   }) => {
     try {
       const response = await fetch("/gateway/razorpay/create-order", {
@@ -33,19 +39,19 @@ export const useHandleRazorpayPayment = () => {
         theme: { color: "#6e2bc9" },
         handler: async (response) => {
           try {
-            sessionStorage.setItem(
-              "bookingData",
-              JSON.stringify({
-                ...bookingData,
-                mobileNumber: mobile,
-                email: email,
-              })
-            );
-            sessionStorage.setItem(
-              "discountPayload",
-              JSON.stringify(discountPayload)
-            );
-
+            // sessionStorage.setItem(
+            //   "bookingData",
+            //   JSON.stringify({
+            //     ...bookingData,
+            //     mobileNumber: mobile,
+            //     email: email,
+            //   })
+            // );
+            // sessionStorage.setItem(
+            //   "discountPayload",
+            //   JSON.stringify(discountPayload)
+            // );
+            setIsVerifying(true);
             const verifyRes = await fetch("/gateway/razorpay/verify-payment", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -53,16 +59,33 @@ export const useHandleRazorpayPayment = () => {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
-                // bookingData,
-                // discountPayload,
-                // mobileNumber: mobile,
-                // email,
+                bookingData,
+                discountPayload,
+                VisitorsTrackingId,
+                mobileNumber: mobile,
+                email,
+                DeviceUniqueId,
+                DeviceType,
+                IpAddress,
+                Mobile_LoginId,
               }),
             });
 
             const data = await verifyRes.json();
-            if (data.status === "success") {
-              window.location.href = `/payment-success?razorpay_payment_id=${response.razorpay_payment_id}&VisitorsTrackingId=${VisitorsTrackingId}`;
+            setIsVerifying(false);
+            if (!verifyRes.ok) {
+              enqueueSnackbar(data.message || "Payment verification failed", {
+                variant: "error",
+              });
+              return;
+            }
+            console.log("✅ Payment Verification Response:", data);
+            if (data.success) {
+              sessionStorage.setItem(
+                "verifiedPaymentData",
+                JSON.stringify(data)
+              );
+              window.location.href = `/payment-success?razorpay_payment_id=${response.razorpay_payment_id}`;
             } else {
               enqueueSnackbar("Payment verification failed", {
                 variant: "error",

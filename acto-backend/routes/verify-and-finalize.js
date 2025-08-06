@@ -137,7 +137,7 @@ router.post("/verify-and-finalize", async (req, res) => {
       });
 
       const finalizeResult = await finalizeRes.json();
-      // ✅ Track Visitor Data Here (BEFORE res.json)
+      //  Track Visitor Data Here (BEFORE res.json)
       const ticketDetails = bookingData?.ticketDetails || [];
 
       const Details = ticketDetails.map((ticket) => ({
