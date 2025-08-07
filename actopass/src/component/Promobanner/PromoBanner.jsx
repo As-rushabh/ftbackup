@@ -6,6 +6,7 @@ import {
   useTheme,
   Container,
 } from "@mui/material";
+import { images } from "../image";
 
 const PromoBanner = () => {
   const theme = useTheme();
@@ -22,7 +23,7 @@ const PromoBanner = () => {
         mt={8}
         mb={8}
         sx={{
-          backgroundImage: `url(${isMobile ? mobileImage : desktopImage})`,
+          backgroundImage: `url(${isMobile ? images.promomobimg : images.promodeskimg })`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           height: { xs: "220px", sm: "250px", md: "320px" },
@@ -39,7 +40,7 @@ const PromoBanner = () => {
             position: "absolute",
             width: "100%",
             height: "100%",
-            backgroundColor: "rgba(0,0,0,0.4)",
+            // backgroundColor: "rgba(0,0,0,0.4)",
             top: 0,
             left: 0,
             zIndex: 1,
@@ -54,7 +55,7 @@ const PromoBanner = () => {
             px: 2,
           }}
         >
-          <Typography
+          {/* <Typography
             variant="subtitle2"
             sx={{
               background: "linear-gradient(to right, #E91E63, #9C27B0)",
@@ -80,7 +81,7 @@ const PromoBanner = () => {
             }}
           >
             Entertainment Made Easy!
-          </Typography>
+          </Typography> */}
         </Box>
       </Box>
     </Container>

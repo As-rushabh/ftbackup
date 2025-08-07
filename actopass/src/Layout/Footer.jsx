@@ -11,6 +11,7 @@ import footlogo from "../images/Logo/Logo.png";
 import payments from "../images/Footer/00PAYMENT.avif";
 import { Link } from "react-router-dom";
 import PaymentIcons from "../component/Footer/PaymentIcons";
+import { images } from "../component/image";
 
 export default function Footer() {
   const resourceLinks = [
@@ -37,7 +38,7 @@ export default function Footer() {
       <Container maxWidth="lg">
         <Grid container spacing={4} justifyContent="space-between">
           {/* Resources */}
-          <Grid size={{ xs: 12, md: 3 }}>
+          <Grid size={{ xs: 6, md: 3 }}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -69,7 +70,7 @@ export default function Footer() {
           </Grid>
 
           {/* Legal */}
-          <Grid size={{ xs: 12, md: 3 }}>
+          <Grid size={{ xs: 6, md: 3 }}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -110,13 +111,43 @@ export default function Footer() {
                 fontFamily: "'Lexend Deca', sans-serif",
                 fontSize: "16px",
                 color: "#202020",
+                textAlign: { xs: "center", md: "left" },
               }}
             >
               DOWNLOAD
             </Typography>
-            <Box sx={{ display: "flex", gap: 1, mb: 2 }}>
-              <img src={appstore} alt="Download on App Store" height={40} />
-              <img src={gpayimg} alt="Get it on Google Play" height={40} />
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: { xs: "center", md: "flex-start" },
+                gap: 1,
+                mb: 2,
+              }}
+            >
+              <a
+                href="https://play.google.com/store/apps/details?id=com.actopass&amp;pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Box
+                  component="img"
+                  src={images.playstoreimg}
+                  alt="Google Play Store"
+                  sx={{ height: 40 }}
+                />
+              </a>
+              <a
+                href="https://apps.apple.com/in/app/fast-tickets/id6504971466"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Box
+                  component="img"
+                  src={images.appstoreimg}
+                  alt="Apple App Store"
+                  sx={{ height: 40 }}
+                />
+              </a>
             </Box>
             <Typography
               fontWeight="bold"
@@ -124,11 +155,19 @@ export default function Footer() {
                 fontFamily: "'Lexend Deca', sans-serif",
                 fontSize: "16px",
                 color: "#202020",
+                textAlign: { xs: "center", md: "left" },
               }}
             >
               We Accept
             </Typography>
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: { xs: "center", md: "flex-start" },
+                flexWrap: "wrap",
+                gap: 1,
+              }}
+            >
               <PaymentIcons />
             </Box>
           </Grid>
@@ -137,7 +176,9 @@ export default function Footer() {
 
       {/* Divider */}
       <Container maxWidth={false} disableGutters>
-        <Box sx={{ my: 4, borderTop: "1px solid #ddd", mx: 6 }} />
+        <Box
+          sx={{ my: 4, borderTop: "1px solid #ddd", mx: { xs: 0, md: 6 } }}
+        />
       </Container>
 
       {/* Bottom Row */}
@@ -155,11 +196,12 @@ export default function Footer() {
           sx={{
             my: 1,
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: "16px",
+            fontSize: { xs: "14px", md: "16px" },
             color: "#505050",
           }}
         >
-          © {new Date().getFullYear()} FastTicket. All Rights Reserved. Made With{" "}
+          © {new Date().getFullYear()} FastTicket. All Rights Reserved. Made
+          With{" "}
           <Box
             component="span"
             sx={{ display: "inline", verticalAlign: "middle" }}

@@ -6,6 +6,7 @@ import {
   Container,
   useTheme,
   useMediaQuery,
+  Grid,
 } from "@mui/material";
 import { BsWhatsapp } from "react-icons/bs";
 import { images } from "../image";
@@ -28,68 +29,99 @@ const FooterBanner = () => {
       }}
     >
       <Container>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: { xs: "column", md: "row" },
-            justifyContent: "space-between",
-            alignItems: { xs: "flex-start", md: "center" },
-            gap: { xs: 4, md: 0 },
-          }}
+        <Grid
+          container
+          spacing={{ xs: 4, md: 0 }}
+          alignItems="flex-start"
+          justifyContent="space-between"
+          direction={{ xs: "column", md: "row" }}
         >
           {/* Left Side - Logo and Text */}
-          <Stack direction="row" alignItems="center" spacing={2}>
-            <Box>
-              <img
-                src={images.logo}
-                alt="FastTicket Logo"
-                style={{ maxWidth: isMobile ? "150px" : "200px", height: "auto" }}
-              />
-              <Typography fontSize="16px" color="#848484" fontWeight="bold">
-                Entertainment discovery and
-                <br />
-                monetisation platform
-              </Typography>
-            </Box>
-          </Stack>
+          <Grid item xs={12} md={4}>
+            <Stack
+              direction="row"
+              alignItems="flex-start"
+              spacing={2}
+              sx={{ textAlign: { xs: "left", md: "left" } }}
+            >
+              <Box>
+                <img
+                  src={images.logo}
+                  alt="FastTicket Logo"
+                  style={{
+                    maxWidth: isMobile ? "150px" : "200px",
+                    height: "auto",
+                  }}
+                />
+                <Typography
+                  fontSize="16px"
+                  color="#848484"
+                  fontWeight="bold"
+                  sx={{ mt: 1, maxWidth: 220 }}
+                >
+                  Entertainment discovery and monetisation platform
+                </Typography>
+              </Box>
+            </Stack>
+          </Grid>
 
           {/* Center - Chat */}
-          <Stack
-            direction="column"
-            spacing={2}
-            alignItems={isMobile ? "flex-start" : "center"}
-            textAlign={isMobile ? "left" : "center"}
-          >
-            <Typography fontSize="16px" color="#848484" fontWeight="bold">
-              Have Questions?
-              <br />
-              Reach Out to Us Anytime
-            </Typography>
+          <Grid item xs={12} md={4}>
+            <Stack
+              direction="column"
+              spacing={2}
+              alignItems="flex-start"
+              textAlign="left"
+              sx={{ maxWidth: 300 }}
+            >
+              <Typography variant="body1" color="#848484" fontWeight="bold">
+                Have Questions? Reach Out to Us Anytime
+              </Typography>
 
-            <Stack direction="row" alignItems="center" spacing={1}>
-              <BsWhatsapp size={30} color="#25D366" />
-              <img
-                style={{ cursor: "pointer" }}
-                src={images.chatonline}
-                alt="chatonline"
-              />
+              <Stack direction="row" alignItems="center" spacing={1}>
+                <BsWhatsapp size={30} color="#25D366" />
+                <img
+                  style={{ cursor: "pointer" }}
+                  src={images.chatonline}
+                  alt="chatonline"
+                />
+              </Stack>
             </Stack>
-          </Stack>
+          </Grid>
 
           {/* Right Side - Hotline */}
-          <Box textAlign={isMobile ? "left" : "right"}>
-            <Typography fontSize="16px" color="#848484" fontWeight="bold">
-              Ticket hotline
-            </Typography>
-            <Typography fontSize="16px" color="#848484" fontWeight="bold">
-              We’re Here to Help, Call Us Now
-              <br />
-              +91 98989 53581
-              <br />
-              Mon To Fri: 10:00AM – 6:00PM
-            </Typography>
-          </Box>
-        </Box>
+          <Grid item xs={12} md={4}>
+            <Box textAlign="left" sx={{ maxWidth: 250 }}>
+              <Typography variant="h6" color="#848484" fontWeight="bold">
+                Ticket hotline
+              </Typography>
+              <Typography
+                variant="body2"
+                color="#848484"
+                fontWeight="bold"
+                my={{ xs: "8px", md: "12px" }}
+              >
+                We’re Here to Help, Call Us Now
+              </Typography>
+              <Typography
+                variant="body2"
+                color="#848484"
+                fontWeight="bold"
+                my={{ xs: "8px", md: "12px" }}
+              >
+                +91 98989 53581
+              </Typography>
+              <Typography
+                variant="body2"
+                color="#848484"
+                fontWeight="bold"
+                my={{ xs: "8px", md: "12px" }}
+              >
+                Mon To Fri: 10:00AM – 6:00PM
+              </Typography>
+            </Box>
+          </Grid>
+        </Grid>
       </Container>
     </Box>
   );

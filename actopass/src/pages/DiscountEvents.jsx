@@ -4,7 +4,7 @@
 // import DiscountOfferEvents from "../component/DiscountOffers/DiscountOfferEvents";
 // import ScrollingText from "../component/DiscountOffers/ScrollingText";
 // import AppDownloadBanner from "../component/AppDownloadBanner/AppDownloadBanner";
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react"; // <== ✅ Added useEffect here
 import {
   Box,
   Grid,
@@ -91,6 +91,56 @@ export default function DiscountEvents() {
     });
   }, [offers, search, activeFilter]);
 
+  const placeholderTexts = [
+    // "Search offers by description...",
+    // "Search offers by code...",
+    "Find your best deal here...",
+  ];
+
+  // ✅ Typing Animation Start
+  const [placeholder, setPlaceholder] = useState("");
+  const [textIndex, setTextIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentText = placeholderTexts[textIndex];
+    const updatedText = isDeleting
+      ? currentText.substring(0, charIndex - 1)
+      : currentText.substring(0, charIndex + 1);
+
+    setPlaceholder(updatedText);
+
+    // Set typing speed (same for all phrases)
+    let typingSpeed = 120; // Type one character every 120ms (~25–30 chars in ~3.6s)
+    let delayAfterFullText = 1000; // Wait after full typing
+    let delayAfterDelete = 1000; // Wait before starting next
+
+    const isTypingComplete = !isDeleting && updatedText === currentText;
+    const isDeletingComplete = isDeleting && updatedText === "";
+
+    const timer = setTimeout(
+      () => {
+        if (isTypingComplete) {
+          setIsDeleting(true);
+        } else if (isDeletingComplete) {
+          setIsDeleting(false);
+          setTextIndex((prev) => (prev + 1) % placeholderTexts.length);
+        } else {
+          setCharIndex((prev) => prev + (isDeleting ? -1 : 1));
+        }
+      },
+      isTypingComplete
+        ? delayAfterFullText
+        : isDeletingComplete
+        ? delayAfterDelete
+        : typingSpeed
+    );
+
+    return () => clearTimeout(timer);
+  }, [charIndex, isDeleting, textIndex]);
+
+
   return (
     <>
       {/* <MainOfferBanner />
@@ -107,7 +157,7 @@ export default function DiscountEvents() {
           {/* Search Input */}
           <Box display="flex" justifyContent="flex-start" mb={3}>
             <TextField
-              placeholder="Search offers by description or code..."
+              placeholder={placeholder} // ✅ using animated placeholder
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               InputProps={{

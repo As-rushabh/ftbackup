@@ -40,7 +40,12 @@ const TicketFeatureCard = () => {
         border: "1px solid  #ddd",
       }}
     >
-      <Typography variant="h6" fontWeight="bold" gutterBottom>
+      <Typography
+        variant="h6"
+        fontWeight="bold"
+        sx={{ fontSize: { xs: "24px", md: "32px" } }}
+        gutterBottom
+      >
         FastTicket Your Reliable Ticket Partner
       </Typography>
 

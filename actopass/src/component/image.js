@@ -18,6 +18,13 @@ import service2 from "../images/About/2.png";
 import service3 from "../images/About/3.png";
 import service4 from "../images/About/4.png";
 
+import service1mp4 from "../images/About/mp4_1.mp4";
+import service2mp4 from "../images/About/mp4_2.mp4";
+import service3mp4 from "../images/About/mp4_3.mp4";
+import service4mp4 from "../images/About/mp4_4.mp4";
+
+
+
 import arrowround from "../images/ListOurEvents/ARROW.webp";
 import ASSETS from "../images/ListOurEvents/ASSETS.png";
 import GROW from "../images/ListOurEvents/GROW.png";
@@ -210,8 +217,9 @@ import Ahemdabad from "../images/Sliderimages/Home-venue-slider/01_AHEMDABAD_198
 import Varanasi from "../images/Sliderimages/Home-venue-slider/VARANASI_198x.png";
 import Prayagraj from "../images/Sliderimages/Home-venue-slider/PRAYAGRAJ_198x.png";
 
-
-
+// Promo Banner Home Page images
+import promomobimg from "../images/Promobanner/promomobimg.png";
+import promodeskimg from "../images/Promobanner/promodeskimg.png";
 
 // NAVRATRI IMAGES
 import navratridecordesk from "../images/Navratriimages/navratridesignbannerdesk.png";
@@ -401,6 +409,10 @@ export const images = {
   service2,
   service3,
   service4,
+  service1mp4,
+  service2mp4,
+  service3mp4,
+  service4mp4,
   girl,
   GROW,
   ASSETS,
@@ -440,7 +452,7 @@ export const images = {
 
   // defaultEventImage,
   // listbg,
-//navratri page image
+  //navratri page image
   suvarnfaqbg,
   acdome,
   support,
@@ -452,4 +464,7 @@ export const images = {
   garbaemojiwoman,
   navratridecordesk,
   navratridecormob,
+
+  promodeskimg,
+  promomobimg,
 };

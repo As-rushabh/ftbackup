@@ -34,10 +34,17 @@ const DiscountCard = ({ offer }) => {
   const { EventMasterid } = offer;
 
   const handleCardClick = () => {
-    if (EventMasterid) {
-      navigate(`/event/${EventMasterid}`, {
-        state: { eventMasterId: EventMasterid },
-      });
+    // if (EventMasterid) {
+    //   navigate(`/event/${EventMasterid}`, {
+    //     state: { eventMasterId: EventMasterid },
+    //   });
+    // }
+
+    if (offer?.EventMasterid) {
+      const route = offer.IsPremium
+        ? `/navratri/${offer.EventMasterid}`
+        : `/event/${offer.EventMasterid}`;
+      navigate(route);
     }
   };
   const {

@@ -38,7 +38,7 @@ export default function EventHeading({
               fontFamily: "'DM Sans', sans-serif",
               fontWeight: 400,
               color: "#333",
-              fontSize: "16px",
+              fontSize: { xs: "15px", md: "16px" },
             }}
           >
             {/* Events You Love, Booked Your Way */}
@@ -84,7 +84,7 @@ export default function EventHeading({
             sx={{
               fontFamily: "'Lexend Deca', sans-serif",
               fontWeight: 700,
-              fontSize: "32px",
+              fontSize: { xs: "24px", md: "32px" },
               mt: 1,
               display: "flex",
               justifyContent: "left",
@@ -97,8 +97,8 @@ export default function EventHeading({
               <span
                 style={{
                   position: "absolute",
-                  left: "-15px",
-                  top: "-8px",
+                  left: "-18px",
+                  top: "-5px",
                   zIndex: -1,
                 }}
               >
@@ -153,7 +153,7 @@ export default function EventHeading({
               {artist3}
               {planner3}
               {place3}
-              <span
+              {/* <span
                 style={{
                   position: "absolute",
                   bottom: "0px",
@@ -189,7 +189,7 @@ export default function EventHeading({
                     </linearGradient>
                   </defs>
                 </svg>
-              </span>
+              </span> */}
             </span>
           </Typography>
         </div>

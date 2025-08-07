@@ -6,7 +6,6 @@ import {
   MdConfirmationNumber,
   MdHeadsetMic,
 } from "react-icons/md";
-import { color } from "framer-motion";
 
 const TicketFeatureSection = () => {
   const features = [
@@ -17,7 +16,7 @@ const TicketFeatureSection = () => {
     },
     {
       icon: <MdInfo size={40} color="#8e2fd1" />,
-      title: "Instant confirmation",
+      title: "Instant Confirmation",
       subtitle: "Refund guarantee options",
     },
     {
@@ -28,41 +27,54 @@ const TicketFeatureSection = () => {
     {
       icon: <MdHeadsetMic size={40} color="#8e2fd1" />,
       title: "24/7 Customer Service",
-      subtitle: "Reliable after sales support",
+      subtitle: "Reliable after-sales support",
     },
   ];
 
   return (
-    <Box sx={{ marginTop: 6, marginBottom: 6 }}>
+    <Box sx={{ mt: { xs: 4, md: 8 }, mb: { xs: 4, md: 8 } }}>
       <Typography
         variant="h4"
         fontWeight="bold"
+        textAlign="center"
         mb={4}
-        sx={{ fontFamily: "'Lexend Deca', sans-serif" }}
+        sx={{
+          fontFamily: "'Lexend Deca', sans-serif",
+          fontSize: { xs: "24px", md: "32px" },
+        }}
       >
-        FastTicket Your Reliable Ticket Partner
+        FastTicket – Your Reliable Ticket Partner
       </Typography>
 
       <Stack
-        direction={{ xs: "column", md: "row" }}
-        spacing={4}
-        justifyContent="space-around"
+        direction="row"
         flexWrap="wrap"
-        alignItems="center"
-        my="40px"
+        justifyContent="space-evenly"
+        alignItems="stretch"
+        spacing={0}
       >
         {features.map((feature, index) => (
           <Box
             key={index}
-            textAlign="center"
-            
-            sx={{  p: 2, borderRadius: 2 }}
+            sx={{
+              width: { xs: "100%", sm: "48%", md: "24%" },
+              backgroundColor: "#f5f5f5",
+              p: 3,
+              mb: {xs: 1, md: 0},
+              borderRadius: 2,
+              textAlign: "center",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              minHeight: "160px",
+            }}
           >
             {feature.icon}
             <Typography
               variant="subtitle1"
               fontWeight="bold"
-              mt={1}
+              mt={2}
               sx={{ fontFamily: "'DM Sans', sans-serif" }}
             >
               {feature.title}
@@ -70,7 +82,10 @@ const TicketFeatureSection = () => {
             <Typography
               variant="body2"
               color="textSecondary"
-              sx={{ fontFamily: "'DM Sans', sans-serif" }}
+              sx={{
+                mt: 0.5,
+                fontFamily: "'DM Sans', sans-serif",
+              }}
             >
               {feature.subtitle}
             </Typography>

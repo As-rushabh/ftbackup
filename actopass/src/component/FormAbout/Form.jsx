@@ -10,6 +10,8 @@ import {
   Select,
   InputLabel,
   FormControl,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import { theme } from "../../utils/Fonts";
 
@@ -23,6 +25,9 @@ const countryCodes = [
 export default function Form() {
   const [countryCode, setCountryCode] = React.useState("+91");
 
+  const theme = useTheme();
+  const isMdUp = useMediaQuery(theme.breakpoints.up("md"));
+
   return (
     <Box
       sx={{
@@ -34,21 +39,22 @@ export default function Form() {
         mb: 6,
       }}
     >
-      <Typography variant="h5" fontWeight="bold" mb={3}>
+      <Typography variant="h5" fontWeight="bold" mb={3} textAlign={"center"}>
         Enhance your ticket sales today
       </Typography>
 
       <Grid spacing={2} alignItems="center">
-        <Grid size={{ xs: 12 }} mb={3}>
-          <TextField label="Your Name" fullWidth required />
-        </Grid>
+        <Grid container spacing={isMdUp ? 2 : 0}>
+          <Grid size={{ xs: 12, md: 6 }} mb={3}>
+            <TextField label="Your Name" fullWidth required />
+          </Grid>
 
-        <Grid size={{ xs: 2.5, md: 8 }} mb={3}>
-          <TextField label="Your Email" fullWidth required type="email" />
+          <Grid size={{ xs: 12, md: 6 }} mb={3}>
+            <TextField label="Your Email" fullWidth required type="email" />
+          </Grid>
         </Grid>
-
         <Grid container spacing={2} mb={3}>
-          <Grid size={{ xs: 2 }}>
+          <Grid size={{ xs: 3, md: 2 }}>
             <FormControl fullWidth required sx={{ width: "100%" }}>
               <InputLabel>Country</InputLabel>
               <Select
@@ -65,7 +71,7 @@ export default function Form() {
             </FormControl>
           </Grid>
 
-          <Grid size={{ xs: 5 }}>
+          <Grid size={{ xs: 9, md: 5 }}>
             <TextField
               label="Your Number"
               required
@@ -73,7 +79,7 @@ export default function Form() {
               sx={{ width: "100%" }}
             />
           </Grid>
-          <Grid size={{ xs: 5 }}>
+          <Grid size={{ xs: 12, md: 5 }}>
             <TextField
               label="What is the expected event date?"
               type="date"

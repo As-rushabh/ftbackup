@@ -27,10 +27,11 @@ export default function EventHeadingBTN({
           textAlign: "left",
           mt: 8,
           display: "flex",
+          flexWrap: "wrap",
           justifyContent: "space-between",
         }}
       >
-        <div>
+        <Box>
           {/* Subheading */}
           <Typography
             variant="body1"
@@ -38,7 +39,7 @@ export default function EventHeadingBTN({
               fontFamily: "'DM Sans', sans-serif",
               fontWeight: 400,
               color: "#333",
-              fontSize: "16px",
+              fontSize: { xs: "15px", md: "16px" },
             }}
           >
             {/* Events You Love, Booked Your Way */}
@@ -80,7 +81,7 @@ export default function EventHeadingBTN({
             sx={{
               fontFamily: "'Lexend Deca', sans-serif",
               fontWeight: 700,
-              fontSize: "32px",
+              fontSize: { xs: "24px", md: "32px" },
               mt: 1,
               display: "flex",
               justifyContent: "left",
@@ -93,8 +94,8 @@ export default function EventHeadingBTN({
               <span
                 style={{
                   position: "absolute",
-                  left: "-15px",
-                  top: "-8px",
+                  left: "-18px",
+                  top: "-12px",
                   zIndex: -1,
                 }}
               >
@@ -140,7 +141,7 @@ export default function EventHeadingBTN({
               {text8}
             </span>
 
-            <span style={{ position: "relative", zIndex: 1 }}>
+            {/* <span style={{ position: "relative", zIndex: 1 }}>
               {text5}
               {text6}
               {text9}
@@ -181,9 +182,9 @@ export default function EventHeadingBTN({
                   </defs>
                 </svg>
               </span>
-            </span>
+            </span> */}
           </Typography>
-        </div>
+        </Box>
 
         <Button
           variant="text"

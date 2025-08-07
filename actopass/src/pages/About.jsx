@@ -2,7 +2,7 @@ import React from "react";
 import { Grid, Box, Typography, Stack, Paper, Container } from "@mui/material";
 import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
 import { images } from "../component/image";
-import Form from "../component/FormAbout/Form";
+// import Form from "../component/FormAbout/Form";
 
 import Mainslider from "../component/Slider/Mainsliderduplicate";
 
@@ -25,19 +25,19 @@ export default function About() {
   const services = [
     {
       title: "Tailored Event Consultation Services",
-      icon: `${images.service1}`,
+      icon: `${images.service1mp4}`,
     },
     {
       title: "Expert Event Staffing",
-      icon: `${images.service2}`,
+      icon: `${images.service2mp4}`,
     },
     {
       title: "Powerful Event Marketing Services",
-      icon: `${images.service3}`,
+      icon: `${images.service3mp4}`,
     },
     {
       title: "Comprehensive Event Equipment Solutions",
-      icon: `${images.service4}`,
+      icon: `${images.service4mp4}`,
     },
   ];
   return (
@@ -218,7 +218,7 @@ export default function About() {
               borderRadius: "12px",
             }}
           >
-            <Container maxWidth="md" sx={{ textAlign: "center", }}>
+            <Container maxWidth="md" sx={{ textAlign: "center" }}>
               <Box
                 component="img"
                 src={images.logoabt}
@@ -236,7 +236,7 @@ export default function About() {
           </Box>
 
           <Container maxWidth="lg">
-            <Grid container spacing={4} justifyContent="center">
+            {/* <Grid container spacing={4} justifyContent="center">
               {services.map((service, index) => (
                 <Grid
                   size={{ xs: 12, sm: 6, md: 6, lg: 6, xl: 6 }}
@@ -252,9 +252,55 @@ export default function About() {
                   <Typography variant="subtitle1">{service.title}</Typography>
                 </Grid>
               ))}
+            </Grid> */}
+            <Grid container spacing={4} justifyContent="center">
+              {services.map((service, index) => (
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  lg={6}
+                  xl={6}
+                  key={index}
+                  textAlign="center"
+                >
+                  {service.icon.endsWith(".mp4") ? (
+                    <Box
+                      component="video"
+                      src={service.icon}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      sx={{
+                        height: 80,
+                        width: 80,
+                        mb: 1,
+                        borderRadius: 2,
+                        objectFit: "contain",
+                        background: "white"
+                      }}
+                    />
+                  ) : (
+                    <Box
+                      component="img"
+                      src={service.icon}
+                      alt={service.title}
+                      sx={{
+                        height: 40,
+                        mb: 1,
+                        borderRadius: 2,
+                        objectFit: "contain",
+                      }}
+                    />
+                  )}
+                  <Typography variant="subtitle1">{service.title}</Typography>
+                </Grid>
+              ))}
             </Grid>
 
-            <Box mt={6} textAlign="center">
+            <Box my={6} textAlign="center">
               <Typography variant="body1" color="text.secondary">
                 At FastTicket, we are the industry leaders in providing
                 exceptional ticketing services and marketing solutions for
@@ -266,7 +312,7 @@ export default function About() {
           </Container>
         </Box>
 
-        <Form />
+        {/* <Form /> */}
       </Container>
     </>
   );

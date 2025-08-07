@@ -92,14 +92,14 @@ const SearchPage = () => {
 
               return (
                 <Grid
-                  size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
+                  size={{ xs: 6, sm: 6, md: 4, lg: 3 }}
                   key={event.EventMasterid}
                   sx={styles.gridItem}
                 >
                   <Card
                     onClick={() => {
                       if (event?.EventMasterid) {
-                        const route = event.Ispremium
+                        const route = event.IsPremium
                           ? `/navratri/${event.EventMasterid}`
                           : `/event/${event.EventMasterid}`;
                         navigate(route);
@@ -151,7 +151,7 @@ export default SearchPage;
 
 const styles = {
   gridItem: {
-    border: "1px solid #eee",
+    // border: "1px solid #eee",
     borderRadius: "12px",
     overflow: "hidden",
     marginTop: "16px",
@@ -199,6 +199,9 @@ const styles = {
     color: theme.palette.text.secondary,
     fontSize: "0.85rem",
     mb: 1,
+    "@media (max-width:500px)": {
+      display: "none",
+    },
   },
   price: {
     fontWeight: 600,

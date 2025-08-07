@@ -93,6 +93,9 @@ const styles = {
     color: theme.palette.text.secondary,
     fontSize: "0.85rem",
     mb: 1,
+    "@media (max-width:500px)": {
+      display: "none",
+    },
   },
   price: {
     fontWeight: 600,
@@ -187,9 +190,13 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
         </Tooltip>
 
         <Stack
-          direction="row"
-          alignItems="center"
-          justifyContent="space-between"
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: { xs: "baseline", md: "center" },
+            flexDirection: { xs: "column", md: "row" },
+            justifyContent: { xs: "center", md: "space-between" },
+          }}
           mt={1}
         >
           <Stack direction="row" alignItems="center" spacing={0.5}>
@@ -411,7 +418,7 @@ const Explore = () => {
             : allEvents.filter(Boolean)
           ).map((event, index) => (
             <Grid
-              size={{ xs: 12, sm: 6, md: 3 }}
+              size={{ xs: 6, sm: 6, md: 3 }}
               key={index}
               sx={styles.gridItem}
             >

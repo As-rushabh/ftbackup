@@ -51,7 +51,7 @@ export default function EventCard({ data }) {
   const randomColor = data?.RandomColor || "#E3F2FD";
 
   return (
-    <Grid size={{ xs: 12, sm: 6, md: 3 }} sx={styles.gridItem}>
+    <Grid size={{ xs: 6, sm: 6, md: 3 }} sx={styles.gridItem}>
       <Card onClick={handleClick} sx={styles.card}>
         <CardMedia
           component="img"
@@ -73,10 +73,17 @@ export default function EventCard({ data }) {
           </Tooltip>
 
           <Stack
-            direction="row"
-            alignItems="center"
-            justifyContent="space-between"
+            // direction="row"
+            // alignItems="center"
+            // justifyContent="space-between"
             mt={1}
+            sx={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: { xs: "baseline", md: "center" },
+              flexDirection: { xs: "column", md: "row" },
+              justifyContent: { xs: "center", md: "space-between" },
+            }}
           >
             <Stack direction="row" alignItems="center" spacing={0.5}>
               {/* <MdCurrencyRupee
@@ -107,7 +114,7 @@ const styles = {
       boxShadow: "0 4px 8px rgba(0,0,0,0.1), 0 6px 20px rgba(0,0,0,0.1)",
     },
     border: "1px solid #e8acfbff",
-    overflow: "hidden"
+    overflow: "hidden",
   },
   card: {
     width: "100%",
@@ -145,6 +152,9 @@ const styles = {
     color: theme.palette.text.secondary,
     fontSize: "0.85rem",
     mb: 1,
+    "@media (max-width:500px)": {
+      display: "none",
+    },
   },
   price: {
     fontWeight: 600,
