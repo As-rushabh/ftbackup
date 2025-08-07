@@ -32,7 +32,7 @@ const MarqueeBanner = () => {
               mx: 3,
             }}
           >
-            GROW WITH ACTOPASS!!
+            GROW WITH FASTTICKET!!
           </Typography>
         ))}
       </Box>

@@ -18,22 +18,22 @@ export default function TermsandCondition() {
                         Terms and Conditions
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
-                        This Terms and Conditions document ("T&C") governs your ("User/You/Your") access to and use of actopass.co.in (including its website, mobile applications, and any other platforms owned or controlled by Actoscript) and the services offered therein. By accessing or using actopass.co.in, you agree to be bound by these T&C and any other policies referenced herein, including the Privacy Policy. If you do not agree with any part of these terms, you must immediately cease using the platform.
+                        This Terms and Conditions document ("T&C") governs your ("User/You/Your") access to and use of fastticket.live (including its website, mobile applications, and any other platforms owned or controlled by Actoscript) and the services offered therein. By accessing or using fastticket.live, you agree to be bound by these T&C and any other policies referenced herein, including the Privacy Policy. If you do not agree with any part of these terms, you must immediately cease using the platform.
                     </Typography>
 
                     <Typography variant="h5" fontWeight="bold" gutterBottom sx={{ mb: 2 }}>
                         Ownership and Platform Use
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
-                        The actopass.co.in is owned and operated by Actoscript, a company incorporated under the Indian laws, with its registered office at Nilkant Business Hub, Beside D-Mart, Causeway Road, Singanpur, Katargam, Surat, Gujarat, India 395004. Our platform serves as a dynamic marketplace, helping you discover and purchase the best in events, travel, and food within your city. We are committed to curating exceptional experiences that are worth your time and money—offering you opportunities to try something new and exciting.
+                        The fastticket.live is owned and operated by Actoscript, a company incorporated under the Indian laws, with its registered office at Nilkant Business Hub, Beside D-Mart, Causeway Road, Singanpur, Katargam, Surat, Gujarat, India 395004. Our platform serves as a dynamic marketplace, helping you discover and purchase the best in events, travel, and food within your city. We are committed to curating exceptional experiences that are worth your time and money—offering you opportunities to try something new and exciting.
                     </Typography>
 
                     <Typography variant="h5" fontWeight="bold" gutterBottom sx={{ mb: 2 }}>
                         For Event Organizers
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
-                        At actopass.co.in, our cutting-edge technology, powerful marketing strategies, and dedicated customer support are designed to do more than just help you sell tickets. We’re here to help you foster a vibrant community of fans who genuinely resonate with your events.
-                        Experience the difference with Actopass—discover, connect, and elevate every moment!
+                        At fastticket.live, our cutting-edge technology, powerful marketing strategies, and dedicated customer support are designed to do more than just help you sell tickets. We’re here to help you foster a vibrant community of fans who genuinely resonate with your events.
+                        Experience the difference with FastTicket—discover, connect, and elevate every moment!
                         All rights to the platform, including its content, trademarks, and design, are either owned by Actoscript or appropriately licensed. Users may access and use the platform only for personal and non-commercial purposes. Unauthorized reproduction, distribution, or modification of the content is strictly prohibited.	
                     </Typography>
                     
@@ -136,8 +136,8 @@ export default function TermsandCondition() {
                     <Typography variant="body1" gutterBottom sx={{ mb: 4, color: 'black' }}>
                         For any queries or support, please reach out to us at: <br></br>
                         <strong>Email:{" "}</strong>
-                        <Link href="mailto:info@actopass.co.in" underline="hover" sx={{ color: 'black' }}>
-                            info@actopass.co.in
+                        <Link href="mailto:info@fastticket.live" underline="hover" sx={{ color: 'black' }}>
+                            info@fastticket.live
                         </Link>
                     </Typography>
                 </Box>

@@ -814,7 +814,8 @@ export default function BookingFlow() {
               component="img"
               src={images.logo}
               alt="Logo"
-              sx={{ height: "auto", objectFit: "contain" }}
+              // sx={{ height: "auto", objectFit: "contain" }}
+              sx={{ height: "30px", width: "150px", objectFit: "contain" }}
             />
           </Box>
 

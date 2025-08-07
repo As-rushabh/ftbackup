@@ -7,7 +7,7 @@ import TwitterIcon from "@mui/icons-material/Twitter";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import appstore from "../images/Footer/image_14_420x.webp";
 import gpayimg from "../images/Footer/image_15_200x.webp";
-import footlogo from "../images/Footer/Group_1000002805_80c6b0fa-d9bf-4363-9286-8be75b889959.avif";
+import footlogo from "../images/Logo/Logo.png";
 import payments from "../images/Footer/00PAYMENT.avif";
 import { Link } from "react-router-dom";
 import PaymentIcons from "../component/Footer/PaymentIcons";
@@ -26,7 +26,8 @@ export default function Footer() {
     { label: "Return Policy", path: "/return-policy" },
     { label: "Privacy Policy", path: "/privacy-policy" },
     { label: "Organisers Terms", path: "/organisers-terms" },
-    { label: "List Your Events", path: "/list-your-events" },
+    // { label: "List Your Events", path: "/list-your-events" },
+    { label: "List Your Show", path: "/list-your-show" },
   ];
 
   return (
@@ -148,7 +149,7 @@ export default function Footer() {
           textAlign: "center",
         }}
       >
-        <img src={footlogo} alt="Actopass Logo" height={50} />
+        <img src={footlogo} alt="FastTicket Logo" height={30} />
         <Typography
           variant="body2"
           sx={{
@@ -158,7 +159,7 @@ export default function Footer() {
             color: "#505050",
           }}
         >
-          © {new Date().getFullYear()} Actopass. All Rights Reserved. Made With{" "}
+          © {new Date().getFullYear()} FastTicket. All Rights Reserved. Made With{" "}
           <Box
             component="span"
             sx={{ display: "inline", verticalAlign: "middle" }}
@@ -170,7 +171,7 @@ export default function Footer() {
           by Actoscript | A Right Click
         </Typography>
 
-        <Box sx={{ mt: 2, mb: 4 }}>
+        <Box sx={{ mt: 0, mb: 4 }}>
           <IconButton href="#" aria-label="Facebook">
             <FacebookIcon sx={{ color: "#0f8ff2", fontSize: 28 }} />
           </IconButton>

@@ -122,7 +122,7 @@ export default function ContactUs() {
                   fontWeight={500}
                   color="text.primary"
                 >
-                  info@actopass.co.in
+                  info@fastticket.live
                 </Typography>
               </Box>
 

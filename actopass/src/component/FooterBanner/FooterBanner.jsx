@@ -42,8 +42,8 @@ const FooterBanner = () => {
             <Box>
               <img
                 src={images.logo}
-                alt="Actopass Logo"
-                style={{ maxWidth: "100%", height: "auto" }}
+                alt="FastTicket Logo"
+                style={{ maxWidth: isMobile ? "150px" : "200px", height: "auto" }}
               />
               <Typography fontSize="16px" color="#848484" fontWeight="bold">
                 Entertainment discovery and

@@ -45,7 +45,7 @@ const features = [
   },
   {
     icon: <LocationOnIcon fontSize="large" />,
-    title: "Utilize Actopass for sales tracking and feedback analysis",
+    title: "Utilize FastTicket for sales tracking and feedback analysis",
   },
 ];
 
@@ -83,7 +83,7 @@ export default function GrowthFeaturesSection() {
         </Typography>
 
         <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
-          Unlock your potential with Actopass’s advanced event management tools.
+          Unlock your potential with FastTicket’s advanced event management tools.
         </Typography>
         <Typography
           variant="body1"
@@ -93,10 +93,10 @@ export default function GrowthFeaturesSection() {
             mb: 5,
           }}
         >
-          Unlock your event’s full potential with Actopass. Our advanced event
+          Unlock your event’s full potential with FastTicket. Our advanced event
           management tools are designed to streamline processes, increase
           efficiency, and drive growth. Whether you're organizing a concert,
-          seminar, or sports event, Actopass provides the features you need to
+          seminar, or sports event, FastTicket provides the features you need to
           scale your success and achieve 5X growth.
         </Typography>
 

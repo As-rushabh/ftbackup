@@ -9,8 +9,8 @@ import Mainslider from "../component/Slider/Mainsliderduplicate";
 export default function About() {
   const questions = [
     {
-      title: "What is Included in ACTOPASS?",
-      desc: "From live music concerts and sports events to workshops, festivals, and beyond, Actopass is here to connect you with the experiences you love or ones you’ll fall in love with.",
+      title: "What is Included in FastTicket?",
+      desc: "From live music concerts and sports events to workshops, festivals, and beyond, FastTicket is here to connect you with the experiences you love or ones you’ll fall in love with.",
     },
     {
       title: "Why do We do This?",
@@ -50,7 +50,7 @@ export default function About() {
 
       <Mainslider />
       <Container maxWidth="lg">
-        <Box px={{ xs: 2 }} mt={1}>
+        <Box px={{ xs: 2 }} mt={4}>
           {/* Top Quote Section */}
           <Typography
             variant="h5"
@@ -66,7 +66,7 @@ export default function About() {
               position: "relative",
             }}
           >
-            Let Actopass handle it...
+            Let FastTicket handle it...
             <Box
               component="img"
               src={images.vactor1}
@@ -118,7 +118,7 @@ export default function About() {
                 color="#8000ff"
                 sx={{ fontSize: "18px" }}
               >
-                At Actopass,
+                At FastTicket,
                 <br />
               </Typography>{" "}
               we’re not just a ticketing platform – we’re your gateway to
@@ -213,23 +213,24 @@ export default function About() {
             sx={{
               backgroundColor: "#f9f9f9",
               border: " 1px solid #e4e4e4",
-              padding: "20px 0",
+              padding: "40px 0",
               marginBottom: "40px",
+              borderRadius: "12px",
             }}
           >
-            <Container maxWidth="md" sx={{ textAlign: "center", mb: 6 }}>
+            <Container maxWidth="md" sx={{ textAlign: "center", }}>
               <Box
                 component="img"
                 src={images.logoabt}
-                alt="Actopass Logo"
-                sx={{ mb: 2 }}
+                alt="FastTicket Logo"
+                sx={{ mb: 2, maxWidth: "180px" }}
               />
               <Typography variant="h6" fontWeight={600} mb={1}>
                 So, whether you’re looking to plan your event or just plan your
-                weekend, Actopass has your back.
+                weekend, FastTicket has your back.
               </Typography>
               <Typography variant="body1" color="text.secondary">
-                Let’s create moments & memories. Let’s Actopass.
+                Let’s create moments & memories. Let’s FastTicket.
               </Typography>
             </Container>
           </Box>
@@ -255,7 +256,7 @@ export default function About() {
 
             <Box mt={6} textAlign="center">
               <Typography variant="body1" color="text.secondary">
-                At Actopass, we are the industry leaders in providing
+                At FastTicket, we are the industry leaders in providing
                 exceptional ticketing services and marketing solutions for
                 events and attractions. With our comprehensive suite of tools
                 and expertise, we ensure your events are set up for unparalleled

@@ -24,20 +24,20 @@ export default function
                         Event Cancellation:
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
-                        If an event is cancelled and you purchased the pass through Actopass using our payment gateway, Actopass will initiate a refund, subject to certain conditions.<br/>
+                        If an event is cancelled and you purchased the pass through FastTicket using our payment gateway, FastTicket will initiate a refund, subject to certain conditions.<br/>
                         Third-Party Purchases:<br/>
-                        If you purchased a ticket through a third party (e.g., event organizer team members), Actopass is not liable for refunds.<br/>
+                        If you purchased a ticket through a third party (e.g., event organizer team members), FastTicket is not liable for refunds.<br/>
                         Individual Cancellation Requests:<br/>
-                        For cancellations initiated by users due to personal reasons, Actopass is not liable for refunds. Users must contact the event organizer directly for such requests..
+                        For cancellations initiated by users due to personal reasons, FastTicket is not liable for refunds. Users must contact the event organizer directly for such requests..
                     </Typography>
 
                     <Typography variant="h5" fontWeight="bold" gutterBottom sx={{ mb: 2 }}>
                         Refund Requests:
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
-                        Once tickets are booked for any event, users cannot request refunds or cancellations through Actopass. Refund requests must be directed to the event organizer and their team.<br/>
+                        Once tickets are booked for any event, users cannot request refunds or cancellations through FastTicket. Refund requests must be directed to the event organizer and their team.<br/>
                         Event Postponement:<br/>
-                        If an event is postponed or rescheduled, Actopass will initiate a refund process for tickets purchased through the Actopass platform. trends.	
+                        If an event is postponed or rescheduled, FastTicket will initiate a refund process for tickets purchased through the FastTicket platform. trends.	
                     </Typography>
                     
                     <Typography variant="h5" fontWeight="bold" gutterBottom sx={{ mb: 2 }}>
@@ -45,8 +45,8 @@ export default function
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
                         <ol style={{ listStyleType: 'decimal', paddingLeft: '1.5rem' }}>
-                            <li> Refunds are applicable only for tickets purchased directly through Actopass. </li>
-                            <li>Actopass reserves the right to decline refund requests for tickets purchased outside the platform. Any decisions made by the event organizer and Actopass management regarding refunds will be final and binding.</li>
+                            <li> Refunds are applicable only for tickets purchased directly through FastTicket. </li>
+                            <li>FastTicket reserves the right to decline refund requests for tickets purchased outside the platform. Any decisions made by the event organizer and FastTicket management regarding refunds will be final and binding.</li>
                             <li>Once an event has commenced or concluded, ticket refunds will no longer be processed.</li>
                         </ol>
                     </Typography>
@@ -57,7 +57,7 @@ export default function
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
                         If you discover that you have been issued fake or unauthorized tickets, you may have fallen victim to fraud. In such cases:
                         <ol style={{ listStyleType: 'disc', paddingLeft: '1.5rem' }}>
-                            <li>Actopass bears no responsibility or liability for fraudulent activities committed by unauthorized third parties.</li>
+                            <li>FastTicket bears no responsibility or liability for fraudulent activities committed by unauthorized third parties.</li>
                             <li>We recommend filing a police complaint or First Information Report (FIR) at your nearest police station to address the fraud.</li>
                         </ol>
                         Refund Timeline Exceptions:<br/>

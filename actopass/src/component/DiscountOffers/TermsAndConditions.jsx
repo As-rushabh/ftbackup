@@ -14,7 +14,7 @@ import {
 import InfoIcon from "@mui/icons-material/Info";
 import CloseIcon from "@mui/icons-material/Close";
 
-const TermsAndConditions = ({ termsHtml }) => {
+const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
   const [open, setOpen] = useState(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -22,12 +22,17 @@ const TermsAndConditions = ({ termsHtml }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
+  // Ensure strings
+  const safeTerms = String(termsHtml || "");
+  const safeDescription = String(description || "");
+
+  // Plain-text preview for tooltip (strip tags, collapse spaces)
   const plainText =
-    termsHtml
+    (safeTerms
       .replace(/<[^>]+>/g, "")
       .replace(/\s+/g, " ")
       .trim()
-      .slice(0, 100) + "...";
+      .slice(0, 100) || "") + (safeTerms ? "..." : "");
 
   const termsTrigger = (
     <Stack
@@ -53,7 +58,6 @@ const TermsAndConditions = ({ termsHtml }) => {
 
   return (
     <Box>
-      {/* Tooltip on desktop, plain click on mobile */}
       {isMobile ? (
         termsTrigger
       ) : (
@@ -92,7 +96,18 @@ const TermsAndConditions = ({ termsHtml }) => {
             overflowY: "auto",
           }}
         >
-          <Box dangerouslySetInnerHTML={{ __html: termsHtml }} />
+          {/* IMPORTANT: use __html (double underscore) */}
+          <Box
+            sx={{ fontSize: "20px", fontWeight: "600", mb: 1 }}
+            dangerouslySetInnerHTML={{
+              __html: safeDescription.replace(/\r\n/g, "<br />"),
+            }}
+          />
+          <Box
+            dangerouslySetInnerHTML={{
+              __html: safeTerms,
+            }}
+          />
         </DialogContent>
       </Dialog>
     </Box>

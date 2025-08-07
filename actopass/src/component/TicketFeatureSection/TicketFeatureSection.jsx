@@ -6,6 +6,7 @@ import {
   MdConfirmationNumber,
   MdHeadsetMic,
 } from "react-icons/md";
+import { color } from "framer-motion";
 
 const TicketFeatureSection = () => {
   const features = [
@@ -39,7 +40,7 @@ const TicketFeatureSection = () => {
         mb={4}
         sx={{ fontFamily: "'Lexend Deca', sans-serif" }}
       >
-        Actopass Your Reliable Ticket Partner
+        FastTicket Your Reliable Ticket Partner
       </Typography>
 
       <Stack
@@ -51,7 +52,12 @@ const TicketFeatureSection = () => {
         my="40px"
       >
         {features.map((feature, index) => (
-          <Box key={index} textAlign="center" maxWidth="400px">
+          <Box
+            key={index}
+            textAlign="center"
+            
+            sx={{  p: 2, borderRadius: 2 }}
+          >
             {feature.icon}
             <Typography
               variant="subtitle1"

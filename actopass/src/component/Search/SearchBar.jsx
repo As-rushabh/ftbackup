@@ -36,6 +36,7 @@ const SearchBar = ({
   return (
     <Box sx={{ width: "100%", maxWidth: 600 }}>
       <TextField
+        
         fullWidth
         variant="outlined"
         type="text"

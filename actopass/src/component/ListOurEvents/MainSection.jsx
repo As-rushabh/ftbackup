@@ -54,7 +54,7 @@ const MainSection = ({ onScrollClick }) => {
             color: "black",
           }}
         >
-          Boost ticket sales and attendee engagement with Actopass,
+          Boost ticket sales and attendee engagement with FastTicket,
           <br />
           powered by smart AI & seamless UI, <br />
           designed for the india's fastest-growing event economy.

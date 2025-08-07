@@ -47,7 +47,7 @@ const styles = {
   },
 
   gridItem: {
-    border: "1px solid #eee",
+    // border: "1px solid #eee",
     borderRadius: "12px",
     overflow: "hidden",
     marginTop: "16px",
@@ -57,6 +57,7 @@ const styles = {
       transform: "scale(1.015)",
       boxShadow: "0 4px 8px rgba(0,0,0,0.1), 0 6px 20px rgba(0,0,0,0.1)",
     },
+    border: "1px solid #e8acfbff",
   },
   card: {
     width: "100%",
@@ -141,11 +142,13 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
   const shortFormat = !isNaN(parsedDate)
     ? format(parsedDate, "dd MMM yyyy")
     : "Coming Soon";
+  
+  const navigate = useNavigate();
   return (
     <Card
       onClick={() => {
         if (event?.EventMasterid) {
-          event.Ispremium
+          event.IsPremium
             ? navigate(`/navratri/${event.EventMasterid}`)
             : navigate(`/event/${event.EventMasterid}`);
         }
@@ -341,7 +344,7 @@ const Explore = () => {
 
   return (
     <Container>
-      <Box mt={3}>
+      <Box mt={4}>
         <Box
           display="flex"
           justifyContent="space-between"
@@ -392,7 +395,7 @@ const Explore = () => {
           </Box> */}
         </Box>
         <Divider sx={{ borderBottom: "1px solid #e0e0e0", mb: 2 }} />
-        <Typography variant="body2" color="text.secondary" mb={2}>
+        <Typography variant="body2" color="text.secondary" mb={0}>
           {!isLoading && !isError && selectedCity
             ? `${totalRecords} events found in ${selectedCity}`
             : "0 events found"}

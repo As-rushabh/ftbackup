@@ -140,12 +140,12 @@ export default function Layout() {
                 onClick={handleLogoClick}
                 src={Logoimg}
                 alt="Logo"
-                style={{ maxWidth: "100%", height: "auto", cursor: "pointer" }}
+                style={{ maxWidth: "90%", height: "auto", cursor: "pointer", verticalAlign: "bottom" }}
               />
             </Grid>
             {/* Search */}
             <Grid size={{ xs: 12, md: 7 }}>
-              <Box ref={wrapperRef} sx={{ position: "relative" }}>
+              <Box ref={wrapperRef} sx={{ position: "relative", maxWidth: "800px", display: "flex", justifyContent: "flex-end", }}>
                 <SearchBar
                   inputValue={inputValue}
                   setInputValue={setInputValue}
@@ -166,7 +166,7 @@ export default function Layout() {
                     sx={{
                       position: "absolute",
                       top: "100%",
-                      left: 0,
+                      left: "30px",
                       width: "100%",
                       zIndex: 12,
                     }}

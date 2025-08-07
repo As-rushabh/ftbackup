@@ -261,14 +261,25 @@ const RozorPaymentSuccess = () => {
           borderRadius: 4,
           p: 3,
           textAlign: "center",
-          backdropFilter: "blur(10px)",
-          backgroundColor: "rgba(255, 255, 255, 0.85)",
-        },
-      }}
-    >
-      <DialogContent>
-        <Stack spacing={3} alignItems="center" justifyContent="center">
-          {icon}
+          bgcolor: "#ffffff",
+        }}
+      >
+        <Stack spacing={3} alignItems="center">
+          <Box
+            component="img"
+            src={images.logo}
+            alt="Actopass Logo"
+            sx={{ height: "auto" }}
+          />
+
+          <motion.div
+            initial={{ scale: 0, rotate: -90, opacity: 0 }}
+            animate={{ scale: 1, rotate: 0, opacity: 1 }}
+            transition={{ duration: 0.6, type: "spring", stiffness: 120 }}
+          >
+            {icon}
+          </motion.div>
+
           <Typography variant="h6" fontWeight={600}>
             {text}
           </Typography>

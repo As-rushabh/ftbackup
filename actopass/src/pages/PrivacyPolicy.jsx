@@ -16,13 +16,13 @@ export default function PrivacyPolicy() {
                         This Privacy Policy explains how Actoscript
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
-                        ("Actoscript/We/Our/Us") collects, stores, processes, and handles the personal information provided by the users ("You/Your/User") through their access to and use of services offered by Actoscript via the actopass.co.in platform (which includes our website and mobile application).<br/><br/>
+                        ("Actoscript/We/Our/Us") collects, stores, processes, and handles the personal information provided by the users ("You/Your/User") through their access to and use of services offered by Actoscript via the fastticket.live platform (which includes our website and mobile application).<br/><br/>
 
                         At Actoscript, we value the trust you place in us. That’s why we are committed to maintaining the highest standards of security for transactions and customer information privacy on our platform. Please read this policy to understand how we gather and manage your information.<br/><br/>
 
-                        This Privacy Policy is an integral part of and should be read along with our Terms and Conditions (available here) and governs your use of the services provided through the actopass.co.in platform. This Privacy Policy is published in compliance with the applicable provisions of the Information Technology Act, 2000, as amended, and other relevant laws in India, governing electronic records and privacy.<br/><br/>
+                        This Privacy Policy is an integral part of and should be read along with our Terms and Conditions (available here) and governs your use of the services provided through the fastticket.live platform. This Privacy Policy is published in compliance with the applicable provisions of the Information Technology Act, 2000, as amended, and other relevant laws in India, governing electronic records and privacy.<br/><br/>
 
-                        Your use of the actopass.co.in platform and the services provided under it is governed by this Privacy Policy, along with any other applicable policies published on the platform, including the Terms and Conditions. By accessing or using the actopass.co.in platform, you consent to the collection, use, and disclosure of your information as described in this Privacy Policy. Actoscript reserves the right to modify this Privacy Policy at any time without prior notice. It is your responsibility to review this Privacy Policy periodically for updates. If you do not agree to any revisions, you must discontinue your use of the platform and services. The Privacy Policy will remain applicable to all your activities prior to the discontinuation.<br/><br/>
+                        Your use of the fastticket.live platform and the services provided under it is governed by this Privacy Policy, along with any other applicable policies published on the platform, including the Terms and Conditions. By accessing or using the fastticket.live platform, you consent to the collection, use, and disclosure of your information as described in this Privacy Policy. Actoscript reserves the right to modify this Privacy Policy at any time without prior notice. It is your responsibility to review this Privacy Policy periodically for updates. If you do not agree to any revisions, you must discontinue your use of the platform and services. The Privacy Policy will remain applicable to all your activities prior to the discontinuation.<br/><br/>
 
                         If specific terms apply to any event-related activity, those terms will be listed on the respective event page. In case of any conflict between those event-specific terms and this Privacy Policy, the terms of this Privacy Policy shall prevail.
                     </Typography>
@@ -31,7 +31,7 @@ export default function PrivacyPolicy() {
                         Collection of Personal Information and Other Data
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
-                        When you use the actopass.co.in platform, we collect and store your personal information that you provide. This information is essential for providing a safe, efficient, and personalized experience, allowing us to deliver services tailored to your needs.
+                        When you use the fastticket.live platform, we collect and store your personal information that you provide. This information is essential for providing a safe, efficient, and personalized experience, allowing us to deliver services tailored to your needs.
                         <br/><br/>        
                         You can browse the platform anonymously, but when you provide your personal information, you are no longer anonymous to us. We collect and store the information you provide, and where necessary, indicate mandatory and optional fields. You are free to choose not to provide certain information by not using particular services on the platform.
                         <br/><br/>
@@ -85,7 +85,7 @@ export default function PrivacyPolicy() {
                         Opt-Out
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
-                        You can opt-out of receiving non-essential communications from us by unsubscribing via the provided link in any communication. If you wish to delete your account, please contact us at info@actopass.co.in. Your account will be deleted within 5-7 business days, and confirmation will be sent to your registered email.<br/><br/>
+                        You can opt-out of receiving non-essential communications from us by unsubscribing via the provided link in any communication. If you wish to delete your account, please contact us at info@fastticket.live. Your account will be deleted within 5-7 business days, and confirmation will be sent to your registered email.<br/><br/>
 
                         Once your account is deleted, you will be unsubscribed from our communications, and you will not be able to log in with the same email address.
                     </Typography>
@@ -101,7 +101,7 @@ export default function PrivacyPolicy() {
                         Your Consent
                     </Typography>
                     <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
-                        By using the actopass.co.in platform and providing your information, you consent to the collection and use of your data as described in this Privacy Policy.<br/><br/>
+                        By using the fastticket.live platform and providing your information, you consent to the collection and use of your data as described in this Privacy Policy.<br/><br/>
 
                         If we make changes to this Privacy Policy, we will post them here to keep you informed of the types of information we collect, how we use it, and when we may disclose it.
                     </Typography>
@@ -115,7 +115,7 @@ export default function PrivacyPolicy() {
                         Actoscript<br/>
                         Nilkanth Business Hub, Opp. D-Mart, Causeway Road, Singanpur, Katargam, Surat, Gujarat, India 395004<br/>
                         Mon-Sat: 9:00 AM - 6:00 PM<br/>
-                        Email: info@actopass.co.in<br/>
+                        Email: info@fastticket.live<br/>
                     </Typography>
                     
                     <Typography variant="h5" fontWeight="bold" gutterBottom sx={{ mb: 2 }}>
@@ -131,8 +131,8 @@ export default function PrivacyPolicy() {
                     <Typography variant="body1" gutterBottom sx={{ mb: 4, color: 'black' }}>
                     For any questions regarding this Privacy Policy or to exercise your rights, please contact us at <br></br>
                         {/* <strong>Email:{" "}</strong> */}
-                        <Link href="mailto:info@actopass.co.in" underline="hover" sx={{ color: 'black' }}>
-                            info@actopass.co.in
+                        <Link href="mailto:info@fastticket.live" underline="hover" sx={{ color: 'black' }}>
+                            info@fastticket.live
                         </Link>
                     </Typography>
                 </Box>

@@ -64,7 +64,7 @@ export default function Vendor() {
             pt: 6,
             pb: 0,
             mb: 3,
-            mt: 3,
+            // mt: 3,
             borderRadius: "15px",
           }}
         >

@@ -91,7 +91,9 @@ const DiscountCard = ({ offer }) => {
             top: 12,
             left: 12,
             bgcolor: theme.palette.primary.main,
-            border: "1px solid #fff",
+            // border: "1px solid #fff",
+            border: "1px solid #e8acfbff !important",
+            overflow: "hidden",
             color: "#fff",
             px: 2,
             py: 0.5,
@@ -114,9 +116,10 @@ const DiscountCard = ({ offer }) => {
           sx={{
             width: "100%",
             height: "auto",
-            aspectRatio: "2/ 2",
+            // aspectRatio: "2/ 2",
             objectFit: "cover",
             borderBottom: "1px solid #eee",
+            
           }}
         />
       </Box>
@@ -163,7 +166,7 @@ const DiscountCard = ({ offer }) => {
             )}
           </Box>
 
-          <Typography
+          {/* <Typography
             variant="body2"
             color="text.secondary"
             sx={{
@@ -175,7 +178,7 @@ const DiscountCard = ({ offer }) => {
             dangerouslySetInnerHTML={{
               __html: Description?.replace(/\r\n/g, "<br />"),
             }}
-          />
+          /> */}
 
           {/* Validity */}
           <Stack
@@ -192,7 +195,10 @@ const DiscountCard = ({ offer }) => {
         </Stack>
       </CardContent>
       <CardContent sx={{ paddingTop: "0", paddingBottom: "0" }}>
-        <TermsAndConditions termsHtml={TermsConditions} />
+        <TermsAndConditions
+          termsHtml={String(TermsConditions || "")}
+          description={String(Description || "")}
+        />
       </CardContent>
     </Card>
   );

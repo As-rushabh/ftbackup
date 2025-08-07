@@ -220,7 +220,7 @@ export default function ListYourShowLogin() {
           }}
         >
           <Box mb={2}>
-            <img src={images.logo} alt="Actopass" style={{ maxWidth: 120 }} />
+            <img src={images.logo} alt="FastTicket" style={{ maxWidth: 120 }} />
           </Box>
 
           <Typography variant="h6" fontWeight="bold" mb={3}>

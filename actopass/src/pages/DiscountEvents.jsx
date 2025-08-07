@@ -105,7 +105,7 @@ export default function DiscountEvents() {
       <Container maxWidth="lg" sx={{ mt: 0, mb: 3 }}>
         <Box>
           {/* Search Input */}
-          <Box display="flex" justifyContent="center" mb={3}>
+          <Box display="flex" justifyContent="flex-start" mb={3}>
             <TextField
               placeholder="Search offers by description or code..."
               value={search}
@@ -147,7 +147,7 @@ export default function DiscountEvents() {
             ) : filteredOffers.length > 0 ? (
               filteredOffers.map((offer, index) => (
                 <Grid
-                  size={{ xs: 12, sm: 6, md: 4 }}
+                  size={{ xs: 12, sm: 6, md: 3 }}
                   sx={{ display: "flex" }}
                   key={offer.DiscountMasterid}
                 >

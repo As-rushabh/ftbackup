@@ -360,7 +360,7 @@ export default function LoginModal() {
                 mb: 1,
               }}
             >
-              Welcome to Actopass
+              Welcome to FastTicket
             </Typography>
             <Typography
               variant="body2"
