@@ -24,6 +24,7 @@ import {
 import { useLastTrackingMutation } from "../../Redux/Apislice/paymentSlice";
 import Lottie from "lottie-react";
 import successAnim from "../../images/Paymentsuccess.json";
+import { images } from "../image";
 const RozorPaymentSuccess = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -169,6 +170,10 @@ const RozorPaymentSuccess = () => {
       const data = JSON.parse(
         sessionStorage.getItem("verifiedPaymentData") || "{}"
       );
+      if (!data || typeof data !== "object" || !data?.success) {
+        navigate("/404", { replace: true });
+        return;
+      }
       const success = data?.success;
 
       try {
@@ -179,8 +184,9 @@ const RozorPaymentSuccess = () => {
 
           // Auto redirect after 5 seconds
           setTimeout(() => {
+            sessionStorage.removeItem("verifiedPaymentData");
             navigate("/your-orders", { replace: true });
-          }, 5000);
+          }, 3000);
         } else {
           setStatus("failed");
         }
@@ -193,7 +199,43 @@ const RozorPaymentSuccess = () => {
 
     finalizeBooking();
   }, []);
+  useEffect(() => {
+    window.history.replaceState(null, "", "/payment-success");
+  }, []);
+  useEffect(() => {
+    const handleBack = (e) => {
+      e.preventDefault();
+      window.history.pushState(null, "", window.location.href);
+    };
 
+    window.addEventListener("popstate", handleBack);
+    return () => window.removeEventListener("popstate", handleBack);
+  }, []);
+  useEffect(() => {
+    if (status === "success" && !hasCelebratedRef.current) {
+      confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+      hasCelebratedRef.current = true;
+    }
+    if (status === "failed") {
+      setTimeout(() => {
+        sessionStorage.removeItem("verifiedPaymentData");
+        navigate("/404", { replace: true });
+      }, 5000);
+    }
+  }, [status, navigate]);
+  useEffect(() => {
+    if (status === "loading") {
+      const timer = setTimeout(() => {
+        setStatus("failed");
+      }, 10000); // Set timeout to 10 seconds
+      return () => clearTimeout(timer);
+    }
+  }, [status]);
+  useEffect(() => {
+    return () => {
+      sessionStorage.removeItem("verifiedPaymentData");
+    };
+  }, []);
   const getStatusUI = () => {
     switch (status) {
       case "success":
@@ -243,67 +285,114 @@ const RozorPaymentSuccess = () => {
       open={open}
       onClose={() => {
         if (status !== "loading") {
+          sessionStorage.removeItem("verifiedPaymentData");
           setOpen(false);
           navigate("/");
         }
       }}
+      maxWidth="xs"
+      fullWidth
       BackdropProps={{
         sx: {
-          backgroundColor: "transparent",
+          backgroundColor: "rgba(0, 0, 0, 0.4)",
+          backdropFilter: "blur(6px)",
         },
       }}
       PaperProps={{
         component: motion.div,
-        initial: { scale: 0.8, opacity: 0 },
+        initial: { scale: 0.9, opacity: 0 },
         animate: { scale: 1, opacity: 1 },
-        transition: { duration: 0.3, type: "spring", stiffness: 100 },
+        transition: { duration: 0.3, type: "spring", stiffness: 120 },
         sx: {
           borderRadius: 4,
-          p: 3,
-          textAlign: "center",
           bgcolor: "#ffffff",
+          boxShadow: 3,
+          overflow: "hidden",
+        },
+      }}
+    >
+      {/* Header */}
+      <Box
+        sx={{
+          bgcolor:
+            status === "success"
+              ? "linear-gradient(90deg, #00c853, #b2ff59)"
+              : status === "failed"
+              ? "linear-gradient(90deg, #ff5252, #ff8a80)"
+              : "linear-gradient(90deg, #2196f3, #64b5f6)",
+          py: 2,
+          textAlign: "center",
         }}
       >
-        <Stack spacing={3} alignItems="center">
-          <Box
-            component="img"
-            src={images.logo}
-            alt="Actopass Logo"
-            sx={{ height: "auto" }}
-          />
+        <Box
+          component="img"
+          src={images.logo}
+          alt="FastTicket Logo"
+          sx={{ height: 40 }}
+        />
+      </Box>
 
-          <motion.div
-            initial={{ scale: 0, rotate: -90, opacity: 0 }}
-            animate={{ scale: 1, rotate: 0, opacity: 1 }}
-            transition={{ duration: 0.6, type: "spring", stiffness: 120 }}
+      {/* Centered Content */}
+      <DialogContent
+        sx={{
+          p: 4,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+        }}
+      >
+        <motion.div
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+        >
+          {icon}
+        </motion.div>
+
+        <Typography variant="h6" fontWeight="bold" mt={2}>
+          {text}
+        </Typography>
+
+        {subText && (
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            mt={1}
+            mb={3}
+            sx={{ maxWidth: "90%" }}
           >
-            {icon}
-          </motion.div>
-
-          <Typography variant="h6" fontWeight={600}>
-            {text}
+            {subText}
           </Typography>
+        )}
 
-          {subText && (
-            <Typography variant="body2" color="text.secondary">
-              {subText}
-            </Typography>
-          )}
-
-          {status === "success" && (
-            <Stack direction="row" spacing={2}>
-              <Button
-                variant="contained"
-                onClick={() => navigate("/your-orders")}
-              >
-                View Tickets
-              </Button>
-              <Button variant="outlined" onClick={() => navigate("/")}>
-                Continue
-              </Button>
-            </Stack>
-          )}
-        </Stack>
+        {status === "success" && (
+          <Stack direction="column" spacing={2} mt={2} width="100%">
+            <Button
+              variant="contained"
+              fullWidth
+              onClick={() => {
+                sessionStorage.removeItem("verifiedPaymentData");
+                navigate("/your-orders");
+              }}
+              startIcon={<CheckCircleIcon />}
+            >
+              View Tickets
+            </Button>
+            <Button
+              variant="outlined"
+              fullWidth
+              onClick={() => {
+                sessionStorage.removeItem("verifiedPaymentData");
+                navigate("/");
+              }}
+              startIcon={<CloseIcon />}
+            >
+              Continue Exploring
+            </Button>
+          </Stack>
+        )}
       </DialogContent>
     </Dialog>
   );

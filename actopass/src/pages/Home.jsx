@@ -13,7 +13,6 @@ import DestinationSlider from "../component/Slider/DestinationSlider";
 import Mainslider from "../component/Slider/Mainsliderduplicate";
 import { useTrackVisitorMutation } from "../Redux/Apislice/visitorsTracking";
 
-
 export default function Home() {
   const text1 = "Events You Love, Booked Your Way";
   const text2 = "Book It. Love It. ";
@@ -49,11 +48,6 @@ export default function Home() {
   }, []);
   return (
     <>
-      {/* <Seo
-        title="Home"
-        description="This is the Fastticket homepage with all event listings."
-        keywords="events, fastticket, tickets, concerts"
-      /> */}
       <Mainslider />
 
       <Container>

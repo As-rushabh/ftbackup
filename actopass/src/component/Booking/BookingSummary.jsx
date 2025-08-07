@@ -609,7 +609,12 @@ const BookingSummary = () => {
       {isVerifying && (
         <Backdrop
           open
-          sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
+          sx={{
+            color: "#fff",
+            zIndex: (theme) => theme.zIndex.drawer + 1,
+            backdropFilter: "blur(5px)",
+            backgroundColor: "rgba(0, 0, 0, 0.3)",
+          }}
         >
           <CircularProgress color="inherit" />
         </Backdrop>

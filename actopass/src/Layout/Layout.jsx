@@ -15,14 +15,24 @@ import {
   Avatar,
   Tooltip,
   Grid,
+  CircularProgress,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import LogoutIcon from "@mui/icons-material/Logout";
 import LoginIcon from "@mui/icons-material/Login";
 import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
-import { useNavigate, Outlet, useLocation } from "react-router-dom";
+import {
+  useNavigate,
+  Outlet,
+  useLocation,
+  useNavigationType,
+  UNSAFE_NavigationContext,
+} from "react-router-dom";
+import { useContext } from "react";
+
 import { useSelector, useDispatch } from "react-redux";
+
 import { styled } from "@mui/material/styles";
 
 import Logoimg from "../images/Logo/Logo.png";
@@ -46,8 +56,25 @@ import {
 import LoginModal from "../component/Auth/LoginModal";
 import SearchBar from "../component/Search/SearchBar";
 import SearchResults from "../component/Search/SearchResults";
+import SeoHandler from "../component/SEO/SeoHandler";
 
 export default function Layout() {
+  const context = useContext(UNSAFE_NavigationContext);
+  if (!context?.navigator) {
+    return (
+      <Box
+        sx={{
+          height: "100vh",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <CircularProgress />
+      </Box>
+    );
+  }
+
   const navigate = useNavigate();
   const location = useLocation();
   const [anchorEl, setAnchorEl] = useState(null);
@@ -65,6 +92,9 @@ export default function Layout() {
   const hideLayout = ["/booking-flow", "/payment-success"].some((path) =>
     location.pathname.includes(path)
   );
+  // const hideLayout = ["/booking-flow", "/payment-success"].includes(
+  //   location.pathname
+  // );
 
   const [debouncedValue, setDebouncedValue] = useState("");
   // const user = (() => {
@@ -129,7 +159,7 @@ export default function Layout() {
   return (
     <>
       <ScrollToTop />
-
+      <SeoHandler />
       {/* HEADER */}
       {!hideLayout && (
         <Container maxWidth="lg">
@@ -140,12 +170,25 @@ export default function Layout() {
                 onClick={handleLogoClick}
                 src={Logoimg}
                 alt="Logo"
-                style={{ maxWidth: "90%", height: "auto", cursor: "pointer", verticalAlign: "bottom" }}
+                style={{
+                  maxWidth: "90%",
+                  height: "auto",
+                  cursor: "pointer",
+                  verticalAlign: "bottom",
+                }}
               />
             </Grid>
             {/* Search */}
             <Grid size={{ xs: 12, md: 7 }}>
-              <Box ref={wrapperRef} sx={{ position: "relative", maxWidth: "800px", display: "flex", justifyContent: "flex-end", }}>
+              <Box
+                ref={wrapperRef}
+                sx={{
+                  position: "relative",
+                  maxWidth: "800px",
+                  display: "flex",
+                  justifyContent: "flex-end",
+                }}
+              >
                 <SearchBar
                   inputValue={inputValue}
                   setInputValue={setInputValue}

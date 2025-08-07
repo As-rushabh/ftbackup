@@ -4,8 +4,6 @@ import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
 import { images } from "../component/image";
 import Form from "../component/FormAbout/Form";
 
-import Mainslider from "../component/Slider/Mainsliderduplicate";
-
 export default function About() {
   const questions = [
     {
@@ -42,13 +40,6 @@ export default function About() {
   ];
   return (
     <>
-      {/* <Seo
-        title="About"
-        description="This is the Fastticket homepage with all event listings."
-        keywords="events, fastticket, tickets, concerts"
-      /> */}
-
-      <Mainslider />
       <Container maxWidth="lg">
         <Box px={{ xs: 2 }} mt={4}>
           {/* Top Quote Section */}
@@ -218,7 +209,7 @@ export default function About() {
               borderRadius: "12px",
             }}
           >
-            <Container maxWidth="md" sx={{ textAlign: "center", }}>
+            <Container maxWidth="md" sx={{ textAlign: "center" }}>
               <Box
                 component="img"
                 src={images.logoabt}
