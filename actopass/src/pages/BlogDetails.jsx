@@ -4,26 +4,49 @@ import {
   Typography,
   Box,
   CardMedia,
-  Divider,
-  Button,
   useTheme,
-  Paper,
+  Skeleton,
+  Button,
 } from "@mui/material";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useParams, useNavigate } from "react-router-dom";
-
-const blogs = []; // Placeholder
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { useGetblogQuery } from "../Redux/Apislice/Blog";
+import DOMPurify from "dompurify";
 
 export default function BlogDetails() {
-  const { id } = useParams();
-  const navigate = useNavigate();
+  const { slug } = useParams();
   const theme = useTheme();
+  const navigate = useNavigate();
 
-  const blog = blogs.find((b) => b.id === id);
+  const {
+    data: blogs = [],
+    isLoading,
+    isError,
+  } = useGetblogQuery({
+    page: 1,
+    limit: 100,
+  });
+
+  const generateSlug = (title) =>
+    title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+
+  const blog = blogs.find((b) => generateSlug(b.BlogName) === slug);
+
+  if (isError || (!isLoading && !blog)) {
+    return (
+      <Container sx={{ mt: 4 }}>
+        <Typography variant="h6">Blog not found.</Typography>
+        <Button onClick={() => navigate("/blog")}>Back to Blogs</Button>
+      </Container>
+    );
+  }
 
   return (
     <Box>
-      {/* Hero Banner with Overlay */}
+      {/* Hero Image */}
       <Box
         sx={{
           position: "relative",
@@ -33,61 +56,59 @@ export default function BlogDetails() {
           mt: 1,
         }}
       >
-        <CardMedia
-          component="img"
-          image="https://www.fastticket.live/cdn/shop/articles/Blog2_720x.png?v=1740473786"
-          alt="Blog Cover"
-          sx={{
-            height: "100%",
-            width: "100%",
-            objectFit: "cover",
-            filter: "brightness(0.65)",
-          }}
-        />
-        <Box
-          sx={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            textAlign: "center",
-            color: "#fff",
-            px: 2,
-          }}
-        >
-          <Box>
-            <Typography
-              variant="h3"
-              fontWeight={700}
-              sx={{
-                textShadow: "0px 2px 6px rgba(0,0,0,0.6)",
-                fontSize: { xs: "1.75rem", md: "2.5rem" },
-              }}
-            >
-              How to Sell More Event Tickets Online
-            </Typography>
-            <Typography
-              variant="subtitle1"
-              sx={{
-                mt: 2,
-                fontStyle: "italic",
-                color: "rgba(255,255,255,0.85)",
-              }}
-            >
-              April 8, 2025 • by Shukan Mall
-            </Typography>
+        {isLoading ? (
+          <Skeleton variant="rectangular" height="100%" width="100%" />
+        ) : (
+          <CardMedia
+            component="img"
+            image={blog.BlogImage}
+            alt={blog.BlogName}
+            sx={{
+              height: "100%",
+              width: "100%",
+              objectFit: "cover",
+              filter: "brightness(0.25)",
+            }}
+          />
+        )}
+
+        {!isLoading && (
+          <Box
+            sx={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              textAlign: "center",
+              color: "#fff",
+              px: 2,
+            }}
+          >
+            <Box>
+              <Typography
+                variant="h3"
+                fontWeight={700}
+                sx={{
+                  textShadow: "0px 2px 6px rgba(0,0,0,0.6)",
+                  fontSize: { xs: "1.75rem", md: "2.5rem" },
+                  maxWidth: "900px",
+                }}
+              >
+                {blog.BlogName}
+              </Typography>
+            </Box>
           </Box>
-        </Box>
+        )}
       </Box>
 
       {/* Content */}
       <Container maxWidth="lg" sx={{ py: 6 }}>
         {/* Back Button */}
-        {/* <Button
+        <Button
           variant="outlined"
           color="primary"
           startIcon={<ArrowBackIcon />}
@@ -100,44 +121,37 @@ export default function BlogDetails() {
           }}
         >
           Back to Blogs
-        </Button> */}
+        </Button>
 
         <Box
-          elevation={1}
           sx={{
             borderRadius: 3,
             bgcolor: theme.palette.background.paper,
-            // boxShadow: theme.shadows[2],
           }}
         >
-          <Box
-            sx={{
-              color: theme.palette.text.primary,
-              typography: "body1",
-              lineHeight: 1.9,
-              fontSize: "1.05rem",
-            }}
-          >
-            <p>
-              In today’s digital age, selling tickets online is more than just
-              putting them on a website. With the right strategy, you can reach
-              a larger audience and maximize your event’s success.
-            </p>
-            <p>
-              Start by choosing a reliable platform that allows for smooth
-              transactions and mobile optimization. Make sure your event page is
-              visually appealing and contains all key information.
-            </p>
-            <p>
-              Leverage social media, email marketing, and partnerships to spread
-              the word. Encourage early bird offers and discounts to increase
-              conversions.
-            </p>
-            <p>
-              With consistent promotion and good customer engagement, you'll see
-              a significant boost in ticket sales.
-            </p>
-          </Box>
+          {isLoading ? (
+            <Box sx={{ px: 2 }}>
+              <Skeleton variant="text" height={50} width="80%" sx={{ my: 2 }} />
+              <Skeleton variant="text" height={30} width="100%" />
+              <Skeleton variant="text" height={30} width="100%" />
+              <Skeleton variant="text" height={30} width="100%" />
+              <Skeleton variant="text" height={30} width="90%" />
+              <Skeleton variant="text" height={30} width="95%" />
+              <Skeleton variant="text" height={30} width="80%" />
+            </Box>
+          ) : (
+            <Box
+              sx={{
+                color: theme.palette.text.primary,
+                typography: "body1",
+                lineHeight: 1.9,
+                fontSize: "1.05rem",
+              }}
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(blog.BlogDescription),
+              }}
+            />
+          )}
         </Box>
       </Container>
     </Box>

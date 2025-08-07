@@ -9,12 +9,56 @@ import {
   Container,
   useTheme,
 } from "@mui/material";
+import { useSnackbar } from "notistack";
 import { Email, Phone, LocationOn, AccessTime } from "@mui/icons-material";
-
+import { useFormik } from "formik";
+import * as Yup from "yup";
 import MapEmbed from "../component/Maps/SimpleMap";
+import { useContactUsMutation } from "../Redux/Apislice/ContactUs";
 
 export default function ContactUs() {
-   const theme = useTheme();
+  const theme = useTheme();
+  const [sendContactForm, { isLoading }] = useContactUsMutation();
+  const { enqueueSnackbar } = useSnackbar();
+  const formik = useFormik({
+    initialValues: {
+      Name: "",
+      MobileNo: "",
+      EmailId: "",
+      Comment: "",
+    },
+    validationSchema: Yup.object({
+      Name: Yup.string().required("Name is required"),
+      MobileNo: Yup.string()
+        .matches(/^\d{10}$/, "Enter valid 10-digit mobile number")
+        .required("Mobile number is required"),
+      EmailId: Yup.string()
+        .email("Invalid email")
+        .required("Email is required"),
+      Comment: Yup.string().required("Comment is required"),
+    }),
+    onSubmit: async (values, { resetForm }) => {
+      const sanitized = {
+        Name: values.Name.trim(),
+        MobileNo: values.MobileNo.trim(),
+        EmailId: values.EmailId.trim(),
+        Comment: values.Comment.trim(),
+      };
+
+      try {
+        const response = await sendContactForm(sanitized).unwrap();
+        enqueueSnackbar("Contact form submitted successfully!", {
+          variant: "success",
+        });
+        resetForm();
+      } catch (err) {
+        enqueueSnackbar(
+          `Error submitting contact form: ${err.data?.message || err.message}`,
+          { variant: "error" }
+        );
+      }
+    },
+  });
   return (
     <>
       <Container maxWidth="lg">
@@ -34,40 +78,71 @@ export default function ContactUs() {
             <Grid size={{ xs: 12, md: 6 }}>
               <Box
                 component="form"
-                sx={{ mt: 0 }}
+                onSubmit={formik.handleSubmit}
                 noValidate
                 autoComplete="off"
+                sx={{ mt: 0 }}
               >
                 <TextField
                   fullWidth
                   label="Name"
-                  variant="outlined"
+                  name="Name"
+                  value={formik.values.Name}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.Name && Boolean(formik.errors.Name)}
+                  helperText={formik.touched.Name && formik.errors.Name}
                   sx={{ mb: 2 }}
                 />
+
                 <TextField
                   fullWidth
                   label="Phone Number"
-                  variant="outlined"
+                  name="MobileNo"
+                  value={formik.values.MobileNo}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={
+                    formik.touched.MobileNo && Boolean(formik.errors.MobileNo)
+                  }
+                  helperText={formik.touched.MobileNo && formik.errors.MobileNo}
                   sx={{ mb: 2 }}
                 />
+
                 <TextField
                   fullWidth
-                  required
                   label="Email"
-                  variant="outlined"
+                  name="EmailId"
+                  value={formik.values.EmailId}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={
+                    formik.touched.EmailId && Boolean(formik.errors.EmailId)
+                  }
+                  helperText={formik.touched.EmailId && formik.errors.EmailId}
                   sx={{ mb: 2 }}
                 />
+
                 <TextField
                   fullWidth
-                  required
                   label="Comment"
+                  name="Comment"
                   multiline
                   rows={4}
-                  variant="outlined"
+                  value={formik.values.Comment}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={
+                    formik.touched.Comment && Boolean(formik.errors.Comment)
+                  }
+                  helperText={formik.touched.Comment && formik.errors.Comment}
                   sx={{ mb: 2 }}
                 />
+
                 <Button
                   variant="contained"
+                  type="submit"
+                  disabled={isLoading}
                   sx={{
                     borderRadius: 2,
                     py: 1.4,
@@ -82,7 +157,7 @@ export default function ContactUs() {
                   }}
                   fullWidth
                 >
-                  Submit Contact
+                  {isLoading ? "Submitting..." : "Submit Contact"}
                 </Button>
               </Box>
             </Grid>

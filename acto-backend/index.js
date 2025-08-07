@@ -611,6 +611,19 @@ app.get("/gateway/discount/upcoming/:pageIndex/:pageSize", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+// GET: Blog GetAll
+app.get("/gateway/discount/blog/:pageIndex/:pageSize", async (req, res) => {
+  const { pageIndex, pageSize } = req.params;
+  try {
+    const url = `${process.env.API_BASE_URL}/api/Search/GetAllAsync-Blog/${pageIndex}/${pageSize}`;
+    const response = await fetch(url);
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Error fetching blog", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
 
 // SearchResults
 app.get("/gateway/search/event-city", async (req, res) => {
@@ -913,7 +926,57 @@ app.post("/gateway/visitors/tracking", async (req, res) => {
   }
 });
 
+//meta tag----- SEO URL
+app.get("/gateway/meta-tags", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/MetaTagManagementMaster`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          accept: "*/*",
+        },
+        timeout: 5000,
+      }
+    );
 
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (error) {
+    console.error("MetaTagManagementMaster API error:", error);
+    const status = error.message.includes("HTTP error")
+      ? parseInt(error.message.split("status: ")[1])
+      : 500;
+    res.status(status).json({
+      message: error.message || "Internal server error",
+    });
+  }
+});
+
+app.post("/gateway/contactus", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/tblContactUs`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(req.body),
+      }
+    );
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("List Your Show submission error:", err);
+    res.status(500).json({ message: "Server error while submitting form" });
+  }
+});
 
 // Serve static React files
 // app.use(express.static(path.join(__dirname, "dist")));

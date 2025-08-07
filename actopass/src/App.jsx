@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setTrackingData } from "./Redux/Slice/trackingSlice";
 import { v4 as uuidv4 } from "uuid";
 import { getIpAddress } from "./utils/UseIp";
-
+import { HelmetProvider } from "react-helmet-async";
 export default function App() {
   const dispatch = useDispatch();
   const { isAuthenticated, user } = useSelector((state) => state.auth);
@@ -22,7 +22,7 @@ export default function App() {
 
   useEffect(() => {
     const updateTracking = async () => {
-      const ip = await getIpAddress(); 
+      const ip = await getIpAddress();
       setIp(ip);
     };
     updateTracking();
@@ -81,5 +81,11 @@ export default function App() {
     return () => window.removeEventListener("storage", handleStorageChange);
   }, []);
 
-  return <AppRoutes />;
+  return (
+    <>
+      <HelmetProvider>
+        <AppRoutes />
+      </HelmetProvider>
+    </>
+  );
 }
