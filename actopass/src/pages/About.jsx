@@ -247,12 +247,7 @@ export default function About() {
             <Grid container spacing={4} justifyContent="center">
               {services.map((service, index) => (
                 <Grid
-                  item
-                  xs={12}
-                  sm={6}
-                  md={6}
-                  lg={6}
-                  xl={6}
+                  sx={{ xs: 12, sm: 6, md: 6, lg: 6, xl: 6 }}
                   key={index}
                   textAlign="center"
                 >

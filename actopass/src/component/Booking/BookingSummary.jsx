@@ -612,8 +612,8 @@ const BookingSummary = () => {
           sx={{
             color: "#fff",
             zIndex: (theme) => theme.zIndex.drawer + 1,
-            backdropFilter: "blur(5px)",
-            backgroundColor: "rgba(0, 0, 0, 0.3)",
+            backdropFilter: "blur(3px)",
+            backgroundColor: "rgba(46, 44, 44, 0.3)",
           }}
         >
           <CircularProgress color="inherit" />

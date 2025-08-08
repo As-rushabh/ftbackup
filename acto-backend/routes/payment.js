@@ -69,25 +69,23 @@ router.post("/create-order", async (req, res) => {
       currency,
       receipt,
     };
-    console.log("✅ Order:", options);
 
     const order = await razorpay.orders.create(options);
-    console.log("✅ Razorpay Order:", order);
 
     // Save to file
-    // const orders = readOrders();
-    // orders.push({
-    //   order_id: order.id,
-    //   amount: order.amount,
-    //   currency: order.currency,
-    //   receipt: order.receipt,
-    //   status: "created",
-    //   notes,
-    //   bookingData,
-    //   discountPayload,
-    //   created_at: new Date().toISOString(),
-    // });
-    // writeOrders(orders);
+    const orders = readOrders();
+    orders.push({
+      order_id: order.id,
+      amount: order.amount,
+      currency: order.currency,
+      receipt: order.receipt,
+      status: "created",
+      notes,
+      bookingData,
+      discountPayload,
+      created_at: new Date().toISOString(),
+    });
+    writeOrders(orders);
     res.status(200).json(order);
   } catch (error) {
     console.error("Error creating order:", error);
@@ -125,20 +123,20 @@ router.post("/verify-payment", async (req, res) => {
         .json({ status: "fail", message: "Invalid signature" });
     }
 
-    // const orders = readOrders();
-    // const order = orders.find((o) => o.order_id === razorpay_order_id);
+    const orders = readOrders();
+    const order = orders.find((o) => o.order_id === razorpay_order_id);
 
-    // if (!order) {
-    //   return res
-    //     .status(404)
-    //     .json({ status: "fail", message: "Order not found" });
-    // }
+    if (!order) {
+      return res
+        .status(404)
+        .json({ status: "fail", message: "Order not found" });
+    }
 
     // //  Mark order as paid
-    // order.status = "paid";
-    // order.payment_id = razorpay_payment_id;
-    // order.paid_at = new Date().toISOString();
-    // writeOrders(orders);
+    order.status = "paid";
+    order.payment_id = razorpay_payment_id;
+    order.paid_at = new Date().toISOString();
+    writeOrders(orders);
     const {
       EventMasterid,
       SubDeatils,

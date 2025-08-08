@@ -1,8 +1,6 @@
 import CONFIG from "../../config";
 
 export const useHandleRazorpayPayment = () => {
-
-
   const handleRazorpayPayment = async ({
     amount,
     mobile,
@@ -19,10 +17,11 @@ export const useHandleRazorpayPayment = () => {
     setIsVerifying,
   }) => {
     try {
+      const receipt = `receipt_${Date.now()}`;
       const response = await fetch("/gateway/razorpay/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount, currency: "INR", receipt: "receipt#1" }),
+        body: JSON.stringify({ amount, currency: "INR", receipt }),
       });
 
       const order = await response.json();
@@ -33,7 +32,7 @@ export const useHandleRazorpayPayment = () => {
         amount: order.amount,
         currency: order.currency,
         name: "Fast Ticket",
-        description: "Test Transaction",
+        description: "Fast Ticket Transaction",
         order_id: order.id,
         prefill: { name, email, contact: mobile },
         theme: { color: "#6e2bc9" },
