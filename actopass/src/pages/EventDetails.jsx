@@ -679,6 +679,20 @@ export default function EventDetails() {
             </Box>
           </Grid>
         </Grid>
+        <EventInfoCard
+          EventStartDate={EventStartDate}
+          EventEndDate={EventEndDate}
+          Event_Time_Duration={Event_Time_Duration}
+          EventAddress={EventAddress}
+          Eventmaster={Eventmaster}
+          MoreInformation={MoreInformation}
+          BookingOptions={{
+            IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+            IsComoboBook: Eventmaster?.IsComoboBook,
+            IsSessionPass: Eventmaster?.IsSessionPass,
+          }}
+          onBookNowClick={handleBookClick}
+        />
       </Container>
     </>
   );

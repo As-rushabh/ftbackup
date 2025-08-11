@@ -200,12 +200,26 @@ export default function ListYourShowLogin() {
         alignItems="center"
         size={{ xs: 12, md: 6 }}
         sx={{
+          position: "relative", // Needed for overlay positioning
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: theme.palette.primary.light,
+          backgroundImage: `url(${images.listyourshowimage})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
           px: 2,
           py: 4,
+          overflow: "hidden", // Prevents overlay from spilling
+          "&::before": {
+            content: '""',
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0, 0, 0, 0.5)", // Black overlay with 50% opacity
+            zIndex: 1,
+          },
         }}
       >
         <Paper
@@ -215,8 +229,11 @@ export default function ListYourShowLogin() {
             width: { xs: "100%", sm: 400 },
             borderRadius: 4,
             textAlign: "center",
-            border: `1px solid ${theme.palette.primary.light}`,
-            boxShadow: `0px 8px 24px ${theme.palette.primary.light}80`,
+            // backgroundColor: "#fff",
+            zIndex: 2,
+            // border: `3px solid ${theme.palette.primary.light}`,
+            border: "3px solid #942FFA",
+            boxShadow: `0px 8px 24px ${theme.palette.primary.light}50`,
           }}
         >
           <Box mb={2}>
@@ -331,8 +348,8 @@ export default function ListYourShowLogin() {
           <Box mt={2}>
             <Typography variant="caption" color="text.secondary">
               In case of any query, please write to <br />
-              <Link href="mailto:support@yourevent.com">
-                support@yourevent.com
+              <Link href="mailto:info@fastticket.live">
+                info@fastticket.live
               </Link>
             </Typography>
           </Box>

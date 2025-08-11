@@ -6,8 +6,9 @@ const Scrolldown = () => {
   return (
     <Box
       sx={{
-        pt: 3,
-        pb: 15,
+        m: "0 auto",
+        pt: { xs: 0, md: 3 },
+        pb: { xs: 10, md: 15 },
         display: "flex",
         justifyContent: "center",
         alignItems: "center",

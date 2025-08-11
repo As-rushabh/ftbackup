@@ -87,7 +87,7 @@ export default function EventInfoCard({
                   color: isCombo ? "#3bb83b" : theme.palette.primary.main,
                 }}
               >
-                {isCombo ? "Best price guaranteed" : "Best seats available"}
+                {/* {isCombo ? "Best price guaranteed" : "Best seats available"} */}
               </Typography>
             </Box>
 

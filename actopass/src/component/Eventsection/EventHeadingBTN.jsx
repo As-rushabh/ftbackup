@@ -25,7 +25,8 @@ export default function EventHeadingBTN({
       <Box
         sx={{
           textAlign: "left",
-          mt: 8,
+          mt: { xs: 3, md: 8 },
+          // mb: { xs: 3, md: 8 },
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "space-between",

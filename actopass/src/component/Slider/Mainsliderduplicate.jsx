@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from "react";
-import { Box, Skeleton } from "@mui/material";
+import { Box, Container, Skeleton } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -88,131 +88,133 @@ export default function Mainslider() {
   if (!slides.length) return null;
 
   return (
-    <Box sx={{ width: "100%", maxWidth: "1280px", margin: "0 auto" }}>
-      <Box className={styles.sliderWrapper}>
-        <Swiper
-          modules={[Navigation, Keyboard, Pagination]}
-          keyboard={{ enabled: true }}
-          autoplay={{
-            delay: 5000,
-            disableOnInteraction: false,
-          }}
-          spaceBetween={20}
-          centeredSlides={true}
-          loop={true}
-          pagination={{
-            clickable: true,
-            dynamicBullets: true,
-          }}
-          slidesPerView={1}
-          onSwiper={(swiper) => {
-            swiperRef.current = swiper;
-            setIsSwiperReady(true);
-          }}
-          onInit={(swiper) => {
-            swiper.navigation.init();
-            swiper.navigation.update();
-          }}
-        >
-          {slides.map((slide, index) => {
-            const content = (
-              <Box
-                key={slide.id}
-                className={
-                  slide.type === "youtube"
-                    ? `${styles.youtubeWrapper}`
-                    : `${styles.slideWrapper}`
-                }
-              >
-                {slide.type === "youtube" ? (
-                  <Box className={styles.youtubeContainer}>
-                    <iframe
-                      className={styles.youtubeIframe}
-                      src={`${slide.url.replace(
-                        "watch?v=",
-                        "embed/"
-                      )}?autoplay=1&mute=1&controls=0&rel=0&playsinline=1`}
-                      title={`youtube-${index}`}
-                      frameBorder="0"
-                      allow="autoplay; encrypted-media"
-                      allowFullScreen
+    <Container maxWidth="lg">
+      <Box sx={{ width: "100%", margin: "0 auto" }}>
+        <Box className={styles.sliderWrapper}>
+          <Swiper
+            modules={[Navigation, Keyboard, Pagination]}
+            keyboard={{ enabled: true }}
+            autoplay={{
+              delay: 5000,
+              disableOnInteraction: false,
+            }}
+            spaceBetween={20}
+            centeredSlides={true}
+            loop={true}
+            pagination={{
+              clickable: true,
+              dynamicBullets: true,
+            }}
+            slidesPerView={1}
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+              setIsSwiperReady(true);
+            }}
+            onInit={(swiper) => {
+              swiper.navigation.init();
+              swiper.navigation.update();
+            }}
+          >
+            {slides.map((slide, index) => {
+              const content = (
+                <Box
+                  key={slide.id}
+                  className={
+                    slide.type === "youtube"
+                      ? `${styles.youtubeWrapper}`
+                      : `${styles.slideWrapper}`
+                  }
+                >
+                  {slide.type === "youtube" ? (
+                    <Box className={styles.youtubeContainer}>
+                      <iframe
+                        className={styles.youtubeIframe}
+                        src={`${slide.url.replace(
+                          "watch?v=",
+                          "embed/"
+                        )}?autoplay=1&mute=1&controls=0&rel=0&playsinline=1`}
+                        title={`youtube-${index}`}
+                        frameBorder="0"
+                        allow="autoplay; encrypted-media"
+                        allowFullScreen
+                        loading="lazy"
+                      />
+                    </Box>
+                  ) : slide.type === "video" ? (
+                    <video
+                      className={styles.commonMedia}
+                      src={slide.url}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                    />
+                  ) : (
+                    <img
+                      src={slide.url}
+                      alt={`Slide ${index + 1}`}
+                      className={styles.commonMedia}
                       loading="lazy"
                     />
-                  </Box>
-                ) : slide.type === "video" ? (
-                  <video
-                    className={styles.commonMedia}
-                    src={slide.url}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                  />
-                ) : (
-                  <img
-                    src={slide.url}
-                    alt={`Slide ${index + 1}`}
-                    className={styles.commonMedia}
-                    loading="lazy"
-                  />
-                )}
-              </Box>
-            );
+                  )}
+                </Box>
+              );
 
-            return (
-              <SwiperSlide
-                key={slide.id}
-                className={styles.asSliderSlide}
-                onMouseEnter={() => swiperRef.current?.autoplay?.stop()}
-                onMouseLeave={() => swiperRef.current?.autoplay?.start()}
+              return (
+                <SwiperSlide
+                  key={slide.id}
+                  className={styles.asSliderSlide}
+                  onMouseEnter={() => swiperRef.current?.autoplay?.stop()}
+                  onMouseLeave={() => swiperRef.current?.autoplay?.start()}
+                >
+                  {slide.EventMasterid !== 0 ? (
+                    <Box
+                      component="div"
+                      onClick={() => {
+                        navigate(`/event/${slide.EventMasterid}`);
+                      }}
+                      sx={{ cursor: "pointer" }}
+                    >
+                      {content}
+                    </Box>
+                  ) : slide.link ? (
+                    <a
+                      href={slide.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ display: "block" }}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    content
+                  )}
+                </SwiperSlide>
+              );
+            })}
+          </Swiper>
+          {isSwiperReady && (
+            <>
+              <button
+                className={`${styles.navBtn} ${styles.navBtnLeft}`}
+                ref={prevRef}
+                onClick={handlePrev}
+                aria-label="Previous slide"
               >
-                {slide.EventMasterid !== 0 ? (
-                  <Box
-                    component="div"
-                    onClick={() => {
-                      navigate(`/event/${slide.EventMasterid}`);
-                    }}
-                    sx={{ cursor: "pointer" }}
-                  >
-                    {content}
-                  </Box>
-                ) : slide.link ? (
-                  <a
-                    href={slide.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ display: "block" }}
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  content
-                )}
-              </SwiperSlide>
-            );
-          })}
-        </Swiper>
-        {isSwiperReady && (
-          <>
-            <button
-              className={`${styles.navBtn} ${styles.navBtnLeft}`}
-              ref={prevRef}
-              onClick={handlePrev}
-              aria-label="Previous slide"
-            >
-              <KeyboardArrowLeftRoundedIcon fontSize="large" />
-            </button>
-            <button
-              className={`${styles.navBtn} ${styles.navBtnRight}`}
-              ref={nextRef}
-              onClick={handleNext}
-              aria-label="Next slide"
-            >
-              <KeyboardArrowRightRoundedIcon fontSize="large" />
-            </button>
-          </>
-        )}
+                <KeyboardArrowLeftRoundedIcon fontSize="large" />
+              </button>
+              <button
+                className={`${styles.navBtn} ${styles.navBtnRight}`}
+                ref={nextRef}
+                onClick={handleNext}
+                aria-label="Next slide"
+              >
+                <KeyboardArrowRightRoundedIcon fontSize="large" />
+              </button>
+            </>
+          )}
+        </Box>
       </Box>
-    </Box>
+    </Container>
   );
 }

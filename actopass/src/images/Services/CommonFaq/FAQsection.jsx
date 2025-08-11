@@ -32,7 +32,7 @@ const FAQsection = ({ faqs }) => {
   return (
     <>
     <Container maxWidth="lg">
-    <Box sx={{ pb: 5 }}>
+    <Box sx={{ py: 5 }}>
       <Typography variant="h5" fontWeight="bold" gutterBottom>
         FAQs
       </Typography>

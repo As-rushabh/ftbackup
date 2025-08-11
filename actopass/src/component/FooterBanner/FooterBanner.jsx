@@ -23,8 +23,8 @@ const FooterBanner = () => {
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
-        fontFamily: "DM Sans, sans-serif",
-        px: { xs: 3, sm: 6, md: 8 },
+        // fontFamily: "DM Sans, sans-serif",
+        px: { xs: 0, sm: 0, md: 8 },
         py: { xs: 4, sm: 6, md: 8 },
       }}
     >
@@ -49,7 +49,7 @@ const FooterBanner = () => {
                   src={images.logo}
                   alt="FastTicket Logo"
                   style={{
-                    maxWidth: isMobile ? "150px" : "200px",
+                    maxWidth: isMobile ? "180px" : "200px",
                     height: "auto",
                   }}
                 />
@@ -57,9 +57,12 @@ const FooterBanner = () => {
                   fontSize="16px"
                   color="#848484"
                   fontWeight="bold"
-                  sx={{ mt: 1, maxWidth: 220 }}
+                  sx={{
+                    mt: 1,
+                    maxWidth: { xs: "100%", sm: "100%", md: "220px" },
+                  }}
                 >
-                  Entertainment discovery and monetisation platform
+                  Entertainment discovery and monetisation platform.
                 </Typography>
               </Box>
             </Stack>
@@ -72,20 +75,24 @@ const FooterBanner = () => {
               spacing={2}
               alignItems="flex-start"
               textAlign="left"
-              sx={{ maxWidth: 300 }}
+              sx={{ maxWidth: { xs: "100%", sm: "100%", md: "220px" } }}
             >
               <Typography variant="body1" color="#848484" fontWeight="bold">
                 Have Questions? Reach Out to Us Anytime
               </Typography>
-
-              <Stack direction="row" alignItems="center" spacing={1}>
-                <BsWhatsapp size={30} color="#25D366" />
-                <img
-                  style={{ cursor: "pointer" }}
-                  src={images.chatonline}
-                  alt="chatonline"
-                />
-              </Stack>
+              <a
+                href="https://wa.me/919898953581" // Replace with your number in international format, without +
+                target="_blank"
+              >
+                <Stack direction="row" alignItems="center" spacing={1}>
+                  <BsWhatsapp size={30} color="#25D366" />
+                  <img
+                    style={{ cursor: "pointer" }}
+                    src={images.chatonline}
+                    alt="chatonline"
+                  />
+                </Stack>
+              </a>
             </Stack>
           </Grid>
 

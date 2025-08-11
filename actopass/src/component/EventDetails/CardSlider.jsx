@@ -46,7 +46,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
             items.some(
               (item) => item.OrganizerPhotopath && item.OrganizerName
             ))) && (
-          <Box sx={{ mt: 4, mb: 0, position: "relative" }}>
+          <Box sx={{ mt: 1, mb: 0, position: "relative" }}>
             <Typography variant="h6" fontWeight={600} gutterBottom>
               {title}
             </Typography>

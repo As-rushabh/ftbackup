@@ -36,7 +36,9 @@ import StarHalfOutlinedIcon from "@mui/icons-material/StarHalfOutlined";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 import LogoutIcon from "@mui/icons-material/Logout";
+import { images } from "../component/image";
 export default function Navbar() {
+  const handleLogoClick = () => navigate("/home");
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -227,9 +229,19 @@ export default function Navbar() {
           }}
         >
           {!isOfferPage && (
-            <Typography variant="h6" sx={{ fontFamily: "DM Sans, sans-serif" }}>
-              Logo
-            </Typography>
+            <Box
+                            component="img"
+                            onClick={handleLogoClick}
+                            src={images.logo}
+                            alt="Logo"
+                            sx={{
+                              maxWidth: "150px",
+                              height: "auto",
+                              cursor: "pointer",
+                              verticalAlign: "bottom",
+                              display: { xs: "block", sm: "block", md: "none" },
+                            }}
+                          />
           )}
 
           <IconButton

@@ -7,7 +7,7 @@ const FounderSection = () => {
       maxWidth="xxl"
       sx={{
         background: "linear-gradient(to bottom, #ffe5ec, #fdfdfd)",
-        my: 6,
+        my: 4,
       }}
     >
       <Container
@@ -50,7 +50,7 @@ const FounderSection = () => {
 
           {/* Right Side - Text */}
           <Grid size={{ xs: 12, md: 8 }}>
-            <Typography variant="h6" fontWeight={700}>
+            <Typography variant="h5" fontWeight={700}>
               Kishan Vaghasiya
             </Typography>
             <Typography variant="body1" mt={2} color="text.secondary">

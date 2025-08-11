@@ -32,7 +32,7 @@ const TicketFeatureSection = () => {
   ];
 
   return (
-    <Box sx={{ mt: { xs: 4, md: 8 }, mb: { xs: 4, md: 8 } }}>
+    <Box sx={{ mt: { xs: 4, md: 8 }, mb: { xs: 3, md: 8 } }}>
       <Typography
         variant="h4"
         fontWeight="bold"

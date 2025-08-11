@@ -52,7 +52,6 @@ const AppBreadcrumbs = () => {
     login: "Login",
   };
 
-  // Fallback formatter
   const formatSegment = (segment) =>
     segment.replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 
@@ -61,106 +60,109 @@ const AppBreadcrumbs = () => {
     "/",
     "/about",
     "/blog",
-    "/faqs",
-    "/terms",
     "/explore",
     "/list-your-events",
     "/your-orders",
-    "/contact_us",
-    "/privacy-policy",
-    "/return-policy",
-    "/organisers-terms",
     "/discounts-offers",
     "/list-your-show",
     "/search",
     "/payment-success",
   ];
 
-  // Paths with dynamic segments
   const hiddenPatternPaths = [
     "/event/:eventMasterId/booking-flow",
-    "/event/booking-summary/:eventMasterId",
+    // "/event/bookingsummary/:eventMasterId",
     "/event/:eventMasterId",
     "/navratri/:eventMasterId",
   ];
 
   const hiddenPathPrefixes = []; // optional
 
-  // Hide condition checks
   const isHiddenExact = hiddenExactPaths.includes(currentPath);
-
   const isHiddenPattern = hiddenPatternPaths.some((pattern) =>
     matchPath({ path: pattern, end: true }, currentPath)
   );
-
   const isHiddenPrefix = hiddenPathPrefixes.some((prefix) =>
     currentPath.startsWith(prefix)
   );
 
-  // Exit if any condition met
   if (isHiddenExact || isHiddenPattern || isHiddenPrefix) return null;
 
+  // Check for booking-summary route to set background
+  const isBookingSummary = matchPath(
+    { path: "/event/bookingsummary/:eventMasterId", end: true },
+    currentPath
+  );
+
   return (
-    <Container maxWidth="lg">
-      <Box sx={{ my: 2, px: 1, overflowX: isMobile ? "auto" : "visible" }}>
-        <Breadcrumbs
-          separator={<NavigateNextIcon fontSize="small" />}
-          aria-label="breadcrumb"
+    <Box sx={{ backgroundColor: isBookingSummary ? "#f9f9fb" : "transparent" }}>
+      <Container maxWidth="lg">
+        <Box
           sx={{
-            fontSize: 14,
-            "& .MuiBreadcrumbs-separator": {
-              color: theme.palette.text.secondary,
-            },
+            py: 2,
+            px: 1,
+            overflowX: isMobile ? "auto" : "visible",
           }}
         >
-          <Link
-            component={RouterLink}
-            to="/"
-            underline="hover"
+          <Breadcrumbs
+            separator={<NavigateNextIcon fontSize="small" />}
+            aria-label="breadcrumb"
             sx={{
-              fontWeight: 500,
-              color: theme.palette.text.secondary, // lighter purple (#942FFA)
-              "&:hover": { color: theme.palette.primary.dark }, // darker on hover
+              fontSize: 14,
+              "& .MuiBreadcrumbs-separator": {
+                color: theme.palette.text.secondary,
+              },
             }}
           >
-            Home
-          </Link>
+            <Link
+              component={RouterLink}
+              to="/"
+              underline="hover"
+              sx={{
+                fontWeight: 500,
+                color: theme.palette.text.secondary,
+                "&:hover": { color: theme.palette.primary.dark },
+              }}
+            >
+              Home
+            </Link>
 
-          {pathnames.map((value, index) => {
-            const to = `/${pathnames.slice(0, index + 1).join("/")}`;
-            const isLast = index === pathnames.length - 1;
-            const label =
-              breadcrumbNameMap[value.toLowerCase()] || formatSegment(value);
+            {pathnames.map((value, index) => {
+              const to = `/${pathnames.slice(0, index + 1).join("/")}`;
+              const isLast = index === pathnames.length - 1;
+              const label =
+                breadcrumbNameMap[value.toLowerCase()] || formatSegment(value);
 
-            return isLast ? (
-              <Typography
-                key={to}
-                sx={{
-                  fontWeight: 700,
-                  color: theme.palette.primary.dark,
-                }}
-              >
-                {label}
-              </Typography>
-            ) : (
-              <Link
-                key={to}
-                component={RouterLink}
-                to={to}
-                underline="hover"
-                sx={{
-                  fontWeight: 500,
-                  color: theme.palette.text.secondary,
-                  "&:hover": { color: theme.palette.primary.dark },
-                }}
-              >
-                {label}
-              </Link>
-            );
-          })}
-        </Breadcrumbs>
-      </Box>
-    </Container>
+              return isLast ? (
+                <Typography
+                  key={to}
+                  sx={{
+                    fontWeight: 700,
+                    color: theme.palette.primary.dark,
+                  }}
+                >
+                  {label}
+                </Typography>
+              ) : (
+                <Link
+                  key={to}
+                  component={RouterLink}
+                  to={to}
+                  underline="hover"
+                  sx={{
+                    fontWeight: 500,
+                    color: theme.palette.text.secondary,
+                    "&:hover": { color: theme.palette.primary.dark },
+                  }}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </Breadcrumbs>
+        </Box>
+      </Container>
+    </Box>
   );
 };
 

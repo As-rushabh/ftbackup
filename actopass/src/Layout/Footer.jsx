@@ -3,14 +3,16 @@ import { Box, Container, Grid, Typography, IconButton } from "@mui/material";
 import FacebookIcon from "@mui/icons-material/FacebookSharp";
 import FavoriteSharpIcon from "@mui/icons-material/FavoriteSharp";
 import InstagramIcon from "@mui/icons-material/Instagram";
-import TwitterIcon from "@mui/icons-material/Twitter";
+// import TwitterIcon from "@mui/icons-material/Twitter";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+import XIcon from "@mui/icons-material/X";
 import appstore from "../images/Footer/image_14_420x.webp";
 import gpayimg from "../images/Footer/image_15_200x.webp";
 import footlogo from "../images/Logo/Logo.png";
 import payments from "../images/Footer/00PAYMENT.avif";
 import { Link } from "react-router-dom";
-import PaymentIcons from "../component/Footer/PaymentIcons";
+import PaymentIcons from "../component/Footer/PaymentIcons";  
 import { images } from "../component/image";
 
 export default function Footer() {
@@ -38,7 +40,7 @@ export default function Footer() {
       <Container maxWidth="lg">
         <Grid container spacing={4} justifyContent="space-between">
           {/* Resources */}
-          <Grid size={{ xs: 6, md: 3 }}>
+          <Grid size={{ xs: 6, sm: 3, md: 3 }}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -70,7 +72,7 @@ export default function Footer() {
           </Grid>
 
           {/* Legal */}
-          <Grid size={{ xs: 6, md: 3 }}>
+          <Grid size={{ xs: 6, sm: 4, md: 3 }}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -102,7 +104,7 @@ export default function Footer() {
           </Grid>
 
           {/* Download & Payments */}
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, sm: 5, md: 4 }}>
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -111,7 +113,7 @@ export default function Footer() {
                 fontFamily: "'Lexend Deca', sans-serif",
                 fontSize: "16px",
                 color: "#202020",
-                textAlign: { xs: "center", md: "left" },
+                textAlign: { xs: "center", sm: "left", md: "left" },
               }}
             >
               DOWNLOAD
@@ -119,7 +121,7 @@ export default function Footer() {
             <Box
               sx={{
                 display: "flex",
-                justifyContent: { xs: "center", md: "flex-start" },
+                justifyContent: { xs: "center", sm: "left", md: "flex-start" },
                 gap: 1,
                 mb: 2,
               }}
@@ -155,7 +157,7 @@ export default function Footer() {
                 fontFamily: "'Lexend Deca', sans-serif",
                 fontSize: "16px",
                 color: "#202020",
-                textAlign: { xs: "center", md: "left" },
+                textAlign: { xs: "center", sm: "left", md: "left" },
               }}
             >
               We Accept
@@ -163,7 +165,7 @@ export default function Footer() {
             <Box
               sx={{
                 display: "flex",
-                justifyContent: { xs: "center", md: "flex-start" },
+                justifyContent: { xs: "center", sm: "left", md: "flex-start" },
                 flexWrap: "wrap",
                 gap: 1,
               }}
@@ -210,21 +212,46 @@ export default function Footer() {
               sx={{ color: "#ff0000", fontSize: 16, verticalAlign: "middle" }}
             />
           </Box>{" "}
-          by Actoscript | A Right Click
+          by{" "}
+          <a
+            href="https://actoscript.com/"
+            target="_blank"
+            style={{ color: "black", textDecoration: "none" }}
+          >
+            Actoscript | A Right Click
+          </a>
         </Typography>
 
         <Box sx={{ mt: 0, mb: 4 }}>
-          <IconButton href="#" aria-label="Facebook">
-            <FacebookIcon sx={{ color: "#0f8ff2", fontSize: 28 }} />
+          <IconButton
+            href="https://www.facebook.com/fastticket.live"
+            aria-label="Facebook"
+          >
+            <FacebookIcon sx={{ color: "#4ca0faff", fontSize: 28 }} />
           </IconButton>
-          <IconButton href="#" aria-label="Twitter">
-            <TwitterIcon sx={{ color: "#1da1f2", fontSize: 28 }} />
+          <IconButton
+            href="http://twitter.com/share?text=FastTicket%20Live&url=https://www.fastticket.live"
+            aria-label="Twitter"
+          >
+            <XIcon sx={{ color: "#4ca0faff", fontSize: 28 }} />
           </IconButton>
-          <IconButton href="#" aria-label="Instagram">
-            <InstagramIcon sx={{ color: "#b06bbe", fontSize: 28 }} />
+          <IconButton
+            href="https://www.instagram.com/fastticket.live/"
+            aria-label="Instagram"
+          >
+            <InstagramIcon sx={{ color: "#4ca0faff", fontSize: 28 }} />
           </IconButton>
-          <IconButton href="#" aria-label="LinkedIn">
-            <LinkedInIcon sx={{ color: "#1275b1", fontSize: 28 }} />
+          <IconButton
+            href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.fastticket.live"
+            aria-label="LinkedIn"
+          >
+            <LinkedInIcon sx={{ color: "#4ca0faff", fontSize: 28 }} />
+          </IconButton>
+          <IconButton
+            href="https://www.youtube.com/@FastTicket-Live"
+            aria-label="LinkedIn"
+          >
+            <YouTubeIcon sx={{ color: "#4ca0faff", fontSize: 32 }} />
           </IconButton>
         </Box>
       </Box>

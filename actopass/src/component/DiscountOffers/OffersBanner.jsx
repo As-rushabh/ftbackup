@@ -12,13 +12,25 @@ export default function OffersBannerV2() {
     <Box
       sx={{
         width: "100%",
-        background: "linear-gradient(90deg, #7c4dff, #e91e63)",
+        backgroundImage: {
+          xs: `url(${images.offerpgimgmob})`,
+          sm: `url(${images.offerpgimgtab})`,
+          md: `url(${images.offerpgimgdesk})`,
+        },
+        backgroundSize: "cover",
+        backgroundPosition: "center",
         color: "#fff",
-        py: { xs: 6, md: 8 },
+        height: {
+          xs: "600px",
+          sm: "750px", // set your fixed mobile height here
+          md: "400px", // or any other fixed height for desktop
+        },
+        // Remove py to avoid unnecessary vertical padding
+        // py: { xs: 37, md: 19 },
         borderRadius: 0.5,
-        // mt: 1,
         mb: 4,
-        boxShadow: "0 12px 30px rgba(0,0,0,0.15)",
+        py: { xs: 0, md: 19 },
+        borderBottom: "1px solid #f2f2f2",
         position: "relative",
         overflow: "hidden",
       }}
@@ -37,9 +49,11 @@ export default function OffersBannerV2() {
               variant="h4"
               fontWeight={700}
               sx={{
+                display: { xs: "none", md: "block" },
                 mb: 1,
                 textTransform: "uppercase",
                 textAlign: "center",
+                color: "#8e2fd1",
                 letterSpacing: 1,
                 fontSize: { xs: "1.75rem", md: "2.25rem" },
               }}
@@ -48,7 +62,15 @@ export default function OffersBannerV2() {
             </Typography>
             <Typography
               variant="body1"
-              sx={{ opacity: 0.95, maxWidth: "100%", textAlign: "center", fontSize: "1rem" }}
+              sx={{
+                display: { xs: "none", md: "block" },
+                opacity: 0.95,
+                maxWidth: "60%",
+                margin: "0 auto",
+                textAlign: "center",
+                color: "#8e2fd1",
+                fontSize: "1rem",
+              }}
             >
               Save big on your favorite events, concerts, festivals, and more!
               Enjoy limited-time deals on passes, credit cards, and wallets.

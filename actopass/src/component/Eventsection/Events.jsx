@@ -70,7 +70,7 @@ export default function Events({
 
   return (
     <>
-      <Box sx={{ mt: { xs: 5, md: 8 }, mb: { xs: 5, md: 8 } }}>
+      <Box sx={{ mt: { xs: 3, md: 8 }, mb: { xs: 3, md: 8 } }}>
         {showEvents ? (
           <EventHeading
             text1={text1}
@@ -94,7 +94,12 @@ export default function Events({
             cityName={cityName}
           />
         )}
-        <Grid container spacing={2} mt={2} mb={2} justifyContent="flex-start">
+        <Grid
+          container
+          spacing={2}
+          sx={{ mt: { xs: 0, md: 2 }, mb: { xs: 0, md: 2 } }}
+          justifyContent="flex-start"
+        >
           {isLoading ? (
             Array.from({ length: 8 }).map((_, idx) => (
               <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={idx}>

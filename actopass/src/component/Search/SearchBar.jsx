@@ -154,7 +154,7 @@ const SearchBar = ({
   };
 
   return (
-    <Box sx={{ width: "100%", maxWidth: 600 }}>
+    <Box sx={{ width: "100%", maxWidth: { xs: "100%", sm: "100%", md: "600px" } }}>
       <TextField
         fullWidth
         variant="outlined"

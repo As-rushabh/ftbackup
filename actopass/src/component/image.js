@@ -3,6 +3,7 @@ import slide2 from "../images/Events/slide2.webp";
 import slide3 from "../images/Events/slide3.webp";
 import slide4 from "../images/Events/slide4.webp";
 import logo from "../images/Logo/Logo.png";
+import logowhite from "../images/Logo/logowhite.png";
 import logoabt from "../images/Logo/Logo.png";
 import logoicon from "../images/Logo/logoicon.png";
 import backwave from "../images/wavebootom.webp";
@@ -207,6 +208,10 @@ import girlicon from "../images/About/girlicon.png";
 import offerbannerdesk from "../images/OfferImages/DISCOUNTIMAGE.jpg";
 import offerbannerdesknew from "../images/OfferImages/bannerdiscountsoffer.png";
 
+import offerpgimgdesk from "../images/OfferImages/offerpagebanner.png";
+import offerpgimgmob from "../images/OfferImages/offerpgimgmob.png";
+import offerpgimgtab from "../images/OfferImages/offerpgimgtab.png";
+
 import Ticketoffer from "../images/ticket/Ticket.jpeg";
 
 import Vadodara from "../images/Sliderimages/Home-venue-slider/VADODARA_198x.avif";
@@ -233,10 +238,14 @@ import acdome from "../images/Navratriimages/acdome.png";
 import support from "../images/Navratriimages/support.png";
 import parking from "../images/Navratriimages/parking.png";
 import womensafety from "../images/Navratriimages/womensafety.png";
+
+import listyourshowimage from "../images/ListOurEvents/listyourshowimage.png";
  
 import navratrimap from "../images/Navratriimages/mapimagesuvarn.png";
  
 import suvarnfaqbg from "../images/Navratriimages/BG_Dot.png";
+
+import paymentsfooter from "../images/Footer/payments.png";
 export const images = {
   Vadodara,
   Agra,
@@ -397,6 +406,7 @@ export const images = {
   slide3,
   slide4,
   logo,
+  logowhite,
   backwave,
   chatonline,
   backwav1,
@@ -467,4 +477,12 @@ export const images = {
 
   promodeskimg,
   promomobimg,
+
+  listyourshowimage,
+
+  offerpgimgdesk,
+  offerpgimgmob,
+  offerpgimgtab,
+
+  paymentsfooter,
 };

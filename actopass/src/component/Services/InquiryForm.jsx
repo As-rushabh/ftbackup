@@ -152,7 +152,7 @@ export default function InquiryForm() {
 
               <Stack direction="row" spacing={2} alignItems="center">
                 <PhoneIcon color="action" />
-                <Typography variant="body2">0123456789</Typography>
+                <Typography variant="body2">+91 98989 53581</Typography>
               </Stack>
             </Paper>
           </Grid>

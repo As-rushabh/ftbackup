@@ -178,15 +178,17 @@ export default function Profile() {
   // }, [user]);
 
   return (
-    <Box sx={{ pb: 10, backgroundColor: "#f9f9f9" }}>
+    <Box sx={{ pb: {xs: 2, sm: 4, md: 6}, backgroundColor: "#f9f9f9" }}>
       {/* Gradient Header */}
       <Box
         sx={{
+          // background: "#EEAECA",
+          // background: "radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%)",
           backgroundImage: `
-    linear-gradient(to right, rgba(82, 27, 160, 0.85), rgba(255, 255, 255, 0.85)),
-    url(${images.deskapplication})`,
-          backgroundSize: "cover",
-          backgroundPosition: "top",
+    linear-gradient(to right, rgba(82, 27, 160, 0.75), rgba(255, 255, 255, 0.30)),
+    url(${images.listyourshowimage})`,
+          backgroundSize: { xs: "fill", sm: "cover"},
+          backgroundPosition: "center",
           color: "#fff",
           borderRadius: "0px",
           py: 5,
