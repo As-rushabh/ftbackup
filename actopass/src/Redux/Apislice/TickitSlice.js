@@ -9,8 +9,13 @@ export const ticketSlice = api.injectEndpoints({
     getTicketById: builder.query({
       query: (BookTicketid) => `gateway/ticket/${BookTicketid}`,
     }),
+
+    getTicketSessionType: builder.query({
+      query: ({ eventMasterId }) =>
+        `/gateway/ticket/session/types/${eventMasterId}`,
+    }),
   }),
   overrideExisting: true,
 });
 
-export const { useGetUserTicketsQuery, useGetTicketByIdQuery } = ticketSlice;
+export const { useGetUserTicketsQuery, useGetTicketByIdQuery, useGetTicketSessionTypeQuery } = ticketSlice;

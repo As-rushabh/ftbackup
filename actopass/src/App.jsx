@@ -67,7 +67,6 @@ export default function App() {
       );
     }
   }, [dispatch, ip, user?.Mobile_Loginid]);
-
   useEffect(() => {
     const handleStorageChange = (event) => {
       if (
@@ -76,10 +75,16 @@ export default function App() {
       ) {
         window.location.reload();
       }
+
+      if (event.key === "user" && event.newValue) {
+        const newUser = JSON.parse(event.newValue);
+        dispatch(setUser(newUser));
+      }
     };
+
     window.addEventListener("storage", handleStorageChange);
     return () => window.removeEventListener("storage", handleStorageChange);
-  }, []);
+  }, [dispatch]);
 
   return (
     <>

@@ -50,9 +50,8 @@ router.post("/start-payment", async (req, res) => {
     );
 
     const redirectUrl = `${process.env.BASE_URL}/phonepe-redirect?transactionId=${merchantTransactionId}&redirect=/your-orders`;
-
     const paymentData = {
-      merchantId: PhonepeDetails.phonepe_merchantId,
+      merchantId: process.env.MERCHANT_ID,
       merchantTransactionId,
       merchantUserId,
       amount: paymentAmount * 100,
@@ -68,8 +67,8 @@ router.post("/start-payment", async (req, res) => {
     const xVerify = generateXVerify(
       payloadBase64,
       "/pg/v1/pay",
-      PhonepeDetails.phonepe_salt_Key,
-      PhonepeDetails.phonepe_salt_Index
+      process.env.SALT,
+      process.env.SALT_INDEX
     );
 
     const phonePeResponse = await fetch(process.env.PHONE_PE_PAY_URL, {
@@ -121,7 +120,6 @@ router.post("/start-payment", async (req, res) => {
       transactionDate,
       PhonepeDetails,
     });
-
   } catch (err) {
     console.error("❌ Start payment error:", err.message);
     return res.status(500).json({

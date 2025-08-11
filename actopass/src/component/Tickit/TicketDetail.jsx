@@ -14,19 +14,32 @@ import {
   Skeleton,
 } from "@mui/material";
 
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 import React from "react";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import NearMeIcon from "@mui/icons-material/NearMe";
-import { useGetTicketByIdQuery } from "../../Redux/Apislice/TickitSlice";
+import {
+  useGetTicketByIdQuery,
+  useGetTicketSessionTypeQuery,
+} from "../../Redux/Apislice/TickitSlice";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import EventIcon from "@mui/icons-material/Event";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 export default function TicketDetail() {
   const { BookTicketid } = useParams();
-  const { data, isLoading } = useGetTicketByIdQuery(BookTicketid);
+  const location = useLocation();
+  const TicketType = location.state?.ticketType || "defaultType";
+  let data, isLoading;
+  if (TicketType === "Session Pass") {
+    ({ data, isLoading } = useGetTicketSessionTypeQuery({
+      eventMasterId: BookTicketid,
+    }));
+  } else {
+    // call single/combo ticket API
+    ({ data, isLoading } = useGetTicketByIdQuery(BookTicketid));
+  }
 
   if (isLoading || !data || !data.length) {
     return (
@@ -167,32 +180,53 @@ export default function TicketDetail() {
                 mt={0.5}
                 sx={{ color: "#333", display: "flex", alignItems: "center" }}
               >
-                <EventIcon sx={{ color: "#2196f3", fontSize: 18, mr: 1 }} />
-                {new Date(EventDate)
-                  .toLocaleDateString("en-GB", {
-                    day: "2-digit",
-                    month: "long",
-                    year: "numeric",
-                  })
-                  .replace(" ", " ")
-                  .replace(" ", ", ")}
+                {EventDate && (
+                  <>
+                    <EventIcon sx={{ color: "#2196f3", fontSize: 18, mr: 1 }} />
+                    <Typography
+                      variant="body2"
+                      component="span"
+                      sx={{ color: "#333" }}
+                    >
+                      {new Date(EventDate)
+                        .toLocaleDateString("en-GB", {
+                          day: "2-digit",
+                          month: "long",
+                          year: "numeric",
+                        })
+                        .replace(" ", " ")
+                        .replace(" ", ", ")}
+                    </Typography>
+                  </>
+                )}
 
-                <AccessTimeIcon
-                  sx={{ color: "#ff9800", fontSize: 18, ml: 2, mr: 1 }}
-                />
-                {EventTime}
+                {EventTime && (
+                  <>
+                    <AccessTimeIcon
+                      sx={{ color: "#ff9800", fontSize: 18, ml: 2, mr: 1 }}
+                    />
+                    <Typography
+                      variant="body2"
+                      component="span"
+                      sx={{ color: "#333" }}
+                    >
+                      {EventTime}
+                    </Typography>
+                  </>
+                )}
               </Typography>
 
               <Typography
                 variant="body2"
                 mt={0.5}
-                sx={{ color: "#333", display: "flex", alignItems: "center" }}
+                sx={{ color: "#333", display: "flex", alignItems: "top" }}
               >
                 <LocationOnIcon
                   sx={{ color: "#f44336", fontSize: 18, mr: 1 }}
                 />
                 Address: {EventAddress}
               </Typography>
+
               <Typography variant="body2" color="text.secondary" mt={0.5}>
                 <Link
                   href={`https://www.google.com/maps?q=${encodeURIComponent(
@@ -215,7 +249,7 @@ export default function TicketDetail() {
         {/* Dynamic Ticket Details */}
         {SubDetails.map((ticket, index) => (
           <Accordion
-            key={ticket.BookTicketDeatilsid}
+            key={ticket.BookTicketDeatilsid || index}
             defaultExpanded
             sx={{
               border: "1px solid #e0e0e0",

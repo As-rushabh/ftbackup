@@ -1,14 +1,15 @@
-export const generateSlug = (text) => {
-  return text
-    .toString()
+export const generateSlugFromBlog = (blog) => {
+  return blog?.BlogName?.toString()
     .toLowerCase()
     .trim()
     .replace(/\s+/g, "-")
     .replace(/[^\w\-]+/g, "")
     .replace(/\-\-+/g, "-");
 };
-export const generateSlugFromBlog = (blog) => {
-  return blog?.BlogName?.toString()
+
+export const generateSlug = (text) => {
+  return text
+    .toString()
     .toLowerCase()
     .trim()
     .replace(/\s+/g, "-")

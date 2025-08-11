@@ -169,7 +169,7 @@ export default function AppRoutes() {
               element: <YourOrders />,
             },
             {
-              path: "ticket-details/:BookTicketid",
+              path: "ticket-details/:BookTicketid/:ticketSlug?",
               element: <TicketDetail />,
             },
           ],

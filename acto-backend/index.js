@@ -4,7 +4,6 @@ const cors = require("cors");
 const bodyParser = require("body-parser");
 const path = require("path");
 
-// import path from "path";
 // import { fileURLToPath } from "url";
 const bookingRoutes = require("./routes/booking");
 const finalizeRoutes = require("./routes/verify-and-finalize");
@@ -462,6 +461,20 @@ app.get("/gateway/event/datetime/:eventMasterId", async (req, res) => {
 app.get("/gateway/ticket/types/:eventMasterId", async (req, res) => {
   const { eventMasterId } = req.params;
   const url = `${process.env.API_BASE_URL}/api/TicketType/${eventMasterId}`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Ticket Types error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+//session pass id
+app.get("/gateway/ticket/session/types/:sessionId", async (req, res) => {
+  const { sessionId } = req.params;
+  const url = `${process.env.API_BASE_URL}/api/BookTicketList/BookTicket_Sessionid/${sessionId}`;
+
   try {
     const response = await fetch(url);
     const data = await response.json();
@@ -975,6 +988,20 @@ app.post("/gateway/contactus", async (req, res) => {
   } catch (err) {
     console.error("List Your Show submission error:", err);
     res.status(500).json({ message: "Server error while submitting form" });
+  }
+});
+app.get("/api/artist-json", async (req, res) => {
+  try {
+    const filePath = decodeURIComponent(req.query.filePath); // FIX: decode
+    const response = await fetch(filePath);
+    if (!response.ok) {
+      return res.status(response.status).json({ error: "Failed to fetch" });
+    }
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 

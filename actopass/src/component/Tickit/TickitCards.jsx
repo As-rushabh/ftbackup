@@ -18,6 +18,7 @@ import { HiOutlineTicket } from "react-icons/hi";
 // import { HiTicket } from "react-icons/hi2";
 import { TbTicket } from "react-icons/tb";
 import { theme } from "../../utils/Fonts";
+import { generateSlug } from "../../utils/generateSlug";
 function TicketCard({ ticket }) {
   const navigate = useNavigate();
 
@@ -32,9 +33,13 @@ function TicketCard({ ticket }) {
     FinalAmount,
     BookTicketid,
     SubDetails,
+    TicketType,
   } = ticket;
+  const slug = generateSlug(EventName);
   const handleViewBooking = () => {
-    navigate(`ticket-details/${BookTicketid}`);
+    navigate(`ticket-details/${BookTicketid}/${slug}`, {
+      state: { ticketType: TicketType },
+    });
   };
 
   return (

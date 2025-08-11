@@ -80,7 +80,7 @@ export default function Profile() {
           CityId: Number(values.CityId),
           Profile_Image_Base64: values.Profile_Image_Base64,
         };
-        const response = await updateMobileNumber(payload).unwrap();
+        await updateMobileNumber(payload).unwrap();
 
         const updatedUser = {
           ...user,
@@ -88,6 +88,7 @@ export default function Profile() {
           Profile_Image: profileImage,
         };
         dispatch(setUser(updatedUser));
+        localStorage.setItem("user", JSON.stringify(updatedUser));
         enqueueSnackbar("Profile updated successfully!", {
           variant: "success",
         });
@@ -125,7 +126,7 @@ export default function Profile() {
           Profile_Image_Base64: base64Image,
         };
 
-        const response = await updateMobileNumber(payload).unwrap();
+        await updateMobileNumber(payload).unwrap();
         const updatedUser = {
           ...user,
           ...payload,
@@ -133,6 +134,7 @@ export default function Profile() {
           Profile_Image_Base64: base64Image,
         };
         dispatch(setUser(updatedUser));
+        localStorage.setItem("user", JSON.stringify(updatedUser));
         enqueueSnackbar("Profile image updated successfully!", {
           variant: "success",
         });

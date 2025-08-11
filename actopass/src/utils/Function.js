@@ -595,7 +595,7 @@ export const generateUniqueKey = (mobileNumber, name, amount) => {
   const shortName = name.replace(/[^a-zA-Z0-9]/g, "").substring(0, 5);
   const amountStr = amount.toString().replace(".", "");
   const mobileLast4 = mobileNumber.slice(-4);
-  
+
   let rawKey = `${prefix}-${timestamp}-${shortName}-${amountStr}-${mobileLast4}`;
 
   while (rawKey.length < 30) {
@@ -621,8 +621,7 @@ export const generateCustomerUniqueId = (firstName, phoneNumber, eventName) => {
   return rawKey.substring(0, 30);
 };
 
-  
-// 
+//
 // utils/cropImage.js
 export const createImage = (url) =>
   new Promise((resolve, reject) => {
@@ -697,3 +696,4 @@ export const prepareAnswerPayload = (additionalFormData = []) => {
     };
   });
 };
+///

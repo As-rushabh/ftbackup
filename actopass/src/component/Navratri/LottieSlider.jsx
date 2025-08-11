@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Lottie from "lottie-react";
 import {
   Container,
@@ -11,33 +11,46 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 
-import animation1 from "../../images/NavratriLottie/purva.json";
-import animation3 from "../../images/NavratriLottie/umesh.json";
-import animation2 from "../../images/NavratriLottie/rani.json";
-import animation4 from "../../images/NavratriLottie/purva.json";
-import animation6 from "../../images/NavratriLottie/umesh.json";
-import animation5 from "../../images/NavratriLottie/rani.json";
-
 import bgImage from "../../images/Navratriimages/BG_Dot.png";
 import bgImageMob from "../../images/Navratriimages/Suv_BG.png";
 import styles from "../Navratri/LottieSlider.module.css";
-const lottieAnimations = [
-  animation1,
-  animation2,
-  animation3,
-  animation4,
-  animation5,
-  animation6,
-];
 
-const LottieSlider = () => {
+const LottieSlider = ({ artists = [] }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+  const [lottieAnimations, setLottieAnimations] = useState([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const fetchAnimations = async () => {
+      try {
+        const animations = await Promise.all(
+          artists.map(async (artist) => {
+            const apiUrl = `http://localhost:9000/api/artist-json?filePath=${encodeURIComponent(
+              artist.ArtistImage
+            )}`;
+            const res = await fetch(apiUrl);
+            if (!res.ok) throw new Error("Failed to load Lottie JSON");
+            const json = await res.json();
+            return { data: json, artist };
+          })
+        );
+        setLottieAnimations(animations);
+      } catch (error) {
+        console.error("Error loading Lottie animations:", error);
+      }
+    };
+
+    if (artists.length) {
+      fetchAnimations();
+    }
+  }, [artists]);
+
   return (
     <Box
       sx={{
         backgroundColor: "#481277",
-        // backgroundImage: `url(${bgImage})`,
         backgroundImage: {
           xs: `url(${bgImageMob})`,
           md: `url(${bgImageMob})`,
@@ -45,11 +58,8 @@ const LottieSlider = () => {
         backgroundSize: "cover",
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center",
-        // pt: 14,
-        pt: {
-          xs: 8,
-          md: 14,
-        },
+        pt: { xs: 8, md: 14 },
+        pb: 10,
       }}
     >
       <Container maxWidth="lg">
@@ -70,84 +80,57 @@ const LottieSlider = () => {
           sx={{
             color: "#ddd",
             textAlign: "center",
-            mb: {
-              xs: 0,
-              md: 5,
-            },
+            mb: { xs: 0, md: 5 },
           }}
         >
           Presenting the amazing team behind the event
         </Typography>
 
-        <Swiper
-          loop={true}
-          autoplay={{
-            delay: 4800,
-            disableOnInteraction: false,
+        <Box
+          sx={{
+            width: "100%",
+            maxWidth: isMobile ? "300px" : "500px",
+            margin: "0 auto",
+            padding: "0 20px",
           }}
-          spaceBetween={30}
-          slidesPerView={1}
-          centeredSlides={true}
-          breakpoints={{
-            768: {
-              slidesPerView: 1,
-              // centeredSlides: true,
-            },
-          }}
-          onSwiper={(swiper) => {
-            // Wait a tick to apply styles
-            setTimeout(() => {
-              const slides = swiper.slides;
-
-              slides.forEach((slide) => {
-                slide.classList.remove(
-                  styles.swiperSlideActiveCenter,
-                  styles.swiperSlideSide
-                );
-              });
-
-              const center = swiper.slides[swiper.activeIndex];
-              if (center) center.classList.add(styles.swiperSlideActiveCenter);
-
-              const prev = swiper.slides[swiper.activeIndex - 1];
-              if (prev) prev.classList.add(styles.swiperSlideSide);
-
-              const next = swiper.slides[swiper.activeIndex + 1];
-              if (next) next.classList.add(styles.swiperSlideSide);
-            }, 0);
-          }}
-          onSlideChangeTransitionEnd={(swiper) => {
-            const slides = swiper.slides;
-
-            slides.forEach((slide) => {
-              slide.classList.remove(
-                styles.swiperSlideActiveCenter,
-                styles.swiperSlideSide
-              );
-            });
-
-            const center = swiper.slides[swiper.activeIndex];
-            if (center) center.classList.add(styles.swiperSlideActiveCenter);
-
-            const prev = swiper.slides[swiper.activeIndex - 1];
-            if (prev) prev.classList.add(styles.swiperSlideSide);
-
-            const next = swiper.slides[swiper.activeIndex + 1];
-            if (next) next.classList.add(styles.swiperSlideSide);
-          }}
-          modules={[Autoplay]}
         >
-          {lottieAnimations.map((animation, index) => (
-            <SwiperSlide key={index} className={styles.customSlide}>
-              <Lottie
-                animationData={animation}
-                loop
-                autoplay
-                style={{ height: "500px", width: "100%" }}
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
+          <Swiper
+            loop
+            centeredSlides={true}
+            slidesPerView={1}
+            autoplay={{
+              delay: 4000,
+              disableOnInteraction: false,
+            }}
+            spaceBetween={30}
+            modules={[Autoplay]}
+            onSlideChange={(swiper) => {
+              setActiveIndex(swiper.realIndex);
+            }}
+          >
+            {lottieAnimations.map((item, index) => (
+              <SwiperSlide key={index}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    height: "100%",
+                  }}
+                >
+                  <Lottie
+                    animationData={item.data}
+                    loop
+                    style={{
+                      width: "100%",
+                      maxWidth: isMobile ? "250px" : "400px",
+                    }}
+                  />
+                </Box>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </Box>
       </Container>
     </Box>
   );

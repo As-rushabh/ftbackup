@@ -1,23 +1,14 @@
-/* LottieSlider.module.css */
-
-/* Default blur and scale */
 .customSlide {
-    transition: transform 0.5s ease, filter 0.5s ease;
-    transform: scale(0.8) !important;
-    filter: blur(2px);
-    opacity: 0.7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-/* Active center slide styling */
-.swiperSlideActiveCenter {
-    transform: scale(1) !important;
-    filter: none !important;
-    opacity: 1;
+.swiper-slide {
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
 }
 
-/* Side slides (left & right of center) */
-.swiperSlideSide {
-    transform: scale(0.8);
-    filter: blur(2px);
-    opacity: 0.7;
+.swiper-slide-active {
+  opacity: 1;
 }
