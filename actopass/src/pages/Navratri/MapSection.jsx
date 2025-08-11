@@ -34,7 +34,7 @@ const MapSection = ({ imageList = [] }) => {
 
   return (
     <>
-      <Container maxWidth="lg" sx={{ mt: 15 }}>
+      <Container maxWidth="lg" sx={{ mt: {xs : 5, md: 10 } }}>
         <Typography
           variant={isMobile ? "h5" : "h4"}
           align="center"

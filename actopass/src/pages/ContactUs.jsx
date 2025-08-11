@@ -62,14 +62,24 @@ export default function ContactUs() {
   return (
     <>
       <Container maxWidth="lg">
-        <Box sx={{ py: 5 }}>
+        <Box sx={{ pt: { xs: 0, md: 0 }, pb: { xs: 3, md: 5 } }}>
           <Grid container spacing={4}>
             {/* Left Side: Form */}
-            <Grid size={{ xs: 12, md: 12 }}>
-              <Typography variant="h5" gutterBottom>
-                CONTACT US
+            <Grid
+              size={{ xs: 12, md: 12 }}
+              sx={{ pt: 2, borderTop: "1px solid #e7e7e7ff" }}
+            >
+              <Typography
+                variant="h5"
+                gutterBottom
+                textAlign="left"
+                fontWeight="bold"
+                mb={1}
+                sx={{ textDecoration: "underline" }}
+              >
+                Contact Us:
               </Typography>
-              <Typography variant="body1" gutterBottom>
+              <Typography variant="body1">
                 Our team efforts make us flourish. Use the form below to send us
                 a message or contact us by mail at:
               </Typography>
@@ -185,7 +195,13 @@ export default function ContactUs() {
                   fontWeight={500}
                   color="text.primary"
                 >
-                  +91 98989 53581
+                  <a
+                    href="tel:+919898953581"
+                    target="_blank"
+                    style={{ color: "black", textDecoration: "none" }}
+                  >
+                    +91 98989 53581
+                  </a>
                 </Typography>
               </Box>
 
@@ -197,7 +213,13 @@ export default function ContactUs() {
                   fontWeight={500}
                   color="text.primary"
                 >
-                  info@fastticket.live
+                  <a
+                    href="mailto:info@fastticket.live"
+                    target="_blank"
+                    style={{ color: "black", textDecoration: "none" }}
+                  >
+                    info@fastticket.live
+                  </a>
                 </Typography>
               </Box>
 
@@ -227,7 +249,7 @@ export default function ContactUs() {
                   >
                     Opening Hours:
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="text.primary">
                     Mon to Fri: 10:00 AM – 06:00 PM
                   </Typography>
                 </Box>

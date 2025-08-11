@@ -7,9 +7,11 @@ import {
   AccordionDetails,
   Typography,
   Box,
+  Container,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
+import { Padding } from "@mui/icons-material";
 
 // Split FAQs into two categories
 const faqData = {
@@ -103,7 +105,7 @@ const FAQCategory = ({ title, items }) => {
 
   return (
     <Box sx={{ mb: 6 }}>
-      <Typography variant="h5" fontWeight="bold" mb={3}>
+      <Typography variant="h6" fontWeight="bold" mb={3}>
         {title}
       </Typography>
 
@@ -164,16 +166,27 @@ const FAQCategory = ({ title, items }) => {
 
 const FAQpageSection = () => {
   return (
-    <Box
+    <Container
       sx={{
-        maxWidth: "1200px",
-        mx: "auto",
-        py: 6,
-        px: 2,
+        maxWidth: "lg",
+        // mx: "auto",
+        // py: 2,
+        // px: 0,
+        py: "0 !important"
       }}
     >
-      <Typography variant="h4" fontWeight="bold" textAlign="center" mb={6}>
-        Frequently Asked Questions
+      <Typography
+        variant="h5"
+        fontWeight="bold"
+        textAlign="left"
+        // mb={3}
+        sx={{
+          textDecoration: "underline",
+          py: 2,
+          borderTop: "1px solid #e7e7e7ff",
+        }}
+      >
+        FAQ's:
       </Typography>
 
       {/* General FAQs */}
@@ -181,7 +194,7 @@ const FAQpageSection = () => {
 
       {/* Event Related FAQs */}
       <FAQCategory title="Payment FAQs" items={faqData.event} />
-    </Box>
+    </Container>
   );
 };
 

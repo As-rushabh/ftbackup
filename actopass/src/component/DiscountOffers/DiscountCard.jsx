@@ -126,7 +126,6 @@ const DiscountCard = ({ offer }) => {
             // aspectRatio: "2/ 2",
             objectFit: "cover",
             borderBottom: "1px solid #eee",
-            
           }}
         />
       </Box>

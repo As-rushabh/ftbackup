@@ -5,6 +5,9 @@ import { images } from "../image"; // your image imports
 
 const DownloadApp = () => {
   const theme = useTheme();
+  const isXs = useMediaQuery(theme.breakpoints.only("xs"));
+  const isSm = useMediaQuery(theme.breakpoints.only("sm"));
+  const isMd = useMediaQuery(theme.breakpoints.only("md"));
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
@@ -12,8 +15,8 @@ const DownloadApp = () => {
       sx={{
         position: "relative",
         width: "100%",
-        mt: { xs: 5, md: 8 },
-        mb: { xs: 5, md: 8 },
+        mt: { xs: 4, md: 8 },
+        mb: { xs: 3, md: 8 },
         borderRadius: "25px !important",
         overflow: "hidden",
       }}
@@ -49,7 +52,9 @@ const DownloadApp = () => {
           <Grid size={{ xs: 12, md: 12 }}>
             <Box textAlign={isMobile ? "center" : "left"} color="#000">
               <Typography
-                variant={isMobile ? "h5" : "h4"}
+                variant={
+                  isXs || isSm ? "h5" : isMd ? "h5" : "h4" // fallback for lg/xl
+                }
                 fontWeight="bold"
                 gutterBottom
               >

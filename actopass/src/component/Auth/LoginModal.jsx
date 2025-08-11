@@ -342,7 +342,7 @@ export default function LoginModal() {
           >
             <Box
               component="img"
-              src={images.logo}
+              src={images.logowhite}
               alt="Logo"
               sx={{
                 width: 130,
@@ -364,7 +364,7 @@ export default function LoginModal() {
             </Typography>
             <Typography
               variant="body2"
-              sx={{ fontWeight: 500, opacity: 0.9, color: "primary.dark" }}
+              sx={{ fontWeight: 500, color: "primary.primary" }}
             >
               Experience the best in Movies and Events
             </Typography>
@@ -452,7 +452,7 @@ export default function LoginModal() {
               <Box
                 sx={{
                   py: 4,
-                  px: 5,
+                  px: { xs: 0, sm: 2, md: 5 },
                   textAlign: "left",
                   color: "#fff",
                 }}
@@ -468,7 +468,11 @@ export default function LoginModal() {
                   If you don’t have an account yet, we’ll create one for you
                 </Typography>
                 <Box display="flex" gap={1} mt={3}>
-                  <TextField sx={{ width: "15%" }} value="+91" disabled />
+                  <TextField
+                    sx={{ width: { xs: "25%", md: "15%" } }}
+                    value="+91"
+                    disabled
+                  />
                   <TextField
                     fullWidth
                     name="mobile"

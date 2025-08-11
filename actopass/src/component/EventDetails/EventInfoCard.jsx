@@ -21,7 +21,7 @@ export default function EventInfoCard({
   BookingOptions,
 }) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const isCombo =
     Eventmaster.IsComoboBook === "true" ||

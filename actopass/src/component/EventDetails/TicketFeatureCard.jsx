@@ -36,6 +36,7 @@ const TicketFeatureCard = () => {
         borderRadius: "16px",
         p: { xs: 2, sm: 3 },
         mt: { xs: 0, sm: 3 },
+        // mb: { xs: 3, sm: 3 },
         boxShadow: "none",
         border: "1px solid  #ddd",
       }}
@@ -43,7 +44,7 @@ const TicketFeatureCard = () => {
       <Typography
         variant="h6"
         fontWeight="bold"
-        sx={{ fontSize: { xs: "24px", md: "32px" } }}
+        sx={{ fontSize: { xs: "20px", md: "28px" },textAlign: "center" }}
         gutterBottom
       >
         FastTicket Your Reliable Ticket Partner
@@ -58,14 +59,28 @@ const TicketFeatureCard = () => {
               justifyContent={"space-between"}
               flexDirection={"column"}
             >
-              <Box mt={0.5} minWidth="32px" className="asSvgIcons">
+              <Box
+                mt={0.5}
+                textAlign={"center"}
+                minWidth="32px"
+                className="asSvgIcons"
+              >
                 {feature.icon}
               </Box>
               <Box>
-                <Typography fontWeight="bold" fontSize="0.95rem" gutterBottom>
+                <Typography
+                  fontWeight="bold"
+                  textAlign={"center"}
+                  fontSize="0.95rem"
+                  gutterBottom
+                >
                   {feature.title}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                  variant="body2"
+                  textAlign={"center"}
+                  color="text.secondary"
+                >
                   {feature.description}
                 </Typography>
               </Box>

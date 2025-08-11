@@ -79,6 +79,7 @@ import khelaiyalottiejson from "../../images/NavratriLottie/khelaiya.json";
 import TicketOptionDialog from "../../component/EventDetails/TicketOptionDialog";
 import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import { setTrackingId } from "../../Redux/Slice/trackingSlice";
+import PopupButton from "../../component/Navratri/PopupButton";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -486,7 +487,33 @@ export default function Navratridetails() {
                 {EventName || "No Event Title Found"}
               </Typography>
             </Box>
-            <Navratrisharemenu />
+            <Box
+              sx={{
+                display: {
+                  xs: "none !important",
+                  sm: "block !important",
+                  md: "block !important",
+                },
+              }}
+            >
+              <PopupButton
+                heading="Join as a Khelaiya!"
+                subheading="Excited to be a part of the Garba nights?
+                          Register as a Khelaiya only through our mobile app.
+                          Download now and secure your pass!"
+                images={[
+                  {
+                    src: images.playstoreimg,
+                    link: "https://play.google.com/store/apps/details?id=com.actopass&amp;pcampaignid=web_share",
+                  },
+                  {
+                    src: images.appstoreimg,
+                    link: "https://apps.apple.com/in/app/fast-tickets/id6504971466",
+                  },
+                ]}
+              />
+            </Box>
+            {/* <Navratrisharemenu /> */}
           </Container>
         </Box>
         {/* Main Content */}
@@ -519,30 +546,39 @@ export default function Navratridetails() {
                   </Grid>
 
                   {/* Event Info */}
-                  <Grid size={{ xs: 12, md: 6 }}>
+                  <Grid size={{ xs: 12, md: 6.5 }}>
                     <Stack spacing={2}>
                       {/* Vendor Name */}
-                      <Typography
-                        variant={isMdUp ? "h5" : "h6"}
-                        fontWeight={700}
-                        color="#fff"
+                      <Box
                         sx={{
-                          width: "max-content",
-                          maxWidth: "100%",
-                          py: 1,
-                          px: 3,
-
-                          background:
-                            "linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
-                          border: "3px solid transparent !important",
-                          borderRadius: "25px !important",
-                          fontWeight: "unset",
-                          fontFamily: "baltster !important",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
                         }}
                       >
-                        {Organizer?.OrganizerCompanyName ||
-                          "Weone's Presenting"}
-                      </Typography>
+                        <Typography
+                          variant={isMdUp ? "h5" : "h6"}
+                          fontWeight={700}
+                          color="#fff"
+                          sx={{
+                            width: "max-content",
+                            maxWidth: "100%",
+                            py: 1,
+                            px: 3,
+
+                            background:
+                              "linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
+                            border: "3px solid transparent !important",
+                            borderRadius: "25px !important",
+                            fontWeight: "unset",
+                            fontFamily: "baltster !important",
+                          }}
+                        >
+                          {Organizer?.OrganizerCompanyName ||
+                            "Weone's Presenting"}
+                        </Typography>
+                        <Navratrisharemenu />
+                      </Box>
 
                       {/* Event Title */}
                       <Typography
@@ -700,7 +736,7 @@ export default function Navratridetails() {
                     </Stack>
 
                     {/* Booking Info */}
-                    <Box sx={{ mt: 3 }}>
+                    <Box sx={{ mt: 3, width: "100%" }}>
                       <NavratriInfo
                         EventStartDate={EventStartDate}
                         EventEndDate={EventEndDate}
@@ -714,7 +750,7 @@ export default function Navratridetails() {
                           IsSessionPass: Eventmaster?.IsSessionPass,
                         }}
                         onBookNowClick={handleBookClick}
-                        sx={{ width: "100%" }}
+                        sx={{ width: "100%", maxWidth: "100%", m: "0 auto" }}
                       />
 
                       {/* <TicketOptionDialog
@@ -723,6 +759,34 @@ export default function Navratridetails() {
                         onSelect={handleSelect}
                         eventMaster={Eventmaster}
                       /> */}
+                    </Box>
+                    <Box
+                      sx={{
+                        mt: 2,
+                        display: {
+                          xs: "block !important",
+                          sm: "none !important",
+                          md: "none !important",
+                        },
+                      }}
+                    >
+                      <PopupButton
+                        // sx={{ width: "35% !important" }}
+                        heading="Join as a Khelaiya!"
+                        subheading="Excited to be a part of the Garba nights?
+                          Register as a Khelaiya only through our mobile app.
+                          Download now and secure your pass!"
+                        images={[
+                          {
+                            src: images.playstoreimg,
+                            link: "https://play.google.com/store/apps/details?id=com.actopass&amp;pcampaignid=web_share",
+                          },
+                          {
+                            src: images.appstoreimg,
+                            link: "https://apps.apple.com/in/app/fast-tickets/id6504971466",
+                          },
+                        ]}
+                      />
                     </Box>
                   </Grid>
                 </Grid>

@@ -7,14 +7,14 @@ export default function LogoCenter() {
     <>
       {/* Welcome!! */}
       <Container maxWidth="lg" sx={{ maxWidth: 800, mb: { xs: 3, md: 6 } }}>
-        <Box sx={{ py: 1 }}>
+        <Box sx={{ py: 2 }}>
           {/* Welcome Section */}
           <Box sx={{ maxWidth: 800 }}>
             <Typography
-              variant="h4"
+              variant="h5"
               fontWeight="bold"
               gutterBottom
-              sx={{ fontSize: { xs: "24px", md: "32px" } }}
+              // sx={{ fontSize: { xs: "24px", md: "32px" } }}
             >
               Welcome!!
             </Typography>
@@ -51,9 +51,9 @@ export default function LogoCenter() {
           <Grid
             container
             justifyContent="space-between"
-            spacing={{ xs: 0, md: 10 }}
+            spacing={{ xs: 0, sm: 2, md: 10 }}
           >
-            <Grid size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -68,7 +68,8 @@ export default function LogoCenter() {
                 <img src={images.logocenter} alt="Google Play" width={"100%"} />
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, md: 6 }}>
+
+            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -77,8 +78,7 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  pt: 3,
-                  pb: 3,
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img src={images.logocenter1} alt="App Store" width={"100%"} />
@@ -88,11 +88,13 @@ export default function LogoCenter() {
         </Container>
       </Box>
 
+      {/* ----------------------------------------------------------------------------------------- */}
+
       {/* FastTicket Main Logo usage guide */}
       <Container maxWidth="lg" sx={{ maxWidth: 1200, mb: { xs: 3, md: 6 } }}>
-        <Box>
+        <Box sx={{ py: 1 }}>
           {/* Welcome Section */}
-          <Box>
+          <Box sx={{ maxWidth: 800 }}>
             <Typography variant="h5" fontWeight="bold" gutterBottom>
               FastTicket Main Logo usage guide
             </Typography>
@@ -113,9 +115,9 @@ export default function LogoCenter() {
           <Grid
             container
             justifyContent="space-evenly"
-            spacing={{ xs: 0, md: 10 }}
+            spacing={{ xs: 0, sm: 2, md: 10 }}
           >
-            <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, sm: 4, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -124,8 +126,7 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  py: { xs: 3, md: 6 },
-                  mb: { xs: 3, md: 6 },
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img
@@ -135,7 +136,7 @@ export default function LogoCenter() {
                 />
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, sm: 4, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -144,14 +145,13 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  py: { xs: 3, md: 6 },
-                  mb: { xs: 3, md: 6 },
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img src={images.logocenter3} alt="App Store" width={"100%"} />
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, sm: 4, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -160,8 +160,7 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  py: { xs: 0, md: 6 },
-                  mb: { xs: 3, md: 6 },
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img src={images.logocenter4} alt="App Store" width={"100%"} />
@@ -171,9 +170,11 @@ export default function LogoCenter() {
         </Container>
       </Box>
 
+      {/* ================================================================================================== */}
+
       {/* Maintaining Shape and Proportions */}
-      <Container maxWidth="lg" sx={{ maxWidth: 1200, mb: 6 }}>
-        <Box>
+      <Container maxWidth="lg" sx={{ maxWidth: 1200, mb: { xs: 0, md: 6 } }}>
+        <Box sx={{ py: 1 }}>
           {/* Welcome Section */}
           <Box sx={{ maxWidth: 1200, mb: { xs: 3, md: 6 } }}>
             <Typography variant="h5" fontWeight="bold" gutterBottom>
@@ -193,8 +194,8 @@ export default function LogoCenter() {
       </Container>
 
       {/* Size */}
-      <Container maxWidth="lg" sx={{ maxWidth: 1200, mb: { xs: 3, md: 6 } }}>
-        <Box>
+      <Container maxWidth="lg" sx={{ maxWidth: 1200, mb: { xs: 0, md: 6 } }}>
+        <Box sx={{ py: 1 }}>
           {/* Welcome Section */}
           <Box>
             <Typography variant="h5" fontWeight="bold" gutterBottom>
@@ -213,14 +214,14 @@ export default function LogoCenter() {
       </Container>
 
       {/* App Store Block -- 2 images */}
-      <Box sx={{ mb: { xs: 3, md: 6 } }}>
+      <Box sx={{ py: { xs: 3, md: 6 }, mb: { xs: 0, md: 6 } }}>
         <Container>
           <Grid
             container
             justifyContent="space-evenly"
-            spacing={{ xs: 0, md: 10 }}
+            spacing={{ xs: 0, sm: 2, md: 10 }}
           >
-            <Grid size={{ xs: 12, md: 8 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 8 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -229,8 +230,7 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  py: { xs: 3, md: 6 },
-                  mb: { xs: 3, md: 6 },
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img
@@ -240,7 +240,7 @@ export default function LogoCenter() {
                 />
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -249,8 +249,7 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  py: { xs: 3, md: 6 },
-                  mb: { xs: 0, md: 6 },
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img src={images.logocenter6} alt="App Store" width={"100%"} />
@@ -259,6 +258,8 @@ export default function LogoCenter() {
           </Grid>
         </Container>
       </Box>
+
+      {/* ----------------------------------------------------------------------------------------------------------------- */}
 
       {/* Colour & App store block -- 3 images */}
       <Box
@@ -286,9 +287,9 @@ export default function LogoCenter() {
           <Grid
             container
             justifyContent="space-evenly"
-            spacing={{ xs: 0, md: 10 }}
+            spacing={{ xs: 0, sm: 2, md: 10 }}
           >
-            <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, sm: 4, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -297,8 +298,7 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  pt: 3,
-                  pb: 3,
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img
@@ -308,7 +308,7 @@ export default function LogoCenter() {
                 />
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, sm: 4, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -317,14 +317,13 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  pt: 3,
-                  pb: 3,
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img src={images.logocenter8} alt="App Store" width={"100%"} />
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, sm: 4, md: 4 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -333,8 +332,7 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  pt: 3,
-                  pb: 3,
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img src={images.logocenter9} alt="App Store" width={"100%"} />
@@ -361,9 +359,9 @@ export default function LogoCenter() {
           <Grid
             container
             justifyContent="space-evenly"
-            spacing={{ xs: 0, md: 10 }}
+            spacing={{ xs: 0, sm: 2, md: 10 }}
           >
-            <Grid size={{ xs: 12, md: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -372,8 +370,7 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  pt: 3,
-                  pb: 3,
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img
@@ -383,7 +380,7 @@ export default function LogoCenter() {
                 />
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, md: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -392,14 +389,13 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  pt: 3,
-                  pb: 3,
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img src={images.logocenter11} alt="App Store" width={"100%"} />
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, md: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -408,14 +404,13 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  pt: 3,
-                  pb: 3,
+                  py: { xs: 3, md: 3 },
                 }}
               >
                 <img src={images.logocenter12} alt="App Store" width={"100%"} />
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, md: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -435,11 +430,13 @@ export default function LogoCenter() {
         </Container>
       </Box>
 
+      {/* ================================================================================================================================== */}
+
       {/* FastTicket Main logo: Wrong Placement on banners and flyers */}
-      <Container maxWidth="lg" sx={{ mb: { xs: 3, md: 6 } }}>
+      <Container maxWidth="lg" sx={{ mb: { xs: 0, md: 6 } }}>
         <Box>
           {/* Welcome Section */}
-          <Box sx={{ maxWidth: 1200 }}>
+          <Box sx={{ maxWidth: 1200, mb: { xs: 3, md: 6 } }}>
             <Typography variant="h5" fontWeight="bold" gutterBottom>
               FastTicket Main logo: Wrong
             </Typography>
@@ -468,8 +465,7 @@ export default function LogoCenter() {
                   gap: 3,
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  pt: 3,
-                  pb: 3,
+                  py: { xs: 2, md: 3 },
                 }}
               >
                 <img

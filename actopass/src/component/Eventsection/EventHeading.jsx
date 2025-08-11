@@ -25,7 +25,7 @@ export default function EventHeading({
         sx={{
           textAlign: "left",
           // mt: 6,
-          mt: 4,
+          mt: { xs: 3, md: 4 },
           display: "flex",
           justifyContent: "space-between",
         }}

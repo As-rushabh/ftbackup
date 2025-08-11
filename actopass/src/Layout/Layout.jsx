@@ -163,30 +163,32 @@ export default function Layout() {
       {/* HEADER */}
       {!hideLayout && (
         <Container maxWidth="lg">
-          <Grid container spacing={2} py={{ xs: 2, md: 3 }} alignItems="center">
+          <Grid container spacing={{xs: 0, sm: 0, md: 2}} py={{ xs: 2, md: 3 }} alignItems="center" justifyContent="space-between">
             {/* Logo */}
-            <Grid size={{ xs: 6, md: 2 }}>
-              <img
+            <Grid size={{ xs: 6, sm: 0, md: 2 }}>
+              <Box
+                component="img"
                 onClick={handleLogoClick}
                 src={Logoimg}
                 alt="Logo"
-                style={{
+                sx={{
                   maxWidth: "90%",
                   height: "auto",
                   cursor: "pointer",
                   verticalAlign: "bottom",
+                  display: { xs: "none", sm: "none", md: "block" },
                 }}
               />
             </Grid>
             {/* Search */}
-            <Grid size={{ xs: 12, md: 7 }}>
+            <Grid size={{ xs: 7, sm: 7, md: 7 }}>
               <Box
                 ref={wrapperRef}
                 sx={{
                   position: "relative",
-                  maxWidth: "800px",
+                  maxWidth: { xs: "100%", sm: "100%", md:"800px"},
                   display: "flex",
-                  justifyContent: "flex-end",
+                  justifyContent: {xs: "flex-start", sm: "flex-start", md: "flex-end"},
                 }}
               >
                 <SearchBar
@@ -209,7 +211,7 @@ export default function Layout() {
                     sx={{
                       position: "absolute",
                       top: "100%",
-                      left: "30px",
+                      left: { xs:"00px", sm:"0px", md:"30px" },
                       width: "100%",
                       zIndex: 12,
                     }}
@@ -227,8 +229,7 @@ export default function Layout() {
                 )}
               </Box>
             </Grid>
-            <Grid
-              size={{ xs: 12, md: 3 }}
+            <Grid size={{ xs: 5, sm: 5, md: 3 }}
               sx={{
                 display: "flex",
                 justifyContent: "flex-end",

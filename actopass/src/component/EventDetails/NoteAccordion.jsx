@@ -23,8 +23,9 @@ export const NoteAccordion = ({ Note }) => {
             display: "none",
           },
           px: 0,
+          margin: "0px !important"
         }}
-        mt={2}
+        // mt={2}
       >
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
@@ -39,7 +40,7 @@ export const NoteAccordion = ({ Note }) => {
             py: 0,
           }}
         >
-          <Typography fontWeight={600} variant="h6">Note</Typography>
+          <Typography m={0} fontWeight={600} variant="h6">Note</Typography>
         </AccordionSummary>
         <AccordionDetails>
           {Note ? (

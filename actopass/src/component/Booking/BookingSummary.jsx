@@ -89,7 +89,6 @@ const BookingSummary = () => {
     return location?.state?.bookingData || null;
   });
 
-  console.log("bookingsummary", bookingData);
 
   // useEffect(() => {
   //   if (!bookingData) {
@@ -446,7 +445,7 @@ const BookingSummary = () => {
         IpAddress,
         Mobile_LoginId,
         // PaymentGatWayType,
-        // PhonepeDetails,
+        PhonepeDetails,
         // RozarPayDetails,
       };
       try {
@@ -456,7 +455,7 @@ const BookingSummary = () => {
         //   enqueueSnackbar("Payment failed. Try again.", { variant: "error" });
         // }
 
-        if (PaymentGatWayType === "Phonepe1234") {
+        if (PaymentGatWayType === "Phonepe123") {
           const res = await createPayment(paymentData).unwrap();
           if (res?.redirectUrl) {
             window.location.replace(res.redirectUrl);
@@ -620,11 +619,11 @@ const BookingSummary = () => {
         </Backdrop>
       )}
 
-      <Box sx={{ width: "100%", bgcolor: "#f9f9fb", py: { xs: 2, md: 2 } }}>
-        <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
+      <Box sx={{ width: "100%", bgcolor: "#f9f9fb", py: { xs: 2, md: 2,  } }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 0, md: 0 } }}>
           <Grid container spacing={3} justifyContent="center">
             {/* Left section */}
-            <Grid size={{ xs: 12, md: 7 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 7 }}>
               <Paper
                 variant="outlined"
                 sx={{
@@ -636,18 +635,24 @@ const BookingSummary = () => {
                 }}
               >
                 <Box mb={3}>
-                  <Typography variant="h6" fontWeight={700} gutterBottom>
+                  <Typography
+                    variant="h6"
+                    fontWeight={700}
+                    gutterBottom
+                    sx={{ textAlign: { xs: "center", md: "left" } }}
+                  >
                     {bookingData?.eventName}
                   </Typography>
                   {/* Responsive Portrait Container */}
                   <Box
                     sx={{
-                      width: { xs: "280px", sm: "290px" },
-                      aspectRatio: "3 / 4",
+                      width: { xs: "280px", sm: "100%", md: "60%" },
+                      // aspectRatio: "3 / 4",
                       maxWidth: "100%",
                       marginBottom: "20px",
                       borderRadius: 3,
                       overflow: "hidden",
+                      m: { xs: "0 auto 16px auto", md: "0 0 16px 0" },
                     }}
                   >
                     <Box
@@ -672,10 +677,16 @@ const BookingSummary = () => {
                     variant="body2"
                     color="text.secondary"
                     gutterBottom
+                    sx={{ textAlign: { xs: "center", md: "left", mt: 2 } }}
                   >
                     {bookingData?.venue}
                   </Typography>
-                  <Typography variant="body2" color="text.primary" gutterBottom>
+                  <Typography
+                    variant="body2"
+                    color="text.primary"
+                    gutterBottom
+                    sx={{ textAlign: { xs: "center", sm: "", md: "left" } }}
+                  >
                     {bookingData.date
                       ?.split(", May")
                       .map((part, index) =>
@@ -700,7 +711,7 @@ const BookingSummary = () => {
                     </Typography>
 
                     <Grid container spacing={2}>
-                      <Grid size={{ xs: 12, sm: 6 }}>
+                      <Grid size={{ xs: 12, sm: 12, md: 6 }}>
                         <TextField
                           label="Phone Number"
                           fullWidth
@@ -710,18 +721,18 @@ const BookingSummary = () => {
                           type="tel"
                           inputProps={{ maxLength: 15 }}
                           error={phone.length > 0 && !/^\d{10}$/.test(phone)}
-                          helperText={
-                            phone.length > 0 && !/^\d{10}$/.test(phone)
-                              ? "Please enter a valid 10-digit phone number."
-                              : " "
-                          }
+                          // helperText={
+                          //   phone.length > 0 && !/^\d{10}$/.test(phone)
+                          //     ? "Please enter a valid 10-digit phone number."
+                          //     : " "
+                          // }
                           disabled={Boolean(user?.MobileNo)}
                           variant="outlined"
                           size="small"
                         />
                       </Grid>
 
-                      <Grid size={{ xs: 12, sm: 6 }}>
+                      <Grid size={{ xs: 12, sm: 12, md: 6 }}>
                         <TextField
                           label="Email (optional)"
                           fullWidth
@@ -748,7 +759,7 @@ const BookingSummary = () => {
             </Grid>
 
             {/* Right summary */}
-            <Grid size={{ xs: 12, md: 5 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 5 }}>
               <Box sx={{ position: "sticky", top: 90 }}>
                 <Paper
                   elevation={3}

@@ -91,55 +91,58 @@ export default function DiscountEvents() {
     });
   }, [offers, search, activeFilter]);
 
-  const placeholderTexts = [
-    // "Search offers by description...",
-    // "Search offers by code...",
-    "Find your best deal here...",
-  ];
+  // =================================== Offer Animation text field start ===================================
 
-  // ✅ Typing Animation Start
-  const [placeholder, setPlaceholder] = useState("");
-  const [textIndex, setTextIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
+  // const placeholderTexts = [
+  //   // "Search offers by description...",
+  //   // "Search offers by code...",
+  //   "Find your best deal here...",
+  // ];
 
-  useEffect(() => {
-    const currentText = placeholderTexts[textIndex];
-    const updatedText = isDeleting
-      ? currentText.substring(0, charIndex - 1)
-      : currentText.substring(0, charIndex + 1);
+  // // ✅ Typing Animation Start
+  // const [placeholder, setPlaceholder] = useState("");
+  // const [textIndex, setTextIndex] = useState(0);
+  // const [charIndex, setCharIndex] = useState(0);
+  // const [isDeleting, setIsDeleting] = useState(false);
 
-    setPlaceholder(updatedText);
+  // useEffect(() => {
+  //   const currentText = placeholderTexts[textIndex];
+  //   const updatedText = isDeleting
+  //     ? currentText.substring(0, charIndex - 1)
+  //     : currentText.substring(0, charIndex + 1);
 
-    // Set typing speed (same for all phrases)
-    let typingSpeed = 120; // Type one character every 120ms (~25–30 chars in ~3.6s)
-    let delayAfterFullText = 1000; // Wait after full typing
-    let delayAfterDelete = 1000; // Wait before starting next
+  //   setPlaceholder(updatedText);
 
-    const isTypingComplete = !isDeleting && updatedText === currentText;
-    const isDeletingComplete = isDeleting && updatedText === "";
+  //   // Set typing speed (same for all phrases)
+  //   let typingSpeed = 120; // Type one character every 120ms (~25–30 chars in ~3.6s)
+  //   let delayAfterFullText = 1000; // Wait after full typing
+  //   let delayAfterDelete = 1000; // Wait before starting next
 
-    const timer = setTimeout(
-      () => {
-        if (isTypingComplete) {
-          setIsDeleting(true);
-        } else if (isDeletingComplete) {
-          setIsDeleting(false);
-          setTextIndex((prev) => (prev + 1) % placeholderTexts.length);
-        } else {
-          setCharIndex((prev) => prev + (isDeleting ? -1 : 1));
-        }
-      },
-      isTypingComplete
-        ? delayAfterFullText
-        : isDeletingComplete
-        ? delayAfterDelete
-        : typingSpeed
-    );
+  //   const isTypingComplete = !isDeleting && updatedText === currentText;
+  //   const isDeletingComplete = isDeleting && updatedText === "";
 
-    return () => clearTimeout(timer);
-  }, [charIndex, isDeleting, textIndex]);
+  //   const timer = setTimeout(
+  //     () => {
+  //       if (isTypingComplete) {
+  //         setIsDeleting(true);
+  //       } else if (isDeletingComplete) {
+  //         setIsDeleting(false);
+  //         setTextIndex((prev) => (prev + 1) % placeholderTexts.length);
+  //       } else {
+  //         setCharIndex((prev) => prev + (isDeleting ? -1 : 1));
+  //       }
+  //     },
+  //     isTypingComplete
+  //       ? delayAfterFullText
+  //       : isDeletingComplete
+  //       ? delayAfterDelete
+  //       : typingSpeed
+  //   );
 
+  //   return () => clearTimeout(timer);
+  // }, [charIndex, isDeleting, textIndex]);
+
+  // ======================================= Offer Animation text field end ===================================
 
   return (
     <>
@@ -156,8 +159,27 @@ export default function DiscountEvents() {
         <Box>
           {/* Search Input */}
           <Box display="flex" justifyContent="flex-start" mb={3}>
-            <TextField
+            {/* <TextField
               placeholder={placeholder} // ✅ using animated placeholder
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon color="action" />
+                  </InputAdornment>
+                ),
+              }}
+              sx={{
+                width: "100%",
+                maxWidth: 500,
+                backgroundColor: "#fff",
+                borderRadius: 2,
+                boxShadow: 1,
+              }}
+            /> */}
+            <TextField
+              placeholder="Search offers by description or code..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               InputProps={{

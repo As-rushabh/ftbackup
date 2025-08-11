@@ -43,6 +43,7 @@ const TicketOptionButton = ({ icon, title, subtitle, onClick, bgColor }) => {
     <Paper
       elevation={3}
       sx={{
+        mb: 3,
         borderRadius: 3,
         overflow: "hidden",
         transition: "transform 0.3s ease",
@@ -61,6 +62,7 @@ const TicketOptionButton = ({ icon, title, subtitle, onClick, bgColor }) => {
           px: 2,
           py: 2,
           borderRadius: 3,
+
           backgroundColor: "#f8f9fa",
           transition: "all 0.3s",
           "&:hover": {

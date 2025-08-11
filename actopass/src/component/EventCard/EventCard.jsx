@@ -51,7 +51,7 @@ export default function EventCard({ data }) {
   const randomColor = data?.RandomColor || "#E3F2FD";
 
   return (
-    <Grid size={{ xs: 6, sm: 6, md: 3 }} sx={styles.gridItem}>
+    <Grid size={{ xs: 6, sm: 4, md: 3 }} sx={styles.gridItem}>
       <Card onClick={handleClick} sx={styles.card}>
         <CardMedia
           component="img"
@@ -126,7 +126,7 @@ const styles = {
   cardMedia: {
     width: "100%",
     height: "auto",
-    aspectRatio: "4 / 5",
+    // aspectRatio: "4 / 5",
     objectFit: "cover",
     borderBottom: "1px solid #eee",
   },
@@ -152,7 +152,7 @@ const styles = {
     color: theme.palette.text.secondary,
     fontSize: "0.85rem",
     mb: 1,
-    "@media (max-width:500px)": {
+    "@media (max-width:899px)": {
       display: "none",
     },
   },

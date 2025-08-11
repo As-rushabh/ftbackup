@@ -36,7 +36,7 @@ export default function EventPlanner() {
 
   return (
     <>
-      <Box sx={{ mt: { xs: 5, md  : 8 }, mb: { xs: 5, md: 8 } }}>
+      <Box sx={{ mt: { xs: 3, md  : 8 }, mb: { xs: 3, md: 8 } }}>
         <EventHeading
           planner1={planner1}
           planner2={planner2}

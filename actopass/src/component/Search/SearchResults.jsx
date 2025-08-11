@@ -110,13 +110,13 @@ const SearchResults = ({
             justifyContent: "flex-start",
           }}
         >
-          {results.slice(0, 3).map((item) => (
+          {results.slice(0, 2).map((item) => (
             <Card
               key={item.EventMasterid}
               onClick={() => handleCardClick(item)}
               sx={{
                 width: "100%",
-                maxWidth: "195px",
+                maxWidth: { xs: "100px", sm: "160px", md: "195px" },
                 border: "1px solid #e8acfbff",
                 borderRadius: 2,
                 boxShadow: theme.shadows[1],

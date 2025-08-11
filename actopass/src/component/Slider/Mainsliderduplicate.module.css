@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 8px;
+  /* padding: 8px; */
   box-sizing: border-box;
   height: 100%;
   width: 100%;
@@ -22,11 +22,12 @@
 .youtubeContainer,
 video {
   width: 100%;
-  height: 480px;
+  height: 420px;
   object-fit: cover;
   border-radius: 12px;
   background: #000;
 }
+
 .slideOverlay {
   position: absolute;
   bottom: 0;
@@ -36,16 +37,19 @@ video {
   background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
   z-index: 1;
 }
+
 .swiper-slide a {
   width: -webkit-fill-available;
   width: inherit;
 }
+
 .youtubeContainer {
   width: 100%;
   height: 480px;
   overflow: hidden;
   background-color: transparent;
 }
+
 .youtubeIframe {
   width: -webkit-fill-available;
   position: absolute;
@@ -58,15 +62,18 @@ video {
   border-radius: 12px;
   background-color: transparent;
 }
+
 .html5-video-player:not(.ytp-transparent),
 .html5-video-player.unstarted-mode,
 .html5-video-player.ad-showing,
 .html5-video-player.ended-mode {
   background-color: #ffffff !important;
 }
+
 .youtubeWrapper:hover {
   transform: none !important;
 }
+
 .sliderWrapper {
   width: 100%;
   /* max-width: 1280px; */
@@ -74,6 +81,7 @@ video {
   position: relative;
   overflow: visible;
 }
+
 /* .slideWrapper:hover {
   transform: translateY(-5px);
 } */
@@ -135,7 +143,7 @@ video {
   cursor: not-allowed;
 }
 
-/* Custom pagination bullets */
+/* Custom pagination bullets
 .swiper-pagination-bullet {
   width: 10px;
   height: 10px;
@@ -145,11 +153,31 @@ video {
   top: 95%;
 }
 
-.swiper-pagination-bullet-active {
-  background: #fff;
+.sliderWrapper .swiper-pagination-bullet-active {
+  background: #fff !important;
   width: 30px;
   border-radius: 5px;
+} */
+ :global(.swiper-pagination-bullet) {
+   width: 10px;
+   height: 8px;
+   background: rgba(255, 255, 255, 0.5);
+   opacity: 1;
+   transition: all 0.3s ease;
+   top: 95%;
+ }
+
+ :global(.swiper-pagination-bullet-active) {
+   background: #fff !important;
+   width: 30px;
+    height: 8px;
+   border-radius: 5px;
+ }
+:global(.swiper-pagination) {
+  bottom: 20px !important;
+  /* You can increase this value */
 }
+
 
 @media screen and (max-width: 768px) {
   .commonMedia {
@@ -172,7 +200,8 @@ video {
 
 @media screen and (max-width: 480px) {
   .commonMedia {
-    max-height: 200px;
+    /* max-height: 200px; */
+    max-height: max-content;
     border-radius: 8px;
   }
 

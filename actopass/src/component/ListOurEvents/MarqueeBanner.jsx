@@ -9,10 +9,10 @@ const MarqueeBanner = () => {
         width: "100%",
         overflow: "hidden",
         backgroundColor: "black",
-        transform: "rotate(-5deg)",
+        transform: "rotate(-3deg)",
         py: 1,
-        mt: 3,
-        mb: 3,
+        mt: 0,
+        mb: 5,
       }}
     >
       <Box

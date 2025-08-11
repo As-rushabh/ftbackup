@@ -26,7 +26,7 @@ export default function RfImg() {
     >
       <Container maxWidth="lg">
         {/* Header Section */}
-        <Box textAlign="center" mb={6}>
+        <Box textAlign="center" mb={{ xs: 1, sm: 1, md: 5 }}>
           <img src={images.rfidpass} alt="Logo" style={{ width: 60 }} />
           <Typography variant="h5" fontWeight="bold" mt={2}>
             RFID PASS System
@@ -51,13 +51,13 @@ export default function RfImg() {
           spacing={4}
           alignItems="center"
           justifyContent="center"
-          mb={5}
+          mb={{ xs: 2, sm: 3, md: 5 }}
         >
-          <Grid size={{ xs: 12, md: 6 }}>
+          <Grid size={{ xs: 12, md: 6 }} sx={{ textAlign: "center" }}>
             <img
               src={images.rfidmachine}
               alt="RFID Scan"
-              style={{ width: "100%", maxWidth: 500 }}
+              style={{ width: "100%", maxWidth: 500, textAlign: "center" }}
             />
           </Grid>
           <Grid size={{ xs: 12, md: 6 }} style={{ textAlign: "center" }}>
