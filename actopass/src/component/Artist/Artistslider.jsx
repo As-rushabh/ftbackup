@@ -194,6 +194,10 @@ export default function Artistslider() {
                               height: "100%",
                               objectFit: "cover",
                             }}
+                            onError={(e) => {
+                              e.target.onerror = null;
+                              e.target.src = images.nofound;
+                            }}
                           />
                         </Box>
                       </Link>

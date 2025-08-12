@@ -27,7 +27,7 @@ const LottieSlider = ({ artists = [] }) => {
       try {
         const animations = await Promise.all(
           artists.map(async (artist) => {
-            const apiUrl = `http://localhost:9000/api/artist-json?filePath=${encodeURIComponent(
+            const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
               artist.ArtistImage
             )}`;
             const res = await fetch(apiUrl);
@@ -95,8 +95,8 @@ const LottieSlider = ({ artists = [] }) => {
           }}
         >
           <Swiper
-            loop
-            centeredSlides={true}
+            loop={lottieAnimations.length > 1}
+            centeredSlides
             slidesPerView={1}
             autoplay={{
               delay: 4000,

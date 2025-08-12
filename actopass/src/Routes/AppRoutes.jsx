@@ -12,6 +12,7 @@ import Tickitlayout from "../Layout/Tickitlayout";
 import PhonePeRedirectHandler from "../component/Booking/PhonePepedirectHandler";
 import RozorPaymentSuccess from "../component/Booking/RozorPaymentSuccess";
 import ErrorPage from "../pages/ErrorPage";
+
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
 const About = Loadable(lazy(() => import("../pages/About")));
@@ -41,6 +42,9 @@ const BookingFlow = Loadable(
 );
 const ArtistDetailsPage = Loadable(
   lazy(() => import("../component/Artist/ArtistDetailsPage"))
+);
+const OrganizerDetailsPage = Loadable(
+  lazy(() => import("../component/Artist/OrganizerDetailsPage"))
 );
 const ServicesLayout = Loadable(lazy(() => import("../Layout/ServicesLayout")));
 const RFID = Loadable(lazy(() => import("../pages/Services/RFID")));
@@ -106,6 +110,7 @@ export default function AppRoutes() {
         { path: "navratri/:eventMasterId", element: <Navratridetails /> },
         { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
         { path: "/artist/:id", element: <ArtistDetailsPage /> },
+        { path: "/organizer/:id", element: <OrganizerDetailsPage /> },
         { path: "/search", element: <SearchPage /> },
         { path: "discounts-offers", element: <DiscountEvents /> },
         {

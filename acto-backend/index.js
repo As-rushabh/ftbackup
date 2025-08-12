@@ -990,9 +990,9 @@ app.post("/gateway/contactus", async (req, res) => {
     res.status(500).json({ message: "Server error while submitting form" });
   }
 });
-app.get("/api/artist-json", async (req, res) => {
+app.get("/gateway/artist-json", async (req, res) => {
   try {
-    const filePath = decodeURIComponent(req.query.filePath); // FIX: decode
+    const filePath = decodeURIComponent(req.query.filePath); 
     const response = await fetch(filePath);
     if (!response.ok) {
       return res.status(response.status).json({ error: "Failed to fetch" });

@@ -37,7 +37,7 @@ const FooterBanner = () => {
           direction={{ xs: "column", md: "row" }}
         >
           {/* Left Side - Logo and Text */}
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Stack
               direction="row"
               alignItems="flex-start"
@@ -69,7 +69,7 @@ const FooterBanner = () => {
           </Grid>
 
           {/* Center - Chat */}
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Stack
               direction="column"
               spacing={2}
@@ -97,7 +97,7 @@ const FooterBanner = () => {
           </Grid>
 
           {/* Right Side - Hotline */}
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Box textAlign="left" sx={{ maxWidth: 250 }}>
               <Typography variant="h6" color="#848484" fontWeight="bold">
                 Ticket hotline

@@ -53,7 +53,7 @@ const CountdownTimer = ({ targetDate }) => {
       sx={{ marginTop: "24px !important" }}
     >
       {timeUnits.map((unit, index) => (
-        <Grid item key={unit} sx={{ display: "flex", alignItems: "center" }}>
+        <Grid key={unit} sx={{ display: "flex", alignItems: "center" }}>
           <Box
             sx={{
               textAlign: "center",

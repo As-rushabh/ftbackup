@@ -32,8 +32,8 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
     if (type === "artist" && item.ArtistMasterid) {
       navigate(`/artist/${item.ArtistMasterid}`);
     }
-    if (type === "organizer" && item.Organizerid) {
-      navigate(`/organizer/${item.Organizerid}`);
+    if (type === "organizer" && item.OrganizerLoginid) {
+      navigate(`/organizer/${item.OrganizerLoginid}`, { state: item });
     }
   };
 
@@ -180,6 +180,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                               whiteSpace: "nowrap",
                               overflow: "hidden",
                               textOverflow: "ellipsis",
+                            
                             }}
                           >
                             {item.OrganizerName}
