@@ -16,11 +16,16 @@ const ORDER_FILE = "orders.json";
 
 // Read order data
 const readOrders = () => {
-  if (fs.existsSync(ORDER_FILE)) {
-    const data = fs.readFileSync(ORDER_FILE);
-    return JSON.parse(data);
+  try {
+    if (fs.existsSync(ORDER_FILE)) {
+      const data = fs.readFileSync(ORDER_FILE, "utf8");
+      return JSON.parse(data);
+    }
+  } catch (err) {
+    console.error("Invalid orders.json, resetting file:", err);
+    writeOrders([]);
+    return [];
   }
-  return [];
 };
 
 // Write order data
