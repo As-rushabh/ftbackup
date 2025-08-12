@@ -1,118 +1,13 @@
 [
   {
-    "order_id": "order_R2kDpHhKylQeq8",
-    "amount": 95000,
+    "order_id": "order_R4PRXRvNKNXqBU",
+    "amount": 420000,
     "currency": "INR",
-    "receipt": "receipt#1",
+    "receipt": "receipt_1754998701697",
     "status": "paid",
     "notes": {},
-    "created_at": "2025-08-08T06:39:56.698Z",
-    "payment_id": "pay_R2kDxe33rRUgRO",
-    "paid_at": "2025-08-08T06:40:18.763Z"
-  },
-  {
-    "order_id": "order_R2kULNbe2FHTWG",
-    "amount": 90000,
-    "currency": "INR",
-    "receipt": "receipt_1754636133992",
-    "status": "paid",
-    "notes": {},
-    "created_at": "2025-08-08T06:55:34.908Z",
-    "payment_id": "pay_R2kUbWz1uGx12D",
-    "paid_at": "2025-08-08T06:56:04.831Z"
-  },
-  {
-    "order_id": "order_R2lVtKszoticIW",
-    "amount": 90000,
-    "currency": "INR",
-    "receipt": "receipt_1754639743664",
-    "status": "paid",
-    "notes": {},
-    "created_at": "2025-08-08T07:55:44.424Z",
-    "payment_id": "pay_R2lW9CBBro4Vot",
-    "paid_at": "2025-08-08T07:56:14.214Z"
-  },
-  {
-    "order_id": "order_R2lZ72yAUxeOtI",
-    "amount": 100000,
-    "currency": "INR",
-    "receipt": "receipt_1754639927179",
-    "status": "paid",
-    "notes": {},
-    "created_at": "2025-08-08T07:58:47.412Z",
-    "payment_id": "pay_R2la0HWdhSs5Vw",
-    "paid_at": "2025-08-08T07:59:54.037Z"
-  },
-  {
-<<<<<<< HEAD
-    "order_id": "order_R3x1gIC6g6Q3CO",
-    "amount": 79900,
-    "currency": "INR",
-    "receipt": "receipt_1754898627242",
-    "status": "created",
-    "notes": {},
-    "created_at": "2025-08-11T07:50:28.214Z"
-  },
-  {
-    "order_id": "order_R40YreiXlYz0SQ",
-    "amount": 1400000,
-    "currency": "INR",
-    "receipt": "receipt_1754911076572",
-    "status": "paid",
-    "notes": {},
-    "created_at": "2025-08-11T11:17:57.614Z",
-    "payment_id": "pay_R40Z1Rs3kNFy1I",
-    "paid_at": "2025-08-11T11:18:22.207Z"
-  },
-  {
-    "order_id": "order_R422NH8U2MTkhu",
-    "amount": 250000,
-    "currency": "INR",
-    "receipt": "receipt_1754916273966",
-    "status": "paid",
-    "notes": {},
-    "created_at": "2025-08-11T12:44:35.388Z",
-    "payment_id": "pay_R422ZiKweDak0E",
-    "paid_at": "2025-08-11T12:45:02.257Z"
-=======
-    "order_id": "order_R2lgflXtLJWBIj",
-    "amount": 170000,
-    "currency": "INR",
-    "receipt": "receipt_1754640356500",
-    "status": "paid",
-    "notes": {},
-    "created_at": "2025-08-08T08:05:56.655Z",
-    "payment_id": "pay_R2lgmYBgZpJlFu",
-    "paid_at": "2025-08-08T08:06:19.134Z"
-  },
-  {
-    "order_id": "order_R3vDZoWiMSR1no",
-    "amount": 50000,
-    "currency": "INR",
-    "receipt": "receipt_1754892259476",
-    "status": "created",
-    "notes": {},
-    "created_at": "2025-08-11T06:04:20.591Z"
-  },
-  {
-    "order_id": "order_R3vExaKaqD30YY",
-    "amount": 50000,
-    "currency": "INR",
-    "receipt": "receipt_1754892338863",
-    "status": "created",
-    "notes": {},
-    "created_at": "2025-08-11T06:05:39.047Z"
-  },
-  {
-    "order_id": "order_R3vnB2VziMqjLh",
-    "amount": 950000,
-    "currency": "INR",
-    "receipt": "receipt_1754894281464",
-    "status": "paid",
-    "notes": {},
-    "created_at": "2025-08-11T06:38:02.606Z",
-    "payment_id": "pay_R3vnRDeT4HpZjE",
-    "paid_at": "2025-08-11T06:38:33.305Z"
->>>>>>> c7d1e4d420f7a5f4c7892825d8603412a58cf560
+    "created_at": "2025-08-12T11:38:21.900Z",
+    "payment_id": "pay_R4PRnrQ51Hken7",
+    "paid_at": "2025-08-12T11:38:51.139Z"
   }
 ]
