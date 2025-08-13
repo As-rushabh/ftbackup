@@ -1,194 +1,181 @@
+import React from "react";
 import {
   Box,
   Typography,
-  CircularProgress,
-  Button,
-  Chip,
-  Card,
-  CardMedia,
-  CardContent,
-  IconButton,
-  Stack,
+  Avatar,
+  Container,
+  Paper,
+  Divider,
+  Skeleton,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import { useParams, useNavigate } from "react-router-dom";
 import { useGetSponsorDetailsQuery } from "../../Redux/Apislice/Sponser";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 export default function SponsorDetails() {
   const { sponsorId } = useParams();
   const navigate = useNavigate();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const { data, isLoading, isError } = useGetSponsorDetailsQuery(sponsorId);
-  if (isLoading) {
-    return (
-      <Box textAlign="center" py={6}>
-        <CircularProgress color="primary" />
-        <Typography mt={2} color="primary.dark">
-          Loading Sponsor Details...
-        </Typography>
-      </Box>
-    );
-  }
 
-  if (isError || !data) {
+  const renderSkeleton = () => (
+    <Box sx={{ py: 6 }}>
+      <Skeleton variant="rectangular" height={300} />
+      <Container maxWidth="lg">
+        <Skeleton variant="rectangular" height={200} sx={{ mt: -10, mb: 3 }} />
+        <Skeleton variant="text" width="40%" height={40} />
+        <Skeleton variant="text" width="80%" />
+        <Skeleton variant="text" width="50%" />
+      </Container>
+    </Box>
+  );
+
+  if (isLoading) return renderSkeleton();
+  if (isError || !data)
     return (
-      <Typography textAlign="center" py={6} color="text.secondary">
+      <Typography color="error" align="center" py={6}>
         Sponsor details not found.
       </Typography>
     );
-  }
 
   return (
-    <Box p={{ xs: 2, md: 4 }}>
-      {/* Back Button */}
-      <Button
-        variant="outlined"
-        color="primary"
-        onClick={() => navigate(-1)}
-        sx={{ mb: 3, borderRadius: "12px" }}
-      >
-        Back
-      </Button>
-
-      {/* Main Content */}
+    <Box>
+      {/* Hero Section */}
       <Box
         sx={{
-          display: "flex",
-          flexDirection: { xs: "column", md: "row" },
-          gap: 4,
+          position: "relative",
+          height: "300px",
+          overflow: "hidden",
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            backgroundImage: `url(${data.SponsorLogo})`,
+            backgroundSize: "contain",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "center",
+            filter: "blur(12px) brightness(0.6)",
+            transform: "scale(1.1)",
+            zIndex: 1,
+          },
         }}
       >
-        {/* Sponsor Logo */}
+        {/* Overlay */}
         <Box
           sx={{
-            flex: "0 0 300px",
-            backgroundColor: "secondary.main",
-            borderRadius: "16px",
-            p: 3,
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            background:
+              "linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8))",
+            zIndex: 2,
+          }}
+        />
+
+        {/* Title in hero */}
+        <Box
+          sx={{
+            position: "relative",
+            zIndex: 3,
+            height: "100%",
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            boxShadow: "0px 4px 12px rgba(0,0,0,0.05)",
+            color: "white",
+            textAlign: "center",
+            px: 2,
           }}
         >
-          <img
-            src={data.SponsorLogo}
-            alt={data.SponsorName}
-            style={{
-              maxWidth: "100%",
-              maxHeight: "200px",
-              objectFit: "contain",
-            }}
-          />
-        </Box>
-
-        {/* Sponsor Info */}
-        <Box flex={1}>
-          <Typography
-            variant="h4"
-            fontWeight="bold"
-            color="primary.main"
-            mb={1}
-          >
+          <Typography variant={isMobile ? "h5" : "h4"} fontWeight="bold">
             {data.SponsorName}
           </Typography>
-          <Typography variant="h6" color="text.secondary" mb={2}>
-            {data.SponsorTitle}
-          </Typography>
-          <Typography
-            variant="body1"
-            color="text.primary"
-            sx={{ whiteSpace: "pre-line" }}
-            mb={3}
-          >
-            {data.SponsorShortDescription ||
-              "No description available for this sponsor."}
-          </Typography>
-
-          {/* Social Links */}
-          {data.SubSection_link?.length > 0 && (
-            <Stack direction="row" spacing={1} flexWrap="wrap" mb={2}>
-              {data.SubSection_link.map((link) => (
-                <Chip
-                  key={link.EventMaster_Sponsor_SocialLinkid}
-                  label={link.SocialType}
-                  icon={
-                    <img
-                      src={link.SocialLink_Icon}
-                      alt={link.SocialType}
-                      style={{
-                        width: 20,
-                        height: 20,
-                        objectFit: "contain",
-                      }}
-                    />
-                  }
-                  onClick={() => window.open(link.SocialLink_Name, "_blank")}
-                  sx={{
-                    backgroundColor: "primary.light",
-                    color: "primary.main",
-                    "&:hover": {
-                      backgroundColor: "primary.main",
-                      color: "primary.contrastText",
-                    },
-                  }}
-                />
-              ))}
-            </Stack>
+          {data.SponsorTitle && (
+            <Typography variant={isMobile ? "subtitle2" : "subtitle1"} mt={1}>
+              {data.SponsorTitle}
+            </Typography>
           )}
         </Box>
       </Box>
 
-      {/* Banner Section */}
-      {data.SubBannerDetails?.length > 0 && (
-        <Box mt={5}>
-          <Typography
-            variant="h5"
-            fontWeight="bold"
-            mb={2}
-            color="primary.main"
-            textAlign="center"
-          >
-            Sponsor Banners
-          </Typography>
-          <Box
+      {/* Floating Card */}
+      <Container maxWidth="lg" sx={{ position: "relative", mt: -10 }}>
+        <Paper
+          elevation={3}
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            alignItems: "center",
+            p: 3,
+            borderRadius: 3,
+            bgcolor: "#fff",
+            position: "relative",
+            zIndex: 2,
+          }}
+        >
+          <Avatar
+            src={data.SponsorLogo}
+            alt={data.SponsorName}
+            variant="rounded"
             sx={{
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "1fr",
-                sm: "1fr 1fr",
-                md: "1fr 1fr 1fr",
-              },
-              gap: 3,
+              width: { xs: 140, md: 200 },
+              height: { xs: 140, md: 200 },
+              mr: { md: 4 },
+              mb: { xs: 2, md: 0 },
+              borderRadius: 2,
+              objectFit: "contain",
+              boxShadow: 3,
+              background: "#fff",
+              p: 1,
             }}
-          >
-            {data.SubBannerDetails.map((banner) => (
-              <Card
-                key={banner.EventMaster_Sponsor_Bannerid}
-                sx={{
-                  borderRadius: "16px",
-                  boxShadow: "0px 4px 12px rgba(0,0,0,0.05)",
-                  overflow: "hidden",
-                  "&:hover img": {
-                    transform: "scale(1.05)",
-                  },
-                }}
+          />
+          <Box>
+            <Typography
+              variant={isMobile ? "h5" : "h4"}
+              fontWeight="bold"
+              sx={{ textAlign: { xs: "center", md: "left" } }}
+            >
+              {data.SponsorName}
+            </Typography>
+            {data.SponsorTitle && (
+              <Typography
+                variant={isMobile ? "subtitle2" : "subtitle1"}
+                color="text.secondary"
+                sx={{ textAlign: { xs: "center", md: "left" } }}
               >
-                <CardMedia
-                  component="img"
-                  image={banner.Banner}
-                  alt="Sponsor Banner"
-                  sx={{
-                    height: 200,
-                    objectFit: "cover",
-                    transition: "transform 0.3s ease",
-                  }}
-                />
-              </Card>
-            ))}
+                {data.SponsorTitle}
+              </Typography>
+            )}
           </Box>
-        </Box>
-      )}
+        </Paper>
+      </Container>
+
+      {/* About Section */}
+      <Container maxWidth="lg" sx={{ py: 6 }}>
+        <Typography variant="h5" fontWeight="bold" gutterBottom>
+          About the Sponsor
+        </Typography>
+        <Divider sx={{ mb: 2 }} />
+        <Typography
+          variant="body1"
+          color="text.secondary"
+          sx={{ textAlign: "justify" }}
+          component="div"
+          dangerouslySetInnerHTML={{
+            __html:
+              data.SponsorShortDescription ||
+              "<p>No description available.</p>",
+          }}
+        />
+      </Container>
     </Box>
   );
 }

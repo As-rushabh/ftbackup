@@ -1,4 +1,4 @@
-import { Box, Typography, CircularProgress } from "@mui/material";
+import { Box, Typography, CircularProgress, Skeleton } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { useGetSponsorListQuery } from "../../Redux/Apislice/Sponser";
 
 export default function SponsorCarousel({ eventId }) {
-      const navigate = useNavigate();
+  const navigate = useNavigate();
   const { data, isLoading, isError } = useGetSponsorListQuery(
     { eventId },
     { skip: !eventId }
@@ -14,13 +14,62 @@ export default function SponsorCarousel({ eventId }) {
 
   const sponsors = data?.Sponsors || [];
 
+  // Skeleton Loader (looks like the sponsor cards)
   if (isLoading) {
     return (
-      <Box textAlign="center" py={4}>
-        <CircularProgress color="primary" />
-        <Typography mt={2} color="primary.dark">
-          Loading Sponsors...
+      <Box mt={4} mb={4} px={2}>
+        <Typography
+          variant="h5"
+          mb={3}
+          fontWeight="bold"
+          sx={{
+            textAlign: "center",
+            letterSpacing: "0.5px",
+            color: "primary.main",
+          }}
+        >
+          Event Sponsors
         </Typography>
+
+        <Swiper
+          spaceBetween={24}
+          slidesPerView={3}
+          breakpoints={{
+            320: { slidesPerView: 1 },
+            640: { slidesPerView: 2 },
+            960: { slidesPerView: 3 },
+            1280: { slidesPerView: 4 },
+          }}
+        >
+          {Array.from({ length: 4 }).map((_, i) => (
+            <SwiperSlide key={i}>
+              <Box
+                sx={{
+                  borderRadius: "16px",
+                  p: 2.5,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  boxShadow: "0px 4px 12px rgba(148,47,250,0.15)",
+                }}
+              >
+                <Skeleton
+                  variant="rectangular"
+                  width="100%"
+                  height={150}
+                  sx={{ borderRadius: "12px" }}
+                />
+                <Skeleton
+                  variant="text"
+                  width="70%"
+                  height={28}
+                  sx={{ mt: 2 }}
+                />
+                <Skeleton variant="text" width="50%" height={20} />
+              </Box>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </Box>
     );
   }
@@ -83,7 +132,6 @@ export default function SponsorCarousel({ eventId }) {
                 boxShadow: "0px 4px 12px rgba(148,47,250,0.15)",
                 "&:hover": {
                   transform: "translateY(-6px)",
-
                   backgroundColor: "custom.venueHoverBg",
                 },
               }}
