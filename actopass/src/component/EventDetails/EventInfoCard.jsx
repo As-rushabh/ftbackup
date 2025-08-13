@@ -33,15 +33,17 @@ export default function EventInfoCard({
     <>
       {/* Main Card (Only for Desktop) */}
       <Paper
+        
         elevation={2}
         sx={{
           borderRadius: 3,
           p: 3,
           pb: 4,
+          mb: 2,
           backgroundColor: "#fff",
           border: `1px solid ${theme.palette.divider}`,
           position: "relative",
-          display: { xs: "none", sm: "block" }, // Hide on mobile
+          display: { xs: "none", sm: "none", md: "block" }, // Hide on mobile
         }}
       >
         <Stack spacing={2}>
@@ -66,7 +68,7 @@ export default function EventInfoCard({
           <Box sx={{ borderTop: "1px solid #e0e0e0", my: 2 }} />
 
           {/* Price Info */}
-          <Box>
+          <Box >
             <Typography variant="body2" color="text.secondary" mb={0.5}>
               Price From
             </Typography>

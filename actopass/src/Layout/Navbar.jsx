@@ -16,6 +16,7 @@ import {
 } from "@mui/material";
 import { useLocation } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
+import SearchIcon from "@mui/icons-material/Search";
 import CloseIcon from "@mui/icons-material/Close";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import TravelExploreOutlinedIcon from "@mui/icons-material/TravelExploreOutlined";
@@ -45,7 +46,7 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const location = useLocation();
   const isOfferPage = location.pathname === "/discounts-offers";
-  const isMobile = useMediaQuery("(max-width:767px)");
+  const isMobile = useMediaQuery("(max-width:899px)");
 
   const open = Boolean(anchorEl);
 
@@ -225,32 +226,36 @@ export default function Navbar() {
             justifyContent: isOfferPage ? "flex-end" : "space-between",
             px: 0,
             py: 1.5,
-            borderBottom: "1px solid #ddd",
+            // borderBottom: "1px solid #ddd",
           }}
         >
           {!isOfferPage && (
             <Box
-                            component="img"
-                            onClick={handleLogoClick}
-                            src={images.logo}
-                            alt="Logo"
-                            sx={{
-                              maxWidth: "150px",
-                              height: "auto",
-                              cursor: "pointer",
-                              verticalAlign: "bottom",
-                              display: { xs: "block", sm: "block", md: "none" },
-                            }}
-                          />
+              component="img"
+              onClick={handleLogoClick}
+              src={images.logo}
+              alt="Logo"
+              sx={{
+                maxWidth: "150px",
+                height: "auto",
+                cursor: "pointer",
+                verticalAlign: "bottom",
+                display: { xs: "block", sm: "block", md: "none" },
+              }}
+            />
           )}
-
-          <IconButton
-            onClick={() => setDrawerOpen(true)}
-            color="inherit"
-            aria-label="open menu"
-          >
-            <MenuIcon />
-          </IconButton>
+          <Box>
+            <IconButton>
+              <SearchIcon />
+            </IconButton>
+            <IconButton
+              onClick={() => setDrawerOpen(true)}
+              color="inherit"
+              aria-label="open menu"
+            >
+              <MenuIcon />
+            </IconButton>
+          </Box>
         </Box>
 
         <Drawer
@@ -371,7 +376,7 @@ export default function Navbar() {
   return (
     <Box
       sx={{
-        display: "flex",
+        display: { xs: "none", sm: "none", md: "flex" },
         alignItems: "center",
         justifyContent: "space-between",
         py: 1.5,
@@ -465,7 +470,9 @@ export default function Navbar() {
           style={{ textDecoration: "none" }}
           children={({ isActive }) => (
             <Box sx={{ ...linkStyle, ...(isActive ? activeLinkStyle : {}) }}>
-              <Typography variant="body2">Listyourshow</Typography>
+              <Typography variant="body2" sx={{ fontSize: "16px !important" }}>
+                List Your Show
+              </Typography>
             </Box>
           )}
         />
@@ -475,7 +482,9 @@ export default function Navbar() {
           style={{ textDecoration: "none" }}
           children={({ isActive }) => (
             <Box sx={{ ...linkStyle, ...(isActive ? activeLinkStyle : {}) }}>
-              <Typography variant="body2">Offers</Typography>
+              <Typography variant="body2" sx={{ fontSize: "16px !important" }}>
+                Offers
+              </Typography>
             </Box>
           )}
         />

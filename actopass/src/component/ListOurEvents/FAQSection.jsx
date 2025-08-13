@@ -6,6 +6,8 @@ import {
   Typography,
   Box,
   IconButton,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
@@ -53,17 +55,24 @@ const FAQSection = () => {
   const handleChange = (index) => {
     setExpanded(expanded === index ? null : index);
   };
+  const theme = useTheme();
+  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
     <Box
       sx={{
         maxWidth: "900px",
         mx: "auto",
-        py: 6,
+        py: { xs: 0, md: 6 },
         px: 2,
       }}
     >
-      <Typography variant="h4" fontWeight="bold" textAlign="center" mb={4}>
+      <Typography
+        variant={isXs ? "h5" : "h4"}
+        fontWeight="bold"
+        textAlign="center"
+        mb={4}
+      >
         Frequently Asked Questions
       </Typography>
 

@@ -119,10 +119,37 @@ const SearchPage = () => {
                         <Typography sx={styles.eventName}>{title}</Typography>
                       </Tooltip>
 
-                      <Tooltip title={location}>
+                      {/* <Tooltip title={location}>
                         <Typography sx={styles.address}>
                           <MdLocationOn size={16} style={{ marginRight: 4 }} />
                           {location}
+                        </Typography>
+                      </Tooltip> */}
+                      <Tooltip title={location}>
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            ...styles.address,
+                            display: "flex",
+                            alignItems: "center",
+                            maxWidth: 220, // adjust for your layout
+                          }}
+                        >
+                          <Box sx={{ flexShrink: 0, mr: 0.5 }}>
+                            <MdLocationOn />
+                          </Box>
+                          <Box
+                            component="span"
+                            sx={{
+                              overflow: "hidden",
+                              whiteSpace: "nowrap",
+                              textOverflow: "ellipsis",
+                              display: "block",
+                              flexGrow: 1,
+                            }}
+                          >
+                            {location}
+                          </Box>
                         </Typography>
                       </Tooltip>
 
@@ -173,7 +200,7 @@ const styles = {
   cardMedia: {
     width: "100%",
     height: "auto",
-    aspectRatio: "4 / 5",
+    // aspectRatio: "4 / 5",
     objectFit: "cover",
     borderBottom: "1px solid #eee",
   },

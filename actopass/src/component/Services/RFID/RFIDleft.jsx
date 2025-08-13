@@ -46,7 +46,13 @@ export default function RFIDleft({
           <Typography variant="body1" sx={{ mb: 2, color: "#555" }}>
             {description}
           </Typography>
-          <Button variant="outlined">{buttonText}</Button>
+          <Button
+            variant="outlined"
+            href="https://wa.me/919898953581" // replace with your number (country code + number, no spaces or + sign)
+            target="_blank"
+          >
+            {buttonText}
+          </Button>
         </Box>
 
         {/* Right Image */}

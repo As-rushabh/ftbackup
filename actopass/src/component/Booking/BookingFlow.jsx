@@ -787,73 +787,131 @@ export default function BookingFlow() {
   return (
     <>
       <Box sx={{ pb: { xs: 1.5, sm: 3 } }}>
+        {/* Wrapper */}
         <Box
-          display="flex"
-          alignItems="center"
-          justifyContent="space-between"
           mb={2}
           sx={{
             backdropFilter: "blur(10px)",
             backgroundColor: "rgba(255, 255, 255, 0.8)",
-
             boxShadow: "0px 8px 40px rgba(0, 0, 0, 0.08)",
             transition: "all 0.3s ease-in-out",
-            px: 2,
-            py: 1.5,
             borderColor: "#0000001f",
+            px: { xs: 1, sm: 2 },
+            py: { xs: 1, sm: 1.5 },
           }}
         >
-          {/* Left: Logo */}
+          {/* Mobile Layout */}
           <Box
-            display="flex"
-            alignItems="center"
-            sx={{ minWidth: 80, cursor: "pointer" }}
-            onClick={() => navigate("/")}
+            sx={{
+              display: { xs: "flex", md: "none" },
+              flexDirection: "column",
+              gap: 1,
+            }}
           >
-            <Box
-              component="img"
-              src={images.logo}
-              alt="Logo"
-              // sx={{ height: "auto", objectFit: "contain" }}
-              sx={{ height: "30px", width: "150px", objectFit: "contain" }}
-            />
-          </Box>
-
-          {/* Center: Back + Title */}
-          <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            flexGrow={1}
-            gap={1}
-            sx={{ overflow: "hidden", px: 2 }}
-          >
-            {/* Back Arrow */}
-            <IconButton onClick={() => navigate(-1)} size="small">
-              <ArrowBackIosNewIcon fontSize="small" />
-            </IconButton>
-
-            {/* Title */}
-            {selectedVenueData && (
-              <Typography
-                variant="h6"
-                fontWeight="bold"
-                noWrap
+            {/* Logo in center */}
+            <Box display="flex" justifyContent="center">
+              <Box
+                component="img"
+                src={images.logo}
+                alt="Logo"
                 sx={{
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
+                  height: "24px",
+                  width: "110px",
+                  objectFit: "contain",
+                  cursor: "pointer",
                 }}
-              >
-                {selectedVenueData.EventName}
-              </Typography>
-            )}
+                onClick={() => navigate("/")}
+              />
+            </Box>
+
+            {/* Back + Event Name + Close */}
+            <Box
+              display="flex"
+              alignItems="center"
+              justifyContent="space-between"
+            >
+              {/* Back */}
+              <IconButton onClick={() => navigate(-1)} size="small">
+                <ArrowBackIosNewIcon fontSize="small" />
+              </IconButton>
+
+              {/* Title */}
+              {selectedVenueData && (
+                <Typography
+                  variant="subtitle1"
+                  fontWeight="bold"
+                  noWrap
+                  sx={{
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                    flexGrow: 1,
+                    textAlign: "center",
+                    mx: 1,
+                  }}
+                >
+                  {selectedVenueData.EventName}
+                </Typography>
+              )}
+
+              {/* Close */}
+              <IconButton onClick={handleCloseClick} size="small">
+                <CloseIcon />
+              </IconButton>
+            </Box>
           </Box>
 
-          {/* Right: Close Button */}
+          {/* Tablet/Desktop Layout */}
           <Box
-            sx={{ minWidth: 40, display: "flex", justifyContent: "flex-end" }}
+            sx={{
+              display: { xs: "none", md: "flex" },
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
+            {/* Logo left */}
+            <Box
+              display="flex"
+              alignItems="center"
+              sx={{ cursor: "pointer" }}
+              onClick={() => navigate("/")}
+            >
+              <Box
+                component="img"
+                src={images.logo}
+                alt="Logo"
+                sx={{ height: "30px", width: "150px", objectFit: "contain" }}
+              />
+            </Box>
+
+            {/* Back + Title center */}
+            <Box
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              flexGrow={1}
+              gap={1}
+            >
+              <IconButton onClick={() => navigate(-1)} size="small">
+                <ArrowBackIosNewIcon fontSize="small" />
+              </IconButton>
+              {selectedVenueData && (
+                <Typography
+                  variant="h6"
+                  fontWeight="bold"
+                  noWrap
+                  sx={{
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {selectedVenueData.EventName}
+                </Typography>
+              )}
+            </Box>
+
+            {/* Close right */}
             <IconButton onClick={handleCloseClick} size="small">
               <CloseIcon />
             </IconButton>
@@ -901,6 +959,8 @@ export default function BookingFlow() {
           </Dialog>
         </Box>
 
+        {/* -------------------------------------- */}
+
         {/* <Divider sx={{ borderColor: "#0000001f", mb: 3 }} /> */}
 
         <Card
@@ -908,7 +968,7 @@ export default function BookingFlow() {
           sx={{
             maxWidth: 700,
             mt: 5,
-            mx: "auto",
+            mx: { xs: 2, sm: "auto", md: "auto" },
             borderRadius: 4,
             backgroundColor: "#fff",
             px: { xs: 2, sm: 4 },
@@ -934,7 +994,7 @@ export default function BookingFlow() {
             activeStep={activeStep}
             alternativeLabel
             sx={{
-              mb: 5,
+              mb: {xs: 2, sm: 3, md: 5},
               width: "100%",
               ".MuiStep-root": {
                 flex: 1,

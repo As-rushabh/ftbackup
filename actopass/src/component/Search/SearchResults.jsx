@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   Card,
   CardMedia,
@@ -15,6 +15,14 @@ import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import SearchIcon from "@mui/icons-material/Search";
 import { useSearchEventsAndCitiesQuery } from "../../Redux/Apislice/Search";
 import { flushSync } from "react-dom";
+
+// Swiper imports
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+
 const SearchResults = ({
   keyword,
   setShowResults,
@@ -22,27 +30,11 @@ const SearchResults = ({
   setInputValue,
 }) => {
   const [clicked, setClicked] = useState(false);
-  const [shouldNavigate, setShouldNavigate] = useState(false);
   const navigate = useNavigate();
   const wrapperRef = useRef(null);
   const theme = useTheme();
 
-  // useEffect(() => {
-  //   if (shouldNavigate) {
-  //     navigate(`/search?query=${encodeURIComponent(keyword)}`);
-  //     setShowResults(true);
-  //     setInputValue("");
-  //     onSearch("");
-  //   }
-  // }, [
-  //   shouldNavigate,
-  //   keyword,
-  //   navigate,
-  //   setShowResults,
-  //   setInputValue,
-  //   onSearch,
-  // ]);
-
+  // API call
   const { data = [], isLoading } = useSearchEventsAndCitiesQuery({
     pageIndex: 1,
     pageSize: 10,
@@ -52,18 +44,18 @@ const SearchResults = ({
   const results = data?.data?.UpcomingEventsView || [];
   if (!keyword || isLoading) return null;
 
+  // Card click handler
   const handleCardClick = (item) => {
     setShowResults(false);
-
     if (item?.EventMasterid) {
       const route = item.IsPremium
         ? `/navratri/${item.EventMasterid}`
         : `/event/${item.EventMasterid}`;
-
       navigate(route);
     }
   };
 
+  // View all click handler
   const handleViewAllClick = () => {
     flushSync(() => {
       setClicked(true);
@@ -71,7 +63,6 @@ const SearchResults = ({
       setInputValue("");
       onSearch("");
     });
-
     navigate(`/search?query=${encodeURIComponent(keyword)}`);
   };
 
@@ -88,6 +79,7 @@ const SearchResults = ({
         mx: "auto",
       }}
     >
+      {/* Heading */}
       <Typography
         variant="h6"
         fontWeight={500}
@@ -101,108 +93,109 @@ const SearchResults = ({
         Search Results
       </Typography>
 
+      {/* Swiper Slider */}
       {results.length > 0 ? (
-        <Box
-          sx={{
-            display: "flex",
-            gap: 2,
-            flexWrap: "wrap",
-            justifyContent: "flex-start",
+        <Swiper
+          modules={[Navigation, Pagination]}
+          navigation
+          pagination={{ clickable: true }}
+          spaceBetween={16}
+          breakpoints={{
+            0: { slidesPerView: 1 },
+            600: { slidesPerView: 2 },
+            900: { slidesPerView: 3 },
           }}
         >
-          {results.slice(0, 2).map((item) => (
-            <Card
-              key={item.EventMasterid}
-              onClick={() => handleCardClick(item)}
-              sx={{
-                width: "100%",
-                maxWidth: { xs: "100px", sm: "160px", md: "195px" },
-                border: "1px solid #e8acfbff",
-                borderRadius: 2,
-                boxShadow: theme.shadows[1],
-                overflow: "hidden",
-                display: "flex",
-                flexDirection: "column",
-                cursor: "pointer",
-                transition: "transform 0.2s ease-in-out",
-                "&:hover": {
-                  transform: "scale(1.02)",
-                  boxShadow: theme.shadows[4],
-                },
-              }}
-            >
-              <CardMedia
-                component="img"
-                image={item.EventMainImage}
-                alt={item.EventName}
+          {results.map((item) => (
+            <SwiperSlide key={item.EventMasterid}>
+              <Card
+                onClick={() => handleCardClick(item)}
                 sx={{
-                  width: "100%",
-                  height: "auto",
-                  // aspectRatio: "3 / 3",
-                  objectFit: "cover",
+                  border: "1px solid #e8acfbff",
+                  borderRadius: 2,
+                  boxShadow: theme.shadows[1],
+                  overflow: "hidden",
+                  cursor: "pointer",
+                  transition: "transform 0.2s ease-in-out",
+                  "&:hover": {
+                    transform: "scale(1.02)",
+                    boxShadow: theme.shadows[4],
+                  },
                 }}
-              />
-              <CardContent sx={{ flexGrow: 1, px: 1, py: 1.2 }}>
-                <Typography
-                  variant="subtitle2"
-                  fontWeight={600}
-                  noWrap
-                  sx={{ color: theme.palette.text.primary }}
-                >
-                  {item.MegaEventMasterName || item.EventName}
-                </Typography>
-
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  spacing={0.5}
-                  mt={0.5}
-                >
-                  <LocationOnIcon
-                    sx={{ fontSize: 15, color: theme.palette.grey[600] }}
-                  />
+              >
+                <CardMedia
+                  component="img"
+                  image={item.EventMainImage}
+                  alt={item.EventName}
+                  sx={{
+                    width: "100%",
+                    height: "auto",
+                    objectFit: "cover",
+                  }}
+                />
+                <CardContent sx={{ flexGrow: 1, px: 1, py: 1.2 }}>
                   <Typography
-                    variant="caption"
-                    color="text.secondary"
+                    variant="subtitle2"
+                    fontWeight={600}
                     noWrap
-                    sx={{ lineHeight: 1.2 }}
+                    sx={{ color: theme.palette.text.primary }}
                   >
-                    {item.CityName}
+                    {item.MegaEventMasterName || item.EventName}
                   </Typography>
-                </Stack>
 
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  spacing={0.5}
-                  mt={0.3}
-                >
-                  <CalendarTodayIcon
-                    sx={{ fontSize: 12, color: theme.palette.grey[600] }}
-                  />
-                  <Typography
-                    variant="caption"
-                    color="text.secondary"
-                    noWrap
-                    sx={{ lineHeight: 1.2 }}
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    spacing={0.5}
+                    mt={0.5}
                   >
-                    {new Date(item.UpcomingDate).toLocaleDateString("en-IN", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </Typography>
-                </Stack>
-              </CardContent>
-            </Card>
+                    <LocationOnIcon
+                      sx={{ fontSize: 15, color: theme.palette.grey[600] }}
+                    />
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      noWrap
+                      sx={{ lineHeight: 1.2 }}
+                    >
+                      {item.CityName}
+                    </Typography>
+                  </Stack>
+
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    spacing={0.5}
+                    mt={0.3}
+                  >
+                    <CalendarTodayIcon
+                      sx={{ fontSize: 12, color: theme.palette.grey[600] }}
+                    />
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      noWrap
+                      sx={{ lineHeight: 1.2 }}
+                    >
+                      {new Date(item.UpcomingDate).toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </Typography>
+                  </Stack>
+                </CardContent>
+              </Card>
+            </SwiperSlide>
           ))}
-        </Box>
+        </Swiper>
       ) : (
         <Typography color="text.secondary" mt={1}>
           No results found.
         </Typography>
       )}
 
+      {/* View All Button */}
       {results.length > 0 && (
         <Button
           fullWidth

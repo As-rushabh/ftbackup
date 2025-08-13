@@ -1,4 +1,5 @@
-.button {
+/* .button {
+    width: max-content;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -14,8 +15,36 @@
     z-index: 0;
     box-shadow: 0 0px 7px -5px rgba(0, 0, 0, 0.5);
     background: white;
-    /* ensure visible base */
-}
+} */
+ .khelaiya-popup-btn {
+     /* position: fixed; */
+     /* top: 50%; */
+     /* right: -80px; */
+     /* rotate: 270deg; */
+     color: #fff;
+     background: linear-gradient(90deg, #ff5e8a, #c46cff, #00758f, #ff5e8a);
+     background-size: 300% 100%;
+     animation: gradientMove 6s linear infinite;
+     padding: 10px 20px;
+     border: 0;
+     border-radius: 50px;
+     font-size: 18px;
+     font-weight: 400;
+     font-family: 'baltster';
+     z-index: 1000;
+     cursor: pointer;
+     width: 100%;
+ }
+
+ @keyframes gradientMove {
+     0% {
+         background-position: 0% 50%;
+     }
+
+     100% {
+         background-position: 300% 50%;
+     }
+ }
 
 .button:hover {
     background: rgb(193, 228, 248);

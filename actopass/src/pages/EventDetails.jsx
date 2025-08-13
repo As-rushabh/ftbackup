@@ -379,7 +379,7 @@ export default function EventDetails() {
       <Container maxWidth="lg">
         <Grid container spacing={4}>
           {/* Left Section */}
-          <Grid size={{ xs: 12, md: 8 }}>
+          <Grid size={{ xs: 12, md: 8 }} sx={{ mb: 2}}>
             <Grid container spacing={3}>
               {/* Event Image */}
               <Grid size={{ xs: 12, md: 5 }}>
@@ -436,7 +436,13 @@ export default function EventDetails() {
                     )}
 
                     {/* More Information + Timing (combined in a single row feel) */}
-                    <Stack direction="row" spacing={1} flexWrap="wrap" my={2}>
+                    <Stack
+                      direction="row"
+                      rowGap={1}
+                      columnGap={1}
+                      flexWrap="wrap"
+                      my={2}
+                    >
                       {/* More Info Pills */}
                       {MoreInformation?.length > 0 &&
                         MoreInformation.map((info) => (
@@ -542,8 +548,8 @@ export default function EventDetails() {
                     useFlexGap
                     flexWrap="wrap"
                     sx={{
-                      mt: { xs: 1, md: 2 },
-                      mb: { xs: 1, md: 2 },
+                      mt: { xs: 1, md: 0 },
+                      mb: { xs: 1, md: 0 },
                     }}
                   >
                     {Eventmaster.TagMaster.map((tag) => (
@@ -646,7 +652,7 @@ export default function EventDetails() {
 
                 borderRadius: 2,
                 p: { xs: 0, sm: 3 },
-                mb: { xs: 3, md: 0 },
+                mb: { xs: 3, md: 3 },
                 backgroundColor: "#f8f9fa",
                 boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
               }}
@@ -673,26 +679,28 @@ export default function EventDetails() {
                 eventMaster={Eventmaster}
               />
 
-              <Box mt={4}>
+              <Box sx={{ mt: { xs: 0, sm: 3, md: 4 } }}>
                 <TicketFeatureCard />
               </Box>
             </Box>
           </Grid>
         </Grid>
-        <EventInfoCard
-          EventStartDate={EventStartDate}
-          EventEndDate={EventEndDate}
-          Event_Time_Duration={Event_Time_Duration}
-          EventAddress={EventAddress}
-          Eventmaster={Eventmaster}
-          MoreInformation={MoreInformation}
-          BookingOptions={{
-            IsSingelDayBook: Eventmaster?.IsSingelDayBook,
-            IsComoboBook: Eventmaster?.IsComoboBook,
-            IsSessionPass: Eventmaster?.IsSessionPass,
-          }}
-          onBookNowClick={handleBookClick}
-        />
+        <Box sx={{ display: { xs: "block", sm: "block", md: "none" } }} >
+          <EventInfoCard
+            EventStartDate={EventStartDate}
+            EventEndDate={EventEndDate}
+            Event_Time_Duration={Event_Time_Duration}
+            EventAddress={EventAddress}
+            Eventmaster={Eventmaster}
+            MoreInformation={MoreInformation}
+            BookingOptions={{
+              IsSingelDayBook: Eventmaster?.IsSingelDayBook,
+              IsComoboBook: Eventmaster?.IsComoboBook,
+              IsSessionPass: Eventmaster?.IsSessionPass,
+            }}
+            onBookNowClick={handleBookClick}
+          />
+        </Box>
       </Container>
     </>
   );

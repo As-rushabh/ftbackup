@@ -40,6 +40,7 @@ export default function RfImg() {
               backgroundColor: "#AE40FF",
               "&:hover": { backgroundColor: "#932EDB" },
             }}
+            href="https://wa.me/919898953581"
           >
             Chat with Us
           </Button>

@@ -1,15 +1,16 @@
 import React from "react";
 import { Box, Typography, useMediaQuery, useTheme } from "@mui/material";
 import styles from "../../component/Navratri/ImageSlider.module.css";
+import { images } from "../image";
 
 const ImageSlider = ({
   direction = "rtl",
   speed = 80,
   title = "",
   subheading = "",
-  images = [],
+  images: imgArray = [],
 }) => {
-  const infiniteImages = [...images, ...images];
+  const infiniteImages = [...imgArray, ...imgArray];
   const isLTR = direction === "ltr";
   const directionClass = isLTR ? styles.scrollRight : styles.scrollLeft;
 
@@ -27,16 +28,14 @@ const ImageSlider = ({
           variant={isMobile ? "h5" : "h4"}
           sx={{
             fontFamily: "baltster !important",
-            pt: {
-              xs: 2,
-              md: 8,
-            },
+            pt: { xs: 2, md: 8 },
           }}
           className={styles.title}
         >
           {title}
         </Typography>
       )}
+
       {subheading && (
         <Typography variant="subtitle1" className={styles.subheading}>
           {subheading}
@@ -55,11 +54,14 @@ const ImageSlider = ({
               src={img}
               alt={`img-${index}`}
               className={styles.sliderImage}
+              onError={(e) => {
+                e.target.onerror = null; 
+                e.target.src = images.nofound; 
+              }}
             />
           ))}
         </Box>
 
-        {/* Optional fade if LTR */}
         {isLTR && <Box className={styles.fadeBottom} />}
       </Box>
     </Box>

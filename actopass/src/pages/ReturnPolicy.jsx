@@ -89,7 +89,12 @@ export default function
             >
               Important Notes:
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
+            <Typography
+              variant="body1"
+              component="div"
+              gutterBottom
+              sx={{ mb: 4 }}
+            >
               <ol style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}>
                 <li>
                   {" "}
@@ -117,7 +122,12 @@ export default function
             >
               Fraudulent Tickets:
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
+            <Typography
+              variant="body1"
+              component="div"
+              gutterBottom
+              sx={{ mb: 4 }}
+            >
               If you discover that you have been issued fake or unauthorized
               tickets, you may have fallen victim to fraud. In such cases:
               <ol style={{ listStyleType: "disc", paddingLeft: "1.5rem" }}>

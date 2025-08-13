@@ -145,9 +145,9 @@ export default function Venue() {
       {/* <Cleanmanagedfoodzone /> */}
 
       {/* <Container> */}
-      <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
+      {/* <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
         <InquiryForm />
-      </Box>
+      </Box> */}
       {/* </Container> */}
 
       <FAQsection faqs={Foodfaqs} />

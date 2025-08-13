@@ -34,13 +34,15 @@ function TicketCard({ ticket }) {
     BookTicketid,
     SubDetails,
     TicketType,
+    EventMasterid,
   } = ticket;
   const slug = generateSlug(EventName);
   const handleViewBooking = () => {
     navigate(`ticket-details/${BookTicketid}/${slug}`, {
-      state: { ticketType: TicketType },
+      state: { ticketType: TicketType, EventMasterid: EventMasterid },
     });
   };
+
 
   return (
     <Container sx={{ mt: 4, px: 0 }}>
@@ -312,12 +314,12 @@ function TicketCard({ ticket }) {
         justifyContent="space-between"
       >
         <Grid
-          size={{ xs: 12, sm: 12, md: 6 }}
+          size={{ xs: 12, sm: 12, md: 12 }}
           display="flex"
           gap={2}
           justifyContent="space-between"
         >
-          <Grid size={{ xs: 12, sm: 4 }}>
+          {/* <Grid size={{ xs: 12, sm: 4 }}>
             <Typography variant="caption" color="text.secondary">
               Booking Date & Time
             </Typography>
@@ -332,8 +334,8 @@ function TicketCard({ ticket }) {
             <Typography variant="body2" sx={{ fontSize: "13px" }}>
               Credit/Debit Card
             </Typography>
-          </Grid>
-          <Grid size={{ xs: 12, sm: 4 }}>
+          </Grid> */}
+          <Grid size={{ xs: 3, sm: 4, md: 6 }}>
             <Typography variant="caption" color="text.secondary">
               Booking ID
             </Typography>
@@ -341,38 +343,37 @@ function TicketCard({ ticket }) {
               {BookTicketid}
             </Typography>
           </Grid>
-        </Grid>
-
-        <Grid size={{ xs: 12, sm: 12, md: 6 }}>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "flex-end",
-
-              mb: 1.5,
-            }}
-          >
-            <Button
-              variant="outlined"
-              color="error"
+          <Grid size={{ xs: 8, sm: 8, md: 6 }}>
+            <Box
               sx={{
-                backgroundColor: "white",
-                px: 2,
-                py: 1,
-                fontSize: "15px",
-                gap: 1,
-                borderRadius: "8px",
-                // border: "1px solid rgb(235, 78, 98)",
-                border: "1px solid #007aff",
-                color: "#007aff",
+                display: "flex",
+                justifyContent: "flex-end",
+
+                mb: 1.5,
               }}
-              onClick={handleViewBooking}
             >
-              <TbTicket size={20} color="#007aff" />
-              {/* <HiTicket sx={{ fontSize: 20, fill: "#007aff !important" }} /> */}
-              View Booking Info
-            </Button>
-          </Box>
+              <Button
+                variant="outlined"
+                color="error"
+                sx={{
+                  backgroundColor: "white",
+                  px: 2,
+                  py: 1,
+                  fontSize: "15px",
+                  gap: 1,
+                  borderRadius: "8px",
+                  // border: "1px solid rgb(235, 78, 98)",
+                  border: "1px solid #007aff",
+                  color: "#007aff",
+                }}
+                onClick={handleViewBooking}
+              >
+                <TbTicket size={20} color="#007aff" />
+                {/* <HiTicket sx={{ fontSize: 20, fill: "#007aff !important" }} /> */}
+                View Booking Info
+              </Button>
+            </Box>
+          </Grid>
         </Grid>
       </Grid>
     </Container>

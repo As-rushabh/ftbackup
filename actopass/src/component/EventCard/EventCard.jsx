@@ -65,10 +65,37 @@ export default function EventCard({ data }) {
             <Typography sx={styles.eventName}>{title}</Typography>
           </Tooltip>
 
-          <Tooltip title={location}>
+          {/* <Tooltip title={location}>
             <Typography variant="body2" sx={styles.address}>
               <MdLocationOn style={{ marginRight: 4 }} />
               {location}
+            </Typography>
+          </Tooltip> */}
+          <Tooltip title={location}>
+            <Typography
+              variant="body2"
+              sx={{
+                ...styles.address,
+                display: "flex",
+                alignItems: "center",
+                maxWidth: 220, // adjust for your layout
+              }}
+            >
+              <Box sx={{ flexShrink: 0, mr: 0.5 }}>
+                <MdLocationOn />
+              </Box>
+              <Box
+                component="span"
+                sx={{
+                  overflow: "hidden",
+                  whiteSpace: "nowrap",
+                  textOverflow: "ellipsis",
+                  display: "block",
+                  flexGrow: 1,
+                }}
+              >
+                {location}
+              </Box>
             </Typography>
           </Tooltip>
 

@@ -513,7 +513,9 @@ export default function Navratridetails() {
                 ]}
               />
             </Box>
-            {/* <Navratrisharemenu /> */}
+            <Box sx={{ display: { xs: "block", sm: "none", md: "none" } }}>
+              <Navratrisharemenu />
+            </Box>
           </Container>
         </Box>
         {/* Main Content */}
@@ -763,6 +765,7 @@ export default function Navratridetails() {
                     <Box
                       sx={{
                         mt: 2,
+                        width: "100% !important",
                         display: {
                           xs: "block !important",
                           sm: "none !important",
@@ -803,7 +806,13 @@ export default function Navratridetails() {
         {/* Scroll Down Indicator */}
         <Scrolldown />
         {/* Secondary Booking Section */}
-        <Box>
+        <Box
+          sx={{
+            width: { xs: "90%", sm: "40%", md: "30%" },
+            margin: "0 auto",
+            textAlign: "center",
+          }}
+        >
           <NavratriInfo
             EventStartDate={EventStartDate}
             EventEndDate={EventEndDate}
@@ -860,7 +869,13 @@ export default function Navratridetails() {
           backgroundImage={images.suvarnfaqbg}
         />
         {/* Final Booking Section */}
-        <Box sx={{ width: "100%", textAlign: "center" }}>
+        <Box
+          sx={{
+            width: { xs: "90%", sm: "40%", md: "30%" },
+            margin: "0 auto",
+            textAlign: "center",
+          }}
+        >
           <NavratriInfo
             EventStartDate={EventStartDate}
             EventEndDate={EventEndDate}

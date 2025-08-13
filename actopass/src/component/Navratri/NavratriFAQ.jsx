@@ -29,8 +29,8 @@ const FAQSection = ({
     <Box
       sx={{
         width: "100%",
-        pt: { xs: 3, md: 10 },
-        pb: { xs: 3, md: 10 },
+        pt: { xs: 3, md: 6 },
+        pb: { xs: 3, md: 6 },
         backgroundImage: `url(${images.suvarnfaqbg})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
