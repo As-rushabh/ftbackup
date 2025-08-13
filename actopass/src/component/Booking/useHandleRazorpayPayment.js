@@ -78,7 +78,6 @@ export const useHandleRazorpayPayment = () => {
               });
               return;
             }
-            console.log("✅ Payment Verification Response:", data);
             if (data.success) {
               sessionStorage.setItem(
                 "verifiedPaymentData",

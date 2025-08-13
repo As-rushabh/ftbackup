@@ -19,7 +19,6 @@ export default function SponsorDetails() {
   const navigate = useNavigate();
 
   const { data, isLoading, isError } = useGetSponsorDetailsQuery(sponsorId);
-  console.log("Sponsor Details Data:", data);
   if (isLoading) {
     return (
       <Box textAlign="center" py={6}>

@@ -194,27 +194,24 @@ const PhonePeRedirectHandler = () => {
     }
   }, [status, navigate, redirectPath]);
 
-  useEffect(() => {
-    const transactionId = params.get("transactionId");
+  // useEffect(() => {
+  //   const transactionId = params.get("transactionId");
 
-    // Block direct access without payment flow
-    if (!transactionId || !sessionStorage.getItem("phonepe_in_progress")) {
-      navigate("/", { replace: true });
-      return;
-    }
+  //   if (!transactionId || !sessionStorage.getItem("phonepe_in_progress")) {
+  //     navigate("/", { replace: true });
+  //     return;
+  //   }
+  //   const blockBack = () => {
+  //     window.history.pushState(null, "", window.location.href);
+  //   };
 
-    // Prevent back navigation
-    const blockBack = () => {
-      window.history.pushState(null, "", window.location.href);
-    };
+  //   window.history.pushState(null, "", window.location.href);
+  //   window.addEventListener("popstate", blockBack);
 
-    window.history.pushState(null, "", window.location.href);
-    window.addEventListener("popstate", blockBack);
-
-    return () => {
-      window.removeEventListener("popstate", blockBack);
-    };
-  }, [navigate]);
+  //   return () => {
+  //     window.removeEventListener("popstate", blockBack);
+  //   };
+  // }, [navigate, params]);
 
   const getStatusUI = () => {
     switch (status) {

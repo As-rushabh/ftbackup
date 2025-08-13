@@ -75,7 +75,7 @@ export default function BookingFlow() {
   const location = useLocation();
   const selectedPass = location?.state?.selectedPass;
   const eventData = location?.state?.eventData;
-  console.log("eventdata", eventData);
+
 
   const eventMasterId = eventData?.EventMasterid;
   // const {

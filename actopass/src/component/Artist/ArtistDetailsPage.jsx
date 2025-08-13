@@ -24,8 +24,8 @@ const ArtistDetailsPage = () => {
     limit: 10,
   });
 
-    const theme = useTheme();
-    const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const artistList = data?.Artists || [];
   const artist = artistList.find(
@@ -60,8 +60,6 @@ const ArtistDetailsPage = () => {
   if (isLoading || !artist) return renderSkeleton();
   if (error)
     return <Typography color="error">Error loading artist data.</Typography>;
-
-
 
   return (
     <Box sx={{ pt: 0 }}>
@@ -199,15 +197,13 @@ const ArtistDetailsPage = () => {
                   <strong>Religion:</strong> {artist.Religion}
                 </Typography>
               )}
-
-              
             </Box>
           </Box>
         </Paper>
       </Container>
 
       {/* Biography Section */}
-<Container maxWidth="lg" sx={{ py: 6 }}>
+      <Container maxWidth="lg" sx={{ py: 6 }}>
         <Typography variant="h5" fontWeight="bold" gutterBottom>
           About the Artist
         </Typography>
@@ -215,10 +211,12 @@ const ArtistDetailsPage = () => {
         <Typography
           variant="body1"
           color="text.secondary"
-          sx={{ whiteSpace: "pre-line", textAlign: "justify" }}
-        >
-          {artist.ArtistAbout || "No biography available."}
-        </Typography>
+          sx={{ textAlign: "justify" }}
+          component="div" 
+          dangerouslySetInnerHTML={{
+            __html: artist.ArtistAbout || "<p>No biography available.</p>",
+          }}
+        />
       </Container>
     </Box>
   );

@@ -19,13 +19,13 @@ const fetch = (...args) =>
 //  Apply CORS correctly here BEFORE routes
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://b8bwjp1w-5173.inc1.devtunnels.ms",
+  // "https://b8bwjp1w-5173.inc1.devtunnels.ms",
 ];
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname)));
-app.use(cors());
 app.use(express.json());
+
 app.use(
   cors({
     origin: function (origin, callback) {
@@ -39,9 +39,17 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
 app.use(express.json({ limit: "3mb" }));
 app.use(express.urlencoded({ extended: true, limit: "3mb" }));
+app.use((req, res, next) => {
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; connect-src 'self' http://localhost:9000 https://dgq88cldibal5.cloudfront.net https://api-preprod.phonepe.com https://sentry.phonepe.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+  );
 
+  next();
+});
 // Routes
 app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);

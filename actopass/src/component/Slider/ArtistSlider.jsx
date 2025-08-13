@@ -35,7 +35,6 @@ const ArtistSlider = () => {
   };
 
   return (
-    
     <Container className={styles.sliderContainer}>
       <div className={styles.sliderWrapper}>
         <button className={styles.navBtnLeft} onClick={handlePrev}>
@@ -68,7 +67,7 @@ const ArtistSlider = () => {
               >
                 <div className={styles.flipCardInner}>
                   <div className={styles.flipCardFront}>
-                    <img src={slide.img} alt={slide.name} />
+                    <img src={slide.img} alt={slide.name} loading="lazy" />
                   </div>
                   <div className={styles.flipCardBack}>
                     <h2>{slide.name}</h2>
@@ -82,7 +81,7 @@ const ArtistSlider = () => {
         </Swiper>
 
         <button className={styles.navBtnRight} onClick={handleNext}>
-          <KeyboardArrowRightRoundedIcon/>
+          <KeyboardArrowRightRoundedIcon />
         </button>
       </div>
     </Container>

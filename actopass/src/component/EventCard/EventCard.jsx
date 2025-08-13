@@ -74,11 +74,12 @@ export default function EventCard({ data }) {
           <Tooltip title={location}>
             <Typography
               variant="body2"
+              component="div" 
               sx={{
                 ...styles.address,
                 display: "flex",
                 alignItems: "center",
-                maxWidth: 220, // adjust for your layout
+                maxWidth: 220,
               }}
             >
               <Box sx={{ flexShrink: 0, mr: 0.5 }}>

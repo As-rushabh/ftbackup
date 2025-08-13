@@ -149,7 +149,6 @@ export default function EventDetails() {
   const [openOption, setOption] = useState(false);
   const { data, isLoading } = useGetEventsDetailsQuery({ eventMasterId });
   const Eventmaster = data?.[0];
-  console.log("eventmaster", Eventmaster);
   const { CityName, MinumPrice } = Eventmaster || {};
   const dispatch = useDispatch();
   const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
