@@ -30,26 +30,26 @@ const RozorPaymentSuccess = () => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(true);
   const [status, setStatus] = useState("loading");
-  const [isFinalizing, setIsFinalizing] = useState(false);
-  const hasCelebratedRef = useRef(false);
+  // const [isFinalizing, setIsFinalizing] = useState(false);
+  // const hasCelebratedRef = useRef(false);
 
-  const [comboPass] = useComboPassMutation();
-  const [sessionPass] = useSessionPassMutation();
-  const [singlePass] = useSinglePassMutation();
-  const [lastTracking] = useLastTrackingMutation();
+  // const [comboPass] = useComboPassMutation();
+  // const [sessionPass] = useSessionPassMutation();
+  // const [singlePass] = useSinglePassMutation();
+  // const [lastTracking] = useLastTrackingMutation();
 
-  const razorpay_payment_id = new URLSearchParams(location.search).get(
-    "razorpay_payment_id"
-  );
-  const searchParams = new URLSearchParams(location.search);
-  const visitorsTrackingId = searchParams.get("VisitorsTrackingId");
+  // const razorpay_payment_id = new URLSearchParams(location.search).get(
+  //   "razorpay_payment_id"
+  // );
+  // const searchParams = new URLSearchParams(location.search);
+  // const visitorsTrackingId = searchParams.get("VisitorsTrackingId");
   // const bookingData = JSON.parse(sessionStorage.getItem("bookingData") || "{}");
   // const discountPayload = JSON.parse(
   //   sessionStorage.getItem("discountPayload") || "{}"
   // );
-  const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
-    (state) => state.tracking
-  );
+  // const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
+  //   (state) => state.tracking
+  // );
 
   // useEffect(() => {
   //   const finalizeBooking = async () => {
@@ -174,15 +174,10 @@ const RozorPaymentSuccess = () => {
         navigate("/404", { replace: true });
         return;
       }
-      const success = data?.success;
 
       try {
-        setIsFinalizing(true);
-
-        if (success) {
+        if (data?.success) {
           setStatus("success");
-
-          // Auto redirect after 5 seconds
           setTimeout(() => {
             sessionStorage.removeItem("verifiedPaymentData");
             navigate("/your-orders", { replace: true });
@@ -190,32 +185,27 @@ const RozorPaymentSuccess = () => {
         } else {
           setStatus("failed");
         }
-      } catch (err) {
+      } catch {
         setStatus("failed");
-      } finally {
-        setIsFinalizing(false);
       }
     };
 
     finalizeBooking();
-  }, []);
+  }, [navigate]);
+
   useEffect(() => {
     window.history.replaceState(null, "", "/payment-success");
   }, []);
-  useEffect(() => {
-    const handleBack = (e) => {
-      e.preventDefault();
-      window.history.pushState(null, "", window.location.href);
-    };
+  // useEffect(() => {
+  //   const handleBack = (e) => {
+  //     e.preventDefault();
+  //     window.history.pushState(null, "", window.location.href);
+  //   };
 
-    window.addEventListener("popstate", handleBack);
-    return () => window.removeEventListener("popstate", handleBack);
-  }, []);
+  //   window.addEventListener("popstate", handleBack);
+  //   return () => window.removeEventListener("popstate", handleBack);
+  // }, []);
   useEffect(() => {
-    if (status === "success" && !hasCelebratedRef.current) {
-      confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
-      hasCelebratedRef.current = true;
-    }
     if (status === "failed") {
       setTimeout(() => {
         sessionStorage.removeItem("verifiedPaymentData");
@@ -227,15 +217,11 @@ const RozorPaymentSuccess = () => {
     if (status === "loading") {
       const timer = setTimeout(() => {
         setStatus("failed");
-      }, 10000); // Set timeout to 10 seconds
+      }, 10000);
       return () => clearTimeout(timer);
     }
   }, [status]);
-  useEffect(() => {
-    return () => {
-      sessionStorage.removeItem("verifiedPaymentData");
-    };
-  }, []);
+
   const getStatusUI = () => {
     switch (status) {
       case "success":
@@ -279,7 +265,6 @@ const RozorPaymentSuccess = () => {
   };
 
   const { icon, text, subText } = getStatusUI();
-
   return (
     <Dialog
       open={open}
@@ -332,7 +317,7 @@ const RozorPaymentSuccess = () => {
         />
       </Box>
 
-      {/* Centered Content */}
+      {/* Content */}
       <DialogContent
         sx={{
           p: 4,
@@ -376,7 +361,6 @@ const RozorPaymentSuccess = () => {
                 sessionStorage.removeItem("verifiedPaymentData");
                 navigate("/your-orders");
               }}
-              startIcon={<CheckCircleIcon />}
             >
               View Tickets
             </Button>
@@ -387,7 +371,6 @@ const RozorPaymentSuccess = () => {
                 sessionStorage.removeItem("verifiedPaymentData");
                 navigate("/");
               }}
-              startIcon={<CloseIcon />}
             >
               Continue Exploring
             </Button>

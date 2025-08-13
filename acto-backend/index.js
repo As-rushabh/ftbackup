@@ -598,8 +598,22 @@ app.post("/gateway/discount/apply", async (req, res) => {
       body: JSON.stringify(req.body),
     });
 
-    const data = await response.json();
-    res.status(response.status).json(data);
+    let data = null;
+    const text = await response.text();
+
+    if (text) {
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        console.error("Invalid JSON from API:", text);
+        return res.status(502).json({
+          message: "Failed to parse discount API response",
+          detail: e.message,
+        });
+      }
+    }
+
+    res.status(response.status).json(data || {});
   } catch (err) {
     console.error("Error applying discount:", err);
     res.status(502).json({
@@ -992,7 +1006,7 @@ app.post("/gateway/contactus", async (req, res) => {
 });
 app.get("/gateway/artist-json", async (req, res) => {
   try {
-    const filePath = decodeURIComponent(req.query.filePath); 
+    const filePath = decodeURIComponent(req.query.filePath);
     const response = await fetch(filePath);
     if (!response.ok) {
       return res.status(response.status).json({ error: "Failed to fetch" });
@@ -1002,6 +1016,48 @@ app.get("/gateway/artist-json", async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// 1 GET Sponsor List
+app.get("/gateway/sponsor/list/:eventId/:page/:limit", async (req, res) => {
+  try {
+    const { eventId, page, limit } = req.params;
+
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Sponsor/SponsorList/${eventId}/${page}/${limit}`,
+      {
+        method: "GET",
+        headers: { accept: "*/*" },
+      }
+    );
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (error) {
+    console.error("Sponsor List API error:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+// 2 GET Sponsor Details
+app.get("/gateway/sponsor/details/:sponsorId", async (req, res) => {
+  try {
+    const { sponsorId } = req.params;
+
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Sponsor/SponsorDetails/${sponsorId}`,
+      {
+        method: "GET",
+        headers: { accept: "*/*" },
+      }
+    );
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (error) {
+    console.error("Sponsor Details API error:", error);
+    res.status(500).json({ message: "Internal server error" });
   }
 });
 
