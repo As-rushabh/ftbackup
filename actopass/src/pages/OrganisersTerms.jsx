@@ -49,7 +49,12 @@ export default function OrganisersTerms() {
             >
               2. Merchant Responsibilities
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 3 }}>
+            <Typography
+              variant="body1"
+              component="div"
+              gutterBottom
+              sx={{ mb: 3 }}
+            >
               <ol style={{ listStyleType: "none", paddingLeft: 0 }}>
                 <li>
                   - Merchants must create and maintain an account on FastTicket
@@ -79,7 +84,12 @@ export default function OrganisersTerms() {
             >
               3. Event Hosting
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 3 }}>
+            <Typography
+              variant="body1"
+              component="div"
+              gutterBottom
+              sx={{ mb: 3 }}
+            >
               <ol style={{ listStyleType: "none", paddingLeft: 0 }}>
                 <li>
                   - Merchants must provide authentic, complete, and accurate
@@ -106,7 +116,12 @@ export default function OrganisersTerms() {
             >
               4. Promotion and Sales
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 3 }}>
+            <Typography
+              variant="body1"
+              gutterBottom
+              sx={{ mb: 3 }}
+              component="div"
+            >
               <ol style={{ listStyleType: "none", paddingLeft: 0 }}>
                 <li>
                   - FastTicket may promote events hosted on its platform, with
@@ -134,7 +149,12 @@ export default function OrganisersTerms() {
             >
               5. Financial Transactions
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 3 }}>
+            <Typography
+              variant="body1"
+              gutterBottom
+              sx={{ mb: 3 }}
+              component="div"
+            >
               <ol style={{ listStyleType: "none", paddingLeft: 0 }}>
                 <li>
                   - FastTicket charges convenience fees, including internet
@@ -170,7 +190,12 @@ export default function OrganisersTerms() {
             >
               7. Intellectual Property
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 3 }}>
+            <Typography
+              variant="body1"
+              gutterBottom
+              sx={{ mb: 3 }}
+              component="div"
+            >
               <ol style={{ listStyleType: "none", paddingLeft: 0 }}>
                 <li>
                   - FastTicket’s software and credentials are exclusively
@@ -193,7 +218,12 @@ export default function OrganisersTerms() {
             >
               8. Termination and Refunds
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 3 }}>
+            <Typography
+              variant="body1"
+              gutterBottom
+              sx={{ mb: 3 }}
+              component="div"
+            >
               <ol style={{ listStyleType: "none", paddingLeft: 0 }}>
                 <li>
                   - FastTicket reserves the right to suspend or terminate a
@@ -216,7 +246,12 @@ export default function OrganisersTerms() {
             >
               9. Updates to Terms and Conditions
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 3 }}>
+            <Typography
+              variant="body1"
+              gutterBottom
+              sx={{ mb: 3 }}
+              component="div"
+            >
               <ol style={{ listStyleType: "none", paddingLeft: 0 }}>
                 <li>
                   - FastTicket may update these terms and conditions at any

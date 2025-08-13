@@ -116,9 +116,9 @@ export default function Venue() {
       />
 
         {/* <Container> */}
-          <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
+          {/* <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
             <InquiryForm />
-          </Box>
+          </Box> */}
         {/* </Container> */}
 
       <Box sx={{ backgroundColor:"#fafafa", pb: 2 }}>
@@ -158,9 +158,9 @@ export default function Venue() {
 
 
         {/* <Container> */}
-          <Box sx={{ backgroundColor: '#f5f5f5', maxWidth: '100%'}}>
+          {/* <Box sx={{ backgroundColor: '#f5f5f5', maxWidth: '100%'}}>
             <InquiryForm />
-          </Box>
+          </Box> */}
         {/* </Container> */}
 
 

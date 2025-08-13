@@ -26,7 +26,7 @@ const Artist_Organizer = ({ Organizer, ArtistMaster }) => {
 
   return (
     <Box>
-      <Box sx={{ mt: { xs: 0, md: 4} }}>
+      <Box sx={{ mt: { xs: 0, md: 0 } }}>
         <Typography variant="h6" fontWeight={600} gutterBottom>
           You Should Know
         </Typography>

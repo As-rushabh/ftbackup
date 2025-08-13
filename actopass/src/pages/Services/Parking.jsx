@@ -85,9 +85,9 @@ export default function RFID() {
       </Container>
 
       {/* <Container> */}
-      <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
+      {/* <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
         <InquiryForm />
-      </Box>
+      </Box> */}
       {/* </Container> */}
       <FAQsection faqs={Parkingfaqs} />
 

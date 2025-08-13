@@ -9,6 +9,8 @@ import {
   Divider,
   Skeleton,
   Paper,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import { useGetartistQuery } from "../../Redux/Apislice/Artist";
 
@@ -21,6 +23,9 @@ const ArtistDetailsPage = () => {
     page: pageIndex,
     limit: 10,
   });
+
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const artistList = data?.Artists || [];
   const artist = artistList.find(
@@ -56,8 +61,10 @@ const ArtistDetailsPage = () => {
   if (error)
     return <Typography color="error">Error loading artist data.</Typography>;
 
+
+
   return (
-    <Box sx={{ pt: 2 }}>
+    <Box sx={{ pt: 0 }}>
       {/* Hero Section with Blurred Background */}
       <Box
         sx={{
@@ -109,10 +116,10 @@ const ArtistDetailsPage = () => {
             px: 2,
           }}
         >
-          <Typography variant="h3" fontWeight="bold">
+          <Typography variant={isMobile ? "h5" : "h4"} fontWeight="bold">
             {artist.ArtistName}
           </Typography>
-          <Typography variant="subtitle1" mt={1}>
+          <Typography variant={isMobile ? "subtitle2" : "subtitle1"} mt={1}>
             {artist.ArtistOccupation}
           </Typography>
         </Box>
@@ -138,7 +145,7 @@ const ArtistDetailsPage = () => {
             alt={artist.ArtistName}
             variant="rounded"
             sx={{
-              width: { xs: 120, md: 180 },
+              width: { xs: 160, md: 240 },
               height: { xs: 160, md: 240 },
               mr: { md: 4 },
               mb: { xs: 2, md: 0 },
@@ -148,33 +155,59 @@ const ArtistDetailsPage = () => {
             }}
           />
           <Box>
-            <Typography variant="h4" fontWeight="bold">
+            <Typography
+              variant={isMobile ? "h5" : "h4"}
+              fontWeight="bold"
+              sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
+            >
               {artist.ArtistName}
             </Typography>
-            <Typography variant="subtitle1" color="text.secondary">
+            <Typography
+              variant={isMobile ? "subtitle2" : "subtitle1"}
+              color="text.secondary"
+              sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
+            >
               {artist.ArtistOccupation}
             </Typography>
 
             <Box mt={2}>
-              <Typography>
-                <strong>Gender:</strong> {artist.Gender || "-"}
-              </Typography>
-              <Typography>
-                <strong>DOB:</strong> {artist.DOB || "-"}
-              </Typography>
-              <Typography>
-                <strong>Nationality:</strong> {artist.Nationality || "-"}
-              </Typography>
-              <Typography>
-                <strong>Religion:</strong> {artist.Religion || "-"}
-              </Typography>
+              {artist.Gender && (
+                <Typography
+                  sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
+                >
+                  <strong>Gender:</strong> {artist.Gender}
+                </Typography>
+              )}
+              {artist.DateOfBirth && (
+                <Typography
+                  sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
+                >
+                  <strong>DOB:</strong> {artist.DateOfBirth}
+                </Typography>
+              )}
+              {artist.Nationality && (
+                <Typography
+                  sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
+                >
+                  <strong>Nationality:</strong> {artist.Nationality}
+                </Typography>
+              )}
+              {artist.Religion && (
+                <Typography
+                  sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
+                >
+                  <strong>Religion:</strong> {artist.Religion}
+                </Typography>
+              )}
+
+              
             </Box>
           </Box>
         </Paper>
       </Container>
 
       {/* Biography Section */}
-      <Container maxWidth="lg" sx={{ py: 6 }}>
+<Container maxWidth="lg" sx={{ py: 6 }}>
         <Typography variant="h5" fontWeight="bold" gutterBottom>
           About the Artist
         </Typography>

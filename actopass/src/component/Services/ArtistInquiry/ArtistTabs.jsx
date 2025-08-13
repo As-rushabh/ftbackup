@@ -49,11 +49,11 @@ const ArtistTabs = () => {
         ))}
       </Grid>
 
-      <Box mt={4} textAlign="center">
+      {/* <Box mt={4} textAlign="center">
         <Button variant="contained" color="secondary">
           See All
         </Button>
-      </Box>
+      </Box> */}
     </Box>
   );
 };

@@ -1,5 +1,5 @@
 import React from "react";
-import { Grid, Box, Typography, Stack, Paper, Container } from "@mui/material";
+import { Grid, Box, Typography, Stack, Paper, Container, useTheme, useMediaQuery } from "@mui/material";
 import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
 import { images } from "../component/image";
 import FounderSection from "../component/ListOurEvents/FounderSection";
@@ -41,10 +41,12 @@ export default function About() {
       icon: `${images.service4mp4}`,
     },
   ];
+  const theme = useTheme();
+    const isXs = useMediaQuery(theme.breakpoints.down("sm"));
   return (
     <>
       <Container maxWidth="lg">
-        <Box px={{ xs: 2 }} mt={4}>
+        <Box px={{ xs: 0, md: 0 }} mt={4}>
           {/* Top Quote Section */}
           <Typography
             variant="h5"
@@ -103,7 +105,7 @@ export default function About() {
 
             <Typography
               variant="body1"
-              align="center"
+              align={isXs ? "left" : "center"}
               sx={{ fontSize: "16px" }}
             >
               <Typography

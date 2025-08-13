@@ -56,11 +56,18 @@ const DownloadApp = () => {
                   isXs || isSm ? "h5" : isMd ? "h5" : "h4" // fallback for lg/xl
                 }
                 fontWeight="bold"
-                gutterBottom
+                // gutterBottom
+                // mb={{ xs: 1, sm: 1, md: 2 }}
               >
                 Download the app
               </Typography>
-              <Typography variant="body1" mb={2}>
+              <Typography
+                // variant="body1"
+                variant={
+                  isXs || isSm ? "body2" : isMd ? "body2" : "body1" // fallback for lg/xl
+                }
+                mb={{ xs: 1, sm: 1, md: 2 }}
+              >
                 Be the first to enjoy app-only benefits <br />
                 and special offers
               </Typography>
@@ -81,7 +88,7 @@ const DownloadApp = () => {
                     component="img"
                     src={images.playstoreimg}
                     alt="Google Play Store"
-                    sx={{ height: 40 }}
+                    sx={{ height: { xs: 40, sm: 30, md: 40 } }}
                   />
                 </a>
                 <a
@@ -93,7 +100,7 @@ const DownloadApp = () => {
                     component="img"
                     src={images.appstoreimg}
                     alt="Apple App Store"
-                    sx={{ height: 40 }}
+                    sx={{ height: { xs: 40, sm: 30, md: 40 } }}
                   />
                 </a>
               </Box>

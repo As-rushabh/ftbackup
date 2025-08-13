@@ -173,9 +173,9 @@ export default function PrintingService() {
       {/* <Stationary /> */}
 
       {/* <Container> */}
-      <Box sx={{ backgroundColor: "#f5f5f5", maxWidth: "100%" }}>
+      {/* <Box sx={{ backgroundColor: "#f5f5f5", maxWidth: "100%" }}>
         <InquiryForm />
-      </Box>
+      </Box> */}
       {/* </Container> */}
 
       <FAQsection faqs={Printingfaqs} />

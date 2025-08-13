@@ -88,7 +88,12 @@ export default function TermsandCondition() {
             >
               User Responsibilities
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
+            <Typography
+              variant="body1"
+              component="div"
+              gutterBottom
+              sx={{ mb: 4 }}
+            >
               <ol style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}>
                 <li>
                   <strong>Eligibility:</strong> By using the platform, you
@@ -133,7 +138,12 @@ export default function TermsandCondition() {
             >
               Ticket Purchases and Event Policies
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
+            <Typography
+              variant="body1"
+              component="div"
+              gutterBottom
+              sx={{ mb: 4 }}
+            >
               <ol style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}>
                 <li>
                   <strong>Event Information:</strong> Event details such as
@@ -176,7 +186,12 @@ export default function TermsandCondition() {
             >
               Pricing and Payment
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
+            <Typography
+              variant="body1"
+              gutterBottom
+              sx={{ mb: 4 }}
+              component="div"
+            >
               <ol style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}>
                 <li>
                   <strong>Payment Methods:</strong> We accept payments via
@@ -202,7 +217,12 @@ export default function TermsandCondition() {
             >
               Delivery of Tickets and Products
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ mb: 4 }}>
+            <Typography
+              variant="body1"
+              component="div"
+              gutterBottom
+              sx={{ mb: 4 }}
+            >
               <ol style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}>
                 <li>
                   <strong>Digital Tickets:</strong> You will receive a

@@ -1,13 +1,15 @@
-import { Box, Typography, Grid, Divider, Container } from "@mui/material";
+import { Box, Typography, Grid, Divider, Container, useTheme, useMediaQuery } from "@mui/material";
 import { images } from "../image";
 
 const FounderSection = () => {
+  const theme = useTheme();
+  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
   return (
     <Container
       maxWidth="xxl"
       sx={{
         background: "linear-gradient(to bottom, #ffe5ec, #fdfdfd)",
-        my: 4,
+        my: { xs: 1, md: 4 },
       }}
     >
       <Container
@@ -18,7 +20,12 @@ const FounderSection = () => {
         }}
       >
         {/* Section Heading */}
-        <Typography variant="h4" fontWeight={700} align="center" sx={{ mb: 6 }}>
+        <Typography
+          variant={isXs ? "h5" : "h4"}
+          fontWeight={700}
+          align="center"
+          sx={{ mb: {xs: 4, md: 6} }}
+        >
           From Dream to Reality
         </Typography>
         <Grid container spacing={4} alignItems="center">
