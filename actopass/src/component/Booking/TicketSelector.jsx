@@ -42,7 +42,9 @@ const TicketSelector = ({
         [ticketName]: (prev[ticketName] || 0) + 1,
       }));
     } else {
-      alert("You can select a maximum of 10 tickets.");
+      enqueueSnackbar("You can select a maximum of 10 tickets.", {
+        variant: "error",
+      });
     }
   };
 

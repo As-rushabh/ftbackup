@@ -17,6 +17,7 @@ import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import { images } from "../component/image";
 import { useDispatch } from "react-redux";
+import { useSnackbar } from "notistack";
 import {
   useCheckMobileExistsMutation,
   useVerifyOtpMutation,
@@ -95,6 +96,7 @@ const BenefitsSection = () => (
 );
 
 export default function ListYourShowLogin() {
+  const { enqueueSnackbar } = useSnackbar();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [step, setStep] = useState("mobile");
@@ -118,37 +120,44 @@ export default function ListYourShowLogin() {
           if (res?.response === "0") {
             setStep("otp");
           } else {
-            alert(
-              "This mobile number is not registered. Please sign up first."
+            enqueueSnackbar(
+              "This mobile number is not registered. Please sign up first.",
+              { variant: "warning" }
             );
           }
         } else if (step === "otp") {
           setVerifying(true);
           if (values.otp.length !== 4) {
-            alert("Please enter a valid 4-digit OTP");
+            enqueueSnackbar("Please enter a valid 4-digit OTP", {
+              variant: "error",
+            });
             return;
           }
 
-          const otpRes = await verifyOtp({ mobile: values.mobile, otp: values.otp }).unwrap();
-
+          const otpRes = await verifyOtp({
+            mobile: values.mobile,
+            otp: values.otp,
+          }).unwrap();
 
           if (otpRes?.success === true) {
             dispatch(setUser({ user: otpRes.user, source: "listYourShow" }));
 
             navigate("/list-your-show/registerform");
           } else {
-            alert(
+            enqueueSnackbar(
               otpRes?.message ||
-                "The OTP you entered is incorrect. Please try again."
+                "The OTP you entered is incorrect. Please try again.",
+              { variant: "error" }
             );
           }
         }
       } catch (err) {
         console.error("Error:", err);
-        alert(
+        enqueueSnackbar(
           step === "mobile"
             ? "Failed to verify mobile number. Please try again."
-            : "OTP verification failed. Please try again."
+            : "OTP verification failed. Please try again.",
+          { variant: "error" }
         );
       } finally {
         setVerifying(false);
@@ -165,11 +174,15 @@ export default function ListYourShowLogin() {
       if (res?.response === "0") {
         formik.setFieldValue("otp", "");
         formik.setFieldTouched("otp", false);
-        alert("New OTP has been sent to your mobile number");
+        enqueueSnackbar("New OTP has been sent to your mobile number", {
+          variant: "success",
+        });
       }
     } catch (err) {
       console.error("Resend OTP failed", err);
-      alert("Failed to resend OTP. Please try again.");
+      enqueueSnackbar("Failed to resend OTP. Please try again.", {
+        variant: "error",
+      });
     } finally {
       setResending(false);
     }
@@ -217,7 +230,7 @@ export default function ListYourShowLogin() {
             left: 0,
             width: "100%",
             height: "100%",
-            backgroundColor: "rgba(0, 0, 0, 0.5)", // Black overlay with 50% opacity
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
             zIndex: 1,
           },
         }}

@@ -22,9 +22,7 @@ export default function Venue() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  // const handleSubmit = () => {
-  //   alert("Form submitted!");
-  // };
+
 
   const Foodfaqs = [
     {

@@ -136,6 +136,7 @@ app.get("/gateway/organizer/list", async (req, res) => {
 // Proxy for SearchMobileNo
 const otpStore = new Map();
 
+// Search Mobile
 app.post("/gateway/auth/search-mobile", async (req, res) => {
   try {
     const response = await fetch(
@@ -149,21 +150,24 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
 
     const data = await response.json();
 
-    const { AuthorizationKey, otp, MobileNo, ...rest } = data;
-
+    const { AuthorizationKey, otp, MobileNo } = data;
     const mobile = req.body?.MobileNo || req.body?.mobile;
 
     if (otp && mobile) {
-      otpStore.set(mobile.toString(), otp.toString());
+      // OTP sathe user data store karo
+      otpStore.set(mobile.toString(), {
+        otp: otp.toString(),
+        userData: data,
+      });
+      // Optional: auto delete after 3 min
       // setTimeout(() => otpStore.delete(mobile.toString()), 3 * 60 * 1000);
-      console.log("Stored OTP:", mobile, otp);
+      console.log("Stored OTP & user data:", mobile, otp);
     }
 
     res.json({
-      ...rest,
+      ...data,
       hasOtp: !!otp,
       hasAuthorizationKey: !!AuthorizationKey,
-      AuthorizationKey,
     });
   } catch (err) {
     console.error("search-mobile error:", err);
@@ -174,68 +178,53 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
 // Verify OTP
 app.post("/gateway/auth/verify-otp", async (req, res) => {
   const { mobile, otp } = req.body;
-  const storedOtp = otpStore.get(mobile.toString());
-  if (!storedOtp) {
+  const entry = otpStore.get(mobile.toString());
+
+  if (!entry) {
     return res
       .status(400)
       .json({ success: false, message: "OTP expired or not found" });
   }
 
-  if (storedOtp !== otp.toString()) {
+  if (entry.otp !== otp.toString()) {
     return res.status(401).json({ success: false, message: "Invalid OTP" });
   }
 
-  // ✅ OTP is valid
+  // OTP valid → remove from store
   otpStore.delete(mobile.toString());
 
-  try {
-    const response = await fetch(
-      `${process.env.API_BASE_URL}/api/Mobile_Login/SearchMobileNo`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ MobileNo: mobile }),
-      }
-    );
+  const data = entry.userData;
+  const isExistingUser = data?.response === "0";
+  const bearerToken = `Bearer ${data?.AuthorizationKey}`;
 
-    const data = await response.json();
-
-    const isExistingUser = data?.response === "0";
-    const bearerToken = `Bearer ${data?.AuthorizationKey}`;
-    if (isExistingUser) {
-      return res.json({
-        success: true,
-        message: "OTP verified",
-        isExistingUser: true,
-        bearer: bearerToken,
-        user: {
-          MobileNo: data?.MobileNo,
-          Mobile_Loginid: data?.Mobile_Loginid || "",
-          FirstName: data?.FirstName || "",
-          LastName: data?.LastName || "",
-          FullName: data?.FullName || "",
-          Gender: data?.Gender || "",
-          DOB: data?.DOB || "",
-          CityName: data?.CityName || "",
-          CityId: data?.CityId || "",
-          UserCode: data?.UserCode || "",
-          Profile_Image: data?.Profile_Image || "",
-          AuthorizationKey: data?.AuthorizationKey || "",
-          IsKhelaiyaRegistered: data?.IsKhelaiyaRegistered || false,
-        },
-      });
-    } else {
-      return res.json({
-        success: true,
-        message: "OTP verified",
-        isExistingUser: false,
-      });
-    }
-  } catch (err) {
-    console.error("verify-otp error:", err);
-    return res
-      .status(500)
-      .json({ success: false, message: "Server error during verification" });
+  if (isExistingUser) {
+    return res.json({
+      success: true,
+      message: "OTP verified",
+      isExistingUser: true,
+      bearer: bearerToken,
+      user: {
+        MobileNo: data?.MobileNo,
+        Mobile_Loginid: data?.Mobile_Loginid || "",
+        FirstName: data?.FirstName || "",
+        LastName: data?.LastName || "",
+        FullName: data?.FullName || "",
+        Gender: data?.Gender || "",
+        DOB: data?.DOB || "",
+        CityName: data?.CityName || "",
+        CityId: data?.CityId || "",
+        UserCode: data?.UserCode || "",
+        Profile_Image: data?.Profile_Image || "",
+        AuthorizationKey: data?.AuthorizationKey || "",
+        IsKhelaiyaRegistered: data?.IsKhelaiyaRegistered || false,
+      },
+    });
+  } else {
+    return res.json({
+      success: true,
+      message: "OTP verified",
+      isExistingUser: false,
+    });
   }
 });
 

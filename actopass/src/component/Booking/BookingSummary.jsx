@@ -359,7 +359,7 @@ const BookingSummary = () => {
     const discountPayload = generateDiscountPayload();
 
     if (!isEmailValid) {
-      alert("Please enter a valid email.");
+      enqueueSnackbar("Please enter a valid email.", { variant: "error" });
       setClicked(false);
       return;
     }
