@@ -89,7 +89,6 @@ const BookingSummary = () => {
     return location?.state?.bookingData || null;
   });
 
-
   // useEffect(() => {
   //   if (!bookingData) {
   //     enqueueSnackbar("Booking data missing. Redirecting back.", {
@@ -191,7 +190,7 @@ const BookingSummary = () => {
           mobileNo: storedPhone,
           totalTickets: bookingData.TotalTicketQty,
           SubDeatils: mappedSubDetails,
-          Payment: "UPI",
+          Payment: "",
           transactionId: "",
           transactionOrderId: "",
           transactionDate: new Date().toISOString(),
@@ -455,14 +454,14 @@ const BookingSummary = () => {
         //   enqueueSnackbar("Payment failed. Try again.", { variant: "error" });
         // }
 
-        if (PaymentGatWayType === "Phonepe123") {
+        if (PaymentGatWayType === "Phonepe") {
           const res = await createPayment(paymentData).unwrap();
           if (res?.redirectUrl) {
             window.location.replace(res.redirectUrl);
           } else {
             enqueueSnackbar("Payment failed. Try again.", { variant: "error" });
           }
-        } else if (PaymentGatWayType) {
+        } else if (PaymentGatWayType === "Razorpay") {
           try {
             await handleRazorpayPayment({
               amount: finalTotal * 100,
@@ -544,9 +543,17 @@ const BookingSummary = () => {
   //   }));
   // };
   const handleApplyCouponCode = (code) => {
+    const couponCodeStr =
+      typeof code === "string"
+        ? code
+        : code?.CouponCode || code?.DisCountCode || "";
+
+    const trimmedCode = couponCodeStr.trim();
+
     const match = availableCoupons.find(
       (coupon) =>
-        coupon.DisCountCode.toLowerCase() === code.trim().toLowerCase()
+        (coupon.DisCountCode || coupon.CouponCode || "").toLowerCase() ===
+        trimmedCode.toLowerCase()
     );
 
     if (match) {
@@ -558,43 +565,43 @@ const BookingSummary = () => {
     }
   };
 
-  const submitFormAnswers = async () => {
-    const payload = bookingData.additionalFormData.map((userData, index) => {
-      const answerList = [];
+  // const submitFormAnswers = async () => {
+  //   const payload = bookingData.additionalFormData.map((userData, index) => {
+  //     const answerList = [];
 
-      Object.entries(userData).forEach(([key, value]) => {
-        const questionId = parseInt(key);
-        if (!isNaN(questionId)) {
-          let answer = "";
+  //     Object.entries(userData).forEach(([key, value]) => {
+  //       const questionId = parseInt(key);
+  //       if (!isNaN(questionId)) {
+  //         let answer = "";
 
-          if (Array.isArray(value)) {
-            answer = value.join(",");
-          } else if (typeof value === "object" && value?.ImageName) {
-            answer = value.ImageName;
-          } else {
-            answer = value;
-          }
+  //         if (Array.isArray(value)) {
+  //           answer = value.join(",");
+  //         } else if (typeof value === "object" && value?.ImageName) {
+  //           answer = value.ImageName;
+  //         } else {
+  //           answer = value;
+  //         }
 
-          answerList.push({
-            EventMaster_Questionid: questionId,
-            Answer: answer,
-          });
-        }
-      });
+  //         answerList.push({
+  //           EventMaster_Questionid: questionId,
+  //           Answer: answer,
+  //         });
+  //       }
+  //     });
 
-      return {
-        BookTicketid: index + 1,
-        User: `user_${index + 1}`,
-        AnswerDetailsList: answerList,
-      };
-    });
+  //     return {
+  //       BookTicketid: index + 1,
+  //       User: `user_${index + 1}`,
+  //       AnswerDetailsList: answerList,
+  //     };
+  //   });
 
-    try {
-      const response = await submitEventAnswers(payload).unwrap();
-    } catch (err) {
-      console.error("❌ Failed to submit form answers", err);
-    }
-  };
+  //   try {
+  //     const response = await submitEventAnswers(payload).unwrap();
+  //   } catch (err) {
+  //     console.error("❌ Failed to submit form answers", err);
+  //   }
+  // };
 
   useEffect(() => {
     const favicon = document.querySelector("link[rel='icon']");
@@ -619,7 +626,7 @@ const BookingSummary = () => {
         </Backdrop>
       )}
 
-      <Box sx={{ width: "100%", bgcolor: "#f9f9fb", py: { xs: 2, md: 2,  } }}>
+      <Box sx={{ width: "100%", bgcolor: "#f9f9fb", py: { xs: 2, md: 2 } }}>
         <Container maxWidth="lg" sx={{ py: { xs: 0, md: 0 } }}>
           <Grid container spacing={3} justifyContent="center">
             {/* Left section */}

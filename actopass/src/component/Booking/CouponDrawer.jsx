@@ -42,7 +42,9 @@ export default function CouponDrawer({
     }
 
     const matchedCoupon = coupons.find(
-      (c) => c.CouponCode.toLowerCase() === trimmedCode.toLowerCase()
+      (c) =>
+        (c?.CouponCode || c?.DisCountCode || "").toLowerCase() ===
+        trimmedCode.toLowerCase()
     );
 
     if (!matchedCoupon) {

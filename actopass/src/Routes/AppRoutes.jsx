@@ -12,7 +12,6 @@ import Tickitlayout from "../Layout/Tickitlayout";
 import PhonePeRedirectHandler from "../component/Booking/PhonePepedirectHandler";
 import RozorPaymentSuccess from "../component/Booking/RozorPaymentSuccess";
 import ErrorPage from "../pages/ErrorPage";
-
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
 const About = Loadable(lazy(() => import("../pages/About")));
@@ -36,7 +35,9 @@ const EventDetails = Loadable(lazy(() => import("../pages/EventDetails")));
 const Navratridetails = Loadable(
   lazy(() => import("../pages/Navratri/Navratridetails"))
 );
-
+const SponsorDetails = Loadable(
+  lazy(() => import("../component/Tickit/SponsorDetails"))
+);
 const BookingFlow = Loadable(
   lazy(() => import("../component/Booking/BookingFlow"))
 );
@@ -178,6 +179,10 @@ export default function AppRoutes() {
               element: <TicketDetail />,
             },
           ],
+        },
+        {
+          path: "/sponsor/:sponsorId",
+          element: <SponsorDetails />,
         },
         { path: "login", element: <LoginModal /> },
       ],
