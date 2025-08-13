@@ -107,7 +107,7 @@ function OrganizerDetailsPage() {
               alt={organizer.OrganizerName}
               variant="rounded"
               sx={{
-                width: { xs: 120, md: 180 },
+                width: { xs: 160, md: 240 },
                 height: { xs: 160, md: 240 },
                 mr: { md: 4 },
                 mb: { xs: 2, md: 0 },
@@ -118,11 +118,19 @@ function OrganizerDetailsPage() {
             />
           )}
           <Box>
-            <Typography variant="h4" fontWeight="bold">
+            <Typography
+              variant="h4"
+              fontWeight="bold"
+              sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
+            >
               {organizer.OrganizerName}
             </Typography>
             {organizer.OrganizerCompanyName && (
-              <Typography variant="subtitle1" color="text.secondary">
+              <Typography
+                variant="subtitle1"
+                color="text.secondary"
+                sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
+              >
                 {organizer.OrganizerCompanyName}
               </Typography>
             )}

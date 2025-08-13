@@ -232,7 +232,7 @@ export default function ListYourShowLogin() {
             // backgroundColor: "#fff",
             zIndex: 2,
             // border: `3px solid ${theme.palette.primary.light}`,
-            border: "3px solid #942FFA",
+            // border: "3px solid #942FFA",
             boxShadow: `0px 8px 24px ${theme.palette.primary.light}50`,
           }}
         >
@@ -346,7 +346,7 @@ export default function ListYourShowLogin() {
           </form>
 
           <Box mt={2}>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="body2" color="text.secondary">
               In case of any query, please write to <br />
               <Link href="mailto:info@fastticket.live">
                 info@fastticket.live

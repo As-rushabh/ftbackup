@@ -34,7 +34,7 @@ const MapSection = ({ imageList = [] }) => {
 
   return (
     <>
-      <Container maxWidth="lg" sx={{ mt: {xs : 5, md: 10 } }}>
+      <Container maxWidth="lg" sx={{ mt: { xs: 5, md: 10 } }}>
         <Typography
           variant={isMobile ? "h5" : "h4"}
           align="center"
@@ -49,7 +49,7 @@ const MapSection = ({ imageList = [] }) => {
           align="center"
           color="white"
           gutterBottom
-          sx={{ mb: { xs: "40px", md: "40px" } }}
+          sx={{ mb: { xs: "10px", md: "00px" } }}
         >
           Where the Vibes Begin
         </Typography>
@@ -60,8 +60,11 @@ const MapSection = ({ imageList = [] }) => {
           borderRadius: 2,
           overflow: "hidden",
           maxWidth: "100%",
+          width: { xs: "95%", sm: "70%", md: "50%" },
           mb: 0,
           mt: 0,
+          ml: "auto",
+          mr: "auto",
         }}
       >
         <Swiper
@@ -71,7 +74,7 @@ const MapSection = ({ imageList = [] }) => {
           slidesPerView={2}
           loop
           onSlideChange={(swiper) => setPhotoIndex(swiper.realIndex)}
-          style={{ width: "60%", Height: "auto" }}
+          style={{ width: "100%", height: "auto" }}
         >
           {images.map((img, index) => (
             <SwiperSlide key={index}>

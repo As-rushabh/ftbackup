@@ -69,7 +69,7 @@ const styles = {
   cardMedia: {
     width: "100%",
     height: "auto",
-    aspectRatio: "4 / 5",
+    // aspectRatio: "4 / 5",
     objectFit: "cover",
     borderBottom: "1px solid #eee",
   },
@@ -182,10 +182,40 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
               />
             ))}
         </Box> */}
-        <Tooltip title={event.AddressLandMark}>
+
+        {/* old code for address */}
+        {/* <Tooltip title={event.AddressLandMark}>
           <Typography variant="body2" sx={styles.address}>
             <MdLocationOn style={{ marginRight: 4 }} />
             {event.AddressLandMark}
+          </Typography>
+        </Tooltip> */}
+
+        <Tooltip title={event.AddressLandMark}>
+          <Typography
+            variant="body2"
+            sx={{
+              ...styles.address,
+              display: "flex",
+              alignItems: "center",
+              maxWidth: 200, // adjust for your layout
+            }}
+          >
+            <Box sx={{ flexShrink: 0, mr: 0.5 }}>
+              <MdLocationOn />
+            </Box>
+            <Box
+              component="span"
+              sx={{
+                overflow: "hidden",
+                whiteSpace: "nowrap",
+                textOverflow: "ellipsis",
+                display: "block",
+                flexGrow: 1,
+              }}
+            >
+              {event.AddressLandMark}
+            </Box>
           </Typography>
         </Tooltip>
 

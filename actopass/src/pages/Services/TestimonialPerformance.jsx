@@ -101,9 +101,9 @@ export default function TestimonialPerformance() {
       <SMSMarketing />
       <InstoreMarketing /> */}
 
-      <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
+      {/* <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
         <InquiryForm />
-      </Box>
+      </Box> */}
 
 
       <FAQsection faqs={Testimonialfaqs} />

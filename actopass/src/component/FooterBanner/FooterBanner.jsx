@@ -99,14 +99,14 @@ const FooterBanner = () => {
           {/* Right Side - Hotline */}
           <Grid size={{ xs: 12, md: 4 }}>
             <Box textAlign="left" sx={{ maxWidth: 250 }}>
-              <Typography variant="h6" color="#848484" fontWeight="bold">
+              <Typography variant="body1" color="#848484" fontWeight="bold">
                 Ticket hotline
               </Typography>
               <Typography
                 variant="body2"
                 color="#848484"
                 fontWeight="bold"
-                my={{ xs: "8px", md: "12px" }}
+                // my={{ xs: "8px", md: "12px" }}
               >
                 We’re Here to Help, Call Us Now
               </Typography>
@@ -114,7 +114,7 @@ const FooterBanner = () => {
                 variant="body2"
                 color="#848484"
                 fontWeight="bold"
-                my={{ xs: "8px", md: "12px" }}
+                // my={{ xs: "8px", md: "12px" }}
               >
                 +91 98989 53581
               </Typography>
@@ -122,7 +122,7 @@ const FooterBanner = () => {
                 variant="body2"
                 color="#848484"
                 fontWeight="bold"
-                my={{ xs: "8px", md: "12px" }}
+                // my={{ xs: "8px", md: "12px" }}
               >
                 Mon To Fri: 10:00AM – 6:00PM
               </Typography>

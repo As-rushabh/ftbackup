@@ -12,6 +12,7 @@ import {
   AccordionDetails,
   Link,
   Skeleton,
+  Grid
 } from "@mui/material";
 
 import { useParams, useLocation } from "react-router-dom";
@@ -27,9 +28,12 @@ import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import EventIcon from "@mui/icons-material/Event";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
+import SponsorCarousel from "./SponsorCarousel";
+
 export default function TicketDetail() {
   const { BookTicketid } = useParams();
   const location = useLocation();
+  const EventMasterid = location.state?.EventMasterid;
   const TicketType = location.state?.ticketType || "defaultType";
   let data, isLoading;
   if (TicketType === "Session Pass") {
@@ -101,9 +105,9 @@ export default function TicketDetail() {
 
   return (
     <Container
-      maxWidth="xxl"
+      maxWidth="lg"
       sx={{
-        py: 6,
+        py: { xs: 2, md: 6 },
         backgroundColor: "#ffffff",
         minHeight: "100vh",
       }}
@@ -117,7 +121,7 @@ export default function TicketDetail() {
           m: "0 auto",
           borderRadius: 3,
           boxShadow: "0 6px 24px rgba(0, 0, 0, 0.38)",
-          gap: 3,
+          gap: { xs: 2, sm: 2, md: 3 },
           p: 3,
           backgroundColor: "#ffffff",
         }}
@@ -126,21 +130,23 @@ export default function TicketDetail() {
         <Box
           sx={{
             display: "flex",
-            flexDirection: "row",
-            gap: "20px",
-            flexWrap: "wrap",
+            flexDirection: { xs: "column", sm: "row" }, // stack on xs
+            gap: { xs: 2, sm: 3 },
+            flexWrap: "nowrap",
+            alignItems: { xs: "center", sm: "flex-start" },
+            width: "100%",
           }}
         >
           {/* Image */}
           <CardMedia
             component="img"
             sx={{
-              width: "35%",
+              width: { xs: "100%", sm: "35%", md: "35%" },
               borderRadius: 2,
               objectFit: "cover",
               aspectRatio: "2 / 3",
-              maxWidth: "150px",
-              minWidth: "120px",
+              maxWidth: { xs: "100%", sm: "150px", md: "180px" },
+              minWidth: { sm: "100px" },
             }}
             image={EventMainImage}
             alt="Event Poster"
@@ -153,17 +159,26 @@ export default function TicketDetail() {
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              borderLeft: "2px dashed rgb(229, 229, 229)",
+              borderLeft: { xs: "none", sm: "2px dashed rgb(229, 229, 229)" },
+              pl: { xs: 0, sm: 3 },
+              pt: { xs: 2, sm: 0 }, // space between image and details on xs
               width: "100%",
             }}
           >
-            <CardContent sx={{ flex: 1, px: 2, py: 0 }}>
+            <CardContent sx={{ flex: 1, px: 0, py: 0 }}>
+              {/* Event Name */}
               <Typography
                 variant="h6"
-                sx={{ fontSize: 18, fontWeight: 700, color: "#333" }}
+                sx={{
+                  fontSize: { xs: 14, sm: 16, md: 18 },
+                  fontWeight: 700,
+                  color: "#333",
+                }}
               >
                 {EventName}
               </Typography>
+
+              {/* Ticket Quantity */}
               <Typography
                 variant="body2"
                 mt={1}
@@ -175,10 +190,16 @@ export default function TicketDetail() {
                 Quantity: {BookingTicketQty} Tickets
               </Typography>
 
+              {/* Date */}
               <Typography
                 variant="body2"
                 mt={0.5}
-                sx={{ color: "#333", display: "flex", alignItems: "center" }}
+                sx={{
+                  color: "#333",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                }}
               >
                 {EventDate && (
                   <>
@@ -199,27 +220,40 @@ export default function TicketDetail() {
                     </Typography>
                   </>
                 )}
+              </Typography>
 
+              {/* Time */}
+              <Typography
+                variant="body2"
+                mt={0.5}
+                sx={{
+                  color: "#333",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                }}
+              >
                 {EventTime && (
                   <>
                     <AccessTimeIcon
-                      sx={{ color: "#ff9800", fontSize: 18, ml: 2, mr: 1 }}
+                      sx={{ color: "#ff9800", fontSize: 18, mr: 1 }}
                     />
-                    <Typography
-                      variant="body2"
-                      component="span"
-                      sx={{ color: "#333" }}
-                    >
+                    <Typography variant="body2" sx={{ color: "#333" }}>
                       {EventTime}
                     </Typography>
                   </>
                 )}
               </Typography>
 
+              {/* Address */}
               <Typography
                 variant="body2"
                 mt={0.5}
-                sx={{ color: "#333", display: "flex", alignItems: "top" }}
+                sx={{
+                  color: "#333",
+                  display: "flex",
+                  alignItems: "flex-start",
+                }}
               >
                 <LocationOnIcon
                   sx={{ color: "#f44336", fontSize: 18, mr: 1 }}
@@ -227,6 +261,7 @@ export default function TicketDetail() {
                 Address: {EventAddress}
               </Typography>
 
+              {/* Location Link */}
               <Typography variant="body2" color="text.secondary" mt={0.5}>
                 <Link
                   href={`https://www.google.com/maps?q=${encodeURIComponent(
@@ -413,6 +448,9 @@ export default function TicketDetail() {
           </Accordion>
         ))}
       </Card>
+      {/* sponser */}
+
+      <SponsorCarousel eventId={EventMasterid} />
     </Container>
   );
 }

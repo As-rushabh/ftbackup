@@ -88,7 +88,7 @@ export default function ArtistInquiry() {
         </Box>
       </Container>
 
-      <InquiryForm />
+      {/* <InquiryForm /> */}
       <Container maxWidth="lg" sx={{ py: 3 }}>
         <Box>
           <FancyHeading

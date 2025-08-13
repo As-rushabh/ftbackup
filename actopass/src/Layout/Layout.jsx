@@ -160,238 +160,252 @@ export default function Layout() {
     <>
       <ScrollToTop />
       <SeoHandler />
+
       {/* HEADER */}
       {!hideLayout && (
-        <Container maxWidth="lg">
-          <Grid container spacing={{xs: 0, sm: 0, md: 2}} py={{ xs: 2, md: 3 }} alignItems="center" justifyContent="space-between">
-            {/* Logo */}
-            <Grid size={{ xs: 6, sm: 0, md: 2 }}>
-              <Box
-                component="img"
-                onClick={handleLogoClick}
-                src={Logoimg}
-                alt="Logo"
-                sx={{
-                  maxWidth: "90%",
-                  height: "auto",
-                  cursor: "pointer",
-                  verticalAlign: "bottom",
-                  display: { xs: "none", sm: "none", md: "block" },
-                }}
-              />
-            </Grid>
-            {/* Search */}
-            <Grid size={{ xs: 7, sm: 7, md: 7 }}>
-              <Box
-                ref={wrapperRef}
-                sx={{
-                  position: "relative",
-                  maxWidth: { xs: "100%", sm: "100%", md:"800px"},
-                  display: "flex",
-                  justifyContent: {xs: "flex-start", sm: "flex-start", md: "flex-end"},
-                }}
-              >
-                <SearchBar
-                  inputValue={inputValue}
-                  setInputValue={setInputValue}
-                  onSearch={(value) => {
-                    setKeyword(value);
-                    setShowResults(Boolean(value));
-                  }}
-                  onFocus={() => {
-                    if (keyword) setShowResults(true);
-                  }}
-                  onCancel={() => {
-                    setKeyword("");
-                    setShowResults(false);
-                  }}
-                />
-                {showResults && keyword && (
-                  <Box
-                    sx={{
-                      position: "absolute",
-                      top: "100%",
-                      left: { xs:"00px", sm:"0px", md:"30px" },
-                      width: "100%",
-                      zIndex: 12,
-                    }}
-                  >
-                    <SearchResults
-                      keyword={keyword}
-                      setShowResults={setShowResults}
-                      onSearch={(value) => {
-                        setKeyword(value);
-                        setShowResults(Boolean(value));
-                      }}
-                      setInputValue={setInputValue}
-                    />
-                  </Box>
-                )}
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 5, sm: 5, md: 3 }}
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                alignItems: "center",
-                gap: { xs: 2, md: 2 },
-                mt: { xs: 2, md: 0 },
-                flexWrap: "wrap",
-              }}
+        <Box>
+          <Container maxWidth="lg">
+            <Grid
+              container
+              spacing={{ xs: 0, sm: 0, md: 2 }}
+              py={{ xs: 2, md: 3 }}
+              alignItems="center"
+              justifyContent="space-between"
             >
-              {/* City Selector */}
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  minWidth: 0,
-                  maxWidth: { xs: 120, sm: 160, md: 200, xl: 180 },
-                  overflow: "hidden",
-                }}
-              >
-                <LocationOnIcon
-                  sx={{ color: "#8466f1", mr: 1, fontSize: "20px" }}
+              {/* Logo */}
+              <Grid size={{ xs: 0, sm: 0, md: 2 }}>
+                <Box
+                  component="img"
+                  onClick={handleLogoClick}
+                  src={Logoimg}
+                  alt="Logo"
+                  sx={{
+                    maxWidth: "90%",
+                    height: "auto",
+                    cursor: "pointer",
+                    verticalAlign: "bottom",
+                    display: { xs: "none", sm: "block", md: "block" },
+                  }}
                 />
-                <CitySelector />
-              </Box>
-
-              {/* User Avatar + Name */}
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  cursor: "pointer",
-                  gap: 1,
-                }}
-                onClick={handleMenu}
-              >
-                <IconButton
-                  size="large"
-                  color="inherit"
-                  aria-label="account"
-                  aria-controls="menu-appbar"
-                  aria-haspopup="true"
-                  sx={{ p: 0 }}
+              </Grid>
+              {/* Search */}
+              <Grid size={{ xs: 7, sm: 7, md: 6 }}>
+                <Box
+                  ref={wrapperRef}
+                  sx={{
+                    position: "relative",
+                    maxWidth: { xs: "100%", sm: "100%", md: "800px" },
+                    display: "flex",
+                    justifyContent: {
+                      xs: "flex-start",
+                      sm: "flex-start",
+                      md: "flex-end",
+                    },
+                  }}
                 >
-                  {user?.Profile_Image || user?.Profile_Image_Base64 ? (
-                    <Avatar
-                      alt={user?.FullName}
-                      src={
-                        user?.Profile_Image_Base64
-                          ? `data:image/jpeg;base64,${user.Profile_Image_Base64}`
-                          : user?.Profile_Image
-                      }
-                      sx={{ width: 32, height: 32 }}
-                      onError={(e) => {
-                        e.target.onerror = null;
-                      }}
-                    />
-                  ) : (
-                    <Avatar sx={{ width: 32, height: 32 }}>
-                      {user?.FullName ? (
-                        user.FullName.charAt(0).toUpperCase()
-                      ) : (
-                        <AccountCircle />
-                      )}
-                    </Avatar>
-                  )}
-                </IconButton>
-
-                {user?.FullName && (
-                  <Tooltip title={user.FullName} arrow>
-                    <Typography
-                      variant="body2"
-                      noWrap
+                  <SearchBar
+                    inputValue={inputValue}
+                    setInputValue={setInputValue}
+                    onSearch={(value) => {
+                      setKeyword(value);
+                      setShowResults(Boolean(value));
+                    }}
+                    onFocus={() => {
+                      if (keyword) setShowResults(true);
+                    }}
+                    onCancel={() => {
+                      setKeyword("");
+                      setShowResults(false);
+                    }}
+                  />
+                  {showResults && keyword && (
+                    <Box
                       sx={{
-                        maxWidth: 70,
-                        display: { xs: "none", sm: "block" },
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
+                        position: "absolute",
+                        top: "100%",
+                        left: { xs: "00px", sm: "0px", md: "30px" },
+                        width: "100%",
+                        zIndex: 12,
                       }}
                     >
-                      {user.FullName}
-                    </Typography>
-                  </Tooltip>
-                )}
-              </Box>
-
-              <Menu
-                id="menu-appbar"
-                anchorEl={anchorEl}
-                anchorOrigin={{ vertical: "top", horizontal: "right" }}
-                transformOrigin={{ vertical: "top", horizontal: "right" }}
-                keepMounted
-                open={open}
-                onClose={handleClose}
-                PaperProps={{
-                  sx: {
-                    mt: 0,
-                    top: "70px !important",
-                  },
+                      <SearchResults
+                        keyword={keyword}
+                        setShowResults={setShowResults}
+                        onSearch={(value) => {
+                          setKeyword(value);
+                          setShowResults(Boolean(value));
+                        }}
+                        setInputValue={setInputValue}
+                      />
+                    </Box>
+                  )}
+                </Box>
+              </Grid>
+              <Grid
+                size={{ xs: 5, sm: 5, md: 4 }}
+                sx={{
+                  display: "flex",
+                  justifyContent: "flex-end",
+                  alignItems: "center",
+                  gap: { xs: 2, md: 2 },
+                  mt: { xs: 2, md: 0 },
+                  flexWrap: "wrap",
                 }}
               >
-                {isAuthenticated && user
-                  ? [
-                      <MenuItem
-                        key="account"
-                        onClick={() => {
-                          handleClose();
-                          navigate("/Profile");
-                        }}
-                        sx={menuItemStyles}
-                      >
-                        <AccountCircleIcon sx={iconStyles} />
-                        My Account
-                      </MenuItem>,
+                {/* City Selector */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    minWidth: 0,
+                    maxWidth: { xs: 120, sm: 160, md: 200, xl: 180 },
+                    overflow: "hidden",
+                  }}
+                >
+                  <LocationOnIcon
+                    sx={{ color: "#8466f1", mr: 1, fontSize: "20px" }}
+                  />
+                  <CitySelector />
+                </Box>
 
-                      <MenuItem
-                        key="orders"
-                        onClick={() => {
-                          handleClose();
-                          navigate("/your-orders");
+                {/* User Avatar + Name */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    cursor: "pointer",
+                    gap: 1,
+                  }}
+                  onClick={handleMenu}
+                >
+                  <IconButton
+                    size="large"
+                    color="inherit"
+                    aria-label="account"
+                    aria-controls="menu-appbar"
+                    aria-haspopup="true"
+                    sx={{ p: 0 }}
+                  >
+                    {user?.Profile_Image || user?.Profile_Image_Base64 ? (
+                      <Avatar
+                        alt={user?.FullName}
+                        src={
+                          user?.Profile_Image_Base64
+                            ? `data:image/jpeg;base64,${user.Profile_Image_Base64}`
+                            : user?.Profile_Image
+                        }
+                        sx={{ width: 32, height: 32 }}
+                        onError={(e) => {
+                          e.target.onerror = null;
                         }}
-                        sx={menuItemStyles}
-                      >
-                        <ReceiptLongIcon sx={iconStyles} />
-                        Your Order
-                      </MenuItem>,
+                      />
+                    ) : (
+                      <Avatar sx={{ width: 32, height: 32 }}>
+                        {user?.FullName ? (
+                          user.FullName.charAt(0).toUpperCase()
+                        ) : (
+                          <AccountCircle />
+                        )}
+                      </Avatar>
+                    )}
+                  </IconButton>
 
-                      <MenuItem
-                        key="logout"
-                        onClick={() => {
-                          handleClose();
-                          localStorage.removeItem("user");
-                          dispatch(logout());
-                          dispatch(clearAuth());
-                          localStorage.removeItem("MobileNo");
-                          navigate("/", { replace: true });
-                          window.location.reload();
-                          // dispatch(openLoginModal());
+                  {user?.FullName && (
+                    <Tooltip title={user.FullName} arrow>
+                      <Typography
+                        variant="body2"
+                        noWrap
+                        sx={{
+                          maxWidth: 70,
+                          display: { xs: "none", sm: "block" },
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
                         }}
-                        sx={menuItemStyles}
                       >
-                        <LogoutIcon sx={iconStyles} />
-                        Logout
-                      </MenuItem>,
-                    ]
-                  : [
-                      <MenuItem
-                        key="login"
-                        onClick={() => {
-                          handleClose();
-                          handleLogin();
-                        }}
-                        sx={menuItemStyles}
-                      >
-                        <LoginIcon sx={iconStyles} />
-                        Login
-                      </MenuItem>,
-                    ]}
-              </Menu>
+                        {user.FullName}
+                      </Typography>
+                    </Tooltip>
+                  )}
+                </Box>
+
+                <Menu
+                  id="menu-appbar"
+                  anchorEl={anchorEl}
+                  anchorOrigin={{ vertical: "top", horizontal: "right" }}
+                  transformOrigin={{ vertical: "top", horizontal: "right" }}
+                  keepMounted
+                  open={open}
+                  onClose={handleClose}
+                  PaperProps={{
+                    sx: {
+                      mt: 0,
+                      top: "70px !important",
+                    },
+                  }}
+                >
+                  {isAuthenticated && user
+                    ? [
+                        <MenuItem
+                          key="account"
+                          onClick={() => {
+                            handleClose();
+                            navigate("/Profile");
+                          }}
+                          sx={menuItemStyles}
+                        >
+                          <AccountCircleIcon sx={iconStyles} />
+                          My Account
+                        </MenuItem>,
+
+                        <MenuItem
+                          key="orders"
+                          onClick={() => {
+                            handleClose();
+                            navigate("/your-orders");
+                          }}
+                          sx={menuItemStyles}
+                        >
+                          <ReceiptLongIcon sx={iconStyles} />
+                          Your Order
+                        </MenuItem>,
+
+                        <MenuItem
+                          key="logout"
+                          onClick={() => {
+                            handleClose();
+                            localStorage.removeItem("user");
+                            dispatch(logout());
+                            dispatch(clearAuth());
+                            localStorage.removeItem("MobileNo");
+                            navigate("/", { replace: true });
+                            window.location.reload();
+                            // dispatch(openLoginModal());
+                          }}
+                          sx={menuItemStyles}
+                        >
+                          <LogoutIcon sx={iconStyles} />
+                          Logout
+                        </MenuItem>,
+                      ]
+                    : [
+                        <MenuItem
+                          key="login"
+                          onClick={() => {
+                            handleClose();
+                            handleLogin();
+                          }}
+                          sx={menuItemStyles}
+                        >
+                          <LoginIcon sx={iconStyles} />
+                          Login
+                        </MenuItem>,
+                      ]}
+                </Menu>
+              </Grid>
             </Grid>
-          </Grid>
-        </Container>
+          </Container>
+        </Box>
       )}
       {/* NAVBAR */}
       {!hideLayout && (

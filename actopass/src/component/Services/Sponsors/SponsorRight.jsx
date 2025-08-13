@@ -29,7 +29,7 @@ export default function SponsorRight({
           alignItems: "center",
           justifyContent: "space-between",
           width: "100%",
-          columnGap: '20px',
+          columnGap: "20px",
         }}
       >
         {/* Image Section */}
@@ -81,7 +81,13 @@ export default function SponsorRight({
               </Box>
             ))}
           </Box>
-          <Button variant="outlined">{buttonText}</Button>
+          <Button
+            variant="outlined"
+            href="https://wa.me/919898953581" // replace with your number (country code + number, no spaces or + sign)
+            target="_blank"
+          >
+            {buttonText}
+          </Button>
         </Box>
       </Box>
     </Container>
