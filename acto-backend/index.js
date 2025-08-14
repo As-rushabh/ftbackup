@@ -691,9 +691,9 @@ app.get("/gateway/search/city", async (req, res) => {
 // tickits get//history//
 app.get("/gateway/tickets/:mobile/:type", async (req, res) => {
   const { mobile, type } = req.params;
-  const { PageIndex = 1, PageCount = 10 } = req.query;
-
-  const url = `${process.env.API_BASE_URL}/api/BookTicketList/AllTicket/${mobile}/${type}?PageIndex=${PageIndex}&PageCount=${PageCount}`;
+  // const { PageIndex = 1, PageCount = 10 } = req.query;
+  const url = `${process.env.API_BASE_URL}/api/BookTicketList/AllTicket/${mobile}/${type}`;
+  // const url = `${process.env.API_BASE_URL}/api/BookTicketList/AllTicket/${mobile}/${type}?PageIndex=${PageIndex}&PageCount=${PageCount}`;
 
   const authHeader = req.headers.authorization;
 

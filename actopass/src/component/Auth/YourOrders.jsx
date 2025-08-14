@@ -45,12 +45,13 @@ export default function YourOrders() {
       ? {
           mobile,
           type: tabValue === 0 ? "Upcoming" : "History",
-          pageIndex,
-          pageCount,
+          // pageIndex,
+          // pageCount,
         }
       : skipToken,
     { refetchOnMountOrArgChange: true }
   );
+  console.log("tickets", tickets);
 
   // Append new data to allTickets
   useEffect(() => {
