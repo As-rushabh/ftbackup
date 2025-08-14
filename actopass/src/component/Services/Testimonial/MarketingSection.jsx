@@ -48,6 +48,9 @@ export default function MarketingSection() {
               py: 1,
               fontWeight: 600,
             }}
+            onClick={() =>
+              window.open("https://wa.me/919898953581", "_blank")
+            }
           >
             Chat with Us
           </Button>
@@ -209,7 +212,6 @@ export default function MarketingSection() {
         >
           {/* Box 1 */}
           <Grid
-          
             size={{ xs: 12, sm: 3 }}
             sm={3}
             sx={{
@@ -242,7 +244,6 @@ export default function MarketingSection() {
 
           {/* Box 2 */}
           <Grid
-           
             size={{ xs: 12, sm: 3 }}
             sx={{ paddingLeft: "0px !important", paddingTop: "0px !important" }}
           >
@@ -270,7 +271,6 @@ export default function MarketingSection() {
 
           {/* Box 3 */}
           <Grid
-          
             size={{ xs: 12, sm: 3 }}
             sx={{ paddingLeft: "0px !important", paddingTop: "0px !important" }}
           >

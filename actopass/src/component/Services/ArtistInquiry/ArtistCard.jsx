@@ -1,4 +1,5 @@
 import { Card, CardMedia, CardContent, Typography } from "@mui/material";
+import { images } from "../../image";
 
 const ArtistCard = ({ artist }) => {
   return (
@@ -6,12 +7,15 @@ const ArtistCard = ({ artist }) => {
       <CardMedia
         component="img"
         height="200"
-        image={artist.image}
-        alt={artist.name}
+        image={artist?.image || images.nofound}
+        alt={artist?.name || "Unknown Artist"}
+        onError={(e) => {
+          e.target.src = images.nofound; // fallback if image fails to load
+        }}
       />
       <CardContent>
         <Typography align="center" fontWeight="600">
-          {artist.name}
+          {artist?.name || "Unknown Artist"}
         </Typography>
       </CardContent>
     </Card>
