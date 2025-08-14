@@ -145,7 +145,7 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
   const shortFormat = !isNaN(parsedDate)
     ? format(parsedDate, "dd MMM yyyy")
     : "Coming Soon";
-  
+
   const navigate = useNavigate();
   return (
     <Card
@@ -190,15 +190,15 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
             {event.AddressLandMark}
           </Typography>
         </Tooltip> */}
-
         <Tooltip title={event.AddressLandMark}>
           <Typography
             variant="body2"
+            component="div" 
             sx={{
               ...styles.address,
               display: "flex",
               alignItems: "center",
-              maxWidth: 200, // adjust for your layout
+              maxWidth: 200,
             }}
           >
             <Box sx={{ flexShrink: 0, mr: 0.5 }}>

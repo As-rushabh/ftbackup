@@ -24,7 +24,7 @@ export default function Home() {
   const text8 = "Ahmedabad Live—Get Your Tickets";
   const text9 = "Now!";
   const [showEvents, setShowEvents] = useState(true);
-  const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
+  const cityName = useSelector((state) => state.city?.selectedCity);
   const { DeviceUniqueId, DeviceType, IpAddress, Mobile_LoginId } = useSelector(
     (state) => state.tracking
   );

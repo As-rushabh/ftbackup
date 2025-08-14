@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
-
+const savedCity = localStorage.getItem("selectedCity") || "Surat";
 const initialState = {
-  selectedCity: "Surat",
+  selectedCity: savedCity,
 };
 
 const citySlice = createSlice({
@@ -10,6 +10,7 @@ const citySlice = createSlice({
   reducers: {
     setCity: (state, action) => {
       state.selectedCity = action.payload;
+      localStorage.setItem("selectedCity", action.payload);
     },
   },
 });
