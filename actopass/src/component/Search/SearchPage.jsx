@@ -125,33 +125,32 @@ const SearchPage = () => {
                           {location}
                         </Typography>
                       </Tooltip> */}
-                      <Tooltip title={location}>
-                        <Typography
-                          variant="body2"
+                      <Typography
+                        component="div"
+                        variant="body2"
+                        sx={{
+                          ...styles.address,
+                          display: "flex",
+                          alignItems: "center",
+                          maxWidth: 220,
+                        }}
+                      >
+                        <Box sx={{ flexShrink: 0, mr: 0.5 }}>
+                          <MdLocationOn />
+                        </Box>
+                        <Box
+                          component="span"
                           sx={{
-                            ...styles.address,
-                            display: "flex",
-                            alignItems: "center",
-                            maxWidth: 220, // adjust for your layout
+                            overflow: "hidden",
+                            whiteSpace: "nowrap",
+                            textOverflow: "ellipsis",
+                            display: "block",
+                            flexGrow: 1,
                           }}
                         >
-                          <Box sx={{ flexShrink: 0, mr: 0.5 }}>
-                            <MdLocationOn />
-                          </Box>
-                          <Box
-                            component="span"
-                            sx={{
-                              overflow: "hidden",
-                              whiteSpace: "nowrap",
-                              textOverflow: "ellipsis",
-                              display: "block",
-                              flexGrow: 1,
-                            }}
-                          >
-                            {location}
-                          </Box>
-                        </Typography>
-                      </Tooltip>
+                          {location}
+                        </Box>
+                      </Typography>
 
                       <Stack
                         direction="row"

@@ -1,259 +1,314 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
+  Box,
+  TextField,
+  Grid,
   Card,
   CardMedia,
   CardContent,
   Typography,
   Button,
-  Box,
-  Stack,
-  Grid,
+  CircularProgress,
+  IconButton,
+  Paper,
+  Divider,
   useTheme,
   useMediaQuery,
 } from "@mui/material";
-import { useNavigate } from "react-router-dom";
+import SearchIcon from "@mui/icons-material/Search";
+import CloseIcon from "@mui/icons-material/Close";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
-import SearchIcon from "@mui/icons-material/Search";
 import { useSearchEventsAndCitiesQuery } from "../../Redux/Apislice/Search";
-import { flushSync } from "react-dom";
 
-const SearchResults = ({
-  keyword,
-  setShowResults,
-  onSearch,
-  setInputValue,
-}) => {
-  const [clicked, setClicked] = useState(false);
-  const navigate = useNavigate();
-  const wrapperRef = useRef(null);
+export default function SearchBox({ navigate, onClose }) {
+  const [keyword, setKeyword] = useState("");
+  const [showResults, setShowResults] = useState(false);
+  const wrapperRef = useRef();
   const theme = useTheme();
-  const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
-  // API call
-  const { data = [], isLoading } = useSearchEventsAndCitiesQuery({
-    pageIndex: 1,
-    pageSize: 10,
-    searchBy: keyword,
-  });
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+
+  const inputRef = useRef(null);
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, []);
+
+  // API Call
+  const { data, isLoading } = useSearchEventsAndCitiesQuery(
+    {
+      pageIndex: 1,
+      pageSize: 10,
+      searchBy: keyword,
+    },
+    { skip: !keyword }
+  );
 
   const results = data?.data?.UpcomingEventsView || [];
-  if (!keyword || isLoading) return null;
 
-  // Card click handler
+  const handleSearch = (e) => {
+    const val = e.target.value;
+    setKeyword(val);
+    setShowResults(Boolean(val));
+  };
+
   const handleCardClick = (item) => {
     setShowResults(false);
+    setKeyword("");
+
+    // Close the drawer on mobile after selection
+    if (onClose) {
+      onClose();
+    }
+
     if (item?.EventMasterid) {
       const route = item.IsPremium
         ? `/navratri/${item.EventMasterid}`
         : `/event/${item.EventMasterid}`;
-      navigate(route);
+      navigate(route, { replace: true });
     }
   };
 
-  // View all click handler
-  const handleViewAllClick = () => {
-    flushSync(() => {
-      setClicked(true);
-      setShowResults(false);
-      setInputValue("");
-      onSearch("");
-    });
+  const handleViewAll = () => {
+    setShowResults(false);
+    setKeyword("");
+
+    // Close the drawer on mobile
+    if (onClose) {
+      onClose();
+    }
+
     navigate(`/search?query=${encodeURIComponent(keyword)}`);
+  };
+
+  const handleClearSearch = () => {
+    setKeyword("");
+    setShowResults(false);
   };
 
   return (
     <Box
       ref={wrapperRef}
       sx={{
-        bgcolor: "#fff",
-        borderRadius: 3,
-        boxShadow: { xs: 0, md: theme.shadows[5] },
-        maxWidth: { xs: "100%" },
-        mx: "auto",
-        p: { xs: 2, sm: 3 },
-        display: "flex",
-        flexDirection: "column",
-        minHeight: { xs: "100vh", md: "auto" },
-        pb: { xs: 10, sm: 3 },
+        position: "relative",
+        width: "100%",
+        maxWidth: 800,
+        height: isMobile ? "100%" : "auto",
+        p: isMobile ? 2 : 0,
       }}
     >
-      {/* Heading */}
-      <Typography
-        variant="h6"
-        fontWeight={500}
-        mb={2}
-        color={theme.palette.primary.main}
-        fontSize={{ xs: "1.2rem", sm: "1.5rem" }}
-        display="flex"
-        alignItems="center"
-        gap={1}
-      >
-        <SearchIcon fontSize="medium" />
-        Search Results
-      </Typography>
+      {/* Search Input with Close Button for Mobile */}
+      <Box sx={{ display: "flex", alignItems: "center", mb: isMobile ? 2 : 0 }}>
+        <TextField
+          fullWidth
+          variant="outlined"
+          placeholder="Search events..."
+          value={keyword}
+          onChange={handleSearch}
+          onFocus={() => keyword && setShowResults(true)}
+          inputRef={inputRef}
+          InputProps={{
+            startAdornment: (
+              <SearchIcon sx={{ color: "action.active", mr: 1 }} />
+            ),
+            sx: {
+              borderRadius: 2,
+              backgroundColor: "background.paper",
+            },
+          }}
+          sx={{
+            "& .MuiOutlinedInput-root": {
+              "& fieldset": {
+                borderColor: "divider",
+              },
+              "&:hover fieldset": {
+                borderColor: "primary.main",
+              },
+              "&.Mui-focused fieldset": {
+                borderColor: "primary.main",
+                boxShadow: "0 0 0 2px rgba(25, 118, 210, 0.2)",
+              },
+            },
+          }}
+        />
 
-      {/* Grid Layout */}
-      {results.length > 0 ? (
-        <Grid container spacing={2}>
-          {results.slice(0, 6).map((item) => (
-            <Grid size={{ xs: 12, sm: 4, md: 4 }} key={item.EventMasterid}>
-              <Card
-                onClick={() => handleCardClick(item)}
-                sx={{
-                  border: "1px solid #e0e0e0",
-                  borderRadius: 2,
-                  boxShadow: theme.shadows[1],
-                  overflow: "hidden",
-                  cursor: "pointer",
-                  transition: "all 0.2s ease-in-out",
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  "&:hover": {
-                    transform: "translateY(-4px)",
-                    boxShadow: theme.shadows[4],
-                  },
-                }}
-              >
-                {/* Image with fixed height */}
-                <CardMedia
-                  component="img"
-                  image={item.EventMainImage}
-                  alt={item.EventName}
-                  sx={{
-                    width: "100%",
-                    height: { xs: "auto", sm: 250, md: 200 },
-                    objectFit: "cover",
-                  }}
-                />
+        {isMobile && (
+          <IconButton
+            onClick={onClose}
+            sx={{ ml: 1 }}
+            aria-label="Close search"
+          >
+            <CloseIcon />
+          </IconButton>
+        )}
+      </Box>
 
-                <CardContent sx={{ px: 1.5, py: 1.5, flexGrow: 1 }}>
-                  <Typography
-                    variant="subtitle1"
-                    fontWeight={600}
-                    noWrap
-                    sx={{ color: theme.palette.text.primary }}
-                  >
-                    {item.MegaEventMasterName || item.EventName}
-                  </Typography>
-
-                  <Stack
-                    direction="row"
-                    alignItems="center"
-                    spacing={0.5}
-                    mt={0.8}
-                  >
-                    <LocationOnIcon
-                      sx={{ fontSize: 15, color: theme.palette.grey[600] }}
-                    />
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                      noWrap
-                      sx={{ lineHeight: 1.2 }}
-                    >
-                      {item.CityName}
-                    </Typography>
-                  </Stack>
-
-                  <Stack
-                    direction="row"
-                    alignItems="center"
-                    spacing={0.5}
-                    mt={0.3}
-                  >
-                    <CalendarTodayIcon
-                      sx={{ fontSize: 13, color: theme.palette.grey[600] }}
-                    />
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                      noWrap
-                      sx={{ lineHeight: 1.2 }}
-                    >
-                      {new Date(item.UpcomingDate).toLocaleDateString("en-IN", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </Typography>
-                  </Stack>
-                </CardContent>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-      ) : (
-        <Typography color="text.secondary" mt={1}>
-          No results found.
-        </Typography>
-      )}
-
-      {/* View All Button */}
-      {results.length > 0 && (
-        <>
-          {/* Desktop / Tablet button → normal flow */}
-          {!isMobile && (
-            <Button
-              fullWidth
-              variant="contained"
-              className="ignore-outside-click"
-              onClick={handleViewAllClick}
-              disabled={clicked}
-              sx={{
-                mt: 3,
-                fontWeight: 600,
-                borderRadius: 2,
-                textTransform: "capitalize",
-                backgroundColor: theme.palette.primary.main,
-                "&:hover": {
-                  backgroundColor: theme.palette.primary.dark,
-                },
-              }}
+      {/* Results Dropdown */}
+      {showResults && keyword && (
+        <Paper
+          elevation={4}
+          sx={{
+            position: isMobile ? "static" : "absolute",
+            top: isMobile ? "auto" : "110%",
+            left: 0,
+            right: 0,
+            zIndex: 1200,
+            borderRadius: 2,
+            overflow: "hidden",
+            maxHeight: isMobile ? "calc(100% - 80px)" : "80vh",
+            overflowY: "auto",
+            mt: isMobile ? 2 : 0,
+          }}
+        >
+          {/* Header */}
+          <Box
+            sx={{
+              p: 2,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              bgcolor: "background.paper",
+              borderBottom: "1px solid",
+              borderColor: "divider",
+            }}
+          >
+            <Typography
+              variant="h6"
+              sx={{ display: "flex", alignItems: "center" }}
             >
-              View All Results ({results.length})
-            </Button>
-          )}
+              <SearchIcon sx={{ mr: 1 }} />
+              Search Results
+            </Typography>
+            <IconButton onClick={() => setShowResults(false)}>
+              <CloseIcon />
+            </IconButton>
+          </Box>
 
-          {/* Mobile button → bottom fixed */}
-          {isMobile && (
-            <Box
-              sx={{
-                position: "fixed",
-                bottom: 0,
-                left: 0,
-                right: 0,
-                p: 2,
-
-                bgcolor: "#fff",
-                boxShadow: "0 -2px 8px rgba(0,0,0,0.1)",
-                zIndex: 1200,
-              }}
-            >
-              <Button
-                fullWidth
-                variant="contained"
-                className="ignore-outside-click"
-                onClick={handleViewAllClick}
-                disabled={clicked}
-                sx={{
-                  fontWeight: 600,
-                  borderRadius: 2,
-                  textTransform: "capitalize",
-                  backgroundColor: theme.palette.primary.main,
-                  "&:hover": {
-                    backgroundColor: theme.palette.primary.dark,
-                  },
-                }}
-              >
-                View All Results ({results.length})
-              </Button>
+          {/* Loading State */}
+          {isLoading && (
+            <Box sx={{ p: 4, display: "flex", justifyContent: "center" }}>
+              <CircularProgress />
             </Box>
           )}
-        </>
+
+          {/* Results */}
+          {!isLoading && results.length > 0 ? (
+            <>
+              <Grid container spacing={2} sx={{ p: 2 }}>
+                {results.slice(0, isMobile ? 4 : 6).map((item) => (
+                  <Grid size={{ xs: 12, sm: 4, md: 4 }} key={item.EventMasterid}>
+                    <Card
+                      onClick={() => handleCardClick(item)}
+                      sx={{
+                        height: "100%",
+                        display: "flex",
+                        flexDirection: "column",
+                        transition: "all 0.2s ease",
+                        cursor: "pointer",
+                        "&:hover": {
+                          transform: "translateY(-4px)",
+                          boxShadow: 6,
+                        },
+                      }}
+                    >
+                      <CardMedia
+                        component="img"
+                        height={isMobile ? 140 : { xs: 160, sm: 200, md: 240 }}
+                        image={item.EventMainImage}
+                        alt={item.EventName}
+                        sx={{ objectFit: "cover" }}
+                      />
+                      <CardContent sx={{ flexGrow: 1, p: isMobile ? 1.5 : 2 }}>
+                        <Typography
+                          gutterBottom
+                          variant={isMobile ? "body1" : "subtitle1"}
+                          noWrap
+                        >
+                          {item.EventName}
+                        </Typography>
+                        <Box
+                          sx={{ display: "flex", alignItems: "center", mt: 1 }}
+                        >
+                          <LocationOnIcon
+                            color="action"
+                            sx={{ fontSize: 16, mr: 0.5 }}
+                          />
+                          <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            noWrap
+                          >
+                            {item.CityName}
+                          </Typography>
+                        </Box>
+                        <Box
+                          sx={{ display: "flex", alignItems: "center", mt: 1 }}
+                        >
+                          <CalendarTodayIcon
+                            color="action"
+                            sx={{ fontSize: 16, mr: 0.5 }}
+                          />
+                          <Typography variant="body2" color="text.secondary">
+                            {new Date(item.UpcomingDate).toLocaleDateString(
+                              "en-IN",
+                              {
+                                day: "numeric",
+                                month: "short",
+                                year: "numeric",
+                              }
+                            )}
+                          </Typography>
+                        </Box>
+                      </CardContent>
+                    </Card>
+                  </Grid>
+                ))}
+              </Grid>
+
+              {/* View All Button */}
+              {results.length > (isMobile ? 4 : 6) && (
+                <>
+                  <Divider />
+                  <Box
+                    sx={{
+                      position: isMobile ? "static" : "sticky",
+                      bottom: 0,
+                      bgcolor: "#fff",
+                      p: 2,
+                      borderTop: "1px solid",
+                      borderColor: "divider",
+                    }}
+                  >
+                    <Button
+                      fullWidth
+                      variant="contained"
+                      onClick={handleViewAll}
+                      sx={{
+                        py: 1.5,
+                        borderRadius: 1,
+                        textTransform: "none",
+                        fontWeight: 600,
+                      }}
+                    >
+                      View All Results ({results.length})
+                    </Button>
+                  </Box>
+                </>
+              )}
+            </>
+          ) : (
+            !isLoading && (
+              <Box sx={{ p: 3, textAlign: "center" }}>
+                <Typography color="text.secondary">
+                  No results found for "{keyword}"
+                </Typography>
+              </Box>
+            )
+          )}
+        </Paper>
       )}
     </Box>
   );
-};
-
-export default SearchResults;
+}
