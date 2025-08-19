@@ -500,7 +500,6 @@ export default function BookingFlow() {
       PhonepeDetails: eventData?.PhonepeDetails,
       RozarPayDetails: eventData?.RozarPayDetails,
     };
-
     const eventMasterId = selectedVenue;
     // dispatch(setBookingData(bookingData));
 
