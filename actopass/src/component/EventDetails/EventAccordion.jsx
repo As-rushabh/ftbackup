@@ -42,6 +42,7 @@ const styles = {
     px: 0,
     "&::before": { display: "none" },
   },
+  
   swiper: {
     maxWidth: 800,
     width: "100%",
@@ -155,8 +156,9 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
           sx={styles.accordionSummary}
+          
         >
-          <Typography fontWeight={700} variant="h6">
+          <Typography fontWeight={700} variant="h6" mt={0}>
             Venue Location
           </Typography>
         </AccordionSummary>

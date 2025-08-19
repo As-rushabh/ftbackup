@@ -59,7 +59,7 @@ const LottieSlider = ({ artists = [] }) => {
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center",
         pt: { xs: 8, md: 14 },
-        pb: 10,
+        pb: { xs: 5, md: 10 },
       }}
     >
       <Container maxWidth="lg">

@@ -50,6 +50,7 @@ const DateTimeStep = ({
                     variant={isSelected ? "contained" : "outlined"}
                     onClick={() => setSelectedCombo(combo)}
                     sx={{
+                      width: { xs: "45%", sm: "32%", md: "auto" },
                       px: 3,
                       py: 1.2,
                       borderRadius: "8px",
@@ -110,7 +111,7 @@ const DateTimeStep = ({
             backgroundColor: isDisabled
               ? theme.palette.action.hover
               : "transparent",
-            p: 1,
+            p: 0,
             transition: "all 0.3s ease",
           }}
         >
@@ -145,7 +146,7 @@ const DateTimeStep = ({
               >
                 Select Date
               </Typography>
-              <Box display="flex" gap={2} flexWrap="wrap" mb={3}>
+              <Box display="flex" gap={{ xs: 1, md: 2 }} flexWrap="wrap" mb={3}>
                 {dateTimeData
                   .filter((event) => event.EventMasterid === selectedVenue)
                   .map((event) => {
@@ -158,7 +159,8 @@ const DateTimeStep = ({
                         onClick={() => toggleDateSelection(date)}
                         disabled={isDisabled}
                         sx={{
-                          px: 3,
+                          width: { xs: "45%", sm: "32%", md: "auto" },
+                          px: {xs: 2, sm: 3, md: 3},
                           py: 1,
                           borderRadius: 2,
                           borderColor: isSelected
@@ -215,6 +217,7 @@ const DateTimeStep = ({
                             variant={isSelected ? "contained" : "outlined"}
                             onClick={() => setSelectedTime(timeObj.DisplayTime)}
                             sx={{
+                              width: { xs: "45%", sm: "32%", md: "auto" },
                               px: 3,
                               py: 1,
                               borderRadius: 2,

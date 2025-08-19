@@ -53,34 +53,58 @@ const CountdownTimer = ({ targetDate }) => {
       sx={{ marginTop: "24px !important" }}
     >
       {timeUnits.map((unit, index) => (
-        <Grid key={unit} sx={{ display: "flex", alignItems: "center" }}>
+        <Grid
+          key={unit}
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap", // allow wrapping
+            "@media (max-width:420px)": {
+              gap: "4px", // small gap between items
+            },
+          }}
+        >
           <Box
             sx={{
               textAlign: "center",
               color: "#fff",
-              p: {
-                xs: 1,
-                md: 1.5,
-              },
-              minWidth: {
-                xs: 80,
-                md: 100,
-              },
+              p: { xs: 1, md: 1.5 },
+              minWidth: { xs: 80, md: 100 },
               background:
                 "linear-gradient(#38105b, #481277) padding-box, linear-gradient(to right, #C499E9, #7639AC) border-box",
               border: "3px solid transparent !important",
               borderRadius: "10px !important",
+              "@media (max-width:420px)": {
+                minWidth: 60, // smaller box
+                p: 0.5, // less padding
+              },
             }}
           >
-            <Typography variant="h5" fontWeight="bold">
+            <Typography
+              variant="h5"
+              fontWeight="bold"
+              sx={{
+                "@media (max-width:420px)": {
+                  fontSize: "1.1rem", // smaller number font
+                },
+              }}
+            >
               {timeLeft[unit]}
             </Typography>
-            <Typography variant="body2" sx={{ textTransform: "capitalize" }}>
+            <Typography
+              variant="body2"
+              sx={{
+                textTransform: "capitalize",
+                "@media (max-width:420px)": {
+                  fontSize: "0.75rem", // smaller label font
+                },
+              }}
+            >
               {unit}
             </Typography>
           </Box>
 
-          {/* Render colon except after the last unit */}
+          {/* Colon separator */}
           {index < timeUnits.length - 1 && (
             <Typography
               variant="h4"
@@ -88,6 +112,10 @@ const CountdownTimer = ({ targetDate }) => {
                 color: "#fff",
                 mx: { xs: 0.5, md: 1 },
                 fontWeight: "bold",
+                "@media (max-width:420px)": {
+                  fontSize: "1rem", // smaller colon
+                  mx: 0.2,
+                },
               }}
             >
               :

@@ -6,10 +6,10 @@ export default function LogoCenter() {
   return (
     <>
       {/* Welcome!! */}
-      <Container maxWidth="lg" sx={{ maxWidth: 800, mb: { xs: 3, md: 6 } }}>
-        <Box sx={{ py: 2 }}>
+      <Container maxWidth="lg" sx={{ maxWidth: "100%", mb: { xs: 3, md: 6 } }}>
+        <Box sx={{ py: 1 }}>
           {/* Welcome Section */}
-          <Box sx={{ maxWidth: 800 }}>
+          <Box sx={{ maxWidth: "100%" }}>
             <Typography
               variant="h5"
               fontWeight="bold"
@@ -91,10 +91,10 @@ export default function LogoCenter() {
       {/* ----------------------------------------------------------------------------------------- */}
 
       {/* FastTicket Main Logo usage guide */}
-      <Container maxWidth="lg" sx={{ maxWidth: 1200, mb: { xs: 3, md: 6 } }}>
+      <Container maxWidth="lg" sx={{ maxWidth: "100%", mb: { xs: 3, md: 6 } }}>
         <Box sx={{ py: 1 }}>
           {/* Welcome Section */}
-          <Box sx={{ maxWidth: 800 }}>
+          <Box sx={{ maxWidth: "100%" }}>
             <Typography variant="h5" fontWeight="bold" gutterBottom>
               FastTicket Main Logo usage guide
             </Typography>
@@ -173,10 +173,10 @@ export default function LogoCenter() {
       {/* ================================================================================================== */}
 
       {/* Maintaining Shape and Proportions */}
-      <Container maxWidth="lg" sx={{ maxWidth: 1200, mb: { xs: 0, md: 6 } }}>
+      <Container maxWidth="lg" sx={{ maxWidth: "100%", mb: { xs: 0, md: 6 } }}>
         <Box sx={{ py: 1 }}>
           {/* Welcome Section */}
-          <Box sx={{ maxWidth: 1200, mb: { xs: 3, md: 6 } }}>
+          <Box sx={{ maxWidth: "100%", mb: { xs: 3, md: 6 } }}>
             <Typography variant="h5" fontWeight="bold" gutterBottom>
               Maintaining Shape and Proportions
             </Typography>
@@ -194,10 +194,10 @@ export default function LogoCenter() {
       </Container>
 
       {/* Size */}
-      <Container maxWidth="lg" sx={{ maxWidth: 1200, mb: { xs: 0, md: 6 } }}>
+      <Container maxWidth="lg" sx={{ maxWidth: "100%", mb: { xs: 0, md: 6 } }}>
         <Box sx={{ py: 1 }}>
           {/* Welcome Section */}
-          <Box>
+          <Box sx={{ maxWidth: "100%" }}>
             <Typography variant="h5" fontWeight="bold" gutterBottom>
               Size
             </Typography>

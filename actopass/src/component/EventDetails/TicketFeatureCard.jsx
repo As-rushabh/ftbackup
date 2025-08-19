@@ -44,7 +44,7 @@ const TicketFeatureCard = () => {
       <Typography
         variant="h6"
         fontWeight="bold"
-        sx={{ fontSize: { xs: "20px", md: "28px" },textAlign: "center" }}
+        sx={{ textAlign: "center" }}
         gutterBottom
       >
         FastTicket Your Reliable Ticket Partner

@@ -152,7 +152,7 @@ export default function TicketOptionDialog({
         </Stack>
       </DialogTitle>
 
-      <DialogContent>
+      <DialogContent sx={{ px: {xs: 0.5, md: 2} }}>
         <Stack spacing={2}>
           {eventMaster?.IsSingelDayBook && (
             <TicketOptionButton
