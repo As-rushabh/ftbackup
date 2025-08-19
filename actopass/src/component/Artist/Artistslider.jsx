@@ -9,6 +9,7 @@ import "swiper/css/navigation";
 import EventHeading from "../Eventsection/EventHeading";
 import { useGetartistQuery } from "../../Redux/Apislice/Artist";
 import { images } from "../image";
+import { generateSlug } from "../../utils/generateSlug";
 
 const artist1 = "Meet the Popular Artists You Love";
 const artist2 = "Popular";
@@ -167,12 +168,9 @@ export default function Artistslider() {
                   <SwiperSlide key={artist.ArtistMasterid}>
                     <Box textAlign="center">
                       <Link
-                        to={`/artist/${
-                          artist.ArtistMasterid
-                        }-${artist.ArtistName.replace(
-                          /\s+/g,
-                          "-"
-                        ).toLowerCase()}`}
+                        to={`/artist/${artist.ArtistMasterid}/${generateSlug(
+                          artist.ArtistName
+                        )}`}
                       >
                         <Box
                           sx={{
