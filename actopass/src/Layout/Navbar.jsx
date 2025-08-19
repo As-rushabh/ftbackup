@@ -59,6 +59,7 @@ import {
 import SearchBar from "../component/Search/SearchBar";
 import SearchResults from "../component/Search/SearchResults";
 import CitySelector from "../component/CityBox/CityBox";
+import SearchBox from "../component/Search/SearchResults";
 export default function Navbar() {
   const handleLogoClick = () => navigate("/home");
   const navigate = useNavigate();
@@ -597,7 +598,6 @@ export default function Navbar() {
             </List>
           </Box>
         </Drawer>
-
         {/* SEARCH DRAWER */}
         <Drawer
           anchor="top"
@@ -606,80 +606,14 @@ export default function Navbar() {
           PaperProps={{
             sx: {
               height: "100vh",
-              bgcolor: "#fafafa",
+              bgcolor: "#fff",
               display: "flex",
               flexDirection: "column",
+              p: 2,
             },
           }}
         >
-          <Box
-            sx={{
-              position: "sticky",
-              top: 0,
-              zIndex: 10,
-              bgcolor: "#fff",
-              borderBottom: "1px solid #e0e0e0",
-              px: 2,
-              py: 1.5,
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
-            }}
-          >
-            <IconButton
-              onClick={() => setSearchOpen(false)}
-              sx={{
-                color: "text.secondary",
-                "&:hover": { bgcolor: "rgba(0,0,0,0.04)" },
-              }}
-            >
-              <CloseIcon />
-            </IconButton>
-            <Box sx={{ flexGrow: 1 }}>
-              <SearchBar
-                inputValue={inputValue}
-                setInputValue={setInputValue}
-                onSearch={(value) => {
-                  setKeyword(value);
-                  setShowResults(Boolean(value));
-                }}
-              />
-            </Box>
-          </Box>
-
-          <Box
-            sx={{
-              flexGrow: 1,
-              overflowY: "auto",
-              px: 2,
-              py: 3,
-              display: "flex",
-              justifyContent: "center",
-            }}
-          >
-            {showResults && keyword ? (
-              <Box sx={{ width: "100%", maxWidth: 800 }}>
-                <SearchResults
-                  keyword={keyword}
-                  setShowResults={setShowResults}
-                  onSearch={(value) => {
-                    setKeyword(value);
-                    setShowResults(Boolean(value));
-                  }}
-                  setInputValue={setInputValue}
-                />
-              </Box>
-            ) : (
-              <Box
-                sx={{ textAlign: "center", color: "text.secondary", mt: 10 }}
-              >
-                <SearchIcon sx={{ fontSize: 40, mb: 1, opacity: 0.5 }} />
-                <Typography variant="body1" fontWeight={500}>
-                  Start typing to search
-                </Typography>
-              </Box>
-            )}
-          </Box>
+          <SearchBox navigate={navigate} onClose={() => setSearchOpen(false)} />
         </Drawer>
       </>
     );
@@ -706,7 +640,10 @@ export default function Navbar() {
         }}
       >
         {navItems
-          .filter((item) => item.to !== "/discounts-offers" && item.to !== "/list-your-show")
+          .filter(
+            (item) =>
+              item.to !== "/discounts-offers" && item.to !== "/list-your-show"
+          )
           .map((item) => (
             <NavLink
               key={item.to}

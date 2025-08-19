@@ -62,6 +62,7 @@ import SearchBar from "../component/Search/SearchBar";
 import SearchResults from "../component/Search/SearchResults";
 import SeoHandler from "../component/SEO/SeoHandler";
 import { images } from "../component/image";
+import SearchBox from "../component/Search/SearchResults";
 
 export default function Layout() {
   const context = useContext(UNSAFE_NavigationContext);
@@ -139,20 +140,7 @@ export default function Layout() {
     fontSize: "18px",
     color: "#555",
   };
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        wrapperRef.current &&
-        !wrapperRef.current.contains(event.target) &&
-        !event.target.closest(".ignore-outside-click")
-      ) {
-        setShowResults(false);
-      }
-    };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [wrapperRef]);
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const storedAuth = localStorage.getItem("isAuthenticated");
@@ -201,7 +189,7 @@ export default function Layout() {
             </Grid>
             {/* Search */}
             <Grid size={{ xs: 8, sm: 7, md: 6 }}>
-              <Box
+              {/* <Box
                 ref={wrapperRef}
                 sx={{
                   position: "relative",
@@ -215,6 +203,7 @@ export default function Layout() {
                 }}
               >
                 <SearchBar
+                  className="ignore-outside-click"
                   inputValue={inputValue}
                   setInputValue={setInputValue}
                   onSearch={(value) => {
@@ -229,14 +218,16 @@ export default function Layout() {
                     setShowResults(false);
                   }}
                 />
+
                 {showResults && keyword && (
                   <Box
+                    className="ignore-outside-click"
                     sx={{
                       position: "absolute",
                       top: "100%",
                       left: { xs: "00px", sm: "30px", md: "30px" },
                       width: "100%",
-                      zIndex: 12,
+                      zIndex: 1200,
                     }}
                   >
                     <SearchResults
@@ -250,7 +241,8 @@ export default function Layout() {
                     />
                   </Box>
                 )}
-              </Box>
+              </Box> */}
+              <SearchBox navigate={navigate} />
             </Grid>
             <Grid
               size={{ xs: 4, sm: 5, md: 4 }}
