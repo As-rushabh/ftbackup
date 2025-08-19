@@ -110,7 +110,7 @@ export default function BlogDetails() {
         {/* Back Button */}
         <Button
           variant="outlined"
-          color="primary"
+          color="text"
           startIcon={<ArrowBackIcon />}
           onClick={() => navigate("/blog")}
           sx={{

@@ -20,14 +20,14 @@ const FounderSection = () => {
         }}
       >
         {/* Section Heading */}
-        <Typography
+        {/* <Typography
           variant={isXs ? "h5" : "h4"}
           fontWeight={700}
           align="center"
           sx={{ mb: {xs: 4, md: 6} }}
         >
           From Dream to Reality
-        </Typography>
+        </Typography> */}
         <Grid container spacing={4} alignItems="center">
           {/* Left Side - Image */}
           <Grid size={{ xs: 12, md: 4 }}>

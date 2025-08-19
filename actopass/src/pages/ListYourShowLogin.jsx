@@ -8,6 +8,8 @@ import {
   Link,
   Paper,
   CircularProgress,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import LaptopMacIcon from "@mui/icons-material/LaptopMac";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
@@ -41,21 +43,20 @@ const validationSchema = Yup.object({
 
 const BenefitsSection = () => (
   <>
-    <Typography
-      variant="h4"
-      fontWeight="bold"
-      gutterBottom
-      sx={{
-        background: `linear-gradient(90deg, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-      }}
-    >
-      Take Control of Your Events – Discover the Power of 'Do It Yourself'
-    </Typography>
-
-    <Box mt={4} sx={{ maxWidth: 500 }}>
-      <Box mb={4} display="flex" alignItems="center" gap={2}>
+    <Box mt={{ xs: 0, md: 4 }} sx={{ maxWidth: "100%" }}>
+      <Typography
+        variant="h4"
+        fontWeight="bold"
+        gutterBottom
+        sx={{
+          background: `linear-gradient(90deg, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+        }}
+      >
+        Take Control of Your Events – Discover the Power of 'Do It Yourself'
+      </Typography>
+      <Box mb={4} mt={4} display="flex" alignItems="center" gap={2}>
         <LaptopMacIcon fontSize="large" sx={{ color: "#e53935" }} />
         <Box>
           <Typography variant="h6" fontWeight={600}>
@@ -189,7 +190,7 @@ export default function ListYourShowLogin() {
   };
 
   return (
-    <Grid container spacing={4} wrap="wrap-reverse" sx={{ minHeight: "100vh" }}>
+    <Grid container spacing={4} wrap="wrap-reverse" sx={{ minHeight: "85vh" }}>
       {/* LEFT SIDE */}
       <Grid
         size={{ xs: 12, md: 6 }}

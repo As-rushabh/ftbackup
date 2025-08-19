@@ -1021,7 +1021,7 @@ const BookingSummary = () => {
                                 />
                                 {ticket.ticketPrice.toLocaleString("en-IN")}
                                 &nbsp;×&nbsp;
-                                {ticket.quantity})
+                                {ticket.quantity} ) 
                               </Typography>
                               <Typography>
                                 <Rupee

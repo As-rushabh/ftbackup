@@ -87,10 +87,10 @@ export default function PrintingService() {
         </Box>
       </Container>
 
-      <Container sx={{ pt: 2, pb: 2 }}>
+      <Container sx={{ pt: 0, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          // subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="Event ticket printing services"
           textAlign="left"
         />
@@ -178,7 +178,7 @@ export default function PrintingService() {
       </Box> */}
       {/* </Container> */}
 
-      <FAQsection faqs={Printingfaqs} />
+      {/* <FAQsection faqs={Printingfaqs} /> */}
 
       <FooterBanner />
     </div>

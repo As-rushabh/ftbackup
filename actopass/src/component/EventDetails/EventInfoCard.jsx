@@ -1,4 +1,5 @@
 import { CalendarMonth, LocationOn } from "@mui/icons-material";
+import PlaceIcon from "@mui/icons-material/Place";
 import {
   Box,
   Button,
@@ -33,7 +34,6 @@ export default function EventInfoCard({
     <>
       {/* Main Card (Only for Desktop) */}
       <Paper
-        
         elevation={2}
         sx={{
           borderRadius: 3,
@@ -59,7 +59,8 @@ export default function EventInfoCard({
 
           {/* Address */}
           <Stack direction="row" spacing={1} alignItems="center">
-            <LocationOn fontSize="small" color="primary" />
+            <PlaceIcon fontSize="small" color="primary" />
+
             <Typography variant="body2" color="text.primary">
               {EventAddress || "Venue info not available"}
             </Typography>
@@ -68,7 +69,7 @@ export default function EventInfoCard({
           <Box sx={{ borderTop: "1px solid #e0e0e0", my: 2 }} />
 
           {/* Price Info */}
-          <Box >
+          <Box>
             <Typography variant="body2" color="text.secondary" mb={0.5}>
               Price From
             </Typography>

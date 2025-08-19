@@ -148,7 +148,7 @@ export default function Venue() {
       </Box> */}
       {/* </Container> */}
 
-      <FAQsection faqs={Foodfaqs} />
+      {/* <FAQsection faqs={Foodfaqs} /> */}
       {/* <RFIDFaq /> */}
 
       <FooterBanner />

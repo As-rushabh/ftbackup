@@ -89,7 +89,7 @@ export default function RFID() {
         <InquiryForm />
       </Box> */}
       {/* </Container> */}
-      <FAQsection faqs={Parkingfaqs} />
+      {/* <FAQsection faqs={Parkingfaqs} /> */}
 
       <FooterBanner />
     </>
