@@ -142,7 +142,7 @@ const DestinationSlider = () => {
                         height: { xs: "160px", sm: "180px", md: "200px" },
                         margin: "0 auto",
                         transition: "transform 0.3s ease",
-                        cursor: "pointer",
+                        // cursor: "pointer",
                       }}
                     />
                     <Typography

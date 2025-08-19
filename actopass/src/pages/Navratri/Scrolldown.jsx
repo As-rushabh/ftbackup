@@ -7,6 +7,7 @@ const Scrolldown = () => {
     <Box
       sx={{
         m: "0 auto",
+        mr: {xs: 3, sm: "32px !important", md: 0 },
         pt: { xs: 0, md: 3 },
         pb: { xs: 10, md: 15 },
         display: "flex",

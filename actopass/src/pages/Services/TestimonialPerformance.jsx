@@ -106,7 +106,7 @@ export default function TestimonialPerformance() {
       </Box> */}
 
 
-      <FAQsection faqs={Testimonialfaqs} />
+      {/* <FAQsection faqs={Testimonialfaqs} /> */}
 
       <FooterBanner/>
 

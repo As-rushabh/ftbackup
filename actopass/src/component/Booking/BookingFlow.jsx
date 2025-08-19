@@ -786,7 +786,7 @@ export default function BookingFlow() {
   };
   return (
     <>
-      <Box sx={{ pb: { xs: 1.5, sm: 3 } }}>
+      <Box sx={{ pb: { xs: 1.5, sm: 3 }, mb: { xs: 20, sm: 10, md: 0 } }}>
         {/* Wrapper */}
         <Box
           mb={2}
@@ -815,10 +815,14 @@ export default function BookingFlow() {
                 src={images.logo}
                 alt="Logo"
                 sx={{
-                  height: "24px",
-                  width: "110px",
+                  my: 1,
+                  maxHeight: "40px", // pehla karta motu
+                  maxWidth: "250px", // proportion maintain
+                  width: "auto",
+                  height: "auto",
                   objectFit: "contain",
                   cursor: "pointer",
+                  display: "block", // extra ensure
                 }}
                 onClick={() => navigate("/")}
               />
@@ -968,7 +972,7 @@ export default function BookingFlow() {
           sx={{
             maxWidth: 700,
             mt: 5,
-            mx: { xs: 2, sm: "auto", md: "auto" },
+            mx: { xs: 2, sm: "  ", md: "auto" },
             borderRadius: 4,
             backgroundColor: "#fff",
             px: { xs: 2, sm: 4 },
@@ -994,7 +998,7 @@ export default function BookingFlow() {
             activeStep={activeStep}
             alternativeLabel
             sx={{
-              mb: {xs: 2, sm: 3, md: 5},
+              mb: { xs: 2, sm: 3, md: 5 },
               width: "100%",
               ".MuiStep-root": {
                 flex: 1,
@@ -1095,15 +1099,35 @@ export default function BookingFlow() {
           </AnimatePresence>
 
           {/* Navigation Buttons */}
-          <Box mt={4}>
-            <Grid container justifyContent="space-between" alignItems="center">
-              <Grid>
+          {/*  */}
+          <Box
+            sx={{
+              position: { xs: "fixed", sm: "static" }, // Fixed only on mobile
+              bottom: { xs: 0, sm: "auto" },
+              left: { xs: 0, sm: "auto" },
+              width: { xs: "100%", sm: "auto" },
+              background: { xs: "#fff", sm: "transparent" },
+              borderTop: { xs: "1px solid #ddd", sm: "none" },
+              p: { xs: 2, sm: 0 },
+              zIndex: { xs: 1000, sm: "auto" },
+            }}
+          >
+            <Grid
+              container
+              alignItems="center"
+              justifyContent="space-between"
+              mt={{ xs: 0, sm: 3, md: 3 }}
+            >
+              {/* Previous Button (Left) */}
+              <Grid item xs={6}>
                 <Button
                   disabled={activeStep === 0}
                   onClick={handleBack}
                   startIcon={<WestIcon />}
                   sx={{
                     textTransform: "none",
+                    border: "1px solid #942ffa",
+                    borderRadius: "8px",
                     fontWeight: 600,
                     px: 2.5,
                     py: 1,
@@ -1117,13 +1141,23 @@ export default function BookingFlow() {
                         color: theme.palette.primary.dark,
                       },
                     },
+                    width: { xs: "100%", sm: "auto" },
                   }}
                 >
                   Previous
                 </Button>
               </Grid>
 
-              <Grid>
+              {/* Next or Total (Right) */}
+              <Grid
+                item
+                xs={6}
+                textAlign={{ xs: "right", sm: "left" }}
+                width="max-content"
+                display="flex"
+                alignItems="center"
+                gap={1}
+              >
                 {activeStep < steps.length - 1 ? (
                   <Button
                     variant="contained"
@@ -1141,50 +1175,98 @@ export default function BookingFlow() {
                       "&:hover": {
                         background: theme.palette.primary.dark,
                       },
+                      width: { xs: "100%", sm: "auto" },
                     }}
                   >
                     Next
                   </Button>
                 ) : (
                   totalTickets > 0 && (
-                    <Box display="flex" alignItems="center" gap={2}>
-                      <Typography fontWeight={600}>
-                        Total:{" "}
-                        <MdCurrencyRupee style={{ verticalAlign: "middle" }} />
-                        {Object.entries(selectedTickets)
-                          .reduce((sum, [ticketName, qty]) => {
-                            const ticket = ticketData.find(
-                              (t) => t.name === ticketName
-                            );
-                            return ticket ? sum + ticket.price * qty : sum;
-                          }, 0)
-                          .toLocaleString("en-IN")}
-                      </Typography>
-                      <Button
-                        variant="contained"
-                        onClick={handleInitialProceed}
-                        endIcon={<EastIcon />}
-                        sx={{
-                          background: theme.palette.primary.main,
-                          color: "#fff",
-                          borderRadius: "8px",
-                          textTransform: "none",
-                          px: 4,
-                          py: 1,
-                          fontWeight: 600,
-                          "&:hover": {
-                            background: theme.palette.primary.dark,
-                          },
-                        }}
-                      >
-                        Proceed
-                      </Button>
-                    </Box>
+                    <Typography fontWeight={600}>
+                      Total:{" "}
+                      <MdCurrencyRupee style={{ verticalAlign: "middle" }} />
+                      {Object.entries(selectedTickets)
+                        .reduce((sum, [ticketName, qty]) => {
+                          const ticket = ticketData.find(
+                            (t) => t.name === ticketName
+                          );
+                          return ticket ? sum + ticket.price * qty : sum;
+                        }, 0)
+                        .toLocaleString("en-IN")}
+                    </Typography>
                   )
+                )}
+
+                {/* Proceed Button (Only in last step with tickets) */}
+                {activeStep === steps.length - 1 && totalTickets > 0 && (
+                  <Box
+                    m={{
+                      xs: "16px auto 16px auto",
+                      sm: 0,
+                      // md: "16px auto 16px auto",
+                    }}
+                    sx={{ textAlign: { xs: "center", md: "center" }, display: { xs: "none", sm: "block", md: "block"} }}
+                  >
+                    <Button
+                      variant="contained"
+                      onClick={handleInitialProceed}
+                      endIcon={<EastIcon />}
+                      sx={{
+                        background: theme.palette.primary.main,
+                        color: "#fff",
+                        borderRadius: "8px",
+                        textTransform: "none",
+                        px: 4,
+                        py: 1.5,
+                        fontWeight: 600,
+                        "&:hover": {
+                          background: theme.palette.primary.dark,
+                        },
+                        width: { xs: "100%", sm: "auto" },
+                      }}
+                    >
+                      Proceed
+                    </Button>
+                  </Box>
                 )}
               </Grid>
             </Grid>
+
+            {/* Proceed Button (Only in last step with tickets) */}
+            {activeStep === steps.length - 1 && totalTickets > 0 && (
+              <Box
+                m={{
+                  xs: "16px auto 16px auto",
+                  sm: 0,
+                  md: "16px auto 16px auto",
+                }}
+                sx={{ textAlign: { xs: "center", md: "center" }, display: { xs: "block", sm: "none", md: "none"}  }}
+              >
+                <Button
+                  variant="contained"
+                  onClick={handleInitialProceed}
+                  endIcon={<EastIcon />}
+                  sx={{
+                    background: theme.palette.primary.main,
+                    color: "#fff",
+                    borderRadius: "8px",
+                    textTransform: "none",
+                    px: 4,
+                    py: 1.5,
+                    fontWeight: 600,
+                    "&:hover": {
+                      background: theme.palette.primary.dark,
+                    },
+                    width: { xs: "100%", sm: "auto" },
+                  }}
+                >
+                  Proceed
+                </Button>
+              </Box>
+            )}
           </Box>
+
+          {/*  */}
         </Card>
       </Box>
       <Dialog open={showQuestionForm} fullWidth maxWidth="lg">

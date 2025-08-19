@@ -160,7 +160,7 @@ export default function Sponsor() {
       </Box> */}
       {/* </Container> */}
 
-      <FAQsection faqs={Sponsorfaqs} />
+      {/* <FAQsection faqs={Sponsorfaqs} /> */}
 
       <FooterBanner />
     </>

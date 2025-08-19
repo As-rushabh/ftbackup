@@ -54,9 +54,10 @@ const FooterBanner = () => {
                   }}
                 />
                 <Typography
-                  fontSize="16px"
+                  variant="body2"
+                  // fontSize="16px"
                   color="#848484"
-                  fontWeight="bold"
+                  fontWeight="600"
                   sx={{
                     mt: 1,
                     maxWidth: { xs: "100%", sm: "100%", md: "220px" },
@@ -77,7 +78,12 @@ const FooterBanner = () => {
               textAlign="left"
               sx={{ maxWidth: { xs: "100%", sm: "100%", md: "220px" } }}
             >
-              <Typography variant="body1" color="#848484" fontWeight="bold">
+              <Typography
+                variant="body1"
+                // fontSize="16px"
+                color="#848484"
+                fontWeight="bold"
+              >
                 Have Questions? Reach Out to Us Anytime
               </Typography>
               <a
@@ -99,30 +105,35 @@ const FooterBanner = () => {
           {/* Right Side - Hotline */}
           <Grid size={{ xs: 12, md: 4 }}>
             <Box textAlign="left" sx={{ maxWidth: 250 }}>
-              <Typography variant="body1" color="#848484" fontWeight="bold">
+              <Typography
+                variant="body1"
+                // fontSize="16px"
+                color="#848484"
+                fontWeight="bold"
+              >
                 Ticket hotline
               </Typography>
               <Typography
                 variant="body2"
+                // fontSize="16px"
                 color="#848484"
-                fontWeight="bold"
-                // my={{ xs: "8px", md: "12px" }}
+                fontWeight="600"
               >
                 We’re Here to Help, Call Us Now
               </Typography>
               <Typography
                 variant="body2"
+                // fontSize="16px"
                 color="#848484"
-                fontWeight="bold"
-                // my={{ xs: "8px", md: "12px" }}
+                fontWeight="600"
               >
                 +91 98989 53581
               </Typography>
               <Typography
                 variant="body2"
+                // fontSize="16px"
                 color="#848484"
-                fontWeight="bold"
-                // my={{ xs: "8px", md: "12px" }}
+                fontWeight="600"
               >
                 Mon To Fri: 10:00AM – 6:00PM
               </Typography>

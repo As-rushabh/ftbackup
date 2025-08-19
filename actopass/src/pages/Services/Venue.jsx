@@ -167,7 +167,7 @@ export default function Venue() {
       {/* <Eventvenue /> */}
       {/* <Rightvenue /> */}
       {/* <Venuelayout /> */}
-      <FAQsection faqs={Venuefaqs} />
+      {/* <FAQsection faqs={Venuefaqs} /> */}
       {/* <RFIDFaq /> */}
 
       <FooterBanner />

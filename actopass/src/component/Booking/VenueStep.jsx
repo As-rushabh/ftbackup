@@ -1,5 +1,11 @@
 import React from "react";
-import { Box, Skeleton, Typography, useTheme } from "@mui/material";
+import {
+  Box,
+  Skeleton,
+  Typography,
+  useTheme,
+  useMediaQuery,
+} from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import VideocamIcon from "@mui/icons-material/Videocam";
 
@@ -12,6 +18,7 @@ const VenueStep = ({
   setSelectedTime,
 }) => {
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
     <>
@@ -60,11 +67,8 @@ const VenueStep = ({
                       setSelectedTime("");
                     }}
                     sx={{
-                      display: "flex",
-                      alignItems: "flex-start",
-                      gap: 2,
                       p: 2,
-                      mb:1,
+                      mb: 1,
                       borderRadius: 2,
                       cursor: "pointer",
                       backgroundColor: isSelected
@@ -80,51 +84,138 @@ const VenueStep = ({
                       "&:hover": {
                         backgroundColor: isSelected
                           ? theme.palette.primary.light
-                          : theme.palette.custom.venueHoverBg,
+                          : theme.palette.custom?.venueHoverBg || "#f2f2f2",
                       },
                     }}
                   >
-                    {/* Left Icon */}
-                    <Box
-                      mt={0.5}
-                      color={
-                        isSelected
-                          ? theme.palette.primary.main
-                          : theme.palette.text.secondary
-                      }
-                    >
-                      {venue.EventType === "Online" ? (
-                        <VideocamIcon fontSize="small" />
-                      ) : (
-                        <LocationOnIcon fontSize="small" />
-                      )}
-                    </Box>
+                    {/* Desktop Layout */}
+                    {!isMobile && (
+                      <Box>
+                        {/* Row 1: Icon + Event Name */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            mb: 0.5,
+                          }}
+                        >
+                          {venue.EventType === "Online" ? (
+                            <VideocamIcon
+                              fontSize="small"
+                              sx={{
+                                color: isSelected
+                                  ? theme.palette.primary.main
+                                  : theme.palette.text.secondary,
+                                mr: 1,
+                              }}
+                            />
+                          ) : (
+                            <LocationOnIcon
+                              fontSize="small"
+                              sx={{
+                                color: isSelected
+                                  ? theme.palette.primary.main
+                                  : theme.palette.text.secondary,
+                                mr: 1,
+                              }}
+                            />
+                          )}
+                          <Typography
+                            fontWeight={700}
+                            fontSize="15px"
+                            color="text.primary"
+                          >
+                            {venue.EventName}
+                          </Typography>
+                        </Box>
 
-                    {/* Right Text */}
-                    <Box>
-                      <Typography
-                        fontWeight={700}
-                        fontSize="15px"
-                        color="text.primary"
-                      >
-                        {venue.EventName}
-                      </Typography>
+                        {/* Row 2: Dates + Duration */}
+                        <Typography
+                          fontSize="13px"
+                          color="text.secondary"
+                          sx={{ mb: 0.5, pl: 3.5 }}
+                        >
+                          {venue.EventFromDate === venue.EventToDate
+                            ? venue.EventFromDate
+                            : `${venue.EventFromDate} to ${venue.EventToDate}`}{" "}
+                          | {venue.Event_Time_Duration}
+                        </Typography>
 
-                      <Typography fontSize="13px" color="text.secondary">
-                        {venue.EventFromDate === venue.EventToDate
-                          ? venue.EventFromDate
-                          : `${venue.EventFromDate} to ${venue.EventToDate}`}{" "}
-                        | {venue.Event_Time_Duration}
-                      </Typography>
+                        {/* Row 3: Address */}
+                        <Typography
+                          fontSize="13px"
+                          color="text.secondary"
+                          fontWeight={isSelected ? 600 : 500}
+                          sx={{ pl: 3.5 }}
+                        >
+                          {venue.EventAddress}
+                        </Typography>
+                      </Box>
+                    )}
 
-                      <Typography
-                        fontSize="13px"
-                        color="text.secondary"
-                        fontWeight={isSelected ? 600 : 500}
-                      >
-                        {venue.EventAddress}
-                      </Typography>
-                    </Box>
+                    {/* Mobile Layout */}
+                    {isMobile && (
+                      <Box>
+                        {/* Row 1: Icon + Event Name */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            mb: 0.5,
+                          }}
+                        >
+                          {venue.EventType === "Online" ? (
+                            <VideocamIcon
+                              fontSize="small"
+                              sx={{
+                                color: isSelected
+                                  ? theme.palette.primary.main
+                                  : theme.palette.text.secondary,
+                                mr: 1,
+                              }}
+                            />
+                          ) : (
+                            <LocationOnIcon
+                              fontSize="small"
+                              sx={{
+                                color: isSelected
+                                  ? theme.palette.primary.main
+                                  : theme.palette.text.secondary,
+                                mr: 1,
+                              }}
+                            />
+                          )}
+                          <Typography
+                            fontWeight={700}
+                            fontSize="15px"
+                            color="text.primary"
+                          >
+                            {venue.EventName}
+                          </Typography>
+                        </Box>
+
+                        {/* Row 2: Dates + Duration */}
+                        <Typography
+                          fontSize="13px"
+                          color="text.secondary"
+                          sx={{ mb: 0.5 }}
+                        >
+                          {venue.EventFromDate === venue.EventToDate
+                            ? venue.EventFromDate
+                            : `${venue.EventFromDate} to ${venue.EventToDate}`}{" "}<br sx={{ display: {xs: "block", md: "none" } }} />
+                          | {venue.Event_Time_Duration}
+                        </Typography>
+
+                        {/* Row 3: Address */}
+                        <Typography
+                          fontSize="13px"
+                          color="text.secondary"
+                          fontWeight={isSelected ? 600 : 500}
+                        >
+                          {venue.EventAddress}
+                        </Typography>
+                      </Box>
+                    )}
                   </Box>
                 );
               })}

@@ -1,5 +1,4 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
 import {
   Box,
   Typography,
@@ -17,6 +16,7 @@ import { MdCurrencyRupee } from "react-icons/md";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
+
 const TicketSelector = ({
   ticketData,
   selectedTickets,
@@ -75,297 +75,368 @@ const TicketSelector = ({
   }
 
   return (
-    <>
-      <Stack spacing={2}>
-        <Typography
-          variant="h6"
-          fontWeight="bold"
-          textAlign="left"
-          gutterBottom
-          sx={{ color: theme.palette.text.primary }}
-        >
-          Select Ticket
-        </Typography>
+    <Stack spacing={2}>
+      <Typography
+        variant="h6"
+        fontWeight="bold"
+        textAlign="left"
+        gutterBottom
+        sx={{ color: theme.palette.text.primary }}
+      >
+        Select Ticket
+      </Typography>
 
-        <Typography
-          variant="body2"
-          sx={{ mt: 0 , mb: 4 }}  
-          color={
-            Object.values(selectedTickets).reduce((a, b) => a + b, 0) >= 10
-              ? "error"
-              : "text.secondary"
-          }
-        >
-          {Object.values(selectedTickets).reduce((a, b) => a + b, 0) >= 10
-            ? "You can select up to 10 tickets only."
-            : "You can select a maximum of 10 tickets"}
-        </Typography>
+      <Typography
+        variant="body2"
+        sx={{ mt: 0, mb: 4 }}
+        color={
+          Object.values(selectedTickets).reduce((a, b) => a + b, 0) >= 10
+            ? "error"
+            : "text.secondary"
+        }
+      >
+        {Object.values(selectedTickets).reduce((a, b) => a + b, 0) >= 10
+          ? "You can select up to 10 tickets only."
+          : "You can select a maximum of 10 tickets"}
+      </Typography>
 
-        {ticketData.map((ticket, index) => {
-          const quantity = selectedTickets[ticket.name] || 0;
-          const isAdded = quantity > 0;
+      {ticketData.map((ticket, index) => {
+        const quantity = selectedTickets[ticket.name] || 0;
+        const isAdded = quantity > 0;
 
-          return (
-            <Box
-              key={ticket.name || index}
-              display="flex"
-              justifyContent="space-between"
-              alignItems="flex-start"
-              px={2}
-              py={1.5}
-              borderRadius={3}
-              bgcolor={
-                quantity > 0
-                  ? `linear-gradient(135deg, ${theme.palette.primary.light}33, ${theme.palette.primary.dark}22)`
-                  : theme.palette.background.paper
-              }
-              border={
-                quantity > 0
-                  ? `2px solid ${theme.palette.primary.main}`
-                  : `1px solid ${theme.palette.divider}`
-              }
-              boxShadow={
-                quantity > 0
-                  ? "0 4px 20px rgba(145, 85, 253, 0.2)"
-                  : "0 1px 5px rgba(0,0,0,0.05)"
-              }
-              sx={{
-                transform: quantity > 0 ? "scale(1.015)" : "scale(1)",
-                transition: "all 0.3s ease-in-out",
-              }}
-            >
-              {/* Left */}
-              <Box flexGrow={1} pr={2}>
-                <Typography variant="h6" fontWeight="bold" fontSize="1rem">
-                  {ticket?.name?.toUpperCase()}
+        return (
+          <Box
+            key={ticket.name || index}
+            display="flex"
+            flexDirection={{ xs: "column", sm: "row" }}
+            justifyContent="space-between"
+            alignItems={{ xs: "stretch", sm: "flex-start" }}
+            gap={{ xs: 0, sm: 0 }}
+            px={{ xs: 1.5, sm: 2 }}
+            py={{ xs: 1, sm: 1.5 }}
+            borderRadius={3}
+            bgcolor={
+              quantity > 0
+                ? `linear-gradient(135deg, ${theme.palette.primary.light}33, ${theme.palette.primary.dark}22)`
+                : theme.palette.background.paper
+            }
+            border={
+              quantity > 0
+                ? `2px solid ${theme.palette.primary.main}`
+                : `1px solid ${theme.palette.divider}`
+            }
+            boxShadow={
+              quantity > 0
+                ? "0 4px 20px rgba(145, 85, 253, 0.2)"
+                : "0 1px 5px rgba(0,0,0,0.05)"
+            }
+            sx={{
+              transform: quantity > 0 ? "scale(1.015)" : "scale(1)",
+              transition: "all 0.3s ease-in-out",
+            }}
+          >
+            {/* Left */}
+            <Box flexGrow={1} pr={{ xs: 0, sm: 2 }}>
+              <Typography
+                variant="h6"
+                fontWeight="bold"
+                fontSize={{ xs: "0.95rem", sm: "1rem" }}
+              >
+                {ticket?.name?.toUpperCase()}
+              </Typography>
+
+              {/* Price */}
+              <Box
+                display="flex"
+                alignItems="center"
+                mt={0.5}
+                gap={{ xs: 0.5, sm: 0.25 }}
+                flexWrap="wrap"
+              >
+                <Typography
+                  variant="body1"
+                  fontWeight={600}
+                  color="text.primary"
+                  display="flex"
+                  alignItems="center"
+                  fontSize={{ xs: "0.9rem", sm: "1rem" }}
+                >
+                  <MdCurrencyRupee
+                    style={{ fontSize: "1rem", marginRight: 0.5 }}
+                  />
+                  {ticket.price?.toLocaleString("en-IN")}
                 </Typography>
 
-                <Box display="flex" alignItems="center" mt={0.5} gap={0.25}>
+                {ticket.showOldPrice && (
                   <Typography
-                    variant="body1"
-                    fontWeight={600}
-                    color="text.primary"
-                    display="flex"
-                    alignItems="center"
-                  >
-                    <MdCurrencyRupee
-                      style={{ fontSize: "1rem", marginRight: 0.5 }}
-                    />
-                    {ticket.price?.toLocaleString("en-IN")}
-                  </Typography>
-
-                  {ticket.showOldPrice && (
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        textDecoration: "line-through",
-                        fontWeight: 500,
-                        color: theme.palette.text.secondary,
-                        opacity: 0.7,
-                        display: "flex",
-                        alignItems: "center",
-                      }}
-                    >
-                      <MdCurrencyRupee
-                        style={{ fontSize: "0.8rem", marginRight: 0.5 }}
-                      />
-                      {ticket.oldPrice?.toLocaleString("en-IN")}
-                    </Typography>
-                  )}
-
-                  <Typography variant="body2" color="text.secondary">
-                    / person
-                  </Typography>
-
-                  {ticket.fastFilling && (
-                    <Typography
-                      variant="body2"
-                      color={theme.palette.warning.main}
-                      fontWeight={500}
-                      ml={1}
-                      sx={{ whiteSpace: "nowrap" }}
-                    >
-                      | Fast Filling – Limited seats left!
-                    </Typography>
-                  )}
-                </Box>
-
-                {/* Date & Time */}
-                {isSeasonPass !== "Season Pass" && (
-                  <Box
-                    mt={0.5}
-                    display="flex"
-                    alignItems="center"
-                    gap={2}
-                    flexWrap="wrap"
-                  >
-                    {(selectedDate || selectedDates?.length > 0) && (
-                      <Box display="flex" alignItems="center">
-                        <CalendarMonthIcon
-                          sx={{
-                            fontSize: 14,
-                            color: "text.secondary",
-                            mr: 0.5,
-                          }}
-                        />
-                        <Typography variant="caption" color="text.secondary">
-                          {selectedDate
-                            ? selectedDate.toString()
-                            : selectedDates.join(", ")}
-                        </Typography>
-                      </Box>
-                    )}
-
-                    {selectedTime && (
-                      <Box display="flex" alignItems="center">
-                        <AccessTimeIcon
-                          sx={{
-                            fontSize: 14,
-                            color: "text.secondary",
-                            mr: 0.5,
-                          }}
-                        />
-                        <Typography variant="caption" color="text.secondary">
-                          {selectedTime}
-                        </Typography>
-                      </Box>
-                    )}
-                  </Box>
-                )}
-
-                {/* Ticket Details Accordion */}
-                {ticket.SubDetails?.length > 0 && (
-                  <Accordion
-                    elevation={0}
-                    disableGutters
-                    square
-                    expanded={expandedTicket === ticket.name}
-                    onChange={() =>
-                      setExpandedTicket(
-                        expandedTicket === ticket.name ? null : ticket.name
-                      )
-                    }
+                    variant="body2"
                     sx={{
-                      mt: 0.5,
-                      bgcolor: theme.palette.background.default,
-                      "&:before": { display: "none" },
-                      "& .MuiAccordionSummary-root": {
-                        minHeight: 32,
-                        padding: 0,
-                      },
-                      "& .MuiAccordionDetails-root": {
-                        p: 0,
-                        mt: 0.5,
-                      },
+                      textDecoration: "line-through",
+                      fontWeight: 500,
+                      color: theme.palette.text.secondary,
+                      opacity: 0.7,
+                      display: "flex",
+                      alignItems: "center",
+                      fontSize: { xs: "0.8rem", sm: "0.9rem" },
                     }}
                   >
-                    <AccordionSummary>
-                      <Box
-                        display="flex"
-                        alignItems="center"
-                        gap={0.5}
-                        sx={{ cursor: "pointer" }}
+                    <MdCurrencyRupee
+                      style={{ fontSize: "0.8rem", marginRight: 0.5 }}
+                    />
+                    {ticket.oldPrice?.toLocaleString("en-IN")}
+                  </Typography>
+                )}
+
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  fontSize={{ xs: "0.75rem", sm: "0.85rem" }}
+                >
+                  / person
+                </Typography>
+
+                {ticket.fastFilling && (
+                  <Typography
+                    variant="body2"
+                    color={theme.palette.warning.main}
+                    fontWeight={500}
+                    ml={1}
+                    sx={{ whiteSpace: "nowrap" }}
+                  >
+                    | Fast Filling – Limited seats left!
+                  </Typography>
+                )}
+              </Box>
+
+              {/* Date & Time */}
+              {isSeasonPass !== "Season Pass" && (
+                <Box
+                  mt={0.5}
+                  display="flex"
+                  flexWrap="wrap"
+                  alignItems="center"
+                  gap={{ xs: 0.7, md: 2 }}
+                >
+                  {(selectedDate || selectedDates?.length > 0) && (
+                    <Box display="flex" alignItems="center">
+                      <CalendarMonthIcon
+                        sx={{
+                          fontSize: 14,
+                          color: "text.secondary",
+                          mr: 0.5,
+                        }}
+                      />
+                      <Typography variant="caption" color="text.secondary">
+                        {selectedDate
+                          ? selectedDate.toString()
+                          : selectedDates.join(", ")}
+                      </Typography>
+                    </Box>
+                  )}
+
+                  {selectedTime && (
+                    <Box display="flex" alignItems="center">
+                      <AccessTimeIcon
+                        sx={{
+                          fontSize: 14,
+                          color: "text.secondary",
+                          mr: 0.5,
+                        }}
+                      />
+                      <Typography variant="caption" color="text.secondary">
+                        {selectedTime}
+                      </Typography>
+                    </Box>
+                  )}
+                </Box>
+              )}
+
+              {/* Ticket Details Accordion */}
+              {ticket.SubDetails?.length > 0 && (
+                <Accordion
+                  elevation={0}
+                  disableGutters
+                  square
+                  expanded={expandedTicket === ticket.name}
+                  onChange={() =>
+                    setExpandedTicket(
+                      expandedTicket === ticket.name ? null : ticket.name
+                    )
+                  }
+                  sx={{
+                    mt: 0.5,
+                    bgcolor: theme.palette.background.default,
+                    "&:before": { display: "none" },
+                    "& .MuiAccordionSummary-root": {
+                      minHeight: 32,
+                      padding: 0,
+                    },
+                    "& .MuiAccordionDetails-root": {
+                      p: 0,
+                      mt: 0.5,
+                    },
+                  }}
+                >
+                  <AccordionSummary>
+                    <Box
+                      display="flex"
+                      alignItems="center"
+                      gap={0.5}
+                      sx={{ cursor: "pointer" }}
+                    >
+                      <ConfirmationNumberIcon
+                        sx={{
+                          fontSize: 18,
+                          color: theme.palette.primary.dark,
+                        }}
+                      />
+                      <Typography
+                        fontSize="0.85rem"
+                        fontWeight={600}
+                        color={theme.palette.primary.dark}
                       >
-                        <ConfirmationNumberIcon
+                        View Ticket Details
+                      </Typography>
+                      {expandedTicket === ticket.name ? (
+                        <ExpandLessIcon
                           sx={{
                             fontSize: 18,
                             color: theme.palette.primary.dark,
                           }}
                         />
-                        <Typography
-                          fontSize="0.85rem"
-                          fontWeight={600}
-                          color={theme.palette.primary.dark}
+                      ) : (
+                        <ExpandMoreIcon
+                          sx={{
+                            fontSize: 18,
+                            color: theme.palette.primary.dark,
+                          }}
+                        />
+                      )}
+                    </Box>
+                  </AccordionSummary>
+
+                  <AccordionDetails>
+                    <ul style={{ margin: 0, paddingLeft: 16 }}>
+                      {ticket.SubDetails.map((detail, idx) => (
+                        <li
+                          key={idx}
+                          style={{
+                            fontSize: "0.85rem",
+                            color: theme.palette.text.primary,
+                            marginBottom: 4,
+                            lineHeight: 1.4,
+                            listStyleType: "disc",
+                          }}
                         >
-                          View Ticket Details
-                        </Typography>
-                        {expandedTicket === ticket.name ? (
-                          <ExpandLessIcon
-                            sx={{
-                              fontSize: 18,
-                              color: theme.palette.primary.dark,
-                            }}
-                          />
-                        ) : (
-                          <ExpandMoreIcon
-                            sx={{
-                              fontSize: 18,
-                              color: theme.palette.primary.dark,
-                            }}
-                          />
-                        )}
-                      </Box>
-                    </AccordionSummary>
+                          {detail.TicketTypeDeatils}
+                        </li>
+                      ))}
+                    </ul>
+                  </AccordionDetails>
+                </Accordion>
+              )}
 
-                    <AccordionDetails>
-                      <ul style={{ margin: 0, paddingLeft: 16 }}>
-                        {ticket.SubDetails.map((detail, idx) => (
-                          <li
-                            key={idx}
-                            style={{
-                              fontSize: "0.85rem",
-                              color: theme.palette.text.primary,
-                              marginBottom: 4,
-                              lineHeight: 1.4,
-                              listStyleType: "disc",
-                            }}
-                          >
-                            {detail.TicketTypeDeatils}
-                          </li>
-                        ))}
-                      </ul>
-                    </AccordionDetails>
-                  </Accordion>
-                )}
+              {quantity > 0 && (
+                <Typography
+                  variant="body2"
+                  fontWeight={500}
+                  color={theme.palette.primary.main}
+                  mt={0.5}
+                >
+                  {quantity} Ticket{quantity > 1 ? "s" : ""} | Total:{" "}
+                  <MdCurrencyRupee
+                    style={{ fontSize: "0.8rem", verticalAlign: "middle" }}
+                  />
+                  {(ticket.price * quantity).toLocaleString("en-IN")}
+                </Typography>
+              )}
+            </Box>
 
-                {quantity > 0 && (
-                  <Typography
-                    variant="body2"
-                    fontWeight={500}
-                    color={theme.palette.primary.main}
-                    mt={0.5}
-                  >
-                    {quantity} Ticket{quantity > 1 ? "s" : ""} | Total:{" "}
-                    <MdCurrencyRupee
-                      style={{ fontSize: "0.8rem", verticalAlign: "middle" }}
-                    />
-                    {(ticket.price * quantity).toLocaleString("en-IN")}
-                  </Typography>
-                )}
-              </Box>
-
-              {/* Right */}
-              <Box
-                display="flex"
-                alignItems="center"
-                px={2}
-                py={1.5}
-                borderRadius={2}
-                sx={{
-                  border: ticket.isSoldOut ? "1px solid #f2abab" : "none",
-                  boxShadow: ticket.isSoldOut
-                    ? "0 2px 10px rgba(255, 0, 0, 0.3)"
-                    : "none",
-                }}
-              >
-                {ticket.isSoldOut ? (
-                  <Typography color="error" fontWeight={600}>
-                    Sold Out
-                  </Typography>
-                ) : !isAdded ? (
+            {/* Right */}
+            <Box
+              display="flex"
+              alignItems="center"
+              justifyContent={{ xs: "flex-start", sm: "center" }}
+              px={{ xs: 0, sm: 2 }}
+              py={{ xs: 1, sm: 1.5 }}
+              borderRadius={2}
+              sx={{
+                border: ticket.isSoldOut ? "1px solid #f2abab" : "none",
+                boxShadow: ticket.isSoldOut
+                  ? "0 2px 10px rgba(255, 0, 0, 0.3)"
+                  : "none",
+              }}
+            >
+              {ticket.isSoldOut ? (
+                <Typography color="error" fontWeight={600}>
+                  Sold Out
+                </Typography>
+              ) : !isAdded ? (
+                <Button
+                  variant="contained"
+                  onClick={() => addTicket(ticket.name)}
+                  sx={{
+                    backgroundColor: theme.palette.primary.main,
+                    color: "#fff",
+                    borderRadius: "20px",
+                    textTransform: "none",
+                    px: { xs: 2, sm: 3 },
+                    py: { xs: 0.5, sm: 1 },
+                    fontWeight: 600,
+                    "&:hover": {
+                      backgroundColor: theme.palette.primary.dark,
+                    },
+                  }}
+                  disabled={
+                    quantity >= 10 ||
+                    totalTickets >= 10 ||
+                    quantity >= ticket.available
+                  }
+                >
+                  Add
+                </Button>
+              ) : (
+                <Box display="flex" alignItems="center" gap={1}>
                   <Button
-                    variant="contained"
+                    variant="outlined"
+                    onClick={() => removeTicket(ticket.name)}
+                    sx={{
+                      width: 28,
+                      height: 28,
+                      minWidth: 28,
+                      borderRadius: "50%",
+                      borderColor: theme.palette.primary.main,
+                      color: theme.palette.primary.main,
+                      fontWeight: "bold",
+                      padding: 0,
+                      lineHeight: 1,
+                      "&:hover": {
+                        borderColor: theme.palette.primary.dark,
+                        backgroundColor: theme.palette.primary.contrastText,
+                      },
+                    }}
+                  >
+                    −
+                  </Button>
+
+                  <Typography fontWeight={600}>{quantity}</Typography>
+
+                  <Button
+                    variant="outlined"
                     onClick={() => addTicket(ticket.name)}
                     sx={{
-                      backgroundColor: theme.palette.primary.main,
-                      color: "#fff",
-                      borderRadius: "20px",
-                      textTransform: "none",
-                      px: 3,
-                      py: 1,
-                      fontWeight: 600,
+                      width: 28,
+                      height: 28,
+                      minWidth: 28,
+                      borderRadius: "50%",
+                      borderColor: theme.palette.primary.main,
+                      color: theme.palette.primary.main,
+                      fontWeight: "bold",
+                      padding: 0,
+                      lineHeight: 1,
                       "&:hover": {
-                        backgroundColor: theme.palette.primary.dark,
+                        borderColor: theme.palette.primary.dark,
+                        backgroundColor: theme.palette.primary.contrastText,
                       },
                     }}
                     disabled={
@@ -374,68 +445,15 @@ const TicketSelector = ({
                       quantity >= ticket.available
                     }
                   >
-                    Add
+                    +
                   </Button>
-                ) : (
-                  <Box display="flex" alignItems="center" gap={1}>
-                    <Button
-                      variant="outlined"
-                      onClick={() => removeTicket(ticket.name)}
-                      sx={{
-                        width: 28,
-                        height: 28,
-                        minWidth: 28,
-                        borderRadius: "50%",
-                        borderColor: theme.palette.primary.main,
-                        color: theme.palette.primary.main,
-                        fontWeight: "bold",
-                        padding: 0,
-                        lineHeight: 1,
-                        "&:hover": {
-                          borderColor: theme.palette.primary.dark,
-                          backgroundColor: theme.palette.primary.contrastText,
-                        },
-                      }}
-                    >
-                      −
-                    </Button>
-
-                    <Typography fontWeight={600}>{quantity}</Typography>
-
-                    <Button
-                      variant="outlined"
-                      onClick={() => addTicket(ticket.name)}
-                      sx={{
-                        width: 28,
-                        height: 28,
-                        minWidth: 28,
-                        borderRadius: "50%",
-                        borderColor: theme.palette.primary.main,
-                        color: theme.palette.primary.main,
-                        fontWeight: "bold",
-                        padding: 0,
-                        lineHeight: 1,
-                        "&:hover": {
-                          borderColor: theme.palette.primary.dark,
-                          backgroundColor: theme.palette.primary.contrastText,
-                        },
-                      }}
-                      disabled={
-                        quantity >= 10 ||
-                        totalTickets >= 10 ||
-                        quantity >= ticket.available
-                      }
-                    >
-                      +
-                    </Button>
-                  </Box>
-                )}
-              </Box>
+                </Box>
+              )}
             </Box>
-          );
-        })}
-      </Stack>
-    </>
+          </Box>
+        );
+      })}
+    </Stack>
   );
 };
 

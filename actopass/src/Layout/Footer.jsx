@@ -179,7 +179,7 @@ export default function Footer() {
       {/* Divider */}
       <Container maxWidth={false} disableGutters>
         <Box
-          sx={{ my: 4, borderTop: "1px solid #ddd", mx: { xs: 0, md: 6 } }}
+          sx={{ my: 4, borderTop: "1px solid #ddd", mx: { xs: 0, md: 0 } }}
         />
       </Container>
 

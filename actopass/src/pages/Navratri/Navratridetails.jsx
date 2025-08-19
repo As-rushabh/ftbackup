@@ -622,7 +622,8 @@ export default function Navratridetails() {
                         {/* More Information */}
                         <Stack
                           direction="row"
-                          spacing={1}
+                          rowGap={1}
+                          columnGap={1}
                           flexWrap="wrap"
                           my={2}
                           sx={{ marginTop: "24px !important" }}
@@ -667,10 +668,10 @@ export default function Navratridetails() {
                         {/* Date & Time */}
                         <Stack
                           direction="row"
-                          spacing={1}
                           rowGap={1}
+                          columnGap={1}
                           flexWrap="wrap"
-                          my={2}
+                          my={{ xs: 1, md: 2}}
                           sx={{ marginTop: "24px !important" }}
                         >
                           {/* Event Date */}

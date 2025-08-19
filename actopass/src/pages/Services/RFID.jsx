@@ -86,7 +86,7 @@ export default function RFID() {
             }}
           >
             <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
-              Welcome to our world-class event ticketing solution! At FastTicket,
+              Welcome to our world-class event ticketing solution! At Actopass,
               we are the industry leaders in providing exceptional ticketing
               services and marketing solutions for events and attractions. With
               our comprehensive suite of tools and expertise, we ensure your
@@ -96,10 +96,10 @@ export default function RFID() {
         </Box>
       </Container>
 
-      <Container sx={{ pt: 2, pb: 2 }}>
+      <Container sx={{ pt: 0, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          // subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="Powerful ticketing technology that works hard as much as you do"
           textAlign="center"
         />
@@ -113,13 +113,13 @@ export default function RFID() {
       />
       <RFIDright
         title="Powerful Event Marketing Services"
-        description="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        description="Enable cashless transactions during your event using RFID Technology. Event goers will be provided RFID wristbands that are scannable by our Access Control App. This can be used for purchases, redeeming vouchers and access control accreditation."
         buttonText="Chat with Us"
         image={images.powerfuleventmarketingservices}
       />
       <RFIDleft
         title="Comprehensive RFID Scan Solutions"
-        description="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        description="Enable cashless transactions during your event using RFID Technology. Event goers will be provided RFID wristbands that are scannable by our Access Control App. This can be used for purchases, redeeming vouchers and access control accreditation."
         buttonText="Chat with Us"
         image={images.comprehensiverfidscansolutions}
       />
@@ -131,10 +131,10 @@ export default function RFID() {
       {/* <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
         <InquiryForm />
       </Box> */}
-      
+
       {/* </Container> */}
 
-      <FAQsection faqs={RFIDfaqs} />
+      {/* <FAQsection faqs={RFIDfaqs} /> */}
 
       <FooterBanner />
     </>

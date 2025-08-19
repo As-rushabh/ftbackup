@@ -182,7 +182,7 @@ export default function Vendor() {
       </Box> */}
       {/* </Container> */}
 
-      <FAQsection faqs={VendorRegistrationfaqs} />
+      {/* <FAQsection faqs={VendorRegistrationfaqs} /> */}
 
       <FooterBanner />
     </>

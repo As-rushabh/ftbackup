@@ -131,7 +131,7 @@ export default function ArtistInquiry() {
         image={images.hireartist}
       />
 
-      <FAQsection faqs={ArtistInquiryfaqs} />
+      {/* <FAQsection faqs={ArtistInquiryfaqs} /> */}
       <FooterBanner />
     </div>
   );

@@ -178,7 +178,7 @@ export default function Profile() {
   // }, [user]);
 
   return (
-    <Box sx={{ pb: {xs: 2, sm: 4, md: 6}, backgroundColor: "#f9f9f9" }}>
+    <Box sx={{ pb: { xs: 2, sm: 4, md: 6 }, backgroundColor: "#f9f9f9" }}>
       {/* Gradient Header */}
       <Box
         sx={{
@@ -187,7 +187,7 @@ export default function Profile() {
           backgroundImage: `
     linear-gradient(to right, rgba(82, 27, 160, 0.75), rgba(255, 255, 255, 0.30)),
     url(${images.listyourshowimage})`,
-          backgroundSize: { xs: "fill", sm: "cover"},
+          backgroundSize: { xs: "fill", sm: "cover" },
           backgroundPosition: "center",
           color: "#fff",
           borderRadius: "0px",
@@ -256,12 +256,19 @@ export default function Profile() {
       </Box>
 
       {/* Form Card */}
-      <Container maxWidth="sm" sx={{ position: "relative", mt: -2 }}>
+      <Container
+        maxWidth="sm"
+        sx={{
+          position: "relative",
+          mt: { xs: 0, sm: -2, md: -2 },
+          px: { xs: 0, sm: 2, md: 4 },
+        }}
+      >
         <Paper
           elevation={2}
           sx={{
             p: 4,
-            borderRadius: "20px",
+            borderRadius: { xs: "0px", sm: "20px", md: "20px" },
             position: "relative",
           }}
         >

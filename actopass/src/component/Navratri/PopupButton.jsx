@@ -6,24 +6,40 @@ import {
   DialogContent,
   IconButton,
   Typography,
-  Stack,
-  Link as MuiLink,
+  Button,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import styles from "../Navratri/PopupButton.module.css"; // <-- CSS Module
+import styles from "../Navratri/PopupButton.module.css";
 
-export default function PopupButton({ heading, subheading, images }) {
+export default function PopupButton({ heading, subheading }) {
   const [open, setOpen] = useState(false);
+
+  // Links
+  const playStoreLink =
+    "https://play.google.com/store/apps/details?id=com.actopass&amp;pcampaignid=web_share";
+  const appStoreLink =
+    "https://apps.apple.com/in/app/fast-tickets/id6504971466";
+
+  // Detect platform
+  const getStoreLink = () => {
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+    if (/android/i.test(ua)) {
+      return playStoreLink;
+    }
+    if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+      return appStoreLink;
+    }
+    // fallback → Play Store
+    return playStoreLink;
+  };
+
+  const handleStoreRedirect = () => {
+    window.open(getStoreLink(), "_blank");
+  };
 
   return (
     <Box sx={{ width: "100%" }}>
-      {/* Custom animated button (CSS Modules) */}
-      {/* <button className={styles.button} onClick={() => setOpen(true)}>
-        Join as a Khelaiya!
-        <div className={styles.hoverEffect}>
-          <div></div>
-        </div>
-      </button> */}
+      {/* Trigger Button */}
       <button
         className={styles["khelaiya-popup-btn"]}
         onClick={() => setOpen(true)}
@@ -31,8 +47,7 @@ export default function PopupButton({ heading, subheading, images }) {
         Join as a Khelaiya!
       </button>
 
-
-      {/* Popup dialog */}
+      {/* Popup */}
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
@@ -69,45 +84,22 @@ export default function PopupButton({ heading, subheading, images }) {
           </IconButton>
         </DialogTitle>
 
-        <DialogContent dividers>
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-            justifyContent="center"
-            alignItems="center"
+        <DialogContent dividers sx={{ textAlign: "center" }}>
+          <Button
+            variant="contained"
+            color="primary"
+            size="large"
+            onClick={handleStoreRedirect}
             sx={{
-              flexWrap: "wrap",
-              gap: {xs: 0, md: 2},
+              borderRadius: 3,
+              px: 4,
+              py: 1.5,
+              textTransform: "none",
+              fontSize: "1rem",
             }}
           >
-            {images?.map((img, idx) => (
-              <MuiLink
-                key={idx}
-                href={img.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                underline="none"
-                sx={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  width: { xs: "70%", sm: "40%", md: "30%" }, // Responsive width
-                  maxWidth: "250px",
-                }}
-              >
-                <Box
-                  component="img"
-                  src={img.src}
-                  alt={img.alt || `Image ${idx + 1}`}
-                  sx={{
-                    width: "100%",
-                    height: "auto",
-                    objectFit: "contain",
-                  }}
-                />
-              </MuiLink>
-            ))}
-          </Stack>
+            Get the App
+          </Button>
         </DialogContent>
       </Dialog>
     </Box>

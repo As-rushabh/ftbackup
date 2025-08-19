@@ -21,7 +21,7 @@ export default function RfImg() {
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center",
         py: 6,
-        my: 3,
+        mt: 3,
       }}
     >
       <Container maxWidth="lg">
@@ -34,7 +34,7 @@ export default function RfImg() {
           <Typography variant="subtitle1" color="text.secondary" mb={2}>
             User Manual of online Pass issuance system
           </Typography>
-          <Button
+          {/* <Button
             variant="contained"
             sx={{
               backgroundColor: "#AE40FF",
@@ -43,7 +43,7 @@ export default function RfImg() {
             href="https://wa.me/919898953581"
           >
             Chat with Us
-          </Button>
+          </Button> */}
         </Box>
 
         {/* RFID Image + Explanation */}
@@ -159,6 +159,18 @@ export default function RfImg() {
             />
           </Grid>
         </Grid>
+        <Box textAlign="center" mt={{ xs: 1, sm: 1, md: 5 }}>
+          <Button
+            variant="contained"
+            sx={{
+              backgroundColor: "#AE40FF",
+              "&:hover": { backgroundColor: "#932EDB" },
+            }}
+            href="https://wa.me/919898953581"
+          >
+            Chat with Us
+          </Button>
+        </Box>
       </Container>
     </Box>
   );

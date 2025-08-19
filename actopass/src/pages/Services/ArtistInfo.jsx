@@ -45,7 +45,7 @@ export default function ArtistInfo() {
           textAlign="left" 
         />
       </Container> */}
-      <FAQsection faqs={ArtistInfofaqs} />
+      {/* <FAQsection faqs={ArtistInfofaqs} /> */}
 
       <FooterBanner/>
     </>

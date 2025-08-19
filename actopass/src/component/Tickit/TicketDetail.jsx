@@ -238,7 +238,11 @@ export default function TicketDetail() {
                     <AccessTimeIcon
                       sx={{ color: "#ff9800", fontSize: 18, mr: 1 }}
                     />
-                    <Typography variant="body2" sx={{ color: "#333" }}>
+                    <Typography
+                      component="span"
+                      variant="body2"
+                      sx={{ color: "#333" }}
+                    >
                       {EventTime}
                     </Typography>
                   </>

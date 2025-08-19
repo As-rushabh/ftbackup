@@ -54,10 +54,23 @@ export default function PrintingRight({
           </Typography> */}
           <Box
             component="ul"
-            sx={{ listStyleType: "disc", pl: "1.5rem", mb: 2, color: "#555" }}
+            sx={{
+              listStyleType: "disc",
+              pl: "1.5rem",
+              mb: 2,
+              color: "#555",
+              fontFamily: '"DM Sans", sans-serif',
+            }}
           >
             {(listItems || []).map((item, index) => (
-              <Box component="li" key={index} sx={{ mb: 1 }}>
+              <Box
+                component="li"
+                key={index}
+                sx={{
+                  mb: 1,
+                  fontFamily: '"DM Sans", sans-serif',
+                }}
+              >
                 {item}
               </Box>
             ))}
