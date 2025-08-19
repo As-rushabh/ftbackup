@@ -706,7 +706,7 @@ export default function Navbar() {
         }}
       >
         {navItems
-          // .filter((item) => item.to !== "/discounts-offers")
+          .filter((item) => item.to !== "/discounts-offers" && item.to !== "/list-your-show")
           .map((item) => (
             <NavLink
               key={item.to}
