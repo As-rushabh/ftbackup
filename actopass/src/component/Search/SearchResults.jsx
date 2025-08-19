@@ -68,12 +68,12 @@ const SearchResults = ({
         bgcolor: "#fff",
         borderRadius: 3,
         boxShadow: { xs: 0, md: theme.shadows[5] },
-        maxWidth: 900,
+        maxWidth: { xs: "100%" },
         mx: "auto",
         p: { xs: 2, sm: 3 },
         display: "flex",
         flexDirection: "column",
-        minHeight: "100vh",
+        minHeight: { xs: "100vh", md: "auto" },
         pb: { xs: 10, sm: 3 },
       }}
     >

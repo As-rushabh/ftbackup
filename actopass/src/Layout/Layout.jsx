@@ -190,7 +190,7 @@ export default function Layout() {
                     xs: "120px",
                     sm: "120px",
                     md: "120px",
-                    lg: "180px",
+                    lg: "150px",
                   },
                   height: "auto",
                   cursor: "pointer",
