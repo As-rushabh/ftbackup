@@ -75,7 +75,6 @@ const TicketFeatureSection = () => {
               variant="subtitle1"
               fontWeight="bold"
               mt={2}
-              sx={{ fontFamily: "'DM Sans', sans-serif" }}
             >
               {feature.title}
             </Typography>
@@ -83,8 +82,7 @@ const TicketFeatureSection = () => {
               variant="body2"
               color="textSecondary"
               sx={{
-                mt: 0.5,
-                fontFamily: "'DM Sans', sans-serif",
+                mt: 0.5,  
               }}
             >
               {feature.subtitle}

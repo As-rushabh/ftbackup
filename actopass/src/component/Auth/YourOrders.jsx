@@ -51,8 +51,6 @@ export default function YourOrders() {
       : skipToken,
     { refetchOnMountOrArgChange: true }
   );
-  console.log("tickets", tickets);
-
   // Append new data to allTickets
   useEffect(() => {
     if (tickets) {

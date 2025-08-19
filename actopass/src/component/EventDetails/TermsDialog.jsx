@@ -29,7 +29,6 @@ export const TermsDialog = ({ handleToggle, TermsConditions }) => {
         <Box
           sx={{
             whiteSpace: "pre-wrap",
-            fontFamily: "DM Sans, sans-serif",
             fontSize: "1rem",
             letterSpacing: "normal",
             lineHeight: 1.5,

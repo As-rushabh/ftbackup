@@ -16,6 +16,7 @@ import "swiper/css/navigation";
 import KeyboardArrowRightRoundedIcon from "@mui/icons-material/KeyboardArrowRightRounded";
 import KeyboardArrowLeftRoundedIcon from "@mui/icons-material/KeyboardArrowLeftRounded";
 import { useNavigate } from "react-router-dom";
+import { generateSlug } from "../../utils/generateSlug";
 
 const CardSlider = ({ title, items = [], type = "artist" }) => {
   const theme = useTheme();
@@ -30,10 +31,20 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
 
   const handleClick = (item) => {
     if (type === "artist" && item.ArtistMasterid) {
-      navigate(`/artist/${item.ArtistMasterid}`);
+      // navigate(`/artist/${item.ArtistMasterid}`);
+      navigate(
+        `/artist/${item.ArtistMasterid}/${generateSlug(item.ArtistName)}`,
+        { state: item }
+      );
     }
     if (type === "organizer" && item.OrganizerLoginid) {
-      navigate(`/organizer/${item.OrganizerLoginid}`, { state: item });
+      // navigate(`/organizer/${item.OrganizerLoginid}`, { state: item });
+      navigate(
+        `/organizer/${item.OrganizerLoginid}/${generateSlug(
+          item.OrganizerName
+        )}`,
+        { state: item }
+      );
     }
   };
 
@@ -180,7 +191,6 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                               whiteSpace: "nowrap",
                               overflow: "hidden",
                               textOverflow: "ellipsis",
-                            
                             }}
                           >
                             {item.OrganizerName}
@@ -199,7 +209,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                 position: "absolute",
                 top: "50%",
                 left: -20,
-                zIndex: 0,
+                zIndex: 1,
                 cursor: "pointer",
                 fontSize: 24,
                 color: "#333",
@@ -227,7 +237,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                 position: "absolute",
                 top: "50%",
                 right: -20,
-                zIndex: 0,
+                zIndex: 1,
                 cursor: "pointer",
                 fontSize: 24,
                 color: "#333",

@@ -17,10 +17,10 @@ const app = express();
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
 //  Apply CORS correctly here BEFORE routes
-const allowedOrigins = [
-  "http://localhost:5173",
-  // "https://b8bwjp1w-5173.inc1.devtunnels.ms",
-];
+// const allowedOrigins = [process.env.BASE_URL || "http://localhost:5173"];
+const allowedOrigins = process.env.ALLOWED_ORIGINS.split(",").map((o) =>
+  o.trim()
+);
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname)));

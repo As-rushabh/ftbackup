@@ -44,7 +44,7 @@ export const paymentSlice = api.injectEndpoints({
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: { transactionId },
+        body: JSON.stringify({ transactionId }),
       }),
     }),
 

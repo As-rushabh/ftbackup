@@ -10,18 +10,19 @@ import {
 } from "@mui/material";
 
 function OrganizerDetailsPage() {
-  const { id } = useParams();
+  const { id, slug } = useParams();
   const { state } = useLocation();
+  const organizer = state;
 
-  if (!state) {
+  const displayName = organizer?.OrganizerName || slug?.replace(/-/g, " ");
+
+  if (!organizer) {
     return (
       <Typography color="error" sx={{ p: 3 }}>
-        No organizer data found. Please visit from the list.
+        No organizer data found for "{displayName}". Please visit from the list.
       </Typography>
     );
   }
-
-  const organizer = state;
 
   return (
     <Box sx={{ pt: 0 }}>
@@ -76,7 +77,7 @@ function OrganizerDetailsPage() {
           }}
         >
           <Typography variant="h3" fontWeight="bold">
-            {organizer.OrganizerName}
+            {displayName}
           </Typography>
           {organizer.OrganizerCompanyName && (
             <Typography variant="subtitle1" mt={1}>
@@ -104,7 +105,7 @@ function OrganizerDetailsPage() {
           {organizer.OrganizerPhotopath && (
             <Avatar
               src={organizer.OrganizerPhotopath}
-              alt={organizer.OrganizerName}
+              alt={displayName}
               variant="rounded"
               sx={{
                 width: { xs: 160, md: 240 },
@@ -121,15 +122,15 @@ function OrganizerDetailsPage() {
             <Typography
               variant="h4"
               fontWeight="bold"
-              sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
+              sx={{ textAlign: { xs: "center", md: "left" } }}
             >
-              {organizer.OrganizerName}
+              {displayName}
             </Typography>
             {organizer.OrganizerCompanyName && (
               <Typography
                 variant="subtitle1"
                 color="text.secondary"
-                sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
+                sx={{ textAlign: { xs: "center", md: "left" } }}
               >
                 {organizer.OrganizerCompanyName}
               </Typography>
@@ -173,7 +174,6 @@ function OrganizerDetailsPage() {
               textAlign: "justify",
               color: "text.secondary",
               fontSize: "1rem",
-              fontFamily: "DM Sans, sans-serif",
               lineHeight: 1.6,
             }}
             dangerouslySetInnerHTML={{

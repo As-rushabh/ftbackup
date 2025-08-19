@@ -13,6 +13,10 @@ import {
   ListItemText,
   Collapse,
   useMediaQuery,
+  Avatar,
+  Tooltip,
+  Button,
+  Divider,
 } from "@mui/material";
 import { useLocation } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
@@ -36,23 +40,71 @@ import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import StarHalfOutlinedIcon from "@mui/icons-material/StarHalfOutlined";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
+import LoginIcon from "@mui/icons-material/Login";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { images } from "../component/image";
+import { useSelector, useDispatch } from "react-redux";
+import AccountCircle from "@mui/icons-material/AccountCircle";
+import SomeDiscountIcon from "@mui/icons-material/Discount";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
+import LocalActivityIcon from "@mui/icons-material/LocalActivity";
+import LocalOfferIcon from "@mui/icons-material/LocalOffer";
+import {
+  clearAuth,
+  closeLoginModal,
+  login,
+  logout,
+  openLoginModal,
+} from "../Redux/Slice/Authslice";
+import SearchBar from "../component/Search/SearchBar";
+import SearchResults from "../component/Search/SearchResults";
+import CitySelector from "../component/CityBox/CityBox";
 export default function Navbar() {
   const handleLogoClick = () => navigate("/home");
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [anchorEl, setAnchorEl] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const location = useLocation();
+  const handleClose = () => setAnchorEl(null);
   const isOfferPage = location.pathname === "/discounts-offers";
-  const isMobile = useMediaQuery("(max-width:899px)");
-
+  // const isMobile = useMediaQuery("(max-width:899px)");
+  const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
+  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [inputValue, setInputValue] = useState("");
+  const [keyword, setKeyword] = useState("");
+  const [showResults, setShowResults] = useState(false);
   const open = Boolean(anchorEl);
+  const handleLogin = () => {
+    dispatch(openLoginModal());
+  };
+  const handleAuthAction = (action, path) => {
+    if (action === "logout") {
+      localStorage.removeItem("user");
+      localStorage.removeItem("MobileNo");
+      localStorage.removeItem("AuthorizationKey");
+      dispatch(logout());
+      dispatch(clearAuth());
+      navigate("/", { replace: true });
+      window.location.reload();
+      setDrawerOpen(false);
+      handleClose();
+    } else if (action === "login") {
+      handleLogin();
+      setDrawerOpen(false);
+      handleClose();
+    } else if (path) {
+      handleMenuClick(path);
+      setDrawerOpen(false);
+      handleClose();
+    }
+  };
 
   const handleMenuOpen = (event) => setAnchorEl(event.currentTarget);
   const handleMenuClose = () => setAnchorEl(null);
-
+  const user = useSelector((state) => state.auth.user);
   const handleMenuClick = (path) => {
     navigate(path);
     handleMenuClose();
@@ -94,7 +146,6 @@ export default function Navbar() {
     alignItems: "center",
     gap: 0.5,
     position: "relative",
-    fontFamily: "DM Sans, sans-serif",
     fontSize: "16px",
     fontWeight: 900,
     textDecoration: "none",
@@ -125,18 +176,32 @@ export default function Navbar() {
       width: "80%",
     },
   };
-  const profileItems = [
-    {
-      label: "My Account",
-      icon: <AccountCircleOutlinedIcon fontSize="small" />,
-      path: "/my-account",
-    },
-    {
-      label: "Your Order",
-      icon: <ReceiptLongOutlinedIcon fontSize="small" />,
-      path: "/your-orders",
-    },
-  ];
+  const profileItems =
+    isAuthenticated && user
+      ? [
+          {
+            label: "My Account",
+            icon: <AccountCircleOutlinedIcon fontSize="small" />,
+            path: "/Profile",
+          },
+          {
+            label: "Your Orders",
+            icon: <ReceiptLongOutlinedIcon fontSize="small" />,
+            path: "/your-orders",
+          },
+          {
+            label: "Logout",
+            icon: <LogoutIcon fontSize="small" />,
+            action: "logout",
+          },
+        ]
+      : [
+          {
+            label: "Login",
+            icon: <LoginIcon fontSize="small" />,
+            action: "login",
+          },
+        ];
 
   const navItems = [
     { to: "/", label: "Home", icon: <HomeOutlinedIcon fontSize="small" /> },
@@ -155,11 +220,16 @@ export default function Navbar() {
       label: "Blog",
       icon: <ArticleOutlinedIcon fontSize="small" />,
     },
-    // {
-    //   to: "/list-your-events",
-    //   label: "List Your Events",
-    //   icon: <EventNoteOutlinedIcon fontSize="small" />,
-    // },
+    {
+      to: "/list-your-show",
+      label: "List Your Show",
+      icon: <LocalActivityIcon fontSize="small" />,
+    },
+    {
+      to: "/discounts-offers",
+      label: "Offers",
+      icon: <LocalOfferIcon fontSize="small" />,
+    },
   ];
 
   const servicesItems = [
@@ -216,101 +286,228 @@ export default function Navbar() {
   ];
 
   if (isMobile) {
-    // MOBILE VERSION - Hamburger Menu + Drawer
     return (
       <>
+        {/* MOBILE HEADER */}
         <Box
           sx={{
             display: "flex",
             alignItems: "center",
-            justifyContent: isOfferPage ? "flex-end" : "space-between",
-            px: 0,
+            justifyContent: "space-between",
+            px: 2,
             py: 1.5,
-            // borderBottom: "1px solid #ddd",
+            position: "sticky",
+            top: 0,
+            zIndex: 20,
+            bgcolor: "primary.dark",
+            color: "#fff",
+            borderBottom: "1px solid #e0e0e0",
           }}
         >
-          {!isOfferPage && (
-            <Box
-              component="img"
-              onClick={handleLogoClick}
-              src={images.logo}
-              alt="Logo"
+          {/* LOGO */}
+          <Box
+            component="img"
+            onClick={handleLogoClick}
+            src={images.logowhite}
+            alt="Logo"
+            sx={{
+              height: "auto",
+              maxWidth: { xs: 120, sm: 160 },
+              objectFit: "contain",
+              cursor: "pointer",
+              display: "block",
+            }}
+          />
+
+          {/* CITY SELECTOR + SEARCH + MENU */}
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+              flexShrink: 0,
+            }}
+          >
+            <CitySelector
               sx={{
-                maxWidth: "150px",
-                height: "auto",
-                cursor: "pointer",
-                verticalAlign: "bottom",
-                display: { xs: "block", sm: "block", md: "none" },
+                width: { xs: 80, sm: 120 },
+                minWidth: 0,
+                flexShrink: 1,
               }}
             />
-          )}
-          <Box>
-            <IconButton>
+
+            <IconButton
+              onClick={() => setSearchOpen(true)}
+              sx={{ color: "primary.contrastText", p: 1 }}
+            >
               <SearchIcon />
             </IconButton>
+
             <IconButton
               onClick={() => setDrawerOpen(true)}
-              color="inherit"
-              aria-label="open menu"
+              sx={{ color: "primary.contrastText", p: 1 }}
             >
               <MenuIcon />
             </IconButton>
           </Box>
         </Box>
 
+        {/* DRAWER */}
         <Drawer
           anchor="right"
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
+          PaperProps={{
+            sx: { bgcolor: "#fff", width: { xs: "80vw", sm: 300 } },
+          }}
         >
-          <Box sx={{ width: 250 }} role="presentation">
+          <Box role="presentation" sx={{ height: "100%" }}>
+            {/* Drawer Header */}
             <Box
               sx={{
+                position: "sticky",
+                top: 0,
+                zIndex: 10,
                 display: "flex",
-                justifyContent: "flex-end",
-                p: 1,
+                justifyContent: "space-between",
+                alignItems: "center",
+                p: 2,
+                bgcolor: "#9c27b0",
+                color: "#fff",
               }}
             >
-              <IconButton onClick={() => setDrawerOpen(false)}>
+              {isAuthenticated && user ? (
+                <Box display="flex" alignItems="center" gap={1.5}>
+                  <Avatar
+                    alt={user?.FullName}
+                    src={
+                      user?.Profile_Image_Base64
+                        ? `data:image/jpeg;base64,${user.Profile_Image_Base64}`
+                        : user?.Profile_Image || ""
+                    }
+                    sx={{
+                      width: 36,
+                      height: 36,
+                      bgcolor: "#fff",
+                      color: "#9c27b0",
+                    }}
+                  >
+                    {!user?.Profile_Image && user?.FullName ? (
+                      user.FullName.charAt(0).toUpperCase()
+                    ) : (
+                      <AccountCircle />
+                    )}
+                  </Avatar>
+                  <Box>
+                    <Typography variant="caption" sx={{ opacity: 0.9 }}>
+                      Welcome
+                    </Typography>
+                    <Typography
+                      variant="subtitle2"
+                      noWrap
+                      sx={{ fontWeight: 600 }}
+                    >
+                      {user.FullName}
+                    </Typography>
+                  </Box>
+                </Box>
+              ) : (
+                <Button
+                  variant="outlined"
+                  size="medium"
+                  onClick={() => {
+                    handleLogin();
+                    setDrawerOpen(false);
+                  }}
+                  sx={{
+                    color: "#fff",
+                    borderColor: "#fff",
+
+                    "&:hover": {
+                      borderColor: "#fff",
+                      bgcolor: "transparent",
+                    },
+                  }}
+                >
+                  Login
+                </Button>
+              )}
+              <IconButton
+                onClick={() => setDrawerOpen(false)}
+                sx={{ color: "#fff" }}
+              >
                 <CloseIcon />
               </IconButton>
             </Box>
 
-            <List>
+            {/* Nav Items */}
+            <List sx={{ py: 0 }}>
+              {/* Main Nav Items */}
               {navItems.map((item) => (
                 <ListItemButton
                   key={item.to}
                   onClick={() => handleMenuClick(item.to)}
+                  selected={location.pathname === item.to}
+                  sx={{
+                    "&:hover": {
+                      bgcolor: (theme) =>
+                        location.pathname === item.to
+                          ? theme.palette.primary.dark
+                          : theme.palette.primary.MainLight,
+                      color: (theme) => theme.palette.primary.contrastText,
+                      "& .MuiListItemIcon-root": {
+                        color: (theme) => theme.palette.primary.contrastText,
+                      },
+                    },
+                    "&.Mui-selected": {
+                      bgcolor: (theme) => theme.palette.primary.dark,
+                      color: (theme) => theme.palette.primary.contrastText,
+                      "& .MuiListItemIcon-root": {
+                        color: (theme) => theme.palette.primary.contrastText,
+                      },
+                    },
+                  }}
                 >
-                  <ListItemIcon>{item.icon}</ListItemIcon>
+                  <ListItemIcon sx={{ minWidth: 36 }}>
+                    {React.cloneElement(item.icon, {
+                      sx: { color: "inherit" },
+                    })}
+                  </ListItemIcon>
                   <ListItemText primary={item.label} />
                 </ListItemButton>
               ))}
 
+              {/* Services Dropdown */}
               <ListItemButton
-                onClick={() => handleMenuClick("/discounts-offers")}
+                onClick={() => setServicesOpen(!servicesOpen)}
+                selected={servicesItems.some(
+                  (s) => s.path === location.pathname
+                )}
+                sx={{
+                  "&:hover": {
+                    bgcolor: (theme) =>
+                      servicesItems.some((s) => s.path === location.pathname)
+                        ? theme.palette.primary.dark
+                        : theme.palette.primary.MainLight,
+                    color: (theme) => theme.palette.primary.contrastText,
+                    "& .MuiListItemIcon-root": {
+                      color: (theme) => theme.palette.primary.contrastText,
+                    },
+                  },
+                  "&.Mui-selected": {
+                    bgcolor: (theme) => theme.palette.primary.dark,
+                    color: (theme) => theme.palette.primary.contrastText,
+                    "& .MuiListItemIcon-root": {
+                      color: (theme) => theme.palette.primary.contrastText,
+                    },
+                  },
+                }}
               >
-                <ListItemIcon>
-                  <StarHalfOutlinedIcon fontSize="small" />
-                </ListItemIcon>
-                <ListItemText primary="Discounts & Offers" />
-              </ListItemButton>
-
-              {/* Services Section */}
-              <ListItemButton
-                onClick={() => setServicesOpen((prev) => !prev)}
-                sx={{ pl: 2 }}
-              >
-                <ListItemIcon>
+                <ListItemIcon sx={{ minWidth: 36 }}>
                   <MiscellaneousServicesIcon />
                 </ListItemIcon>
                 <ListItemText primary="Services" />
-                <ExpandMoreIcon
-                  sx={{
-                    transform: servicesOpen ? "rotate(180deg)" : "none",
-                    transition: "transform 0.3s",
-                  }}
-                />
+                {servicesOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
               </ListItemButton>
 
               <Collapse in={servicesOpen} timeout="auto" unmountOnExit>
@@ -318,54 +515,170 @@ export default function Navbar() {
                   {servicesItems.map(({ label, icon, path }) => (
                     <ListItemButton
                       key={label}
-                      sx={{ pl: 4 }}
+                      selected={location.pathname === path}
                       onClick={() => handleMenuClick(path)}
+                      sx={{
+                        pl: 4,
+                        "&:hover": {
+                          bgcolor: (theme) =>
+                            location.pathname === path
+                              ? theme.palette.primary.dark
+                              : theme.palette.primary.MainLight,
+                          color: (theme) => theme.palette.primary.contrastText,
+                          "& .MuiListItemIcon-root": {
+                            color: (theme) =>
+                              theme.palette.primary.contrastText,
+                          },
+                        },
+                        "&.Mui-selected": {
+                          bgcolor: (theme) => theme.palette.primary.dark,
+                          color: (theme) => theme.palette.primary.contrastText,
+                          "& .MuiListItemIcon-root": {
+                            color: (theme) =>
+                              theme.palette.primary.contrastText,
+                          },
+                        },
+                      }}
                     >
-                      <ListItemIcon>{icon}</ListItemIcon>
+                      <ListItemIcon sx={{ minWidth: 36 }}>
+                        {React.cloneElement(icon, { sx: { color: "inherit" } })}
+                      </ListItemIcon>
                       <ListItemText primary={label} />
                     </ListItemButton>
                   ))}
                 </List>
               </Collapse>
+
+              {/* Profile Section */}
+              {isAuthenticated && (
+                <>
+                  <Divider sx={{ my: 1 }} />
+                  <List>
+                    {profileItems.map((item) => (
+                      <ListItemButton
+                        key={item.label}
+                        onClick={() => handleAuthAction(item.action, item.path)}
+                        selected={item.path === location.pathname}
+                        sx={{
+                          "&:hover": {
+                            bgcolor: (theme) =>
+                              item.path === location.pathname
+                                ? theme.palette.primary.dark
+                                : theme.palette.primary.MainLight,
+                            color: (theme) =>
+                              theme.palette.primary.contrastText,
+                            "& .MuiListItemIcon-root": {
+                              color: (theme) =>
+                                theme.palette.primary.contrastText,
+                            },
+                          },
+                          "&.Mui-selected": {
+                            bgcolor: (theme) => theme.palette.primary.dark,
+                            color: (theme) =>
+                              theme.palette.primary.contrastText,
+                            "& .MuiListItemIcon-root": {
+                              color: (theme) =>
+                                theme.palette.primary.contrastText,
+                            },
+                          },
+                        }}
+                      >
+                        <ListItemIcon sx={{ minWidth: 36 }}>
+                          {React.cloneElement(item.icon, {
+                            sx: { color: "inherit" },
+                          })}
+                        </ListItemIcon>
+                        <ListItemText primary={item.label} />
+                      </ListItemButton>
+                    ))}
+                  </List>
+                </>
+              )}
             </List>
+          </Box>
+        </Drawer>
 
-            {/* Divider */}
-            <Box sx={{ px: 2, pt: 2, pb: 1 }}>
-              <Typography
-                variant="subtitle2"
-                sx={{ color: "#777", fontSize: "13px" }}
-              >
-                Account
-              </Typography>
-            </Box>
-
-            {/* Profile Actions */}
-            <List>
-              {profileItems.map(({ label, icon, path }) => (
-                <ListItemButton
-                  key={label}
-                  onClick={() => handleMenuClick(path)}
-                >
-                  <ListItemIcon>{icon}</ListItemIcon>
-                  <ListItemText primary={label} />
-                </ListItemButton>
-              ))}
-
-              {/* Logout Button */}
-              <ListItemButton
-                onClick={() => {
-                  // Your logout logic here
-                  localStorage.clear();
-                  navigate("/");
-                  setDrawerOpen(false);
+        {/* SEARCH DRAWER */}
+        <Drawer
+          anchor="top"
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          PaperProps={{
+            sx: {
+              height: "100vh",
+              bgcolor: "#fafafa",
+              display: "flex",
+              flexDirection: "column",
+            },
+          }}
+        >
+          <Box
+            sx={{
+              position: "sticky",
+              top: 0,
+              zIndex: 10,
+              bgcolor: "#fff",
+              borderBottom: "1px solid #e0e0e0",
+              px: 2,
+              py: 1.5,
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+            }}
+          >
+            <IconButton
+              onClick={() => setSearchOpen(false)}
+              sx={{
+                color: "text.secondary",
+                "&:hover": { bgcolor: "rgba(0,0,0,0.04)" },
+              }}
+            >
+              <CloseIcon />
+            </IconButton>
+            <Box sx={{ flexGrow: 1 }}>
+              <SearchBar
+                inputValue={inputValue}
+                setInputValue={setInputValue}
+                onSearch={(value) => {
+                  setKeyword(value);
+                  setShowResults(Boolean(value));
                 }}
+              />
+            </Box>
+          </Box>
+
+          <Box
+            sx={{
+              flexGrow: 1,
+              overflowY: "auto",
+              px: 2,
+              py: 3,
+              display: "flex",
+              justifyContent: "center",
+            }}
+          >
+            {showResults && keyword ? (
+              <Box sx={{ width: "100%", maxWidth: 800 }}>
+                <SearchResults
+                  keyword={keyword}
+                  setShowResults={setShowResults}
+                  onSearch={(value) => {
+                    setKeyword(value);
+                    setShowResults(Boolean(value));
+                  }}
+                  setInputValue={setInputValue}
+                />
+              </Box>
+            ) : (
+              <Box
+                sx={{ textAlign: "center", color: "text.secondary", mt: 10 }}
               >
-                <ListItemIcon>
-                  <LogoutIcon fontSize="small" />
-                </ListItemIcon>
-                <ListItemText primary="Logout" />
-              </ListItemButton>
-            </List>
+                <SearchIcon sx={{ fontSize: 40, mb: 1, opacity: 0.5 }} />
+                <Typography variant="body1" fontWeight={500}>
+                  Start typing to search
+                </Typography>
+              </Box>
+            )}
           </Box>
         </Drawer>
       </>
@@ -376,10 +689,11 @@ export default function Navbar() {
   return (
     <Box
       sx={{
-        display: { xs: "none", sm: "none", md: "flex" },
+        display: { xs: "none", md: "flex" },
         alignItems: "center",
         justifyContent: "space-between",
         py: 1.5,
+        px: 4,
       }}
     >
       {/* LEFT SIDE: Main Nav Items */}
@@ -392,7 +706,7 @@ export default function Navbar() {
         }}
       >
         {navItems
-          .filter((item) => item.to !== "/discounts-offers")
+          // .filter((item) => item.to !== "/discounts-offers")
           .map((item) => (
             <NavLink
               key={item.to}
@@ -436,7 +750,6 @@ export default function Navbar() {
                 alignItems: "center",
                 gap: 1,
                 fontWeight: 500,
-                fontFamily: "DM Sans, sans-serif",
                 fontSize: "14px",
                 color: "#000",
                 transition: "color 0.3s",

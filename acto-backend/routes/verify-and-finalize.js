@@ -44,6 +44,18 @@ router.post("/verify-and-finalize", async (req, res) => {
       process.env.SALT_INDEX
     );
 
+    // const verifyRes = await fetch(verifyUrl, {
+    //   method: "GET",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //     "X-VERIFY": xVerify,
+    //     "X-MERCHANT-ID": process.env.MERCHANT_ID,
+    //   },
+    // });
+
+    // const verifyResult = await verifyRes.json();
+    // const status = verifyResult?.data?.state;
+    // const paymentAmount = Number(verifyResult?.data?.amount) / 100;
     const verifyRes = await fetch(verifyUrl, {
       method: "GET",
       headers: {
@@ -53,7 +65,10 @@ router.post("/verify-and-finalize", async (req, res) => {
       },
     });
 
-    const verifyResult = await verifyRes.json();
+    const rawResponse = await verifyRes.text();
+    let verifyResult;
+
+    verifyResult = JSON.parse(rawResponse);
     const status = verifyResult?.data?.state;
     const paymentAmount = Number(verifyResult?.data?.amount) / 100;
 

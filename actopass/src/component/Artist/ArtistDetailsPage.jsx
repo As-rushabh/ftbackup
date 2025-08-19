@@ -13,10 +13,13 @@ import {
   useTheme,
 } from "@mui/material";
 import { useGetartistQuery } from "../../Redux/Apislice/Artist";
-
+import { useLocation } from "react-router-dom";
 const ArtistDetailsPage = () => {
-  const { id } = useParams();
-  const artistId = id?.split("-")[0];
+  const { id, slug } = useParams();
+  const artistId = id;
+  const location = useLocation();
+  const artistFromState = location.state;
+
   const [pageIndex, setPageIndex] = useState(1);
 
   const { data, isLoading, error } = useGetartistQuery({
@@ -28,18 +31,21 @@ const ArtistDetailsPage = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const artistList = data?.Artists || [];
-  const artist = artistList.find(
-    (a) => a.ArtistMasterid?.toString() === artistId
-  );
+  // const artist = artistList.find(
+  //   (a) => a.ArtistMasterid?.toString() === artistId
+  // );
+  const artist =
+    artistFromState ||
+    artistList.find((a) => a.ArtistMasterid?.toString() === artistId);
 
   useEffect(() => {
-    if (!artist && artistList.length > 0) {
+    if (!artist && artistList.length > 0 && data?.hasMore) {
       setPageIndex((prev) => prev + 1);
     }
-  }, [artist, artistList]);
+  }, [artist, artistList, data]);
 
   const renderSkeleton = () => (
-    <Box sx={{ py: 6 }}>
+    <Box sx={{ pb: 4 }}>
       <Skeleton variant="rectangular" height={300} />
       <Container maxWidth="lg">
         <Grid container spacing={4} sx={{ mt: 3 }}>
@@ -212,7 +218,7 @@ const ArtistDetailsPage = () => {
           variant="body1"
           color="text.secondary"
           sx={{ textAlign: "justify" }}
-          component="div" 
+          component="div"
           dangerouslySetInnerHTML={{
             __html: artist.ArtistAbout || "<p>No biography available.</p>",
           }}
