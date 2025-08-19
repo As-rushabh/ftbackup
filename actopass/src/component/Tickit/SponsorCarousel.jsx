@@ -4,6 +4,7 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import { useNavigate } from "react-router-dom";
 import { useGetSponsorListQuery } from "../../Redux/Apislice/Sponser";
+import { generateSlug } from "../../utils/generateSlug";
 
 export default function SponsorCarousel({ eventId }) {
   const navigate = useNavigate();
@@ -119,7 +120,9 @@ export default function SponsorCarousel({ eventId }) {
           <SwiperSlide key={sponsor.EventMaster_Sponsorid}>
             <Box
               onClick={() =>
-                navigate(`/sponsor/${sponsor.EventMaster_Sponsorid}`)
+                navigate(
+                  `/sponsor/${sponsor.EventMaster_Sponsorid}/${generateSlug(sponsor.SponsorName)}`
+                )
               }
               sx={{
                 borderRadius: "16px",
@@ -150,7 +153,7 @@ export default function SponsorCarousel({ eventId }) {
               >
                 <img
                   src={sponsor.SponsorLogo}
-                  alt={sponsor.SponsorName}
+                  alt={sponsor.c}
                   style={{
                     maxWidth: "100%",
                     maxHeight: "100%",

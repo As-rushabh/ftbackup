@@ -21,6 +21,8 @@ export default function SponsorDetails() {
 
   const { data, isLoading, isError } = useGetSponsorDetailsQuery(sponsorId);
 
+
+  
   const renderSkeleton = () => (
     <Box sx={{ py: 6 }}>
       <Skeleton variant="rectangular" height={300} />

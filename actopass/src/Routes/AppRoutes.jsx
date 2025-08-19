@@ -110,8 +110,8 @@ export default function AppRoutes() {
         //or
         { path: "navratri/:eventMasterId", element: <Navratridetails /> },
         { path: "event/:eventMasterId/booking-flow", element: <BookingFlow /> },
-        { path: "/artist/:id", element: <ArtistDetailsPage /> },
-        { path: "/organizer/:id", element: <OrganizerDetailsPage /> },
+        { path: "/artist/:id/:slug", element: <ArtistDetailsPage /> },
+        { path: "/organizer/:id/:slug", element: <OrganizerDetailsPage /> },
         { path: "/search", element: <SearchPage /> },
         { path: "discounts-offers", element: <DiscountEvents /> },
         {
@@ -181,7 +181,7 @@ export default function AppRoutes() {
           ],
         },
         {
-          path: "/sponsor/:sponsorId",
+          path: "/sponsor/:sponsorId/:slug",
           element: <SponsorDetails />,
         },
         { path: "login", element: <LoginModal /> },
