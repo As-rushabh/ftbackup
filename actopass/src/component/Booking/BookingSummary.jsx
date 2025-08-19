@@ -177,7 +177,10 @@ const BookingSummary = () => {
             BookingQty: ticket.quantity,
             TicketTypeid: ticket.TicketTypeid,
             EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
-            TicketAmount: ticket.ticketPrice || ticket.amount || 0,
+            TicketAmount:
+              ticket.ticketPrice * ticket.quantity ||
+              ticket.amount * ticket.quantity ||
+              0,
             GSTPercentage: ticket.gstPercent || 0,
             GstPrice: ticket.gstPrice || 0,
             WithoutGstPrice: ticket.withoutGst || 0,
@@ -395,9 +398,11 @@ const BookingSummary = () => {
         comboTypeid: ticket.EventMaster_ComoboTypeid,
         sessionTypeid: ticket.EventMaster_SessionTypeid,
         quantity: ticket.quantity,
-        TicketAmount: ticket.ticketPrice || ticket.amount,
+        TicketAmount:
+          ticket.ticketPrice * ticket.quantity ||
+          ticket.amount * ticket.quantity,
       }));
-
+      
       let response;
       if (passType === "Session Pass") {
         response = await checkSeasonPass({
@@ -430,6 +435,7 @@ const BookingSummary = () => {
         });
         return;
       }
+    
       const paymentData = {
         mobileNumber: storedPhone || phone,
         name: user?.FullName || "User",
