@@ -42,7 +42,7 @@ export default function EventPlanner() {
           planner2={planner2}
           planner3={planner3}
         />
-        <Box position="relative" sx={{ mt: 5, mb: 5 }}>
+        <Box position="relative" sx={{ mt: 3, mb: 5 }}>
           {/* Custom Nav Arrows */}
           <IconButton
             ref={prevRef}
@@ -143,6 +143,9 @@ export default function EventPlanner() {
                           transition: "transform 0.3s ease",
                           cursor: "pointer",
                           display: "block",
+                          backgroundColor: "#d8d8d8ff",
+                          borderRadius: "50%",
+                          overflow:"hidden",
                         }}
                       />
                       <Typography mt={1} fontSize="0.9rem">

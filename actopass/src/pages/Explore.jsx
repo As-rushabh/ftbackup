@@ -75,9 +75,9 @@ const styles = {
   },
 
   eventName: {
-    fontSize: "1rem",
-    fontWeight: 600,
-    color: theme.palette.primary.main,
+    // fontSize: "1rem",
+    fontWeight: 500,
+    // color: theme.palette.primary.main,
     display: "-webkit-box",
     WebkitLineClamp: 1,
     WebkitBoxOrient: "vertical",
@@ -98,13 +98,13 @@ const styles = {
     },
   },
   price: {
-    fontWeight: 600,
-    fontSize: "0.95rem",
+    fontWeight: 500,
+    // fontSize: "0.95rem",
     color: theme.palette.text.primary,
   },
   dateTime: {
     fontWeight: 500,
-    fontSize: "0.85rem",
+    // fontSize: "0.85rem",
     color: theme.palette.text.primary,
   },
 };
@@ -167,7 +167,9 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
       />
       <CardContent className="custom-card-content">
         <Tooltip title={event.EventName}>
-          <Typography sx={styles.eventName}>{event.EventName}</Typography>
+          <Typography variant="body1" sx={styles.eventName}>
+            {event.EventName}
+          </Typography>
         </Tooltip>
         {/* <Box sx={styles.tagsContainer}>
           {event.TAGMASTERID?.split("/")
@@ -193,7 +195,7 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
         <Tooltip title={event.AddressLandMark}>
           <Typography
             variant="body2"
-            component="div" 
+            component="div"
             sx={{
               ...styles.address,
               display: "flex",
@@ -205,13 +207,15 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
               <MdLocationOn />
             </Box>
             <Box
-              component="span"
+              // variant="body1"
+              // component="span"
               sx={{
                 overflow: "hidden",
                 whiteSpace: "nowrap",
                 textOverflow: "ellipsis",
                 display: "block",
                 flexGrow: 1,
+                mb: "3px",
               }}
             >
               {event.AddressLandMark}
@@ -229,11 +233,20 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
           }}
           mt={1}
         >
-          <Stack direction="row" alignItems="center" spacing={0.5}>
-            <Typography sx={styles.price}>Rs. {event.MinumPrice}</Typography>
+          <Stack
+            // variant="body2"
+            direction="row"
+            alignItems="center"
+            spacing={0.5}
+          >
+            <Typography variant="body2" sx={styles.price}>
+              Rs. {event.MinumPrice}
+            </Typography>
           </Stack>
 
-          <Typography sx={styles.dateTime}>{shortFormat}</Typography>
+          <Typography variant="body2" sx={styles.dateTime}>
+            {shortFormat}
+          </Typography>
         </Stack>
       </CardContent>
     </Card>
@@ -356,6 +369,8 @@ const Explore = () => {
     const isCityNotFound = error?.data?.title === "City Not Found in database";
     if (isCityNotFound) return null;
 
+    
+
     return (
       <Box textAlign="center" mt={4}>
         <Box
@@ -388,7 +403,7 @@ const Explore = () => {
           alignItems="center"
           mb={2}
         >
-          <Typography variant="h5" fontWeight="bold" color="primary.main">
+          <Typography variant="h5" fontWeight="bold" color="text.primary">
             Events in {selectedCity || "Your City"}
           </Typography>
 
@@ -432,7 +447,7 @@ const Explore = () => {
           </Box> */}
         </Box>
         <Divider sx={{ borderBottom: "1px solid #e0e0e0", mb: 2 }} />
-        <Typography variant="body2" color="text.secondary" mb={0}>
+        <Typography variant="body1" color="text.secondary" mb={0}>
           {!isLoading && !isError && selectedCity
             ? `${totalRecords} events found in ${selectedCity}`
             : "0 events found"}

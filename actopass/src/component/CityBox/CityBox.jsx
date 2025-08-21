@@ -141,21 +141,21 @@ export default function CitySelector({ isExplorePage }) {
   return (
     <>
       {/* Top Display */}
-      <Box
+      <Typography
         onClick={() => setOpen(true)}
+        variant="subtitle1"
         sx={{
           display: "inline-flex",
           alignItems: "center",
           cursor: "pointer",
           fontSize: "16px",
           fontWeight: 500,
-          fontFamily: "'Poppins', sans-serif",
           color: { xs: "primary.contrastText", md: "text.primary" },
         }}
       >
         {formatCityName(city)}
         {!isExplorePage && <ExpandMoreIcon sx={{ fontSize: 20, ml: 0.5 }} />}
-      </Box>
+      </Typography>
 
       {/* Dialog */}
       <Dialog
@@ -178,10 +178,11 @@ export default function CitySelector({ isExplorePage }) {
         }}
       >
         <DialogTitle
+          variant="h6"
           sx={{
-            fontWeight: 600,
-            fontSize: "20px",
-            fontFamily: "'Poppins', sans-serif",
+
+            fontWeight: 500,
+            // fontSize: "20px",
             px: 3,
             pt: 3,
           }}
@@ -265,7 +266,6 @@ export default function CitySelector({ isExplorePage }) {
                       color: "#333",
                       fontWeight: 600,
                       fontSize: "16px",
-                      fontFamily: "'Poppins', sans-serif",
                     }}
                   >
                     Other Cities
@@ -288,7 +288,6 @@ export default function CitySelector({ isExplorePage }) {
                             fontSize: "12px",
                             color: "#666",
                             cursor: "pointer",
-                            fontFamily: "'Poppins', sans-serif",
                             textAlign: "left",
                             "&:hover": { color: "#8466f1", fontWeight: 500 },
                           }}
@@ -312,7 +311,6 @@ export default function CitySelector({ isExplorePage }) {
                     textTransform: "none",
                     fontWeight: 500,
                     fontSize: "14px",
-                    fontFamily: "'Poppins', sans-serif",
                     "&:hover": {
                       backgroundColor: "transparent",
                       textDecoration: "underline",

@@ -297,7 +297,7 @@ export default function Navbar() {
             justifyContent: "space-between",
             px: 2,
             py: 1.5,
-            position: "sticky",
+            position: "sticky !important",
             top: 0,
             zIndex: 20,
             bgcolor: "primary.dark",

@@ -42,11 +42,10 @@ export default function Footer() {
           {/* Resources */}
           <Grid size={{ xs: 6, sm: 3, md: 3 }}>
             <Typography
-              variant="subtitle1"
+              variant="h6"
               fontWeight="bold"
               gutterBottom
               sx={{
-                fontFamily: "'Lexend Deca', sans-serif",
                 fontSize: "16px",
                 color: "#202020",
               }}
@@ -56,11 +55,10 @@ export default function Footer() {
             {resourceLinks.map(({ label, path }) => (
               <Link to={path} key={label} style={{ textDecoration: "none" }}>
                 <Typography
+                  variant="body1"
                   sx={{
                     my: 1.5,
                     display: "block",
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontSize: "16px",
                     color: "#505050",
                     "&:hover": { color: "#000" },
                   }}
@@ -74,11 +72,10 @@ export default function Footer() {
           {/* Legal */}
           <Grid size={{ xs: 6, sm: 4, md: 3 }}>
             <Typography
-              variant="subtitle1"
+              variant="h6"
               fontWeight="bold"
               gutterBottom
               sx={{
-                fontFamily: "'Lexend Deca', sans-serif",
                 fontSize: "16px",
                 color: "#202020",
               }}
@@ -88,11 +85,10 @@ export default function Footer() {
             {legalLinks.map(({ label, path }) => (
               <Link to={path} key={label} style={{ textDecoration: "none" }}>
                 <Typography
+                  variant="body1"
                   sx={{
                     my: 1.5,
                     display: "block",
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontSize: "16px",
                     color: "#505050",
                     "&:hover": { color: "#000" },
                   }}
@@ -106,11 +102,10 @@ export default function Footer() {
           {/* Download & Payments */}
           <Grid size={{ xs: 12, sm: 5, md: 4 }}>
             <Typography
-              variant="subtitle1"
+              variant="h6"
               fontWeight="bold"
               gutterBottom
               sx={{
-                fontFamily: "'Lexend Deca', sans-serif",
                 fontSize: "16px",
                 color: "#202020",
                 textAlign: { xs: "center", sm: "left", md: "left" },
@@ -153,8 +148,8 @@ export default function Footer() {
             </Box>
             <Typography
               fontWeight="bold"
+              variant="h6"
               sx={{
-                fontFamily: "'Lexend Deca', sans-serif",
                 fontSize: "16px",
                 color: "#202020",
                 textAlign: { xs: "center", sm: "left", md: "left" },
@@ -197,7 +192,6 @@ export default function Footer() {
           variant="body2"
           sx={{
             my: 1,
-            fontFamily: "'DM Sans', sans-serif",
             fontSize: { xs: "14px", md: "16px" },
             color: "#505050",
           }}
@@ -227,31 +221,31 @@ export default function Footer() {
             href="https://www.facebook.com/fastticket.live"
             aria-label="Facebook"
           >
-            <FacebookIcon sx={{ color: "#4ca0faff", fontSize: 28 }} />
+            <FacebookIcon sx={{ color: "primary.main", fontSize: 28 }} />
           </IconButton>
           <IconButton
             href="http://twitter.com/share?text=FastTicket%20Live&url=https://www.fastticket.live"
             aria-label="Twitter"
           >
-            <XIcon sx={{ color: "#4ca0faff", fontSize: 28 }} />
+            <XIcon sx={{ color: "primary.main", fontSize: 28 }} />
           </IconButton>
           <IconButton
             href="https://www.instagram.com/fastticket.live/"
             aria-label="Instagram"
           >
-            <InstagramIcon sx={{ color: "#4ca0faff", fontSize: 28 }} />
+            <InstagramIcon sx={{ color: "primary.main", fontSize: 28 }} />
           </IconButton>
           <IconButton
             href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.fastticket.live"
             aria-label="LinkedIn"
           >
-            <LinkedInIcon sx={{ color: "#4ca0faff", fontSize: 28 }} />
+            <LinkedInIcon sx={{ color: "primary.main", fontSize: 28 }} />
           </IconButton>
           <IconButton
             href="https://www.youtube.com/@FastTicket-Live"
             aria-label="LinkedIn"
           >
-            <YouTubeIcon sx={{ color: "#4ca0faff", fontSize: 32 }} />
+            <YouTubeIcon sx={{ color: "primary.main", fontSize: 32 }} />
           </IconButton>
         </Box>
       </Box>

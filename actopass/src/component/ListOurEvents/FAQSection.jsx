@@ -68,7 +68,7 @@ const FAQSection = () => {
       }}
     >
       <Typography
-        variant={isXs ? "h5" : "h4"}
+        variant={isXs ? "h6" : "h5"}
         fontWeight="bold"
         textAlign="center"
         mb={4}
@@ -106,8 +106,8 @@ const FAQSection = () => {
             }}
           >
             <Typography
-              variant="subtitle1"
-              fontWeight={600}
+              variant="body1"
+              fontWeight={500}
               sx={{ color: expanded === index ? "#ffffff" : "#000000" }}
             >
               {item.question}

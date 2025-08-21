@@ -92,7 +92,7 @@ export default function ArtistInquiry() {
       <Container maxWidth="lg" sx={{ py: 3 }}>
         <Box>
           <FancyHeading
-            subtitle="Lorem ipsum dolor sit amet, consectetur"
+            // subtitle="Lorem ipsum dolor sit amet, consectetur"
             title="Our Artist Management Services"
           />
         </Box>
@@ -109,7 +109,8 @@ export default function ArtistInquiry() {
 
       <Box sx={{ backgroundColor: "#f5f5f5", py: 3 }}>
         <Container>
-          <FancyHeading title="Why with us?" />
+          {/* <FancyHeading title="Why with us?" /> */}
+          <Typography variant="h6" textAlign="center" fontWeight="bold">Why with us?</Typography>
           <Typography
             variant="body1"
             sx={{ textAlign: "center", mx: 4, py: 2 }}

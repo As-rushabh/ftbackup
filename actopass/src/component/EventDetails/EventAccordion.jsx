@@ -158,7 +158,7 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
           sx={styles.accordionSummary}
           
         >
-          <Typography fontWeight={700} variant="h6" mt={0}>
+          <Typography fontWeight={600} variant="h6" mt={0} m={0}>
             Venue Location
           </Typography>
         </AccordionSummary>

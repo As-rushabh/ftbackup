@@ -26,7 +26,8 @@ export const TermsDialog = ({ handleToggle, TermsConditions }) => {
       </DialogTitle>
 
       <DialogContent dividers style={{ maxHeight: "400px", overflowY: "auto" }}>
-        <Box
+        <Typography
+          variant="body2"
           sx={{
             whiteSpace: "pre-wrap",
             fontSize: "1rem",
@@ -38,7 +39,7 @@ export const TermsDialog = ({ handleToggle, TermsConditions }) => {
         >
           {/* Using dangerouslySetInnerHTML correctly */}
           <div dangerouslySetInnerHTML={{ __html: TermsConditions }} />
-        </Box>
+        </Typography>
       </DialogContent>
     </>
   );

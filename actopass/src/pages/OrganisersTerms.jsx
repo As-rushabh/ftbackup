@@ -1,7 +1,10 @@
 import React from 'react'
-import { Box, Typography, Container, Link } from "@mui/material";
+import { Box, Typography, Container, Link, useTheme, useMediaQuery } from "@mui/material";
 
 export default function OrganisersTerms() {
+    const theme = useTheme();
+    const isXs = useMediaQuery(theme.breakpoints.down("xs"));
+
   return (
     <div>
       <Container maxWidth="lg">
@@ -9,7 +12,7 @@ export default function OrganisersTerms() {
           {/* Welcome Section */}
           <Box sx={{ maxWidth: 1200, mb: 6 }}>
             <Typography
-              variant="h5"
+              variant={isXs ? "h6" : "h5"}
               fontWeight="bold"
               gutterBottom
               sx={{ mb: 3, textDecoration: "underline" }}

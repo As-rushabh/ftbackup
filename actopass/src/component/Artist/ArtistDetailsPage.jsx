@@ -120,7 +120,7 @@ const ArtistDetailsPage = () => {
             px: 2,
           }}
         >
-          <Typography variant={isMobile ? "h5" : "h4"} fontWeight="bold">
+          <Typography variant={isMobile ? "h5" : "h5"} fontWeight="bold">
             {artist.ArtistName}
           </Typography>
           <Typography variant={isMobile ? "subtitle2" : "subtitle1"} mt={1}>
@@ -160,14 +160,14 @@ const ArtistDetailsPage = () => {
           />
           <Box>
             <Typography
-              variant={isMobile ? "h5" : "h4"}
+              variant={isMobile ? "h5" : "h5"}
               fontWeight="bold"
               sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
             >
               {artist.ArtistName}
             </Typography>
             <Typography
-              variant={isMobile ? "subtitle2" : "subtitle1"}
+              variant={isMobile ? "body2" : "body1"}
               color="text.secondary"
               sx={{ textAlign: { xs: "center", sm: "center", md: "left" } }}
             >
@@ -210,7 +210,7 @@ const ArtistDetailsPage = () => {
 
       {/* Biography Section */}
       <Container maxWidth="lg" sx={{ py: 6 }}>
-        <Typography variant="h5" fontWeight="bold" gutterBottom>
+        <Typography variant="h6" fontWeight="bold" gutterBottom>
           About the Artist
         </Typography>
         <Divider sx={{ mb: 2 }} />

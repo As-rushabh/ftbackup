@@ -55,15 +55,26 @@ export default function SponsorLeft({
                 </ul>
             </Typography> */}
           <Box
-            component="ul"
-            sx={{ listStyleType: "disc", pl: "1.5rem", mb: 2, color: "#555" }}
-          >
-            {(listItems || []).map((item, index) => (
-              <Box component="li" key={index} sx={{ mb: 1 }}>
-                {item}
-              </Box>
-            ))}
-          </Box>
+                      component="ul"
+                      sx={{
+                        listStyleType: "disc",
+                        pl: "1.5rem",
+                        mb: 2,
+                        color: "#555",
+                      }}
+                    >
+                      {(listItems || []).map((item, index) => (
+                        <Box
+                          component="li"
+                          key={index}
+                          sx={{
+                            mb: 1,
+                          }}
+                        >
+                          {item}
+                        </Box>
+                      ))}
+                    </Box>
           <Button
             variant="outlined"
             href="https://wa.me/919898953581" // replace with your number (country code + number, no spaces or + sign)

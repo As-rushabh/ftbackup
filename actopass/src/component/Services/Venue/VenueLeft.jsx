@@ -61,7 +61,6 @@ export default function VenueLeft({
                         pl: "1.5rem",
                         mb: 2,
                         color: "#555",
-                        fontFamily: '"DM Sans", sans-serif',
                       }}
                     >
                       {(listItems || []).map((item, index) => (
@@ -70,7 +69,6 @@ export default function VenueLeft({
                           key={index}
                           sx={{
                             mb: 1,
-                            fontFamily: '"DM Sans", sans-serif',
                           }}
                         >
                           {item}

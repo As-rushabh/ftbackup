@@ -23,7 +23,6 @@ const FooterBanner = () => {
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
-        // fontFamily: "DM Sans, sans-serif",
         px: { xs: 0, sm: 0, md: 8 },
         py: { xs: 4, sm: 6, md: 8 },
       }}
@@ -79,12 +78,12 @@ const FooterBanner = () => {
               sx={{ maxWidth: { xs: "100%", sm: "100%", md: "220px" } }}
             >
               <Typography
-                variant="body1"
+                variant="body2"
                 // fontSize="16px"
                 color="#848484"
-                fontWeight="bold"
+                fontWeight="600"
               >
-                Have Questions? Reach Out to Us Anytime
+                Have questions? Reach out to us anytime
               </Typography>
               <a
                 href="https://wa.me/919898953581" // Replace with your number in international format, without +
@@ -106,7 +105,7 @@ const FooterBanner = () => {
           <Grid size={{ xs: 12, md: 4 }}>
             <Box textAlign="left" sx={{ maxWidth: 250 }}>
               <Typography
-                variant="body1"
+                variant="body2"
                 // fontSize="16px"
                 color="#848484"
                 fontWeight="bold"
@@ -119,7 +118,7 @@ const FooterBanner = () => {
                 color="#848484"
                 fontWeight="600"
               >
-                We’re Here to Help, Call Us Now
+                We’re here to help, Call us now
               </Typography>
               <Typography
                 variant="body2"
@@ -135,7 +134,7 @@ const FooterBanner = () => {
                 color="#848484"
                 fontWeight="600"
               >
-                Mon To Fri: 10:00AM – 6:00PM
+                Mon to Fri: 10:00AM – 6:00PM
               </Typography>
             </Box>
           </Grid>

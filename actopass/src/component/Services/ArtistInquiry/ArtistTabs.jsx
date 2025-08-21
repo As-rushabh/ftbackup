@@ -18,7 +18,7 @@ const ArtistTabs = () => {
 
   return (
     <Box p={4}>
-      <Typography variant="h4" align="center" gutterBottom>
+      <Typography variant="h6" align="center" fontWeight="bold" mb={3} gutterBottom>
         Artists
       </Typography>
 

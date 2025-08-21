@@ -23,7 +23,7 @@ export const NoteAccordion = ({ Note }) => {
             display: "none",
           },
           px: 0,
-          margin: "0px !important"
+          margin: "0px !important",
         }}
         // mt={2}
       >
@@ -40,21 +40,23 @@ export const NoteAccordion = ({ Note }) => {
             py: 0,
           }}
         >
-          <Typography m={0} fontWeight={600} variant="h6">Note</Typography>
+          <Typography m={0} fontWeight={600} variant="h6">
+            Note
+          </Typography>
         </AccordionSummary>
         <AccordionDetails>
           {Note ? (
-            <Box
+            <Typography
+              variant="body1"
               sx={{
                 whiteSpace: "pre-wrap",
-                fontSize: "1rem",
+                // fontSize: "1rem",
                 letterSpacing: "normal",
                 lineHeight: 1.5,
                 backgroundRepeat: "no-repeat",
                 boxSizing: "inherit",
               }}
               dangerouslySetInnerHTML={{ __html: Note }}
-              
             />
           ) : (
             <Typography variant="body2" color="text.secondary">

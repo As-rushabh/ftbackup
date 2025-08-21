@@ -74,7 +74,7 @@ export default function RFID() {
               py: isMobile ? 4 : 6,
             }}
           >
-            <Typography variant="h5" sx={{ color: "#fff", maxWidth: 500 }}>
+            <Typography variant="h6" sx={{ color: "#fff", maxWidth: 500 }}>
               Schedule parking in advance
             </Typography>
             <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>

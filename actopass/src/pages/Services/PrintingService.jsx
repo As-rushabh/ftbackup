@@ -92,10 +92,10 @@ export default function PrintingService() {
           sx={{ textAlign: "left" }}
           // subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="Event ticket printing services"
-          textAlign="left"
+          textAlign="center"
         />
       </Container>
-      <PrintingRight
+      <PrintingRight  
         title="Belt"
         description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an
             unknown printer took a galley of type and scrambled it to make a type."

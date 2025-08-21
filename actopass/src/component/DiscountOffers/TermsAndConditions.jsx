@@ -49,8 +49,8 @@ const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
         },
       }}
     >
-      <InfoIcon color="primary" fontSize="small" />
-      <Typography variant="body2" color="primary">
+      <InfoIcon color="" fontSize="small" />
+      <Typography variant="body2" color="text">
         View Terms & Conditions
       </Typography>
     </Stack>
@@ -61,9 +61,7 @@ const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
       {isMobile ? (
         termsTrigger
       ) : (
-        <Tooltip title={plainText} arrow>
-          {termsTrigger}
-        </Tooltip>
+          termsTrigger
       )}
 
       <Dialog

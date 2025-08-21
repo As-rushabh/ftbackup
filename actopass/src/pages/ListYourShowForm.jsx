@@ -172,7 +172,7 @@ export default function ListYourShowForm() {
   return (
     <Box
       sx={{
-        py: 2,
+        pb: 2,
         bgcolor: theme.palette.primary.contrastText,
         minHeight: "100vh",
       }}

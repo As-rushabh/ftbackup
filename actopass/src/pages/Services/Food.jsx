@@ -89,7 +89,7 @@ export default function Venue() {
               py: isMobile ? 4 : 0,
             }}
           >
-            <Typography variant="h5" sx={{ color: "#fff", maxWidth: 500 }}>
+            <Typography variant="h6" sx={{ color: "#fff", maxWidth: 500 }}>
               Serve the Flavour of Navratri!
             </Typography>
             <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
@@ -102,9 +102,9 @@ export default function Venue() {
       <Container sx={{ pt: 2, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          // subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="How to Choose the Right Event Venue"
-          textAlign="left"
+          textAlign="center"
         />
       </Container>
 

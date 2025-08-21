@@ -62,7 +62,9 @@ export default function EventCard({ data }) {
         />
         <CardContent className="custom-card-content">
           <Tooltip title={title}>
-            <Typography sx={styles.eventName}>{title}</Typography>
+            <Typography variant="body1" sx={styles.eventName}>
+              {title}
+            </Typography>
           </Tooltip>
 
           {/* <Tooltip title={location}>
@@ -74,25 +76,28 @@ export default function EventCard({ data }) {
           <Tooltip title={location}>
             <Typography
               variant="body2"
-              component="div" 
+              component="div"
               sx={{
                 ...styles.address,
                 display: "flex",
                 alignItems: "center",
-                maxWidth: 220,
+                // maxWidth: 220,
+                gap: 1,
               }}
             >
-              <Box sx={{ flexShrink: 0, mr: 0.5 }}>
+              <Box sx={{ flexShrink: 0 }}>
                 <MdLocationOn />
               </Box>
               <Box
-                component="span"
+                // component="span"
+
                 sx={{
                   overflow: "hidden",
                   whiteSpace: "nowrap",
                   textOverflow: "ellipsis",
                   display: "block",
                   flexGrow: 1,
+                  mb: "3px",
                 }}
               >
                 {location}
@@ -104,7 +109,7 @@ export default function EventCard({ data }) {
             // direction="row"
             // alignItems="center"
             // justifyContent="space-between"
-            mt={1}
+            mt={{ xs: 0, md: 1 }}
             sx={{
               display: "flex",
               flexWrap: "wrap",
@@ -118,10 +123,14 @@ export default function EventCard({ data }) {
                 fontSize="1rem"
                 color={theme.palette.primary.main}
               /> */}
-              <Typography sx={styles.price}>Rs. {formattedPrice}</Typography>
+              <Typography variant="body2" sx={styles.price}>
+                Rs. {formattedPrice}
+              </Typography>
             </Stack>
 
-            <Typography sx={styles.dateTime}>{shortFormat}</Typography>
+            <Typography variant="body2" sx={styles.dateTime}>
+              {shortFormat}
+            </Typography>
           </Stack>
         </CardContent>
       </Card>
@@ -162,9 +171,9 @@ const styles = {
     padding: "12px 16px",
   },
   eventName: {
-    fontSize: "1rem",
-    fontWeight: 600,
-    color: theme.palette.primary.main,
+    // fontSize: "1rem",
+    fontWeight: 500,
+    // color: theme.palette.primary.main,
     display: "-webkit-box",
     WebkitLineClamp: 1,
     WebkitBoxOrient: "vertical",
@@ -172,26 +181,26 @@ const styles = {
     textOverflow: "ellipsis",
     cursor: "default",
     lineHeight: 1.4,
-    mb: 1,
+    mb: { xs: 0, md: 1 },
   },
   address: {
     display: "flex",
     alignItems: "center",
     color: theme.palette.text.secondary,
-    fontSize: "0.85rem",
+    // fontSize: "0.85rem",
     mb: 1,
     "@media (max-width:899px)": {
       display: "none",
     },
   },
   price: {
-    fontWeight: 600,
-    fontSize: "0.95rem",
+    fontWeight: 500,
+    // fontSize: "0.95rem",
     color: theme.palette.text.primary,
   },
   dateTime: {
     fontWeight: 500,
-    fontSize: "0.85rem",
+    // fontSize: "0.85rem",
     color: theme.palette.text.primary,
   },
 };

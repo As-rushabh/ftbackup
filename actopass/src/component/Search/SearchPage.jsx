@@ -116,7 +116,9 @@ const SearchPage = () => {
                     />
                     <CardContent className="custom-card-content">
                       <Tooltip title={title}>
-                        <Typography sx={styles.eventName}>{title}</Typography>
+                        <Typography variant="body1" sx={styles.eventName}>
+                          {title}
+                        </Typography>
                       </Tooltip>
 
                       {/* <Tooltip title={location}>
@@ -139,13 +141,15 @@ const SearchPage = () => {
                           <MdLocationOn />
                         </Box>
                         <Box
-                          component="span"
+                          // component="span"
+                          variant="body1"
                           sx={{
                             overflow: "hidden",
                             whiteSpace: "nowrap",
                             textOverflow: "ellipsis",
                             display: "block",
                             flexGrow: 1,
+                            mb: "3px",
                           }}
                         >
                           {location}
@@ -158,8 +162,10 @@ const SearchPage = () => {
                         justifyContent="space-between"
                         mt={1}
                       >
-                        <Typography sx={styles.price}>Rs. {price}</Typography>
-                        <Typography sx={styles.dateTime}>
+                        <Typography variant="body2" sx={styles.price}>
+                          Rs. {price}
+                        </Typography>
+                        <Typography variant="body2" sx={styles.dateTime}>
                           {shortFormat}
                         </Typography>
                       </Stack>
@@ -207,9 +213,9 @@ const styles = {
     padding: "12px 16px",
   },
   eventName: {
-    fontSize: "1rem",
-    fontWeight: 600,
-    color: theme.palette.primary.main,
+    // fontSize: "1rem",
+    fontWeight: 500,
+    // color: theme.palette.primary.main,
     display: "-webkit-box",
     WebkitLineClamp: 1,
     WebkitBoxOrient: "vertical",
@@ -230,13 +236,13 @@ const styles = {
     },
   },
   price: {
-    fontWeight: 600,
-    fontSize: "0.95rem",
+    fontWeight: 500,
+    // fontSize: "0.95rem",
     color: theme.palette.text.primary,
   },
   dateTime: {
     fontWeight: 500,
-    fontSize: "0.85rem",
+    // fontSize: "0.85rem",
     color: theme.palette.text.primary,
   },
 };

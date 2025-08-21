@@ -76,7 +76,7 @@ const DiscountCard = ({ offer }) => {
       sx={{
         borderRadius: 3,
         overflow: "hidden",
-        boxShadow: 3,
+        // boxShadow: 3,
         position: "relative",
         transition: "transform 0.3s ease, box-shadow 0.3s ease",
         display: "flex",
@@ -84,10 +84,17 @@ const DiscountCard = ({ offer }) => {
         width: "100%",
         height: "100%",
         bgcolor: "#fff",
+        boxShadow: "0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)",
+        transition: "transform 0.25s ease, box-shadow 0.25s ease",
         "&:hover": {
-          transform: "scale(1.02)",
-          boxShadow: "0 12px 24px rgba(0,0,0,0.12)",
+          transform: "scale(1.015)",
+          boxShadow: "0 4px 8px rgba(0,0,0,0.1), 0 6px 20px rgba(0,0,0,0.1)",
         },
+        border: "1px solid #e8acfbff !important",
+        // "&:hover": {
+        //   transform: "scale(1.02)",
+        //   boxShadow: "0 12px 24px rgba(0,0,0,0.12)",
+        // },
       }}
     >
       <Box onClick={handleCardClick} sx={{ cursor: "pointer" }}>
@@ -99,7 +106,7 @@ const DiscountCard = ({ offer }) => {
             left: 12,
             bgcolor: theme.palette.primary.main,
             // border: "1px solid #fff",
-            border: "1px solid #e8acfbff !important",
+            // border: "1px solid #e8acfbff !important",
             overflow: "hidden",
             color: "#fff",
             px: 2,
@@ -156,11 +163,11 @@ const DiscountCard = ({ offer }) => {
         onClick={handleCardClick}
       >
         <Stack spacing={1}>
-          <Typography variant="subtitle1" fontWeight={700} color="text.primary">
+          <Typography variant="body1" fontWeight={700} color="text.primary">
             {DiscountType}
           </Typography>
           {/* Chips */}
-          <Box display="flex" flexWrap="wrap" gap={2}>
+          <Box display="flex" flexWrap="wrap" gap={2} >
             {DisCountCode && (
               <Chip
                 icon={<DiscountIcon fontSize="small" />}
@@ -193,8 +200,8 @@ const DiscountCard = ({ offer }) => {
             alignItems="center"
             justifyContent="left"
           >
-            <CalendarMonthIcon fontSize="5px" color="action" />
-            <Typography variant="caption" color="text.secondary">
+            <CalendarMonthIcon fontSize="5px" color="text.primary" />
+            <Typography variant="body2" color="text.primary">
               {dayjs(ActiveDate).format("DD MMM YYYY")}{" "}
             </Typography>
           </Stack>

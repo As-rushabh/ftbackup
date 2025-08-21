@@ -16,8 +16,8 @@ import { useTrackVisitorMutation } from "../Redux/Apislice/visitorsTracking";
 export default function Home() {
   const text1 = "Events You Love, Booked Your Way";
   const text2 = "Book It. Love It. ";
-  const text3 = "Tickets Made Easy, Moments Made Unforgettable.";
-  const text4 = "Surat’s Stage Is Set—Get Your Tickets";
+  const text3 = "Tickets Made Easy, Moments Unforgettable.";
+  const text4 = "Surat’s Stage Is Set - Get Your Tickets";
   const text5 = "Live It.";
   const text6 = "Now!";
   const text7 = "Simple Booking, Endless Fun.";

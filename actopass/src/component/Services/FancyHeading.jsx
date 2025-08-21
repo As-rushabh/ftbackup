@@ -136,7 +136,7 @@ const SubText = styled(Typography, {
 
 const Title = styled(Typography)(({ theme }) => ({
   fontWeight: 'bold',
-  fontSize: '28px',
+  // fontSize: '28px',
   position: 'relative',
   display: 'inline-block',
 
@@ -187,7 +187,7 @@ const FancyHeading = ({ subtitle, title, textAlign = 'center' }) => {
     <HeadingWrapper textAlignProp={textAlign}>
       {subtitle && <SubText variant="subtitle1" hasText={!!subtitle}>{subtitle}</SubText>}
       <br />
-      <Title variant="h4">
+      <Title variant="h6">
         <span className="first-word">{firstWord}</span>
         {middleText && ` ${middleText} `}
         <span className="last-word">{lastWord}</span>

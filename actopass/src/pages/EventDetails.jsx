@@ -87,16 +87,15 @@ function AboutEvent({ text }) {
         variant="h6"
         fontWeight={600}
         gutterBottom
-        // sx={{ fontFamily: "DM Sans, sans-serif" }}
       >
         Description
       </Typography>
 
-      <Box
+      <Typography
         component="div"
+        variant="body2"
         sx={{
           whiteSpace: "pre-wrap",
-          fontFamily: "DM Sans, sans-serif",
           fontSize: "1rem",
           letterSpacing: "normal",
           lineHeight: 1.5,
@@ -105,7 +104,7 @@ function AboutEvent({ text }) {
         }}
       >
         {plainText || "Description not available"}
-      </Box>
+      </Typography>
     </Box>
   );
 }

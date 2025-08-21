@@ -1,7 +1,9 @@
 import React from 'react'
-import { Box, Typography, Container, Link } from "@mui/material";
+import { Box, Typography, Container, Link, useTheme, useMediaQuery } from "@mui/material";
 
 export default function PrivacyPolicy() {
+  const theme = useTheme();
+  const isXs = useMediaQuery(theme.breakpoints.down("xs"));
   return (
     <div>
       <Container maxWidth="lg">

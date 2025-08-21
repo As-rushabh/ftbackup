@@ -93,6 +93,7 @@ export default function TicketDetail() {
   const ticketDetail = data[0];
   const {
     EventMainImage,
+    DisplayBookTicketId,
     EventName,
     EventDate,
     EventTime,
@@ -166,11 +167,19 @@ export default function TicketDetail() {
             }}
           >
             <CardContent sx={{ flex: 1, px: 0, py: 0 }}>
-              {/* Event Name */}
+              {/* TicketID */}
+              <Typography
+                variant="body2"
+                sx={{
+                  fontWeight: 500,
+                  color: "#333",
+                }}
+              >
+                {DisplayBookTicketId}
+              </Typography>
               <Typography
                 variant="h6"
                 sx={{
-                  fontSize: { xs: 14, sm: 16, md: 18 },
                   fontWeight: 700,
                   color: "#333",
                 }}
@@ -365,7 +374,8 @@ export default function TicketDetail() {
                   color="#212121"
                 >
                   <CurrencyRupeeIcon sx={{ fontSize: 16, mr: 0.3 }} />
-                  {ticket.BookingAmount?.toLocaleString("en-IN")}
+                  {ticket.BookingAmount *
+                    ticket.BookingTicketQty?.toLocaleString("en-IN")}
                 </Typography>
               </Box>
 

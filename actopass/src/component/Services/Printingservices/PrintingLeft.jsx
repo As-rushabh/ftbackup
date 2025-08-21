@@ -78,7 +78,6 @@ export default function PrintingLeft({
               pl: "1.5rem",
               mb: 2,
               color: "#555",
-              fontFamily: '"DM Sans", sans-serif',
             }}
           >
             {(listItems || []).map((item, index) => (
@@ -87,7 +86,6 @@ export default function PrintingLeft({
                 key={index}
                 sx={{
                   mb: 1,
-                  fontFamily: '"DM Sans", sans-serif',
                 }}
               >
                 {item}
@@ -96,7 +94,7 @@ export default function PrintingLeft({
           </Box>
           <Button
             variant="outlined"
-            href="https://wa.me/919898953581" // replace with your number (country code + number, no spaces or + sign)
+            href="https://wa.me/919898953581" 
             target="_blank"
           >
             {buttonText}

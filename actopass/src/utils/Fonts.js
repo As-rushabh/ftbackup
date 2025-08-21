@@ -11,6 +11,9 @@ export const theme = createTheme({
     h5: { fontFamily: '"Lexend Deca", sans-serif' },
     h6: { fontFamily: '"Lexend Deca", sans-serif' },
 
+    fastheading: { fontFamily: '"Lexend Deca", sans-serif', fontWeight: 500, fontSize: "16px" },
+    // 
+
     subtitle1: { fontFamily: '"DM Sans", sans-serif' },
     subtitle2: { fontFamily: '"DM Sans", sans-serif' },
     body1: { fontFamily: '"DM Sans", sans-serif' },

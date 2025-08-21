@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Typography, Button } from "@mui/material";
+import { Box, Typography, Button, useTheme, useMediaQuery } from "@mui/material";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 export default function EventHeading({
   text1,
@@ -19,6 +19,8 @@ export default function EventHeading({
   place3,
   text7,
 }) {
+    const theme = useTheme();
+    const isXs = useMediaQuery(theme.breakpoints.down("sm"));
   return (
     <>
       <Box
@@ -35,10 +37,9 @@ export default function EventHeading({
           <Typography
             variant="body1"
             sx={{
-              fontFamily: "'DM Sans', sans-serif",
               fontWeight: 400,
               color: "#333",
-              fontSize: { xs: "15px", md: "16px" },
+              // fontSize: { xs: "15px", md: "16px" },
             }}
           >
             {/* Events You Love, Booked Your Way */}
@@ -79,13 +80,12 @@ export default function EventHeading({
 
           {/* Main heading */}
           <Typography
-            variant="h4"
-            component="h2"
+            variant={isXs ? "h6" : "h5"}
+            // component="h2"
             sx={{
-              fontFamily: "'Lexend Deca', sans-serif",
               fontWeight: 700,
-              fontSize: { xs: "24px", md: "32px" },
-              mt: 1,
+              // fontSize: { xs: "24px", md: "32px" },
+              mt: { xs: 0, md: 1 },
               display: "flex",
               justifyContent: "left",
               alignItems: "center",
@@ -94,11 +94,11 @@ export default function EventHeading({
             }}
           >
             <span style={{ position: "relative", zIndex: 1 }}>
-              <span
+              {/* <span
                 style={{
                   position: "absolute",
                   left: "-18px",
-                  top: "-5px",
+                  top: { xs: "-5px", md: "-12px" },
                   zIndex: -1,
                 }}
               >
@@ -137,8 +137,7 @@ export default function EventHeading({
                     strokeLinecap="round"
                   ></line>
                 </svg>
-              </span>
-              {/* Book It. */}
+              </span> */}
               {text2}
               {text4}
               {artist2}

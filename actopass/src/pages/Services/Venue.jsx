@@ -52,18 +52,20 @@ export default function Venue() {
       <Container maxWidth="lg">
         <Box
           sx={{
-            display: 'flex',
-            flexDirection: isMobile ? 'column' : 'row',
-            minHeight: 'auto',
-            backgroundImage: `url(${isMobile ? images.mainbannermobilevenue : images.mainbannervenue})`, // You can change this
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            overflow: 'hidden',
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            minHeight: "auto",
+            backgroundImage: `url(${
+              isMobile ? images.mainbannermobilevenue : images.mainbannervenue
+            })`, // You can change this
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            overflow: "hidden",
             boxShadow: 3,
             borderRadius: "15px",
             mb: 4,
             px: 2,
-            py: 15
+            py: 15,
           }}
         >
           <Box
@@ -73,26 +75,25 @@ export default function Venue() {
               py: isMobile ? 4 : 0,
             }}
           >
-            <Typography variant="h5" sx={{ color: '#fff', maxWidth: 500 }}>
+            <Typography variant="h6" sx={{ color: "#fff", maxWidth: 500 }}>
               Venue ticketing solutions
             </Typography>
-            <Typography variant="body1" sx={{ color: '#fff', maxWidth: 500 }}>
-              Our venue ticketing solutions provide an easy-to-use booking system, allowing you to customize your event page. 
+            <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
+              Our venue ticketing solutions provide an easy-to-use booking
+              system, allowing you to customize your event page.
             </Typography>
           </Box>
-
-          
         </Box>
       </Container>
 
-      <Container sx={{ pt: 2, pb: 2}}>
-        <FancyHeading sx={{ textAlign: 'left' }}
-          subtitle="Lorem ipsum dolor sit amet, consectetur"
+      <Container sx={{ pt: 2, pb: 2 }}>
+        <FancyHeading
+          sx={{ textAlign: "left" }}
+          // subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="How to Choose the Right Event Venue"
-          textAlign="left" 
+          textAlign="center"
         />
       </Container>
-
 
       <VenueLeft
         title="Selecting the Perfect Event Venue"
@@ -108,61 +109,73 @@ export default function Venue() {
       />
       <VenueLeft
         title="Selecting the Perfect Event Venue"
-        listItems={["Number and Size of Rooms", 
-          "Seating Arrangements", 
-          "Foot Traffic Flow"]}
-        buttonText="Chat with Us" 
+        listItems={[
+          "Number and Size of Rooms",
+          "Seating Arrangements",
+          "Foot Traffic Flow",
+        ]}
+        buttonText="Chat with Us"
         image={images.eventvenue}
       />
 
-        {/* <Container> */}
-          {/* <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
+      {/* <Container> */}
+      {/* <Box sx={{ backgroundColor: '#fff', maxWidth: '100%'}}>
             <InquiryForm />
           </Box> */}
-        {/* </Container> */}
+      {/* </Container> */}
 
-      <Box sx={{ backgroundColor:"#fafafa", pb: 2 }}>
+      <Box sx={{ backgroundColor: "#fafafa", pb: 2 }}>
         <PrintingRight
-                  title="1.Location"
-                  listItems={["Access: Choose a venue that is easily accessible for your attendees.Consider the proximity to major highways.", 
-                    "Accommodations: Take into account the availability of nearby hotels or accommodations."]}
-                  buttonText="Chat with Us"
-                  image={images.hoardings}
+          title="1. Location"
+          listItems={[
+            "Access: Choose a venue that is easily accessible for your attendees.Consider the proximity to major highways.",
+            "Accommodations: Take into account the availability of nearby hotels or accommodations.",
+          ]}
+          buttonText="Chat with Us"
+          image={images.hoardings}
         />
         <PrintingLeft
-          title="2.Capacity"
-          listItems={["Space: Evaluate the available space in the venue and ensure it can comfortably accommodate the anticipated number.","Additional Areas: Assess whether the venue can provide additional areas you require, such as breakout rooms for workshops."]}
+          title="2. Capacity"
+          listItems={[
+            "Space: Evaluate the available space in the venue and ensure it can comfortably accommodate the anticipated number.",
+            "Additional Areas: Assess whether the venue can provide additional areas you require, such as breakout rooms for workshops.",
+          ]}
           buttonText="Chat with Us"
           image={images.magazineandnewspaper}
         />
         <PrintingRight
-                  title="3.Technical Amenities"
-                  listItems={["Audiovisual Equipment: Check if the venue provides reliable equipment that meets your event’s requirements.", "Lighting and Staging: valuate the venue’s lighting options, as it can significantly impact your event’s ambiance and visual appeal." ]}
-                  buttonText="Chat with Us"
-                  image={images.hoardings}
+          title="3. Technical Amenities"
+          listItems={[
+            "Audiovisual Equipment: Check if the venue provides reliable equipment that meets your event’s requirements.",
+            "Lighting and Staging: valuate the venue’s lighting options, as it can significantly impact your event’s ambiance and visual appeal.",
+          ]}
+          buttonText="Chat with Us"
+          image={images.hoardings}
         />
         <PrintingLeft
-          title="4.Ambiance and Style"
-          listItems={["Decor and Atmosphere: The venue’s decor and ambiance should align with the theme and purpose of your event."]}
+          title="4. Ambiance and Style"
+          listItems={[
+            "Decor and Atmosphere: The venue’s decor and ambiance should align with the theme and purpose of your event.",
+          ]}
           buttonText="Chat with Us"
           image={images.magazineandnewspaper}
         />
         <PrintingRight
-                  title="5. Budget"
-                  listItems={["Transparent Pricing: Inquire about the venue’s rental fees, additional charges, and any hidden costs upfront.", "Negotiation: Don’t hesitate to negotiate with the venue to find a mutually beneficial agreement." ]}
-                  buttonText="Chat with Us"
-                  image={images.hoardings}
+          title="5. Budget"
+          listItems={[
+            "Transparent Pricing: Inquire about the venue’s rental fees, additional charges, and any hidden costs upfront.",
+            "Negotiation: Don’t hesitate to negotiate with the venue to find a mutually beneficial agreement.",
+          ]}
+          buttonText="Chat with Us"
+          image={images.hoardings}
         />
       </Box>
 
-
-
-        {/* <Container> */}
-          {/* <Box sx={{ backgroundColor: '#f5f5f5', maxWidth: '100%'}}>
+      {/* <Container> */}
+      {/* <Box sx={{ backgroundColor: '#f5f5f5', maxWidth: '100%'}}>
             <InquiryForm />
           </Box> */}
-        {/* </Container> */}
-
+      {/* </Container> */}
 
       {/* <Eventvenue /> */}
       {/* <Rightvenue /> */}
@@ -172,5 +185,5 @@ export default function Venue() {
 
       <FooterBanner />
     </>
-  )
+  );
 }

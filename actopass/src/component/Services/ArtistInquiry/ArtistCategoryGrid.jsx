@@ -84,7 +84,7 @@ const ArtistCategoryGrid = () => {
               <CardContent>
                 <Box sx={{ mb: 2 }}>{item.icon}</Box>
                 <Typography
-                  variant="subtitle1"
+                  variant="body1"
                   fontWeight="bold"
                   whiteSpace="pre-line"
                 >

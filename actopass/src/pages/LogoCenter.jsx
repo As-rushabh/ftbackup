@@ -1,8 +1,10 @@
 import React from "react";
-import { Box, Typography, Container, Grid } from "@mui/material";
+import { Box, Typography, Container, Grid, useTheme, useMediaQuery } from "@mui/material";
 
 import { images } from "../component/image";
 export default function LogoCenter() {
+    const theme = useTheme();
+    const isXs = useMediaQuery(theme.breakpoints.down("xs"));
   return (
     <>
       {/* Welcome!! */}
@@ -11,7 +13,7 @@ export default function LogoCenter() {
           {/* Welcome Section */}
           <Box sx={{ maxWidth: "100%" }}>
             <Typography
-              variant="h5"
+              variant={isXs ? "h6" : "h5"}
               fontWeight="bold"
               gutterBottom
               // sx={{ fontSize: { xs: "24px", md: "32px" } }}
@@ -95,7 +97,11 @@ export default function LogoCenter() {
         <Box sx={{ py: 1 }}>
           {/* Welcome Section */}
           <Box sx={{ maxWidth: "100%" }}>
-            <Typography variant="h5" fontWeight="bold" gutterBottom>
+            <Typography
+              variant={isXs ? "h6" : "h5"}
+              fontWeight="bold"
+              gutterBottom
+            >
               FastTicket Main Logo usage guide
             </Typography>
             <Typography variant="body1">Clear Space</Typography>
@@ -177,7 +183,11 @@ export default function LogoCenter() {
         <Box sx={{ py: 1 }}>
           {/* Welcome Section */}
           <Box sx={{ maxWidth: "100%", mb: { xs: 3, md: 6 } }}>
-            <Typography variant="h5" fontWeight="bold" gutterBottom>
+            <Typography
+              variant={isXs ? "h6" : "h5"}
+              fontWeight="bold"
+              gutterBottom
+            >
               Maintaining Shape and Proportions
             </Typography>
             <Typography variant="body1" gutterBottom>
@@ -198,7 +208,11 @@ export default function LogoCenter() {
         <Box sx={{ py: 1 }}>
           {/* Welcome Section */}
           <Box sx={{ maxWidth: "100%" }}>
-            <Typography variant="h5" fontWeight="bold" gutterBottom>
+            <Typography
+              variant={isXs ? "h6" : "h5"}
+              fontWeight="bold"
+              gutterBottom
+            >
               Size
             </Typography>
             <Typography variant="body1" gutterBottom>
@@ -273,7 +287,11 @@ export default function LogoCenter() {
         <Container>
           {/* Welcome Section */}
           <Box sx={{ mb: { xs: 3, md: 6 } }}>
-            <Typography variant="h5" fontWeight="bold" gutterBottom>
+            <Typography
+              variant={isXs ? "h6" : "h5"}
+              fontWeight="bold"
+              gutterBottom
+            >
               Colour
             </Typography>
             <Typography variant="body1" gutterBottom>
@@ -347,7 +365,11 @@ export default function LogoCenter() {
         <Container>
           {/* Welcome Section */}
           <Box sx={{ maxWidth: 1200, mb: { xs: 3, md: 6 } }}>
-            <Typography variant="h5" fontWeight="bold" gutterBottom>
+            <Typography
+              variant={isXs ? "h6" : "h5"}
+              fontWeight="bold"
+              gutterBottom
+            >
               Backgrounds
             </Typography>
             <Typography variant="body1" gutterBottom>
@@ -437,10 +459,12 @@ export default function LogoCenter() {
         <Box>
           {/* Welcome Section */}
           <Box sx={{ maxWidth: 1200, mb: { xs: 3, md: 6 } }}>
-            <Typography variant="h5" fontWeight="bold" gutterBottom>
+            <Typography
+              variant={isXs ? "h6" : "h5"}
+              fontWeight="bold"
+              gutterBottom
+            >
               FastTicket Main logo: Wrong
-            </Typography>
-            <Typography variant="h5" fontWeight="bold" gutterBottom>
               Placement on banners and flyers
             </Typography>
             <Typography variant="body1" gutterBottom>

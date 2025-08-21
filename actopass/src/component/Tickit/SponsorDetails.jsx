@@ -97,7 +97,7 @@ export default function SponsorDetails() {
             px: 2,
           }}
         >
-          <Typography variant={isMobile ? "h5" : "h4"} fontWeight="bold">
+          <Typography variant={isMobile ? "h5" : "h5"} fontWeight="bold">
             {data.SponsorName}
           </Typography>
           {data.SponsorTitle && (
@@ -141,7 +141,7 @@ export default function SponsorDetails() {
           />
           <Box>
             <Typography
-              variant={isMobile ? "h5" : "h4"}
+              variant={isMobile ? "h5" : "h5"}
               fontWeight="bold"
               sx={{ textAlign: { xs: "center", md: "left" } }}
             >
@@ -149,7 +149,7 @@ export default function SponsorDetails() {
             </Typography>
             {data.SponsorTitle && (
               <Typography
-                variant={isMobile ? "subtitle2" : "subtitle1"}
+                variant={isMobile ? "body2" : "body1"}
                 color="text.secondary"
                 sx={{ textAlign: { xs: "center", md: "left" } }}
               >
@@ -162,7 +162,7 @@ export default function SponsorDetails() {
 
       {/* About Section */}
       <Container maxWidth="lg" sx={{ py: 6 }}>
-        <Typography variant="h5" fontWeight="bold" gutterBottom>
+        <Typography variant="h6" fontWeight="bold" gutterBottom>
           About the Sponsor
         </Typography>
         <Divider sx={{ mb: 2 }} />

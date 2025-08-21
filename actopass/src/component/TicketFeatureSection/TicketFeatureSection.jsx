@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Typography, Stack } from "@mui/material";
+import { Box, Typography, Stack, useMediaQuery, useTheme } from "@mui/material";
 import {
   MdSecurity,
   MdInfo,
@@ -31,16 +31,18 @@ const TicketFeatureSection = () => {
     },
   ];
 
+    const theme = useTheme();
+    const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+
   return (
     <Box sx={{ mt: { xs: 4, md: 8 }, mb: { xs: 3, md: 8 } }}>
       <Typography
-        variant="h4"
+        variant={isXs ? "h6" : "h5"}
         fontWeight="bold"
         textAlign="center"
         mb={4}
         sx={{
-          fontFamily: "'Lexend Deca', sans-serif",
-          fontSize: { xs: "24px", md: "32px" },
+          // fontSize: { xs: "24px", md: "32px" },
         }}
       >
         FastTicket – Your Reliable Ticket Partner
@@ -60,7 +62,7 @@ const TicketFeatureSection = () => {
               width: { xs: "100%", sm: "48%", md: "24%" },
               backgroundColor: "#f5f5f5",
               p: 3,
-              mb: {xs: 1, md: 0},
+              mb: { xs: 1, md: 0 },
               borderRadius: 2,
               textAlign: "center",
               display: "flex",
@@ -71,19 +73,17 @@ const TicketFeatureSection = () => {
             }}
           >
             {feature.icon}
-            <Typography
-              variant="subtitle1"
-              fontWeight="bold"
-              mt={2}
-            >
+            <Typography variant="body1" fontWeight="bold" mt={2}>
               {feature.title}
             </Typography>
             <Typography
               variant="body2"
               color="textSecondary"
-              sx={{
-                mt: 0.5,  
-              }}
+              sx={
+                {
+                  // mt: 0.5,
+                }
+              }
             >
               {feature.subtitle}
             </Typography>

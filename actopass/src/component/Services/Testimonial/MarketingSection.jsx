@@ -24,14 +24,14 @@ export default function MarketingSection() {
         {/* Header Text Section */}
         <Box sx={{ textAlign: "center", px: 2 }}>
           <Typography
-            variant={isMobile ? "h5" : "h3"}
+            variant={isMobile ? "h6" : "h5"}
             sx={{ my: 2, fontWeight: 600 }}
           >
             Track overall marketing performance with advanced analytics for
             FastTicket Marketing Automation
           </Typography>
           <Typography
-            variant={isMobile ? "body1" : "h6"}
+            variant={isMobile ? "body1" : "body1"}
             sx={{ my: 2, color: "#a1a1a1" }}
           >
             Lorem Ipsum has been the industry's standard dummy text ever since
@@ -48,9 +48,7 @@ export default function MarketingSection() {
               py: 1,
               fontWeight: 600,
             }}
-            onClick={() =>
-              window.open("https://wa.me/919898953581", "_blank")
-            }
+            onClick={() => window.open("https://wa.me/919898953581", "_blank")}
           >
             Chat with Us
           </Button>
@@ -145,7 +143,7 @@ export default function MarketingSection() {
                 mb: { xs: 3, md: 0 }, // Margin bottom on small screens
               }}
             >
-              <Typography variant="h5" sx={{ my: 2 }}>
+              <Typography variant="h6" sx={{ my: 2 }}>
                 What Makes the Services Industry Different?
               </Typography>
               <Typography variant="body1" sx={{ my: 2, color: "#F6F6F6" }}>
@@ -168,7 +166,7 @@ export default function MarketingSection() {
                 borderRadius: "5px",
               }}
             >
-              <Typography variant="h5" sx={{ my: 2 }}>
+              <Typography variant="h6" sx={{ my: 2 }}>
                 What are the key functionalities service industries should look
                 for in a FastTicket?
               </Typography>
@@ -226,10 +224,10 @@ export default function MarketingSection() {
               height={90}
               alt="Page Views"
             />
-            <Typography sx={{ color: "#c1c1c1", fontSize: "18px", mt: 1 }}>
+            <Typography variant="body1" sx={{ color: "#c1c1c1", mt: 1 }}>
               Page views per month
             </Typography>
-            <Typography variant="h6" sx={{ fontWeight: 600 }}>
+            <Typography variant="body1" sx={{ fontWeight: 600 }}>
               50,000
             </Typography>
           </Grid>
@@ -253,10 +251,10 @@ export default function MarketingSection() {
               height={90}
               alt="Visits"
             />
-            <Typography sx={{ color: "#c1c1c1", fontSize: "18px", mt: 1 }}>
+            <Typography variant="body1" sx={{ color: "#c1c1c1", mt: 1 }}>
               Visits per month
             </Typography>
-            <Typography variant="h6" sx={{ fontWeight: 600 }}>
+            <Typography variant="body1" sx={{ fontWeight: 600 }}>
               10,000
             </Typography>
           </Grid>
@@ -280,10 +278,10 @@ export default function MarketingSection() {
               height={90}
               alt="Registered Users"
             />
-            <Typography sx={{ color: "#c1c1c1", fontSize: "18px", mt: 1 }}>
+            <Typography variant="body1" sx={{ color: "#c1c1c1", mt: 1 }}>
               Registered users
             </Typography>
-            <Typography variant="h6" sx={{ fontWeight: 600 }}>
+            <Typography variant="body1" sx={{ fontWeight: 600 }}>
               900
             </Typography>
           </Grid>
@@ -297,12 +295,12 @@ export default function MarketingSection() {
               color: "#f5f5f5",
               textAlign: "center",
               fontWeight: 700,
-              fontSize: {
-                xs: "40px",
-                sm: "60px",
-                md: "100px",
-                lg: "120px",
-              },
+              // fontSize: {
+              //   xs: "40px",
+              //   sm: "60px",
+              //   md: "100px",
+              //   lg: "120px",
+              // },
               lineHeight: 1.2,
               wordBreak: "break-word",
             }}

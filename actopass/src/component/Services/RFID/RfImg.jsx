@@ -28,10 +28,10 @@ export default function RfImg() {
         {/* Header Section */}
         <Box textAlign="center" mb={{ xs: 1, sm: 1, md: 5 }}>
           <img src={images.rfidpass} alt="Logo" style={{ width: 60 }} />
-          <Typography variant="h5" fontWeight="bold" mt={2}>
+          <Typography variant="h6" fontWeight="bold" mt={2}>
             RFID PASS System
           </Typography>
-          <Typography variant="subtitle1" color="text.secondary" mb={2}>
+          <Typography variant="body1" color="text.secondary" mb={2}>
             User Manual of online Pass issuance system
           </Typography>
           {/* <Button

@@ -84,7 +84,7 @@ export default function Vendor() {
             }}
           >
             <Typography
-              variant="h5"
+              variant="h6"
               sx={{
                 color: "#000",
                 maxWidth: 500,
@@ -113,9 +113,9 @@ export default function Vendor() {
       <Container sx={{ pt: 2, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          subtitle="Lorem ipsum dolor sit amet, consectetur"
+          // subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="How to Choose the Right Event Venue"
-          textAlign="left"
+          textAlign="center"
         />
       </Container>
 

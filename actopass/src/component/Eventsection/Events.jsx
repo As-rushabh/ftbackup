@@ -68,6 +68,31 @@ export default function Events({
     return <Typography color="error">City not selected.</Typography>;
   }
 
+    const renderErrorState = () => {
+        // Only show if it's NOT a "city not found" scenario
+        const isCityNotFound = error?.data?.title === "City Not Found in database";
+        if (isCityNotFound) return null;
+    
+        
+    
+        return (
+          <Box textAlign="center" mt={4}>
+            <Box
+              component="img"
+              src={images.nofoundEvents}
+              alt="Error Loading Events"
+              sx={{ width: "100%", maxWidth: 350, mx: "auto" }}
+            />
+            <Typography color="error" mt={2}>
+              No events found for <strong>{selectedCity}</strong>.
+            </Typography>
+          </Box>
+        );
+      };
+  
+
+
+
   return (
     <>
       <Box sx={{ mt: { xs: 3, md: 8 }, mb: { xs: 3, md: 8 } }}>
@@ -94,10 +119,12 @@ export default function Events({
             cityName={cityName}
           />
         )}
+        {/* {isError && renderErrorState()}
+        {!isLoading && allEvents.length === 0 && !isError && renderEmptyState()} */}
         <Grid
           container
           spacing={2}
-          sx={{ mt: { xs: 0, md: 2 }, mb: { xs: 0, md: 2 } }}
+          sx={{ mt: { xs: 0, md: 0 }, mb: { xs: 0, md: 2 } }}
           justifyContent="flex-start"
         >
           {isLoading ? (

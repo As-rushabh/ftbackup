@@ -42,22 +42,22 @@ export default function About() {
     },
   ];
   const theme = useTheme();
-    const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+    const isXs = useMediaQuery(theme.breakpoints.down("xs"));
   return (
     <>
       <Container maxWidth="lg">
         <Box px={{ xs: 0, md: 0 }} mt={4}>
           {/* Top Quote Section */}
           <Typography
-            variant="h5"
+            variant={isXs ? "h6" : "h5"}
             fontWeight="700"
             gutterBottom
-            sx={{ fontFamily: '"Lexend Deca", sans-serif' }}
           >
             "What should we do this weekend?"
           </Typography>
           <Typography
             mb={7}
+            variant="body1"
             sx={{
               position: "relative",
             }}
@@ -109,19 +109,21 @@ export default function About() {
               sx={{ fontSize: "16px" }}
             >
               <Typography
-                component="span"
+                variant="h6"
                 fontWeight="bold"
                 color="#8000ff"
-                sx={{ fontSize: "18px" }}
+                // sx={{ fontSize: "18px" }}
               >
                 At FastTicket,
                 <br />
               </Typography>{" "}
-              we’re not just a ticketing platform – we’re your gateway to
-              extraordinary events and unforgettable moments. Whether you’re an
-              event organizer looking for advanced tools to drive ticket sales
-              or a customer searching for exclusive perks, we bring the best of
-              both worlds together.
+              <Typography variant="body1">
+                we’re not just a ticketing platform – we’re your gateway to
+                extraordinary events and unforgettable moments. Whether you’re
+                an event organizer looking for advanced tools to drive ticket
+                sales or a customer searching for exclusive perks, we bring the
+                best of both worlds together.
+              </Typography>
             </Typography>
             <Box
               component="img"
@@ -143,7 +145,7 @@ export default function About() {
             {questions.map((q, idx) => (
               <Box key={idx}>
                 <Typography
-                  variant="h6"
+                  variant={isXs ? "h6" : "h6"}
                   fontWeight="bold"
                   gutterBottom
                   sx={{
@@ -155,7 +157,7 @@ export default function About() {
                   <Box
                     sx={{
                       position: "absolute",
-                      bottom: "-10px",
+                      bottom: "-15px",
                       width: { xs: "7%", sm: "5.5%", md: "2.5%" },
                       left: "-35px",
                     }}
@@ -221,7 +223,7 @@ export default function About() {
                 alt="FastTicket Logo"
                 sx={{ mb: 2, maxWidth: "180px" }}
               />
-              <Typography variant="h6" fontWeight={600} mb={1}>
+              <Typography variant={isXs ? "h6" : "h6"} fontWeight={500} mb={1}>
                 So, whether you’re looking to plan your event or just plan your
                 weekend, FastTicket has your back.
               </Typography>
@@ -293,7 +295,7 @@ export default function About() {
                       }}
                     />
                   )}
-                  <Typography variant="subtitle1">{service.title}</Typography>
+                  <Typography variant="body1">{service.title}</Typography>
                 </Grid>
               ))}
             </Grid>

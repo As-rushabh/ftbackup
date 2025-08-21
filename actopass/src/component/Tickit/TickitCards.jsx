@@ -35,6 +35,7 @@ function TicketCard({ ticket }) {
     SubDetails,
     TicketType,
     EventMasterid,
+    TotalAvailableTicketQty,
   } = ticket;
   const slug = generateSlug(EventName);
   const handleViewBooking = () => {
@@ -42,7 +43,6 @@ function TicketCard({ ticket }) {
       state: { ticketType: TicketType, EventMasterid: EventMasterid },
     });
   };
-
 
   return (
     <Container sx={{ mt: 4, px: 0 }}>
@@ -127,25 +127,20 @@ function TicketCard({ ticket }) {
           >
             <Box display="flex" justifyContent="space-between" flexWrap="wrap">
               <Box sx={{ maxWidth: "100%" }}>
-                <Typography
-                  variant="h6"
-                  noWrap
-                  sx={{ fontSize: { xs: 18, sm: 20 }, fontWeight: 600 }}
-                >
+                {/* Event Name in Ticket - your orders */}
+                <Typography variant="h6" noWrap sx={{ fontWeight: 600 }}>
                   {EventName}
                 </Typography>
-                <Typography
-                  variant="body2"
-                  noWrap
-                  sx={{ fontSize: { xs: 12, sm: 14 }, mt: 0.5 }}
-                >
+
+                {/*  */}
+                <Typography variant="body2" noWrap sx={{ mt: 0.5 }}>
                   {EventDate} | {EventTime}
                 </Typography>
                 <Typography
                   variant="body2"
                   noWrap
                   color="text.secondary"
-                  sx={{ fontSize: { xs: "12px", sm: "14px" } }}
+                  // sx={{ fontSize: { xs: "12px", sm: "14px" } }}
                 >
                   {EventAddress}
                 </Typography>
@@ -153,7 +148,7 @@ function TicketCard({ ticket }) {
                   variant="body2"
                   noWrap
                   sx={{
-                    fontSize: { xs: "12px", sm: "14px" },
+                    // fontSize: { xs: "12px", sm: "14px" },
                     display: { xs: "block", md: "block" },
                   }}
                 >
@@ -165,9 +160,9 @@ function TicketCard({ ticket }) {
                 textAlign={{ xs: "left", sm: "right" }}
               >
                 <Typography
-                  variant="subtitle2"
+                  variant="body2"
                   noWrap
-                  sx={{ fontSize: { xs: "12px", sm: "14px" } }}
+                  // sx={{ fontSize: { xs: "12px", sm: "14px" } }}
                 >
                   M-Ticket
                 </Typography>
@@ -203,7 +198,7 @@ function TicketCard({ ticket }) {
                         <HiOutlineTicket size={18} />
                         <Typography
                           noWrap
-                          variant="subtitle1"
+                          variant="body2"
                           fontWeight={600}
                           sx={{
                             color: "#333",
@@ -220,7 +215,7 @@ function TicketCard({ ticket }) {
                         textAlign="right"
                         sx={{
                           color: "#555",
-                          fontSize: { xs: "12px", sm: "14px" },
+                          // fontSize: { xs: "12px", sm: "14px" },
                         }}
                       >
                         <strong>{item.BookingTicketQty} Tickets</strong>
@@ -243,19 +238,19 @@ function TicketCard({ ticket }) {
 
             <Box display="flex" justifyContent="space-between" flexWrap="wrap">
               <Typography
-                variant="subtitle1"
+                variant="body2"
                 noWrap
                 sx={{ fontSize: { xs: "14px", sm: "16px" } }}
               >
                 Amount Paid
               </Typography>
               <Typography
-                variant="subtitle1"
+                variant="body2"
                 fontWeight="bold"
                 display="flex"
                 alignItems="center"
                 noWrap
-                sx={{ fontSize: { xs: "14px", sm: "16px" } }}
+                // sx={{ fontSize: { xs: "14px", sm: "16px" } }}
               >
                 <CurrencyRupeeIcon sx={{ fontSize: 16 }} />
                 {FinalAmount.toFixed(2)}
@@ -268,16 +263,14 @@ function TicketCard({ ticket }) {
               sx={{ display: { xs: "none", md: "block" } }}
             >
               <Chip
-                label={`Available ticket quantity: ${SubDetails?.reduce(
-                  (total, item) => total + (item.AvailableTicketQty || 0),
-                  0
-                )}`}
+                label={`Available ticket quantity: ${TotalAvailableTicketQty}`}
+                variant="body2"
                 size="small"
                 sx={{
                   backgroundColor: theme.palette.primary.light,
                   color: theme.palette.primary.main,
                   fontWeight: 500,
-                  fontSize: "12px",
+                  // fontSize: "12px",
                 }}
               />
             </Box>
@@ -289,10 +282,7 @@ function TicketCard({ ticket }) {
           sx={{ display: { xs: "block", md: "none" } }}
         >
           <Chip
-            label={`Available ticket quantity: ${SubDetails?.reduce(
-              (total, item) => total + (item.AvailableTicketQty || 0),
-              0
-            )}`}
+            label={`Available ticket quantity: ${TotalAvailableTicketQty}`}
             size="small"
             sx={{
               backgroundColor: theme.palette.primary.light,
@@ -336,10 +326,10 @@ function TicketCard({ ticket }) {
             </Typography>
           </Grid> */}
           <Grid size={{ xs: 3, sm: 4, md: 6 }}>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="body2" color="text.secondary">
               Booking ID
             </Typography>
-            <Typography variant="body2" sx={{ fontSize: "13px" }}>
+            <Typography variant="body2" color="text.secondary">
               {BookTicketid}
             </Typography>
           </Grid>

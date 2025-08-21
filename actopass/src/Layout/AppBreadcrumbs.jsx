@@ -19,7 +19,7 @@ const AppBreadcrumbs = () => {
   const pathnames = location.pathname.split("/").filter((x) => x);
   const currentPath = location.pathname.toLowerCase();
 
-  // Label map for clean breadcrumb names
+  // Map clean breadcrumb labels
   const breadcrumbNameMap = {
     home: "Home",
     explore: "Explore",
@@ -45,17 +45,21 @@ const AppBreadcrumbs = () => {
     "testimonial-performance": "Testimonial",
     profile: "Profile",
     "your-orders": "Your Orders",
+    "ticket-details": "Ticket Details",
     "booking-flow": "Booking Flow",
     "booking-summary": "Booking Summary",
+    // add both variants to be safe
+    bookingsummary: "Booking Summary",
     search: "Search",
     "discounts-offers": "Offers",
     login: "Login",
+    event: "Event",
   };
 
   const formatSegment = (segment) =>
     segment.replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 
-  // Paths to completely hide breadcrumb for
+  // Completely hide breadcrumbs for these exact paths
   const hiddenExactPaths = [
     "/",
     "/about",
@@ -69,14 +73,14 @@ const AppBreadcrumbs = () => {
     "/payment-success",
   ];
 
+  // Hide for these pattern paths
   const hiddenPatternPaths = [
     "/event/:eventMasterId/booking-flow",
-    // "/event/bookingsummary/:eventMasterId",
     "/event/:eventMasterId",
     "/navratri/:eventMasterId",
   ];
 
-  const hiddenPathPrefixes = []; // optional
+  const hiddenPathPrefixes = [];
 
   const isHiddenExact = hiddenExactPaths.includes(currentPath);
   const isHiddenPattern = hiddenPatternPaths.some((pattern) =>
@@ -88,7 +92,6 @@ const AppBreadcrumbs = () => {
 
   if (isHiddenExact || isHiddenPattern || isHiddenPrefix) return null;
 
-  // Check for booking-summary route to set background
   const isBookingSummary = matchPath(
     { path: "/event/bookingsummary/:eventMasterId", end: true },
     currentPath
@@ -114,6 +117,7 @@ const AppBreadcrumbs = () => {
               },
             }}
           >
+            {/* Home always clickable */}
             <Link
               component={RouterLink}
               to="/"
@@ -128,29 +132,64 @@ const AppBreadcrumbs = () => {
             </Link>
 
             {pathnames.map((value, index) => {
+              // 🔹 Skip ID segments for these patterns
+              if (
+                (pathnames[0] === "artist" && index === 1) || // /artist/:id
+                (pathnames[0] === "organizer" && index === 1) || // /organizer/:id
+                (pathnames[0] === "sponsor" && index === 1) || // /sponsor/:id
+                (pathnames[0] === "your-orders" &&
+                  pathnames[1] === "ticket-details" &&
+                  index === 2) || // /your-orders/ticket-details/:BookTicketid
+                (pathnames[0] === "event" &&
+                  pathnames[1] === "bookingsummary" &&
+                  index === 2) // /event/bookingsummary/:eventMasterId → hide ID
+              ) {
+                return null;
+              }
+
               const to = `/${pathnames.slice(0, index + 1).join("/")}`;
               const isLast = index === pathnames.length - 1;
               const label =
                 breadcrumbNameMap[value.toLowerCase()] || formatSegment(value);
 
-              return isLast ? (
-                <Typography
-                  key={to}
-                  sx={{
-                    fontWeight: 700,
-                    color: theme.palette.primary.dark,
-                  }}
-                >
-                  {label}
-                </Typography>
-              ) : (
+              // 🔹 Non-clickable pages
+              const isSpecialPage =
+                pathnames[0] === "artist" ||
+                pathnames[0] === "organizer" ||
+                pathnames[0] === "services" ||
+                pathnames[0] === "sponsor" ||
+                (pathnames[0] === "your-orders" &&
+                  pathnames[1] === "ticket-details" &&
+                  index === 1) ||
+                // Only make "Booking Summary" (index 1) non-clickable; keep "Event" (index 0) clickable
+                (pathnames[0] === "event" &&
+                  pathnames[1] === "bookingsummary" &&
+                  index === 1);
+
+              if (isLast || isSpecialPage) {
+                return (
+                  <Typography
+                    key={to}
+                    sx={{
+                      fontWeight: isLast ? 400 : 400,
+                      color: isLast
+                        ? theme.palette.primary.dark
+                        : theme.palette.text.secondary,
+                    }}
+                  >
+                    {label}
+                  </Typography>
+                );
+              }
+
+              return (
                 <Link
                   key={to}
                   component={RouterLink}
                   to={to}
                   underline="hover"
                   sx={{
-                    fontWeight: 500,
+                    fontWeight: 400,
                     color: theme.palette.text.secondary,
                     "&:hover": { color: theme.palette.primary.dark },
                   }}

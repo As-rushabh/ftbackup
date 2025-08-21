@@ -43,9 +43,9 @@ const validationSchema = Yup.object({
 
 const BenefitsSection = () => (
   <>
-    <Box mt={{ xs: 0, md: 4 }} sx={{ maxWidth: "100%" }}>
+    <Box m="0 auto" sx={{ maxWidth: { xs: "100%", md: "70%"} }}>
       <Typography
-        variant="h4"
+        variant="h5"
         fontWeight="bold"
         gutterBottom
         sx={{

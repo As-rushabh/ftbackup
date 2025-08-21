@@ -8,6 +8,8 @@ import {
   Button,
   Skeleton,
   Box,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 import { useEffect, useState, useRef, useCallback } from "react";
@@ -53,9 +55,17 @@ export default function Blog() {
   if (isError)
     return <Container sx={{ mt: 4 }}>Failed to load blogs</Container>;
 
+  const theme = useTheme();
+  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+
   return (
     <Container sx={{ mb: 5, mt: 4 }}>
-      <Typography variant="h5" fontWeight="bold" mb={2} textAlign="left">
+      <Typography
+        variant={isXs ? "h6" : "h5"}
+        fontWeight="bold"
+        mb={2}
+        textAlign="left"
+      >
         Latest from Our Blog
       </Typography>
 
