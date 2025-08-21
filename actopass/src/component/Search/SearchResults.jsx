@@ -198,7 +198,7 @@ export default function SearchBox({ navigate, onClose }) {
             <>
               <Grid container spacing={2} sx={{ p: 2 }}>
                 {results.slice(0, isMobile ? 4 : 6).map((item) => (
-                  <Grid size={{ xs: 12, sm: 4, md: 4 }} key={item.EventMasterid}>
+                  <Grid size={{ xs: 6, sm: 4, md: 4 }} key={item.EventMasterid}>
                     <Card
                       onClick={() => handleCardClick(item)}
                       sx={{
@@ -215,7 +215,7 @@ export default function SearchBox({ navigate, onClose }) {
                     >
                       <CardMedia
                         component="img"
-                        height={isMobile ? 140 : { xs: 160, sm: 200, md: 240 }}
+                        height={isMobile ? "max-content" : { xs: 160, sm: 200, md: 240 }}
                         image={item.EventMainImage}
                         alt={item.EventName}
                         sx={{ objectFit: "cover" }}

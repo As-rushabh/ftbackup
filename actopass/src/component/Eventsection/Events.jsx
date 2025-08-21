@@ -9,6 +9,7 @@ import { useSelector } from "react-redux";
 import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
 import Skeleton from "@mui/material/Skeleton";
 import { FiArrowRight } from "react-icons/fi";
+import { images } from "../image";
 // import TopEventSlider from "../Slider/TopEventSlider";
 export default function Events({
   text1,
@@ -150,7 +151,13 @@ export default function Events({
               </Grid>
             ))
           ) : !isLoading && events.length === 0 ? (
-            <Box textAlign="center" sx={{ width: "100%" }}>
+              <Box textAlign="center" sx={{ width: "100%" }}>
+                <Box
+                          component="img"
+                          src={images.nofoundEvents}
+                          alt="Error Loading Events"
+                          sx={{ width: "100%", maxWidth: 350, mx: "auto" }}
+                        />
               <Typography variant="h6" color="error.main">
                 No events available at the moment.
               </Typography>

@@ -47,63 +47,66 @@ export default function BlogDetails() {
   return (
     <Box>
       {/* Hero Image */}
-      <Box
-        sx={{
-          position: "relative",
-          height: { xs: 240, sm: 360, md: 500 },
-          width: "100%",
-          overflow: "hidden",
-          mt: 1,
-        }}
-      >
-        {isLoading ? (
-          <Skeleton variant="rectangular" height="100%" width="100%" />
-        ) : (
-          <CardMedia
-            component="img"
-            image={blog.BlogImage}
-            alt={blog.BlogName}
-            sx={{
-              height: "100%",
-              width: "100%",
-              objectFit: "cover",
-              filter: "brightness(0.25)",
-            }}
-          />
-        )}
+      <Container maxWidth="lg" sx={{ py: 6 }}>
+        <Box
+          sx={{
+            position: "relative",
+            height: { xs: 240, sm: 360, md: 500 },
+            width: "100%",
+            overflow: "hidden",
+            mt: 1,
+          }}
+        >
+          {isLoading ? (
+            <Skeleton variant="rectangular" height="100%" width="100%" />
+          ) : (
+            <CardMedia
+              component="img"
+              image={blog.BlogImage}
+              alt={blog.BlogName}
+              sx={{
+                height: "100%",
+                width: "100%",
+                objectFit: "cover",
+                borderRadius: "10px",
+                filter: "brightness(0.3)",
+              }}
+            />
+          )}
 
-        {!isLoading && (
-          <Box
-            sx={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: "100%",
-              height: "100%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              textAlign: "center",
-              color: "#fff",
-              px: 2,
-            }}
-          >
-            <Box>
-              <Typography
-                variant="h3"
-                fontWeight={700}
-                sx={{
-                  textShadow: "0px 2px 6px rgba(0,0,0,0.6)",
-                  fontSize: { xs: "1.75rem", md: "2.5rem" },
-                  maxWidth: "900px",
-                }}
-              >
-                {blog.BlogName}
-              </Typography>
+          {!isLoading && (
+            <Box
+              sx={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                textAlign: "center",
+                color: "#fff",
+                px: 2,
+              }}
+            >
+              <Box>
+                <Typography
+                  variant="h3"
+                  fontWeight={700}
+                  sx={{
+                    textShadow: "0px 2px 6px rgba(0,0,0,0.6)",
+                    fontSize: { xs: "1.75rem", md: "2.5rem" },
+                    maxWidth: "900px",
+                  }}
+                >
+                  {blog.BlogName}
+                </Typography>
+              </Box>
             </Box>
-          </Box>
-        )}
-      </Box>
+          )}
+        </Box>
+      </Container>
 
       {/* Content */}
       <Container maxWidth="lg" sx={{ py: 6 }}>

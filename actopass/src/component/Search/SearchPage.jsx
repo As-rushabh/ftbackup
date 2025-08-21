@@ -108,7 +108,7 @@ const SearchPage = () => {
                     sx={styles.card}
                   >
                     <CardMedia
-                      component="img"
+                      component="img" 
                       image={image}
                       alt={title}
                       sx={styles.cardMedia}
@@ -185,6 +185,7 @@ const styles = {
   gridItem: {
     // border: "1px solid #eee",
     borderRadius: "12px",
+    
     overflow: "hidden",
     marginTop: "16px",
     boxShadow: "0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)",

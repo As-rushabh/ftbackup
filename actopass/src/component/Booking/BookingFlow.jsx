@@ -1118,7 +1118,14 @@ export default function BookingFlow() {
               mt={{ xs: 0, sm: 3, md: 3 }}
             >
               {/* Previous Button (Left) */}
-              <Grid item xs={6}>
+              <Grid
+                size={{ xs: 6 }}
+                textAlign={{ xs: "right", sm: "left" }}
+                width="max-content"
+                display="flex"
+                alignItems="center"
+                gap={1}
+              >
                 <Button
                   disabled={activeStep === 0}
                   onClick={handleBack}
@@ -1149,8 +1156,7 @@ export default function BookingFlow() {
 
               {/* Next or Total (Right) */}
               <Grid
-                item
-                xs={6}
+                size={{ xs: 6 }}
                 textAlign={{ xs: "right", sm: "left" }}
                 width="max-content"
                 display="flex"
@@ -1204,7 +1210,10 @@ export default function BookingFlow() {
                       sm: 0,
                       // md: "16px auto 16px auto",
                     }}
-                    sx={{ textAlign: { xs: "center", md: "center" }, display: { xs: "none", sm: "block", md: "block"} }}
+                    sx={{
+                      textAlign: { xs: "center", md: "center" },
+                      display: { xs: "none", sm: "block", md: "block" },
+                    }}
                   >
                     <Button
                       variant="contained"
@@ -1239,7 +1248,10 @@ export default function BookingFlow() {
                   sm: 0,
                   md: "16px auto 16px auto",
                 }}
-                sx={{ textAlign: { xs: "center", md: "center" }, display: { xs: "block", sm: "none", md: "none"}  }}
+                sx={{
+                  textAlign: { xs: "center", md: "center" },
+                  display: { xs: "block", sm: "none", md: "none" },
+                }}
               >
                 <Button
                   variant="contained"

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Box, Typography } from "@mui/material";
 import { motion } from "framer-motion";
 import logoSrc from "../../images/Logo/logoicon.png";
+import loadervid from "../../images/Loader/FT_Ani_light.mp4";
 
 const Loader = ({ children }) => {
   const [loading, setLoading] = useState(true);
@@ -32,7 +33,7 @@ const Loader = ({ children }) => {
         }}
       >
         {/* Animated Logo Image */}
-        <motion.img
+        {/* <motion.img
           src={logoSrc}
           alt="Logo"
           initial={{ opacity: 0, scale: 0.9 }}
@@ -40,6 +41,22 @@ const Loader = ({ children }) => {
           transition={{ duration: 0.5 }}
           style={{
             maxWidth: "150px", // responsive size
+            height: "auto",
+          }}
+        /> */}
+
+        {/* Animated Loader Video */}
+        <motion.video
+          src={loadervid}
+          autoPlay
+          loop
+          muted
+          // playsInline
+          // initial={{ opacity: 0, scale: 0.9 }}
+          // animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          sx={{
+            maxWidth: {xs: "max-content", md: "40%" },
             height: "auto",
           }}
         />
@@ -55,7 +72,7 @@ const Loader = ({ children }) => {
             repeatType: "reverse",
           }}
         >
-          <Typography
+          {/* <Typography
             variant="h6"
             sx={{
               mt: 2,
@@ -63,9 +80,9 @@ const Loader = ({ children }) => {
               color: "#333",
               textAlign: "center",
             }}
-          > 
+          >
             Loading your FastTicket journey…
-          </Typography>
+          </Typography> */}
         </motion.div>
       </Box>
     );
