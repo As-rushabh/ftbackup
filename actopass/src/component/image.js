@@ -223,7 +223,7 @@ import Varanasi from "../images/Sliderimages/Home-venue-slider/VARANASI_198x.png
 import Prayagraj from "../images/Sliderimages/Home-venue-slider/PRAYAGRAJ_198x.png";
 
 // Promo Banner Home Page images
-import promomobimg from "../images/Promobanner/promomobimg.png";
+import promomobimg from "../images/Promobanner/promomobimg1.png";
 import promodeskimg from "../images/Promobanner/promodeskimg1.png";
 
 // NAVRATRI IMAGES

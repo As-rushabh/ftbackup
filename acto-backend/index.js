@@ -415,7 +415,7 @@ app.get("/gateway/event/details/:eventMasterId", async (req, res) => {
 // Event details // NAVRATRI PAGE
 app.get("/gateway/premium-event/:cityId", async (req, res) => {
   const { cityId } = req.params;
-  const url = `${process.env.API_BASE_URL}/api/HomeScreen/PremiumEvent/${cityId}/theme1`;
+  const url = `${process.env.API_BASE_URL}/api/HomeScreen/PremiumEvent2/${cityId}/theme1`;
   try {
     const response = await fetch(url);
     const data = await response.json();

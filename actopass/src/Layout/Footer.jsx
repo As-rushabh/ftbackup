@@ -216,45 +216,61 @@ export default function Footer() {
           </a>
         </Typography>
 
-        <Box sx={{ mt: 0, mb: 4 }}>
+        <Box sx={{ mt: 0, mb: 3 }}>
           <IconButton
             href="https://www.facebook.com/fastticket.live"
             aria-label="Facebook"
+            target="_blank"
           >
             <FacebookIcon
-              sx={{ color: "text.secondary", fontSize: { xs: 26, md: 28 } }}
+              sx={{ color: "#1877F2", fontSize: { xs: 26, md: 32 } }} // Facebook Blue
             />
           </IconButton>
+
           <IconButton
             href="https://www.instagram.com/fastticket.live/"
             aria-label="Instagram"
+            target="_blank"
           >
             <InstagramIcon
-              sx={{ color: "text.secondary", fontSize: { xs: 24, md: 28 } }}
+              sx={{
+                fontSize: { xs: 22, md: 26 },
+                background:
+                  "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)",
+                borderRadius: "6px",
+                color: "white",
+                padding: "2px",
+              }}
             />
           </IconButton>
+
           <IconButton
             href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.fastticket.live"
             aria-label="LinkedIn"
+            target="_blank"
           >
             <LinkedInIcon
-              sx={{ color: "text.secondary", fontSize: { xs: 24, md: 28 } }}
+              sx={{ color: "#0A66C2", fontSize: { xs: 28, md: 32 } }} // LinkedIn Blue
             />
           </IconButton>
+
           <IconButton
             href="http://twitter.com/share?text=FastTicket%20Live&url=https://www.fastticket.live"
             aria-label="Twitter"
+            target="_blank"
           >
             <XIcon
-              sx={{ color: "text.secondary", fontSize: { xs: 22, md: 28 } }}
+              sx={{ color: "#000000", fontSize: { xs: 22, md: 28 } }} // Twitter/X Black
             />
           </IconButton>
+
           <IconButton
             href="https://www.youtube.com/@FastTicket-Live"
-            aria-label="LinkedIn"
+            aria-label="YouTube"
+            target="_blank"
           >
             <YouTubeIcon
-              sx={{ color: "text.secondary", fontSize: { xs: 28, md: 32 } }}
+              sx={{ color: "#FF0000", fontSize: { xs: 28, md: 32 } }} // YouTube Red
             />
           </IconButton>
         </Box>
