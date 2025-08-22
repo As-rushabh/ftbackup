@@ -38,7 +38,7 @@ export default function EventHeadingBTN({
         <Box>
           {/* Subheading */}
           <Typography
-            variant="body1"
+            variant={isXs ? "body2" : "body1"}
             sx={{
               fontWeight: 400,
               color: "#333",
@@ -189,15 +189,16 @@ export default function EventHeadingBTN({
         </Box>
 
         <Button
-          variant="text"
+          variant="body1"
           endIcon={
-            <ArrowForwardIosIcon sx={{ fontSize: "10px", color: "#696969" }} />
+            <ArrowForwardIosIcon sx={{ fontSize: "14px !important", color: "#696969" }} />
           }
           sx={{
+            padding: "0px",
             color: "#696969",
             textTransform: "none",
             fontWeight: 500,
-            fontSize: "16px",
+            // fontSize: "16px",
             "&:hover": {
               textDecoration: "underline",
               backgroundColor: "transparent",

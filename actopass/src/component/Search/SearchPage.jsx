@@ -10,6 +10,8 @@ import {
   Grid,
   Tooltip,
   Stack,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useSearchEventsAndCitiesQuery } from "../../Redux/Apislice/Search";
@@ -26,6 +28,9 @@ const SearchPage = () => {
   });
 
   const results = data?.data?.UpcomingEventsView || [];
+
+                const theme = useTheme();
+                const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const renderSkeletons = () => {
     return Array.from({ length: 8 }).map((_, index) => (
@@ -50,6 +55,7 @@ const SearchPage = () => {
       </Grid>
     ));
   };
+
 
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
@@ -88,7 +94,8 @@ const SearchPage = () => {
                     month: "short",
                     year: "numeric",
                   })
-                : "Coming Soon";
+              : "Coming Soon"; 
+                  
 
               return (
                 <Grid
@@ -108,15 +115,22 @@ const SearchPage = () => {
                     sx={styles.card}
                   >
                     <CardMedia
-                      component="img" 
+                      component="img"
                       image={image}
                       alt={title}
                       sx={styles.cardMedia}
                       onError={(e) => (e.target.src = "/placeholder.png")}
                     />
-                    <CardContent className="custom-card-content">
+                    <CardContent
+                      sx={{
+                        p: { xs: "10px !important", md: "16px !important" },
+                      }}
+                    >
                       <Tooltip title={title}>
-                        <Typography variant="body1" sx={styles.eventName}>
+                        <Typography
+                          variant={isMobile ? "subtitle2" : "subtitle1"}
+                          sx={styles.eventName}
+                        >
                           {title}
                         </Typography>
                       </Tooltip>
@@ -127,7 +141,9 @@ const SearchPage = () => {
                           {location}
                         </Typography>
                       </Tooltip> */}
-                      <Typography
+
+                      {/* Commented location */}
+                      {/* <Typography
                         component="div"
                         variant="body2"
                         sx={{
@@ -154,17 +170,37 @@ const SearchPage = () => {
                         >
                           {location}
                         </Box>
-                      </Typography>
+                      </Typography> */}
+
+                      
 
                       <Stack
-                        direction="row"
-                        alignItems="center"
-                        justifyContent="space-between"
-                        mt={1}
+                        // direction="row"
+                        // alignItems="center"
+                        // justifyContent="space-between"
+                        mt={{ xs: 0, md: 1 }}
+                        sx={{
+                          display: "flex",
+                          flexWrap: "wrap",
+                          alignItems: { xs: "baseline", md: "center" },
+                          flexDirection: { xs: "column", md: "row" },
+                          justifyContent: { xs: "center", md: "space-between" },
+                        }}
                       >
-                        <Typography variant="body2" sx={styles.price}>
-                          Rs. {price}
-                        </Typography>
+                        <Stack
+                          direction="row"
+                          alignItems="center"
+                          spacing={0.5}
+                        >
+                          {/* <MdCurrencyRupee
+                                      fontSize="1rem"
+                                      color={theme.palette.primary.main}
+                                    /> */}
+                          <Typography variant="body1" sx={styles.price}>
+                            <b>Rs. {price}</b>
+                          </Typography>
+                        </Stack>
+
                         <Typography variant="body2" sx={styles.dateTime}>
                           {shortFormat}
                         </Typography>
@@ -224,7 +260,7 @@ const styles = {
     textOverflow: "ellipsis",
     cursor: "default",
     lineHeight: 1.4,
-    mb: 1,
+    // mb: 1,
   },
   address: {
     display: "flex",

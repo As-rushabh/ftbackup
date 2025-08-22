@@ -16,6 +16,8 @@ import {
   Divider,
   Chip,
   Stack,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import { theme } from "../utils/Fonts";
 import { MdCurrencyRupee, MdLocationOn } from "react-icons/md";
@@ -85,7 +87,7 @@ const styles = {
     textOverflow: "ellipsis",
     cursor: "default",
     lineHeight: 1.4,
-    mb: 1,
+    // mb: 1,
   },
   address: {
     display: "flex",
@@ -142,6 +144,9 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
 
   const parsedDate = parse(cleanedDateStr, "MMM d yyyy h:mmaaa", new Date());
 
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
   const shortFormat = !isNaN(parsedDate)
     ? format(parsedDate, "dd MMM yyyy")
     : "Coming Soon";
@@ -165,9 +170,12 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
         alt={event.EventName}
         sx={styles.cardMedia}
       />
-      <CardContent className="custom-card-content">
+      <CardContent sx={{ p: { xs: "10px !important", md: "16px !important" } }}>
         <Tooltip title={event.EventName}>
-          <Typography variant="body1" sx={styles.eventName}>
+          <Typography
+            variant={isMobile ? "subtitle2" : "subtitle1"}
+            sx={styles.eventName}
+          >
             {event.EventName}
           </Typography>
         </Tooltip>
@@ -192,7 +200,9 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
             {event.AddressLandMark}
           </Typography>
         </Tooltip> */}
-        <Tooltip title={event.AddressLandMark}>
+
+        {/* Commented location */}
+        {/* <Tooltip title={event.AddressLandMark}>
           <Typography
             variant="body2"
             component="div"
@@ -221,7 +231,7 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
               {event.AddressLandMark}
             </Box>
           </Typography>
-        </Tooltip>
+        </Tooltip> */}
 
         <Stack
           sx={{
@@ -231,7 +241,7 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
             flexDirection: { xs: "column", md: "row" },
             justifyContent: { xs: "center", md: "space-between" },
           }}
-          mt={1}
+          mt={{ sm: 0, md: 1 }}
         >
           <Stack
             // variant="body2"
@@ -239,8 +249,8 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
             alignItems="center"
             spacing={0.5}
           >
-            <Typography variant="body2" sx={styles.price}>
-              Rs. {event.MinumPrice}
+            <Typography variant="body1" sx={styles.price}>
+              <b>Rs. {event.MinumPrice}</b>
             </Typography>
           </Stack>
 

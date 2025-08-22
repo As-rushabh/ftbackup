@@ -16,7 +16,7 @@ const DownloadApp = () => {
         position: "relative",
         width: "100%",
         mt: { xs: 4, md: 8 },
-        mb: { xs: 3, md: 8 },
+        mb: { xs: 4, md: 8 },
         borderRadius: "25px !important",
         overflow: "hidden",
       }}

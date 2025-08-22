@@ -31,8 +31,8 @@ const PromoBanner = () => {
           justifyContent: "center",
           color: "#fff",
           position: "relative",
-          mt:{ xs: 3, md: 8 },
-          mb:{ xs: 3, md: 8 },
+          mt:{ xs: 4, md: 8 },
+          mb:{ xs: 4, md: 8 },
         }}
       >
         {/* Overlay */}

@@ -10,6 +10,8 @@ import {
   Stack,
   Fade,
   Grid,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import { parse, format } from "date-fns";
 import { MdCurrencyRupee, MdLocationOn } from "react-icons/md";
@@ -50,6 +52,9 @@ export default function EventCard({ data }) {
 
   const randomColor = data?.RandomColor || "#E3F2FD";
 
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
   return (
     <Grid size={{ xs: 6, sm: 4, md: 3 }} sx={styles.gridItem}>
       <Card onClick={handleClick} sx={styles.card}>
@@ -60,9 +65,14 @@ export default function EventCard({ data }) {
           alt={title}
           sx={styles.cardMedia}
         />
-        <CardContent className="custom-card-content">
+        <CardContent
+          sx={{ p: { xs: "10px !important", md: "16px !important" } }}
+        >
           <Tooltip title={title}>
-            <Typography variant="body1" sx={styles.eventName}>
+            <Typography
+              variant={isMobile ? "subtitle2" : "subtitle1"}
+              sx={styles.eventName}
+            >
               {title}
             </Typography>
           </Tooltip>
@@ -73,7 +83,9 @@ export default function EventCard({ data }) {
               {location}
             </Typography>
           </Tooltip> */}
-          <Tooltip title={location}>
+
+          {/* Commented location */}
+          {/* <Tooltip title={location}>
             <Typography
               variant="body2"
               component="div"
@@ -89,7 +101,6 @@ export default function EventCard({ data }) {
                 <MdLocationOn />
               </Box>
               <Box
-                // component="span"
 
                 sx={{
                   overflow: "hidden",
@@ -103,7 +114,7 @@ export default function EventCard({ data }) {
                 {location}
               </Box>
             </Typography>
-          </Tooltip>
+          </Tooltip> */}
 
           <Stack
             // direction="row"
@@ -123,8 +134,8 @@ export default function EventCard({ data }) {
                 fontSize="1rem"
                 color={theme.palette.primary.main}
               /> */}
-              <Typography variant="body2" sx={styles.price}>
-                Rs. {formattedPrice}
+              <Typography variant="body1" sx={styles.price}>
+                <b>Rs. {formattedPrice}</b>
               </Typography>
             </Stack>
 
@@ -167,9 +178,9 @@ const styles = {
     objectFit: "cover",
     borderBottom: "1px solid #eee",
   },
-  cardContent: {
-    padding: "12px 16px",
-  },
+  // cardContent: {
+  //   padding: "12px 16px",
+  // },
   eventName: {
     // fontSize: "1rem",
     fontWeight: 500,

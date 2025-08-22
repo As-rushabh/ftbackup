@@ -74,7 +74,7 @@ export default function Artistslider() {
 
   return (
     <>
-      <Box sx={{ mt: { xs: 3, md: 8 }, mb: { xs: 3, md: 8 } }}>
+      <Box sx={{ mt: { xs: 4, md: 8 }, mb: { xs: 4, md: 8 } }}>
         <EventHeading artist1={artist1} artist2={artist2} artist3={artist3} />
         <Box position="relative" sx={{ mt: 3, mb: 5 }}>
           <IconButton

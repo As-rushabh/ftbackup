@@ -219,8 +219,8 @@ export default function DiscountEvents() {
             ) : filteredOffers.length > 0 ? (
               filteredOffers.map((offer, index) => (
                 <Grid
-                  size={{ xs: 12, sm: 6, md: 3 }}
-                  sx={{ display: "flex" }}
+                  size={{ xs: 12, sm: 4, md: 3 }}
+                  // sx={{ display: "flex" }}
                   key={offer.DiscountMasterid}
                 >
                   <DiscountCard

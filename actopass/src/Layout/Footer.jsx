@@ -221,31 +221,41 @@ export default function Footer() {
             href="https://www.facebook.com/fastticket.live"
             aria-label="Facebook"
           >
-            <FacebookIcon sx={{ color: "primary.main", fontSize: 28 }} />
-          </IconButton>
-          <IconButton
-            href="http://twitter.com/share?text=FastTicket%20Live&url=https://www.fastticket.live"
-            aria-label="Twitter"
-          >
-            <XIcon sx={{ color: "primary.main", fontSize: 28 }} />
+            <FacebookIcon
+              sx={{ color: "text.secondary", fontSize: { xs: 26, md: 28 } }}
+            />
           </IconButton>
           <IconButton
             href="https://www.instagram.com/fastticket.live/"
             aria-label="Instagram"
           >
-            <InstagramIcon sx={{ color: "primary.main", fontSize: 28 }} />
+            <InstagramIcon
+              sx={{ color: "text.secondary", fontSize: { xs: 24, md: 28 } }}
+            />
           </IconButton>
           <IconButton
             href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.fastticket.live"
             aria-label="LinkedIn"
           >
-            <LinkedInIcon sx={{ color: "primary.main", fontSize: 28 }} />
+            <LinkedInIcon
+              sx={{ color: "text.secondary", fontSize: { xs: 24, md: 28 } }}
+            />
+          </IconButton>
+          <IconButton
+            href="http://twitter.com/share?text=FastTicket%20Live&url=https://www.fastticket.live"
+            aria-label="Twitter"
+          >
+            <XIcon
+              sx={{ color: "text.secondary", fontSize: { xs: 22, md: 28 } }}
+            />
           </IconButton>
           <IconButton
             href="https://www.youtube.com/@FastTicket-Live"
             aria-label="LinkedIn"
           >
-            <YouTubeIcon sx={{ color: "primary.main", fontSize: 32 }} />
+            <YouTubeIcon
+              sx={{ color: "text.secondary", fontSize: { xs: 28, md: 32 } }}
+            />
           </IconButton>
         </Box>
       </Box>

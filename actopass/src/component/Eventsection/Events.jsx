@@ -96,7 +96,7 @@ export default function Events({
 
   return (
     <>
-      <Box sx={{ mt: { xs: 3, md: 8 }, mb: { xs: 3, md: 8 } }}>
+      <Box sx={{ mt: { xs: 4, md: 8 }, mb: { xs: 4, md: 8 } }}>
         {showEvents ? (
           <EventHeading
             text1={text1}

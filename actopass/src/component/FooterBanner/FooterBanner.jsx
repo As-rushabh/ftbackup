@@ -18,8 +18,9 @@ const FooterBanner = () => {
   return (
     <Box
       sx={{
-        backgroundImage: `url(${images.backwave})`,
-        backgroundColor: "rgb(230, 230, 230)",
+        // backgroundImage: `url(${images.backwave})`,
+        // backgroundColor: "rgb(230, 230, 230)",
+        backgroundColor: "#e9e9e9",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -27,69 +28,67 @@ const FooterBanner = () => {
         py: { xs: 4, sm: 6, md: 8 },
       }}
     >
-      <Container>
+      <Container sx={{ py: 0 }}>
         <Grid
           container
           spacing={{ xs: 4, md: 0 }}
-          alignItems="flex-start"
+          alignItems="center"
           justifyContent="space-between"
           direction={{ xs: "column", md: "row" }}
+          textAlign={{ xs: "center", md: "left" }}
         >
-          {/* Left Side - Logo and Text */}
-          <Grid size={{ xs: 12, md: 4 }}>
-            <Stack
-              direction="row"
-              alignItems="flex-start"
-              spacing={2}
-              sx={{ textAlign: { xs: "left", md: "left" } }}
-            >
-              <Box>
-                <img
-                  src={images.logo}
-                  alt="FastTicket Logo"
-                  style={{
-                    maxWidth: isMobile ? "180px" : "200px",
-                    height: "auto",
-                  }}
-                />
-                <Typography
-                  variant="body2"
-                  // fontSize="16px"
-                  color="#848484"
-                  fontWeight="600"
-                  sx={{
-                    mt: 1,
-                    maxWidth: { xs: "100%", sm: "100%", md: "220px" },
-                  }}
-                >
-                  Entertainment discovery and monetisation platform.
-                </Typography>
-              </Box>
-            </Stack>
+          {/* Left Side - Logo */}
+          <Grid
+            item
+            xs={12}
+            md={4} // 33.33%
+            sx={{
+              width: { xs: "100%", md: "33.33%" },
+              display: "flex",
+              justifyContent: { xs: "center", md: "flex-start" },
+            }}
+          >
+            <Box>
+              <img
+                src={images.logo}
+                alt="FastTicket Logo"
+                style={{
+                  maxWidth: isMobile ? "180px" : "200px",
+                  height: "auto",
+                }}
+              />
+            </Box>
           </Grid>
 
           {/* Center - Chat */}
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid
+            xs={12}
+            md={4} // 33.33%
+            sx={{
+              width: { xs: "100%", md: "33.33%" },
+              display: "flex",
+              justifyContent: { xs: "center", md: "center" },
+            }}
+          >
             <Stack
               direction="column"
               spacing={2}
-              alignItems="flex-start"
-              textAlign="left"
-              sx={{ maxWidth: { xs: "100%", sm: "100%", md: "220px" } }}
+              alignItems={{ xs: "center", md: "left" }}
             >
-              <Typography
-                variant="body2"
-                // fontSize="16px"
-                color="#848484"
-                fontWeight="600"
-              >
+              <Typography variant="body2" color="#848484" fontWeight="600">
                 Have questions? Reach out to us anytime
               </Typography>
               <a
-                href="https://wa.me/919898953581" // Replace with your number in international format, without +
+                href="https://wa.me/919898953581"
                 target="_blank"
+                rel="noopener noreferrer"
               >
-                <Stack direction="row" alignItems="center" spacing={1}>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  spacing={1}
+                  justifyContent="center"
+                >
                   <BsWhatsapp size={30} color="#25D366" />
                   <img
                     style={{ cursor: "pointer" }}
@@ -102,38 +101,27 @@ const FooterBanner = () => {
           </Grid>
 
           {/* Right Side - Hotline */}
-          <Grid size={{ xs: 12, md: 4 }}>
-            <Box textAlign="left" sx={{ maxWidth: 250 }}>
-              <Typography
-                variant="body2"
-                // fontSize="16px"
-                color="#848484"
-                fontWeight="bold"
-              >
+          <Grid
+            item
+            xs={12}
+            md={4} // 33.33%
+            sx={{
+              width: { xs: "100%", md: "33.33%" },
+              display: "flex",
+              justifyContent: { xs: "center", md: "flex-end" },
+            }}
+          >
+            <Box sx={{ maxWidth: 250, width: "100%" }}>
+              <Typography variant="body2" color="#848484" fontWeight="bold">
                 Ticket hotline
               </Typography>
-              <Typography
-                variant="body2"
-                // fontSize="16px"
-                color="#848484"
-                fontWeight="600"
-              >
+              <Typography variant="body2" color="#848484" fontWeight="600">
                 We’re here to help, Call us now
               </Typography>
-              <Typography
-                variant="body2"
-                // fontSize="16px"
-                color="#848484"
-                fontWeight="600"
-              >
+              <Typography variant="body2" color="#848484" fontWeight="600">
                 +91 98989 53581
               </Typography>
-              <Typography
-                variant="body2"
-                // fontSize="16px"
-                color="#848484"
-                fontWeight="600"
-              >
+              <Typography variant="body2" color="#848484" fontWeight="600">
                 Mon to Fri: 10:00AM – 6:00PM
               </Typography>
             </Box>

@@ -224,7 +224,7 @@ import Prayagraj from "../images/Sliderimages/Home-venue-slider/PRAYAGRAJ_198x.p
 
 // Promo Banner Home Page images
 import promomobimg from "../images/Promobanner/promomobimg.png";
-import promodeskimg from "../images/Promobanner/promodeskimg.png";
+import promodeskimg from "../images/Promobanner/promodeskimg1.png";
 
 // NAVRATRI IMAGES
 import navratridecordesk from "../images/Navratriimages/navratridesignbannerdesk.png";

@@ -7,7 +7,8 @@ import "swiper/css";
 import "swiper/css/navigation";
 import EventHeading from "../Eventsection/EventHeading";
 import { images } from "../image";
-const place1 = "Experience the Joy of Festivals No Matter Where You Are";
+// const place1 = "Experience the Joy of Festivals No Matter Where You Are";
+const place1 = "Feel the Joy of Festivals Wherever You Are";
 const place2 = "Festive Vibes, Anytime,";
 const place3 = "Anywhere";
 

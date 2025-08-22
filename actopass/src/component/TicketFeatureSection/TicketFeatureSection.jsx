@@ -22,7 +22,7 @@ const TicketFeatureSection = () => {
     {
       icon: <MdConfirmationNumber size={40} color="#8e2fd1" />,
       title: "Official Ticket Seller",
-      subtitle: "Used by 6m+ people",
+      subtitle: "Used by Over 6M+ People",
     },
     {
       icon: <MdHeadsetMic size={40} color="#8e2fd1" />,
@@ -35,12 +35,12 @@ const TicketFeatureSection = () => {
     const isXs = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
-    <Box sx={{ mt: { xs: 4, md: 8 }, mb: { xs: 3, md: 8 } }}>
+    <Box sx={{ mt: { xs: 4, md: 8 }, mb: { xs: 4, md: 8 } }}>
       <Typography
         variant={isXs ? "h6" : "h5"}
         fontWeight="bold"
         textAlign="center"
-        mb={4}
+        mb={{xs: 2, md: 4 }}
         sx={{
           // fontSize: { xs: "24px", md: "32px" },
         }}
@@ -59,13 +59,14 @@ const TicketFeatureSection = () => {
           <Box
             key={index}
             sx={{
-              width: { xs: "100%", sm: "48%", md: "24%" },
+              width: { xs: "48%", sm: "48%", md: "24%" },
               backgroundColor: "#f5f5f5",
               p: 3,
               mb: { xs: 1, md: 0 },
               borderRadius: 2,
               textAlign: "center",
               display: "flex",
+              gap: 1,
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",

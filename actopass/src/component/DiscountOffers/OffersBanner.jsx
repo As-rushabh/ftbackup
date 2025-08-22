@@ -14,25 +14,39 @@ export default function OffersBannerV2() {
         width: "100%",
         backgroundImage: {
           xs: `url(${images.offerpgimgmob})`,
-          sm: `url(${images.offerpgimgtab})`,
+          sm: `url(${images.offerpgimgmob})`,
           md: `url(${images.offerpgimgdesk})`,
         },
         backgroundSize: "cover",
         backgroundPosition: "center",
         color: "#fff",
         height: {
-          xs: "600px",
-          sm: "750px", // set your fixed mobile height here
-          md: "400px", // or any other fixed height for desktop
+          xs: "450px",
+          sm: "750px",
+          md: "400px",
         },
-        // Remove py to avoid unnecessary vertical padding
-        // py: { xs: 37, md: 19 },
         borderRadius: 0.5,
         mb: 4,
         py: { xs: 0, md: 19 },
         borderBottom: "1px solid #f2f2f2",
         position: "relative",
         overflow: "hidden",
+
+        // Pseudo-element for opacity overlay
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          backgroundColor: "rgba(0, 0, 0, 0.6)", // <-- Adjust opacity here
+          zIndex: 1,
+        },
+        "& > *": {
+          position: "relative",
+          zIndex: 2, // keep children above overlay
+        },
       }}
     >
       <Container maxWidth="lg">
@@ -44,16 +58,16 @@ export default function OffersBannerV2() {
           gap={4}
         >
           {/* Left Content */}
-          <Box flex={1}>
+          <Box flex={1} sx={{ mt: { xs: 16, md: 0 } }}>
             <Typography
               variant="h4"
               fontWeight={700}
               sx={{
-                display: { xs: "none", md: "block" },
+                display: { xs: "block", md: "block" },
                 mb: 1,
                 textTransform: "uppercase",
                 textAlign: "center",
-                color: "#8e2fd1",
+                color: "#ffffffff",
                 letterSpacing: 1,
                 fontSize: { xs: "1.75rem", md: "2.25rem" },
               }}
@@ -63,12 +77,12 @@ export default function OffersBannerV2() {
             <Typography
               variant="body1"
               sx={{
-                display: { xs: "none", md: "block" },
+                display: { xs: "block", md: "block" },
                 opacity: 0.95,
-                maxWidth: "60%",
+                maxWidth: { xs: "90%", md: "60%" },
                 margin: "0 auto",
                 textAlign: "center",
-                color: "#8e2fd1",
+                color: "#ffffffff",
                 fontSize: "1rem",
               }}
             >

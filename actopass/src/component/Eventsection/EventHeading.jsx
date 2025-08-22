@@ -35,7 +35,7 @@ export default function EventHeading({
         <div>
           {/* Subheading */}
           <Typography
-            variant="body1"
+            variant={isXs ? "body2" : "body1"}
             sx={{
               fontWeight: 400,
               color: "#333",
