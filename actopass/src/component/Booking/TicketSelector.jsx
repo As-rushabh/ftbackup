@@ -319,18 +319,19 @@ const TicketSelector = ({
                   <AccordionDetails>
                     <ul style={{ margin: 0, paddingLeft: 16 }}>
                       {ticket.SubDetails.map((detail, idx) => (
-                        <li
+                        <Typography
                           key={idx}
-                          style={{
-                            fontSize: "0.85rem",
+                          variant="body2"
+                          component="li"
+                          sx={{
                             color: theme.palette.text.primary,
-                            marginBottom: 4,
+                            mb: 0.5,
                             lineHeight: 1.4,
                             listStyleType: "disc",
                           }}
                         >
                           {detail.TicketTypeDeatils}
-                        </li>
+                        </Typography>
                       ))}
                     </ul>
                   </AccordionDetails>
