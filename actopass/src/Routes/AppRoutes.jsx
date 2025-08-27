@@ -10,8 +10,9 @@ import LoginModal from "../component/Auth/LoginModal";
 import ProtectedRoute from "./ProtectedRoute";
 import Tickitlayout from "../Layout/Tickitlayout";
 import PhonePeRedirectHandler from "../component/Booking/PhonePepedirectHandler";
-import RozorPaymentSuccess from "../component/Booking/RozorPaymentSuccess";
+// import RozorPaymentSuccess from "../component/Booking/RozorPaymentSuccess";
 import ErrorPage from "../pages/ErrorPage";
+import RozerpayFinal from "../component/Booking/RozerpayFinal";
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
 const About = Loadable(lazy(() => import("../pages/About")));
@@ -128,7 +129,7 @@ export default function AppRoutes() {
         },
         {
           path: "/payment-success",
-          element: <RozorPaymentSuccess />,
+          element: <RozerpayFinal />,
         },
         {
           path: "discounts-offers",

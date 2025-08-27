@@ -6,93 +6,48 @@ export const useHandleRazorpayPayment = () => {
     mobile,
     name,
     email,
-    bookingData,
-    discountPayload,
     enqueueSnackbar,
-    VisitorsTrackingId,
-    DeviceUniqueId,
-    DeviceType,
-    IpAddress,
-    Mobile_LoginId,
     setIsVerifying,
+    Transcation_OrderId,
+    BookTicket_Tempid,
+    passType,
   }) => {
     try {
-      const receipt = `receipt_${Date.now()}`;
-      const response = await fetch("/gateway/razorpay/create-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount, currency: "INR", receipt }),
-      });
-
-      const order = await response.json();
-      if (!response.ok) throw new Error(order.error || "Order creation failed");
-
       const options = {
         key: CONFIG.RAZORPAY_KEY_ID,
-        amount: order.amount,
-        currency: order.currency,
+        amount,
+        currency: "INR",
         name: "Fast Ticket",
         description: "Fast Ticket Transaction",
-        order_id: order.id,
+        order_id: Transcation_OrderId,
         prefill: { name, email, contact: mobile },
         theme: { color: "#6e2bc9" },
         handler: async (response) => {
           try {
-            // sessionStorage.setItem(
-            //   "bookingData",
-            //   JSON.stringify({
-            //     ...bookingData,
-            //     mobileNumber: mobile,
-            //     email: email,
-            //   })
-            // );
-            // sessionStorage.setItem(
-            //   "discountPayload",
-            //   JSON.stringify(discountPayload)
-            // );
-            setIsVerifying(true);
-            const verifyRes = await fetch("/gateway/razorpay/verify-payment", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                bookingData,
-                discountPayload,
-                VisitorsTrackingId,
-                mobileNumber: mobile,
-                email,
-                DeviceUniqueId,
-                DeviceType,
-                IpAddress,
-                Mobile_LoginId,
-              }),
-            });
-
-            const data = await verifyRes.json();
-            setIsVerifying(false);
-            if (!verifyRes.ok) {
-              enqueueSnackbar(data.message || "Payment verification failed", {
+            if (
+              !response?.razorpay_order_id ||
+              !response?.razorpay_payment_id ||
+              !response?.razorpay_signature
+            ) {
+              enqueueSnackbar("Payment failed or cancelled", {
                 variant: "error",
               });
+              window.location.href = `/payment-success?status=failed`;
               return;
             }
-            if (data.success) {
-              sessionStorage.setItem(
-                "verifiedPaymentData",
-                JSON.stringify(data)
-              );
-              window.location.href = `/payment-success?razorpay_payment_id=${response.razorpay_payment_id}`;
-            } else {
-              enqueueSnackbar("Payment verification failed", {
-                variant: "error",
-              });
-            }
+
+        
+            setIsVerifying(true);
+
+            setTimeout(() => {
+              setIsVerifying(false);
+              window.location.href = `/payment-success?status=success&BookTicket_Tempid=${BookTicket_Tempid}&passType=${passType}`;
+            }, 3000); 
           } catch (err) {
             enqueueSnackbar("Handler error: " + err.message, {
               variant: "error",
             });
+            window.location.href = `/payment-success?status=failed`;
           }
         },
       };

@@ -8,7 +8,7 @@ const path = require("path");
 const bookingRoutes = require("./routes/booking");
 const finalizeRoutes = require("./routes/verify-and-finalize");
 const visitorsTrackingRoutes = require("./routes/visitorsTracking");
-const rozorpayRoutes = require("./routes/payment");
+const razorpayRoutes = require("./routes/rozorpayment");
 // const __filename = fileURLToPath(import.meta.url);
 // const __dirname = path.dirname(__filename);
 const app = express();
@@ -40,8 +40,8 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: "3mb" }));
-app.use(express.urlencoded({ extended: true, limit: "3mb" }));
+app.use(express.json({ limit: "30mb" }));
+app.use(express.urlencoded({ extended: true, limit: "30mb" }));
 app.use((req, res, next) => {
   res.setHeader(
     "Content-Security-Policy",
@@ -54,7 +54,7 @@ app.use((req, res, next) => {
 app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
 app.use("/gateway", visitorsTrackingRoutes);
-app.use("/gateway/razorpay", rozorpayRoutes);
+app.use("/gateway/razorpay", razorpayRoutes);
 
 // Test route
 app.get("/", (req, res) => {
@@ -258,9 +258,43 @@ app.post("/gateway/auth/create-mobile", async (req, res) => {
   }
 });
 
-// Proxy for UpdateMobileNo
-app.put("/gateway/auth/update-mobile", async (req, res) => {
+// Proxy for getUser (WithoutOTP_SearchMobileNo)
+app.post("/gateway/auth/get-user", async (req, res) => {
   const authHeader = req.headers["authorization"];
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Mobile_Login/WithoutOTP_SearchMobileNo`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: authHeader,
+        },
+        body: JSON.stringify(req.body),
+      }
+    );
+
+    if (!response.ok) {
+      const errText = await response.text();
+      console.error("get-user failed:", errText);
+      return res.status(response.status).json({ message: errText });
+    }
+
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("get-user error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Proxy for UpdateMobileNo
+
+app.put("/gateway/auth/update-mobile", async (req, res) => {
+
+
+  const authHeader = req.headers["authorization"];
+
   try {
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Mobile_Login/UpdateMobileNo`,
@@ -273,6 +307,7 @@ app.put("/gateway/auth/update-mobile", async (req, res) => {
         body: JSON.stringify(req.body),
       }
     );
+
     const data = await response.json();
     res.json(data);
   } catch (err) {
@@ -286,7 +321,7 @@ app.post("/gateway/availability/single", async (req, res) => {
   const authHeader = req.headers["authorization"];
   try {
     const response = await fetch(
-      `${process.env.API_BASE_URL}/api/Payment/check-availability`,
+      `${process.env.API_BASE_URL}/api/Payment/check-availability-tracking`,
       {
         method: "POST",
         headers: {
@@ -325,7 +360,7 @@ app.post("/gateway/availability/season", async (req, res) => {
 
   try {
     const response = await fetch(
-      `${process.env.API_BASE_URL}/api/Payment/check-availability-seasonpass`,
+      `${process.env.API_BASE_URL}/api/Payment/check-availability-season-tracking`,
       {
         method: "POST",
         headers: {
@@ -367,7 +402,7 @@ app.post("/gateway/availability/combo", async (req, res) => {
 
   try {
     const response = await fetch(
-      `${process.env.API_BASE_URL}/api/Payment/check-availability-combopass`,
+      `${process.env.API_BASE_URL}/api/Payment/check-availability-combo-tracking`,
       {
         method: "POST",
         headers: {
@@ -635,6 +670,28 @@ app.get("/gateway/discount/upcoming/:pageIndex/:pageSize", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+
+// GET: Single Discount/Hide discount
+app.get(
+  "/gateway/discount/single/:EventMasterid/:PromoCode/:TotalPrice/:TotalTicketQty",
+  async (req, res) => {
+    const { EventMasterid, PromoCode, TotalPrice, TotalTicketQty } = req.params;
+    const { MobileNo } = req.query;
+
+    try {
+      const url = `${process.env.API_BASE_URL}/api/Discount/SingelDiscount/${EventMasterid}/${PromoCode}/${TotalPrice}/${TotalTicketQty}?MobileNo=${MobileNo}`;
+
+      const response = await fetch(url);
+      const data = await response.json();
+
+      res.status(response.status).json(data);
+    } catch (err) {
+      console.error("Error fetching single discount", err);
+      res.status(500).json({ message: "Server error" });
+    }
+  }
+);
+
 // GET: Blog GetAll
 app.get("/gateway/discount/blog/:pageIndex/:pageSize", async (req, res) => {
   const { pageIndex, pageSize } = req.params;
@@ -724,7 +781,7 @@ app.get("/gateway/tickets/:mobile/:type", async (req, res) => {
 // tickits detail page
 app.get("/gateway/ticket/:ticketId", async (req, res) => {
   const { ticketId } = req.params;
-  const url = `${process.env.API_BASE_URL}/api/BookTicketList/BookTicketid/${ticketId}`;
+  const url = `${process.env.API_BASE_URL}/api/BookTicketList/BookTicketid_New/${ticketId}`;
 
   const authHeader = req.headers.authorization;
 
@@ -1009,6 +1066,7 @@ app.get("/gateway/artist-json", async (req, res) => {
       return res.status(response.status).json({ error: "Failed to fetch" });
     }
     const data = await response.json();
+    res.setHeader("Access-Control-Allow-Origin", "*");
     res.json(data);
   } catch (err) {
     console.error(err);
@@ -1058,6 +1116,29 @@ app.get("/gateway/sponsor/details/:sponsorId", async (req, res) => {
   }
 });
 
+//  New API endpoint
+app.post("/gateway/booking-success-tracking", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Payment/BookingTicket_Success_tracking`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(req.body),
+      }
+    );
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err) {
+    console.error("Booking Success Tracking Error:", err);
+    res
+      .status(500)
+      .json({ message: "Server error while tracking booking success" });
+  }
+});
 // Serve static React files
 // app.use(express.static(path.join(__dirname, "dist")));
 // app.get("*", (req, res) => {

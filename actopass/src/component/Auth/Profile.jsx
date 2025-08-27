@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Box,
   Paper,
@@ -12,20 +12,23 @@ import {
   Container,
   IconButton,
   Autocomplete,
+  useMediaQuery,
 } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, useTheme } from "@mui/material/styles";
 import EditIcon from "@mui/icons-material/Edit";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useSelector, useDispatch } from "react-redux";
 import { logout, setUser } from "../../Redux/Slice/Authslice";
 import { useSnackbar } from "notistack";
-import { useUpdateMobileNumberMutation } from "../../Redux/Apislice/Auth";
+import {
+  useGetUserMutation,
+  useUpdateMobileNumberMutation,
+} from "../../Redux/Apislice/Auth";
 import { useGetCityQuery } from "../../Redux/Apislice/City";
 import { useNavigate } from "react-router-dom";
 import RequireLoginFallback from "./RequireLoginFallback";
 import { images } from "../image";
-import CONFIG from "../../config";
 
 const VisuallyHiddenInput = styled("input")({
   display: "none",
@@ -37,19 +40,39 @@ export default function Profile() {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
   const [updateMobileNumber] = useUpdateMobileNumberMutation();
+  const [getUser] = useGetUserMutation();
   const { data: cities = [] } = useGetCityQuery();
   const [profileImage, setProfileImage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isEditable, setIsEditable] = useState(false);
-  const imageUrl = user?.Profile_Image;
-  const handleCancel = () => {
-    formik.resetForm();
-    setIsEditable(false);
-  };
+  const theme = useTheme();
+
+  const isMobileOrTablet = useMediaQuery(theme.breakpoints.down("md"));
+
   const capitalize = (str) =>
     typeof str === "string" && str.length
       ? str.charAt(0).toUpperCase() + str.slice(1).toLowerCase()
       : "";
+
+  const handleCancel = () => {
+    formik.resetForm();
+    setIsEditable(false);
+    setProfileImage("");
+  };
+  const buildPayload = (overrides = {}) => {
+    const [firstName, ...rest] = (formik.values.FullName || "").split(" ");
+    return {
+      Mobile_Loginid: user.Mobile_Loginid,
+      FirstName: firstName,
+      LastName: rest.join(" "),
+      FullName: formik.values.FullName,
+      Gender: formik.values.Gender,
+      DOB: formik.values.DOB,
+      CityId: Number(formik.values.CityId),
+      Profile_Image_Base64: formik.values.Profile_Image_Base64,
+      ...overrides,
+    };
+  };
 
   const formik = useFormik({
     enableReinitialize: true,
@@ -69,26 +92,14 @@ export default function Profile() {
     onSubmit: async (values) => {
       try {
         setIsLoading(true);
-        const [firstName, ...rest] = values.FullName.split(" ");
-        const payload = {
-          Mobile_Loginid: user.Mobile_Loginid,
-          FirstName: firstName,
-          LastName: rest.join(" "),
-          FullName: values.FullName,
-          Gender: values.Gender,
-          DOB: values.DOB,
-          CityId: Number(values.CityId),
-          Profile_Image_Base64: values.Profile_Image_Base64,
-        };
+        const payload = buildPayload();
         await updateMobileNumber(payload).unwrap();
 
-        const updatedUser = {
-          ...user,
-          ...payload,
-          Profile_Image: profileImage,
-        };
-        dispatch(setUser(updatedUser));
-        localStorage.setItem("user", JSON.stringify(updatedUser));
+        // backend mathi fresh user
+        const freshUser = await getUser(user.MobileNo).unwrap();
+        dispatch(setUser(freshUser));
+        localStorage.setItem("user", JSON.stringify(freshUser));
+
         enqueueSnackbar("Profile updated successfully!", {
           variant: "success",
         });
@@ -100,10 +111,57 @@ export default function Profile() {
       }
     },
   });
+  const autoSaveField = async (field, value) => {
+    try {
+      setIsLoading(true);
+      const payload = buildPayload({ [field]: value });
+      await updateMobileNumber(payload).unwrap();
+
+      // fresh user call
+      const freshUser = await getUser(user.MobileNo).unwrap();
+      dispatch(setUser(freshUser));
+      localStorage.setItem("user", JSON.stringify(freshUser));
+
+      enqueueSnackbar(`${field} updated successfully!`, { variant: "success" });
+    } catch (err) {
+      enqueueSnackbar(`Failed to update ${field}`, { variant: "error" });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  // Dependency-free image compressor
+  const compressImage = (file) => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.src = URL.createObjectURL(file);
+
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxWidth = 800;
+        const scaleSize = maxWidth / img.width;
+
+        canvas.width = maxWidth;
+        canvas.height = img.height * scaleSize;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        canvas.toBlob(
+          (blob) => {
+            resolve(blob);
+          },
+          "image/jpeg",
+          0.7
+        );
+      };
+    });
+  };
 
   const handleImageUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+
+    const compressedBlob = await compressImage(file);
 
     const reader = new FileReader();
     reader.onload = async (event) => {
@@ -111,82 +169,38 @@ export default function Profile() {
       setProfileImage(base64Image);
       formik.setFieldValue("Profile_Image_Base64", base64Image);
 
-      // Auto update API
-      try {
-        setIsLoading(true);
-        const [firstName, ...rest] = formik.values.FullName.split(" ");
-        const payload = {
-          Mobile_Loginid: user.Mobile_Loginid,
-          FirstName: firstName,
-          LastName: rest.join(" "),
-          FullName: formik.values.FullName,
-          Gender: formik.values.Gender,
-          DOB: formik.values.DOB,
-          CityId: Number(formik.values.CityId),
-          Profile_Image_Base64: base64Image,
-        };
-
-        await updateMobileNumber(payload).unwrap();
-        const updatedUser = {
-          ...user,
-          ...payload,
-          Profile_Image: imageUrl,
-          Profile_Image_Base64: base64Image,
-        };
-        dispatch(setUser(updatedUser));
-        localStorage.setItem("user", JSON.stringify(updatedUser));
-        enqueueSnackbar("Profile image updated successfully!", {
-          variant: "success",
-        });
-      } catch (err) {
-        enqueueSnackbar("Failed to update profile image", {
-          variant: "error",
-        });
-      } finally {
-        setIsLoading(false);
-      }
+      await autoSaveField("Profile_Image_Base64", base64Image);
     };
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(compressedBlob);
   };
+
+  useEffect(() => {
+    if (user?.MobileNo) {
+      const fetchUser = async () => {
+        try {
+          const freshUser = await getUser(user.MobileNo).unwrap();
+          dispatch(setUser(freshUser));
+          localStorage.setItem("user", JSON.stringify(freshUser));
+        } catch (err) {
+          console.error("Failed to fetch user", err);
+        }
+      };
+      fetchUser();
+    }
+  }, [user?.MobileNo]);
 
   if (!isAuthenticated || !user) {
     return <RequireLoginFallback />;
   }
-  // useEffect(() => {
-  //   if (!user?.Profile_Image_Base64 && user?.Profile_Image) {
-  //     const imagePath = user.Profile_Image.includes("http")
-  //       ? user.Profile_Image
-  //       : `${CONFIG.API_URL}${user.Profile_Image.startsWith("/") ? "" : "/"}${
-  //           user.Profile_Image
-  //         }`;
-
-  //     fetch(imagePath)
-  //       .then((res) => {
-  //         if (!res.ok) throw new Error("Failed to fetch image");
-  //         return res.blob();
-  //       })
-  //       .then((blob) => {
-  //         const reader = new FileReader();
-  //         reader.onloadend = () => {
-  //           const base64data = reader.result.split(",")[1];
-  //           setProfileImage(base64data);
-  //         };
-  //         reader.readAsDataURL(blob);
-  //       })
-  //       .catch((err) => console.error("Image fetch error:", err));
-  //   }
-  // }, [user]);
 
   return (
     <Box sx={{ pb: { xs: 2, sm: 4, md: 6 }, backgroundColor: "#f9f9f9" }}>
       {/* Gradient Header */}
       <Box
         sx={{
-          // background: "#EEAECA",
-          // background: "radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%)",
           backgroundImage: `
-    linear-gradient(to right, rgba(82, 27, 160, 0.75), rgba(255, 255, 255, 0.30)),
-    url(${images.listyourshowimage})`,
+            linear-gradient(to right, rgba(82, 27, 160, 0.75), rgba(255, 255, 255, 0.30)),
+            url(${images.listyourshowimage})`,
           backgroundSize: { xs: "fill", sm: "cover" },
           backgroundPosition: "center",
           color: "#fff",
@@ -272,8 +286,8 @@ export default function Profile() {
             position: "relative",
           }}
         >
-          {/* Edit Icon at top-right */}
-          {!isEditable && (
+          {/* Edit Icon at top-right (desktop only) */}
+          {!isEditable && !isMobileOrTablet && (
             <IconButton
               onClick={() => setIsEditable(true)}
               sx={{
@@ -290,6 +304,7 @@ export default function Profile() {
               <EditIcon />
             </IconButton>
           )}
+
           <form onSubmit={formik.handleSubmit}>
             <Box sx={{ textAlign: "center" }}>
               <Typography variant="h6" mb={2}>
@@ -336,14 +351,18 @@ export default function Profile() {
                     name="FullName"
                     label="Full Name"
                     value={formik.values.FullName}
-                    onChange={formik.handleChange}
+                    onChange={async (e) => {
+                      formik.handleChange(e);
+                      if (isMobileOrTablet)
+                        await autoSaveField("FullName", e.target.value);
+                    }}
                     error={
                       formik.touched.FullName && Boolean(formik.errors.FullName)
                     }
                     helperText={
                       formik.touched.FullName && formik.errors.FullName
                     }
-                    disabled={!isEditable}
+                    disabled={!isEditable && !isMobileOrTablet}
                   />
                 </Grid>
 
@@ -356,8 +375,12 @@ export default function Profile() {
                     label="Birthday"
                     InputLabelProps={{ shrink: true }}
                     value={formik.values.DOB}
-                    onChange={formik.handleChange}
-                    disabled={!isEditable}
+                    onChange={async (e) => {
+                      formik.handleChange(e);
+                      if (isMobileOrTablet)
+                        await autoSaveField("DOB", e.target.value);
+                    }}
+                    disabled={!isEditable && !isMobileOrTablet}
                   />
                 </Grid>
 
@@ -369,12 +392,16 @@ export default function Profile() {
                     name="Gender"
                     label="Gender"
                     value={formik.values.Gender}
-                    onChange={formik.handleChange}
+                    onChange={async (e) => {
+                      formik.handleChange(e);
+                      if (isMobileOrTablet)
+                        await autoSaveField("Gender", e.target.value);
+                    }}
                     error={
                       formik.touched.Gender && Boolean(formik.errors.Gender)
                     }
                     helperText={formik.touched.Gender && formik.errors.Gender}
-                    disabled={!isEditable}
+                    disabled={!isEditable && !isMobileOrTablet}
                   >
                     <MenuItem value="Male">Men</MenuItem>
                     <MenuItem value="Female">Woman</MenuItem>
@@ -391,9 +418,16 @@ export default function Profile() {
                       cities.find((c) => c.CityId === formik.values.CityId) ||
                       null
                     }
-                    onChange={(e, newValue) => {
+                    onChange={async (e, newValue) => {
+                      if (!isEditable && !isMobileOrTablet) return;
                       formik.setFieldValue("CityId", newValue?.CityId || "");
+                      if (isMobileOrTablet)
+                        await autoSaveField(
+                          "CityId",
+                          Number(newValue?.CityId || 0)
+                        );
                     }}
+                    disabled={!isEditable && !isMobileOrTablet}
                     renderInput={(params) => (
                       <TextField
                         {...params}
@@ -406,7 +440,6 @@ export default function Profile() {
                         helperText={
                           formik.touched.CityId && formik.errors.CityId
                         }
-                        disabled={!isEditable}
                       />
                     )}
                   />
@@ -437,16 +470,12 @@ export default function Profile() {
                 </Button>
 
                 {/* Save and Cancel visible only in edit mode */}
-                {isEditable && (
+                {!isMobileOrTablet && isEditable && (
                   <Box display="flex" gap={2}>
                     <Button
                       variant="outlined"
                       color="inherit"
-                      onClick={() => {
-                        setIsEditable(false);
-                        formik.resetForm();
-                        setProfileImage("");
-                      }}
+                      onClick={handleCancel}
                     >
                       Cancel
                     </Button>

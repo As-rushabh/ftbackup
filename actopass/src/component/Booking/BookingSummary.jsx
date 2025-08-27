@@ -50,6 +50,7 @@ import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import { theme } from "../../utils/Fonts";
 import { getIpAddress } from "../../utils/UseIp";
 import { useHandleRazorpayPayment } from "./useHandleRazorpayPayment";
+import { useBookingSuccessTrackingMutation } from "../../Redux/Apislice/paymentApi";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -77,7 +78,7 @@ const BookingSummary = () => {
   const showLoginModal = useSelector((state) => state.auth.showLoginModal);
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const [isVerifying, setIsVerifying] = useState(false);
-
+  const [trackBooking] = useBookingSuccessTrackingMutation();
   const location = useLocation();
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
@@ -135,17 +136,15 @@ const BookingSummary = () => {
     BookingDate,
     passType,
     BookingQty,
-    TicketTypeid,
-    EventPriceSchedularId,
     TicketAmount,
     GSTPercentage,
     GstPrice,
     WithoutGstPrice,
     EventMaster_Seatins,
     EventImage,
-    PaymentGatWayType,
-    PhonepeDetails,
-    RozarPayDetails,
+    // PaymentGatWayType,
+    // PhonepeDetails,
+    // RozarPayDetails,
     ...rest
   } = bookingData;
 
@@ -201,7 +200,7 @@ const BookingSummary = () => {
           TotalBookingAmount: bookingData.total || 0,
           finalAmount: bookingData.total || 0,
           emailId: email || bookingData.EmailId || "",
-          couponMasterId: bookingData.CouponcodeMasterid || 0,
+          couponMasterId: bookingData.DiscountMasterid || 0,
           discountAmount: bookingData.DiscountAmount || 0,
           actoCoinAmount: bookingData.ActoCoinAmount || 0,
           totalGstPrice: bookingData.Total_GstPrice || 0,
@@ -275,7 +274,7 @@ const BookingSummary = () => {
         !selectedCoupon.DisCountCode)
     ) {
       return {
-        CouponcodeMasterid: bookingData.CouponcodeMasterid || 0,
+        CouponcodeMasterid: bookingData.DiscountMasterid || 0,
         DiscountAmount: bookingData.DiscountAmount || 0,
         ActoCoinAmount: bookingData.ActoCoinAmount || 0,
         Total_GstPrice: bookingData.Total_GstPrice || 0,
@@ -288,7 +287,7 @@ const BookingSummary = () => {
     }
 
     return {
-      CouponcodeMasterid: selectedCoupon.CouponcodeMasterid || 0,
+      CouponcodeMasterid: selectedCoupon.DiscountMasterid || 0,
       DiscountAmount: selectedCoupon.DiscountAmount || 0,
       ActoCoinAmount: selectedCoupon.ActoCoinAmount || 0,
       Total_GstPrice: selectedCoupon.Total_GstPrice || 0,
@@ -391,54 +390,91 @@ const BookingSummary = () => {
         passType,
       } = bookingData;
 
-      const ticketDetails = SubDeatils.map((ticket) => ({
-        EventMasterid,
-        ticketTypeid: ticket.TicketTypeid,
-        EventMaster_Seatins: ticket.EventMaster_Seatins,
-        comboTypeid: ticket.EventMaster_ComoboTypeid,
-        sessionTypeid: ticket.EventMaster_SessionTypeid,
-        quantity: ticket.quantity,
-        TicketAmount:
-          ticket.ticketPrice * ticket.quantity ||
-          ticket.amount * ticket.quantity,
-      }));
-      
-      let response;
+      const ticketDetails = SubDeatils.map((ticket) => {
+        const bookingDatesArr = BookingDate.split(",");
+        const days = bookingDatesArr.length;
+        return {
+          EventMasterid,
+          ticketTypeid: ticket.TicketTypeid,
+          EventMaster_Seatins: ticket.EventMaster_Seatins,
+          comboTypeid: ticket.EventMaster_ComoboTypeid,
+          sessionTypeid: ticket.EventMaster_SessionTypeid,
+          EventPriceSchedularId: ticket.EventPriceSchedularId || 0,
+          quantity: ticket.quantity,
+          TicketAmount: ticket.ticketPrice * ticket.quantity,
+          BookingAmount: ticket.ticketPrice * ticket.quantity,
+          PerTicketAmount: ticket.ticketPrice / days,
+        };
+      });
+      let availabilityRes;
       if (passType === "Session Pass") {
-        response = await checkSeasonPass({
+        availabilityRes = await checkSeasonPass({
           eventId: EventMasterid,
           organizerId: OrganizerLoginId,
           totalTickets: TotalTicketQty,
           SubDeatils: ticketDetails,
+
+          mobileNumber: storedPhone || phone,
+          name: user?.FullName || "",
+          email: email || bookingData.EmailId || "",
+          total: total,
+          paymentAmount: finalTotal,
+          DeviceType: "shopify",
+          discountPayload,
         }).unwrap();
       } else if (passType === "Combo Pass") {
-        response = await checkComboPass({
+        availabilityRes = await checkComboPass({
           eventId: EventMasterid,
           organizerId: OrganizerLoginId,
           date: BookingDate,
           totalTickets: TotalTicketQty,
           SubDeatils: ticketDetails,
+          mobileNumber: storedPhone || phone,
+          name: user?.FullName || "",
+          email: email || bookingData.EmailId || "",
+          total: total,
+          paymentAmount: finalTotal,
+          DeviceType: "shopify",
+          discountPayload,
         }).unwrap();
       } else {
-        response = await checkAvailability({
+        availabilityRes = await checkAvailability({
           eventId: EventMasterid,
-          orgainerId: OrganizerLoginId,
+          organizerId: OrganizerLoginId,
           date: BookingDate,
           totalTickets: TotalTicketQty,
           SubDeatils: ticketDetails,
+          mobileNumber: storedPhone || phone,
+          name: user?.FullName || "",
+          email: email || bookingData.EmailId || "",
+          total: total,
+          paymentAmount: finalTotal,
+          DeviceType: "shopify",
+          discountPayload,
         }).unwrap();
       }
-
-      if (response?.ResponseCode !== 0 || !response?.IsAvailable) {
-        enqueueSnackbar(response?.ResponseMessage || "Tickets not available", {
-          variant: "error",
-        });
+      if (
+        availabilityRes?.ResponseCode !== 0 ||
+        !availabilityRes?.IsAvailable
+      ) {
+        enqueueSnackbar(
+          availabilityRes?.ResponseMessage ||
+            "Apologies,insufficient balance in  tickets type. Contact for administrator.",
+          {
+            variant: "error",
+          }
+        );
         return;
       }
-    
+      const {
+        BookTicket_Tempid,
+        Transcation_OrderId,
+        PaymentGatWayType,
+        BookTicket_Tempids,
+      } = availabilityRes;
       const paymentData = {
         mobileNumber: storedPhone || phone,
-        name: user?.FullName || "User",
+        name: user?.FullName || "",
         eventName: bookingData?.eventName || "Event",
         paymentAmount: finalTotal,
         bookingData,
@@ -449,17 +485,12 @@ const BookingSummary = () => {
         DeviceType,
         IpAddress,
         Mobile_LoginId,
-        // PaymentGatWayType,
-        PhonepeDetails,
-        // RozarPayDetails,
+        // PhonepeDetails,
+        BookTicket_Tempid,
+        Transcation_OrderId,
       };
-      try {
-        // if (res?.redirectUrl) {
-        //   window.location.replace(res.redirectUrl);
-        // } else {
-        //   enqueueSnackbar("Payment failed. Try again.", { variant: "error" });
-        // }
 
+      try {
         if (PaymentGatWayType === "Phonepe") {
           const res = await createPayment(paymentData).unwrap();
           if (res?.redirectUrl) {
@@ -469,21 +500,84 @@ const BookingSummary = () => {
           }
         } else if (PaymentGatWayType === "Razorpay") {
           try {
-            await handleRazorpayPayment({
-              amount: finalTotal * 100,
-              mobile: storedPhone || phone,
-              name: user?.FullName || "User",
-              email: email || bookingData.EmailId || "",
-              enqueueSnackbar,
-              bookingData,
-              discountPayload,
-              VisitorsTrackingId,
-              DeviceUniqueId,
-              DeviceType,
-              IpAddress,
-              Mobile_LoginId,
-              setIsVerifying,
-            });
+            // await handleRazorpayPayment({
+            //   amount: finalTotal * 100,
+            //   mobile: storedPhone || phone,
+            //   name: user?.FullName || "",
+            //   email: email || bookingData.EmailId || "",
+            //   enqueueSnackbar,
+            //   bookingData,
+            //   discountPayload,
+            //   VisitorsTrackingId,
+            //   DeviceUniqueId,
+            //   DeviceType,
+            //   IpAddress,
+            //   Mobile_LoginId,
+            //   setIsVerifying,
+            //   BookTicket_Tempid,
+            //   BookTicket_Tempids,
+            //   Transcation_OrderId,
+            //   token: localStorage.getItem("token"),
+            //   passType:
+            //     bookingData?.passType === "Combo Pass"
+            //       ? "combo"
+            //       : bookingData?.passType === "Session Pass"
+            //       ? "Season"
+            //       : "single",
+            // });
+            if (finalTotal === 0) {
+              // Direct success page redirect (skip Razorpay)
+              try {
+                const trackingPayload = {
+                  BookTicket_Tempid: BookTicket_Tempid || BookTicket_Tempids,
+                  TransactionId: Transcation_OrderId,
+                  TranscationDate: new Date().toISOString(),
+                  BookTicket_Type:
+                    bookingData?.passType === "Combo Pass"
+                      ? "combo"
+                      : bookingData?.passType === "Session Pass"
+                      ? "Season"
+                      : "single",
+                };                         
+                const Finaltrack = await trackBooking(trackingPayload).unwrap();
+
+                if (Finaltrack?.StatusCode === "1") {
+                  window.location.href = `/payment-success?status=success&BookTicket_Tempid=${
+                    BookTicket_Tempid || BookTicket_Tempids
+                  }&passType=${trackingPayload.BookTicket_Type}`;
+                } else {
+                  window.location.href = `/payment-success?status=failure&BookTicket_Tempid=${
+                    BookTicket_Tempid || BookTicket_Tempids
+                  }&passType=${trackingPayload.BookTicket_Type}`;
+                }
+              } catch (err) {
+                console.error("❌ Tracking error:", err);
+                enqueueSnackbar("Booking tracking failed", {
+                  variant: "error",
+                });
+                window.location.href = `/payment-success?status=failure&BookTicket_Tempid=${
+                  BookTicket_Tempid || BookTicket_Tempids
+                }&passType=${trackingPayload.BookTicket_Type}`;
+              }
+            } else {
+              await handleRazorpayPayment({
+                amount: finalTotal,
+                mobile: storedPhone || phone,
+                name: user?.FullName || "",
+                email: email || bookingData.EmailId || "",
+                enqueueSnackbar,
+                setIsVerifying,
+                BookTicket_Tempid,
+                BookTicket_Tempids,
+                Transcation_OrderId,
+                passType:
+                  bookingData?.passType === "Combo Pass"
+                    ? "combo"
+                    : bookingData?.passType === "Session Pass"
+                    ? "Season"
+                    : "single",
+              });
+            }
           } catch (error) {
             enqueueSnackbar(error.message || "Payment failed", {
               variant: "error",
@@ -624,8 +718,8 @@ const BookingSummary = () => {
           sx={{
             color: "#fff",
             zIndex: (theme) => theme.zIndex.drawer + 1,
-            backdropFilter: "blur(3px)",
-            backgroundColor: "rgba(46, 44, 44, 0.3)",
+            backdropFilter: "blur(5px)",
+            backgroundColor: "rgba(46, 44, 44, 0.5)",
           }}
         >
           <CircularProgress color="inherit" />
@@ -877,119 +971,150 @@ const BookingSummary = () => {
                         </Box>
                       ))}
                     </>
-                  ) : availableCoupons?.length > 0 ? (
+                  ) : (
                     <>
-                      <Box
-                        sx={{
-                          border: "1px dashed",
-                          borderColor: selectedCoupon
-                            ? "primary.main"
-                            : "grey.300",
-                          borderRadius: 3,
-                          px: 2,
-                          py: 2,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          mb: 2,
-                          bgcolor: selectedCoupon
-                            ? "primary.light"
-                            : "background.paper",
-                          transition: "all 0.3s ease-in-out",
-                          cursor: selectedCoupon ? "default" : "pointer",
-                          "&:hover": {
-                            bgcolor: selectedCoupon
-                              ? "primary.light"
-                              : "grey.100",
-                          },
-                        }}
-                        onClick={() => !selectedCoupon && setDrawerOpen(true)}
-                      >
-                        {selectedCoupon ? (
-                          <Box>
-                            <Typography
-                              fontWeight={700}
-                              color="primary.main"
-                              sx={{ fontSize: 15, mb: 0.5 }}
-                            >
-                              {selectedCoupon.DisCountCode}
-                            </Typography>
-
-                            <Typography
-                              variant="body2"
-                              sx={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: 0.5,
-                                fontWeight: 500,
-                                color: "text.primary",
-                              }}
-                            >
-                              {selectedCoupon.DiscountValueType ===
-                              "Percentage" ? (
-                                `${selectedCoupon.DiscountValue_PerCentage}% Off`
-                              ) : (
-                                <>
-                                  <CurrencyRupeeIcon fontSize="inherit" />
-                                  {selectedCoupon.DiscountValue_Amount} Off
-                                </>
-                              )}
-                            </Typography>
-
-                            <Typography
-                              variant="caption"
-                              color="text.secondary"
-                            >
-                              Offer successfully applied on your bill.
-                            </Typography>
-                          </Box>
-                        ) : (
+                      {/* Coupon section only for single ticket */}
+                      {bookingData?.passType === "Single Day Pass" && (
+                        <>
                           <Box
                             sx={{
+                              border: "1px dashed",
+                              borderColor: selectedCoupon
+                                ? "primary.main"
+                                : "grey.300",
+                              borderRadius: 3,
+                              px: 2,
+                              py: 2,
                               display: "flex",
                               alignItems: "center",
-                              gap: 1,
-                            }}
-                          >
-                            <LocalOfferIcon sx={{ color: "primary.main" }} />
-                            <Typography fontWeight={600}>
-                              Apply Coupon
-                            </Typography>
-                          </Box>
-                        )}
-
-                        {selectedCoupon && (
-                          <Typography
-                            variant="body2"
-                            fontWeight={600}
-                            color="error.main"
-                            sx={{
-                              cursor: "pointer",
-                              transition: "0.2s",
+                              justifyContent: "space-between",
+                              mb: 2,
+                              bgcolor: selectedCoupon
+                                ? "primary.light"
+                                : "background.paper",
+                              transition: "all 0.3s ease-in-out",
+                              cursor: selectedCoupon ? "default" : "pointer",
                               "&:hover": {
-                                textDecoration: "underline",
+                                bgcolor: selectedCoupon
+                                  ? "primary.light"
+                                  : "grey.100",
                               },
                             }}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleRemoveCoupon();
-                            }}
+                            onClick={() =>
+                              !selectedCoupon && setDrawerOpen(true)
+                            }
                           >
-                            Remove
-                          </Typography>
-                        )}
-                      </Box>
+                            {selectedCoupon ? (
+                              <Box>
+                                <Box
+                                  sx={{
+                                    display: "flex",
+                                    flexDirection: "row",
+                                    alignItems: "center",
+                                    justifyContent: "left",
+                                    textAlign: "center",
+                                    gap: 0.5,
+                                  }}
+                                >
+                                  <LocalOfferIcon
+                                    sx={{
+                                      color: "primary.main",
+                                      fontSize: "15px",
+                                    }}
+                                  />
+                                  <Typography
+                                    fontWeight={700}
+                                    color="primary.main"
+                                    sx={{ fontSize: 15 }}
+                                  >
+                                    {selectedCoupon.DisCountCode}
+                                  </Typography>
+                                </Box>
 
-                      <CouponDrawer
-                        open={drawerOpen}
-                        onClose={() => setDrawerOpen(false)}
-                        coupons={availableCoupons}
-                        selectedCoupon={selectedCoupon}
-                        onSelectCoupon={handleSelectCoupon}
-                        onApplyCouponCode={handleApplyCouponCode}
-                      />
+                                <Typography
+                                  variant="body2"
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 0.5,
+                                    fontWeight: 500,
+                                    color: "text.primary",
+                                  }}
+                                >
+                                  {selectedCoupon.DiscountValueType ===
+                                  "Percentage" ? (
+                                    `${selectedCoupon.DiscountValue_PerCentage}% Off`
+                                  ) : (
+                                    <>
+                                      <CurrencyRupeeIcon fontSize="inherit" />
+                                      {selectedCoupon.DiscountValue_Amount} Off
+                                    </>
+                                  )}
+                                </Typography>
+
+                                <Typography
+                                  variant="caption"
+                                  color="success.main"
+                                >
+                                  Coupon applied successfully!
+                                </Typography>
+                              </Box>
+                            ) : (
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  gap: 1,
+                                }}
+                              >
+                                <LocalOfferIcon
+                                  sx={{ color: "primary.main" }}
+                                />
+                                <Typography fontWeight={600}>
+                                  Apply Coupon
+                                </Typography>
+                              </Box>
+                            )}
+
+                            {selectedCoupon && (
+                              <Typography
+                                variant="body2"
+                                fontWeight={600}
+                                color="error.main"
+                                sx={{
+                                  cursor: "pointer",
+                                  transition: "0.2s",
+                                  "&:hover": {
+                                    textDecoration: "underline",
+                                  },
+                                }}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleRemoveCoupon();
+                                }}
+                              >
+                                Remove
+                              </Typography>
+                            )}
+                          </Box>
+
+                          <CouponDrawer
+                            open={drawerOpen}
+                            onClose={() => setDrawerOpen(false)}
+                            coupons={availableCoupons}
+                            selectedCoupon={selectedCoupon}
+                            onSelectCoupon={handleSelectCoupon}
+                            onApplyCouponCode={handleApplyCouponCode}
+                            eventMasterId={EventMasterid}
+                            totalPrice={total}
+                            TotalTicketQty={TotalTicketQty}
+                            mobileNo={phone}
+                            enqueueSnackbar={enqueueSnackbar}
+                          />
+                        </>
+                      )}
                     </>
-                  ) : null}
+                  )}
 
                   <Typography variant="body2" gutterBottom>
                     {bookingData.date
@@ -1027,7 +1152,7 @@ const BookingSummary = () => {
                                 />
                                 {ticket.ticketPrice.toLocaleString("en-IN")}
                                 &nbsp;×&nbsp;
-                                {ticket.quantity} ) 
+                                {ticket.quantity} )
                               </Typography>
                               <Typography>
                                 <Rupee

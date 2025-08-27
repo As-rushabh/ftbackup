@@ -10,7 +10,7 @@ import EventHeading from "../Eventsection/EventHeading";
 import { useGetartistQuery } from "../../Redux/Apislice/Artist";
 import { images } from "../image";
 import { generateSlug } from "../../utils/generateSlug";
-
+import Lottie from "lottie-react";
 const artist1 = "Meet the Popular Artists You Love";
 const artist2 = "Popular";
 const artist3 = "Artists";
@@ -22,7 +22,7 @@ export default function Artistslider() {
   const [limit] = useState(10);
   const [artistList, setArtistList] = useState([]);
   const [hasFetchedAll, setHasFetchedAll] = useState(false);
-
+  const [processedList, setProcessedList] = useState([]);
   const { data, isLoading, error } = useGetartistQuery({
     page: pageIndex,
     limit,
@@ -72,6 +72,36 @@ export default function Artistslider() {
   const isValidImage = (url) =>
     typeof url === "string" && /\.(jpg|jpeg|png|webp|gif)$/i.test(url);
 
+  const isJsonFile = (url) =>
+    typeof url === "string" && url.toLowerCase().endsWith(".json");
+
+  useEffect(() => {
+    const fetchLotties = async () => {
+      try {
+        const updated = await Promise.all(
+          artistList.map(async (a) => {
+            if (isJsonFile(a.ArtistImage)) {
+              const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
+                a.ArtistImage
+              )}`;
+              const res = await fetch(apiUrl);
+              if (!res.ok) return a;
+              const json = await res.json();
+              return { ...a, lottieData: json };
+            }
+            return a;
+          })
+        );
+        setProcessedList(updated);
+      } catch (err) {
+        console.error("Error fetching Lottie files", err);
+      }
+    };
+
+    if (artistList.length) {
+      fetchLotties();
+    }
+  }, [artistList]);
   return (
     <>
       <Box sx={{ mt: { xs: 4, md: 8 }, mb: { xs: 4, md: 8 } }}>
@@ -164,7 +194,7 @@ export default function Artistslider() {
                     </Box>
                   </SwiperSlide>
                 ))
-              : artistList.map((artist) => (
+              : processedList.map((artist) => (
                   <SwiperSlide key={artist.ArtistMasterid}>
                     <Box textAlign="center">
                       <Link
@@ -184,19 +214,36 @@ export default function Artistslider() {
                             "&:hover": { transform: "scale(1.01)" },
                           }}
                         >
-                          <img
-                            src={artist.ArtistImage || images.nofound}
-                            alt={artist.ArtistName}
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              objectFit: "cover",
-                            }}
-                            onError={(e) => {
-                              e.target.onerror = null;
-                              e.target.src = images.nofound;
-                            }}
-                          />
+                          {isJsonFile(artist.ArtistImage) ? (
+                            artist.lottieData ? (
+                              <Lottie
+                                animationData={artist.lottieData}
+                                loop
+                                style={{ width: "100%", height: "100%" }}
+                              />
+                            ) : (
+                              <Skeleton
+                                variant="circular"
+                                width="100%"
+                                height="100%"
+                                animation="wave"
+                              />
+                            )
+                          ) : (
+                            <img
+                              src={artist.ArtistImage || images.nofound}
+                              alt={artist.ArtistName}
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                              }}
+                              onError={(e) => {
+                                e.target.onerror = null;
+                                e.target.src = images.nofound;
+                              }}
+                            />
+                          )}
                         </Box>
                       </Link>
                       <Typography mt={1} fontSize="0.9rem">

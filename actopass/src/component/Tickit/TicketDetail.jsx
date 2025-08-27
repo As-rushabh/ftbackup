@@ -12,10 +12,10 @@ import {
   AccordionDetails,
   Link,
   Skeleton,
-  Grid
+  Grid,
 } from "@mui/material";
 
-import { useParams, useLocation } from "react-router-dom";
+import { useParams, useLocation, useNavigate } from "react-router-dom";
 import React from "react";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
@@ -29,8 +29,10 @@ import EventIcon from "@mui/icons-material/Event";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import SponsorCarousel from "./SponsorCarousel";
+import { generateSlug } from "../../utils/generateSlug";
 
 export default function TicketDetail() {
+  const navigate = useNavigate();
   const { BookTicketid } = useParams();
   const location = useLocation();
   const EventMasterid = location.state?.EventMasterid;
@@ -101,6 +103,8 @@ export default function TicketDetail() {
     CityName,
     SubDetails,
     BookingTicketQty,
+
+    SubBannerDeatils,
     ICON,
   } = ticketDetail;
 
@@ -465,6 +469,54 @@ export default function TicketDetail() {
       {/* sponser */}
 
       <SponsorCarousel eventId={EventMasterid} />
+
+      {/* Sponsor Static Banner Section */}
+      <Box mt={4}>
+        <Typography
+          variant="h6"
+          fontWeight="bold"
+          gutterBottom
+          sx={{ color: "#333" }}
+        >
+          Sponsors
+        </Typography>
+        <Grid container spacing={2}>
+          {SubBannerDeatils?.map((banner) => (
+            <Grid
+              size={{ xs: 6, sm: 4, md: 3 }}
+              key={banner.EventMaster_Bannerid}
+            >
+              <Card
+                sx={{
+                  borderRadius: 2,
+                  boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+                  overflow: "hidden",
+                  transition: "transform 0.2s",
+                  "&:hover": { transform: "scale(1.05)" },
+                }}
+                onClick={() =>
+                  navigate(
+                    `/sponsor/${banner.EventMaster_Bannerid}/${generateSlug(
+                      banner.BannerTitle || "sponsor Details"
+                    )}`
+                  )
+                }
+              >
+                <CardMedia
+                  component="img"
+                  image={banner.EventMaster_BannerImage}
+                  alt={`Banner ${banner.EventMaster_Bannerid}`}
+                  sx={{
+                    width: "100%",
+                    height: 150,
+                    objectFit: "cover",
+                  }}
+                />
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
     </Container>
   );
 }

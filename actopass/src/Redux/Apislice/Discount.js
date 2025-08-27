@@ -45,8 +45,24 @@ export const discountApi = api.injectEndpoints({
         },
       }),
     }),
+
+    //  GET: Single Discount
+    getSingleDiscount: builder.query({
+      query: ({
+        eventMasterId,
+        promoCode,
+        totalPrice,
+        TotalTicketQty,
+        mobileNo,
+      }) =>
+        `gateway/discount/single/${eventMasterId}/${promoCode}/${totalPrice}/${TotalTicketQty}?MobileNo=${mobileNo}`,
+    }),
   }),
 });
 
-export const { useApplyDiscountMutation, useGetUpcomingDiscountsQuery } =
-  discountApi;
+export const {
+  useApplyDiscountMutation,
+  useGetUpcomingDiscountsQuery,
+  useGetSingleDiscountQuery,
+  useLazyGetSingleDiscountQuery,
+} = discountApi;
