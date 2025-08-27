@@ -28,18 +28,18 @@ export default function App() {
     updateTracking();
   }, []);
 
-  useEffect(() => {
-    if (!isAuthenticated) {
-      const storedUser = localStorage.getItem("user");
-      if (storedUser) {
-        try {
-          dispatch(setUser(JSON.parse(storedUser)));
-        } catch (e) {
-          console.error("Invalid user data in localStorage", e);
-        }
-      }
-    }
-  }, [dispatch, isAuthenticated]);
+  // useEffect(() => {
+  //   if (!isAuthenticated) {
+  //     const storedUser = localStorage.getItem("user");
+  //     if (storedUser) {
+  //       try {
+  //         dispatch(setUser(JSON.parse(storedUser)));
+  //       } catch (e) {
+  //         console.error("Invalid user data in localStorage", e);
+  //       }
+  //     }
+  //   }
+  // }, [dispatch, isAuthenticated]);
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");

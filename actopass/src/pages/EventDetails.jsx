@@ -66,6 +66,7 @@ import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import { setTrackingId } from "../Redux/Slice/trackingSlice";
 import { useDispatch } from "react-redux";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { setBookingFlowData } from "../Redux/Slice/bookingSlice";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -84,11 +85,7 @@ function AboutEvent({ text }) {
 
   return (
     <Box>
-      <Typography
-        variant="h6"
-        fontWeight={600}
-        gutterBottom
-      >
+      <Typography variant="h6" fontWeight={600} gutterBottom>
         Description
       </Typography>
 
@@ -110,11 +107,10 @@ function AboutEvent({ text }) {
   );
 }
 export default function EventDetails() {
+  const navigates = useNavigate();
+  const themes = useTheme();
+  const isMobile = useMediaQuery(themes.breakpoints.down("sm"));
 
-    const navigates = useNavigate();
-    const themes = useTheme();
-    const isMobile = useMediaQuery(themes.breakpoints.down("sm"));
-  
   const [scrolled, setScrolled] = useState(false);
 
   React.useEffect(() => {
@@ -249,7 +245,9 @@ export default function EventDetails() {
     //   "bookingSession",
     //   JSON.stringify({ selectedPass: option, eventData })
     // );
-
+    dispatch(
+      setBookingFlowData({ eventData, selectedPass: option })
+    );
     navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
       state: { selectedPass: option, eventData },
     });
@@ -373,7 +371,6 @@ export default function EventDetails() {
                 }}
               >
                 <ArrowBackIcon fontSize="small" />
-                
               </IconButton>
             )}
 

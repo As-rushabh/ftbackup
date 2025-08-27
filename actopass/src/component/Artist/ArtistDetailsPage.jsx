@@ -25,7 +25,7 @@ const ArtistDetailsPage = () => {
   const [lottieData, setLottieData] = useState(null);
   const { data, isLoading, error } = useGetartistQuery({
     page: pageIndex,
-    limit: 10,
+    limit: 50,
   });
   const handleImageLoad = () => {
     setIsImageLoading(false);

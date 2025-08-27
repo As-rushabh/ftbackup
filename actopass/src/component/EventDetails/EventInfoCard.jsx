@@ -43,7 +43,7 @@ export default function EventInfoCard({
           backgroundColor: "#fff",
           border: `1px solid ${theme.palette.divider}`,
           position: "relative",
-          display: { xs: "none", sm: "none", md: "block" }, // Hide on mobile
+          display: { xs: "none", sm: "none", md: "block" }, 
         }}
       >
         <Stack spacing={2}>
@@ -87,7 +87,7 @@ export default function EventInfoCard({
             </Typography>
           </Box>
 
-          {/* ✅ Book Now button inside Paper for Desktop */}
+          {/*  Book Now button inside Paper for Desktop */}
           <Box>
             <Button
               variant="contained"
@@ -113,7 +113,7 @@ export default function EventInfoCard({
         </Stack>
       </Paper>
 
-      {/* ✅ Floating Button for Mobile only */}
+      {/*  Floating Button for Mobile only */}
       {isMobile && (
         <Box
           sx={{

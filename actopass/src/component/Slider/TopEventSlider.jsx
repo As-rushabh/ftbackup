@@ -58,13 +58,13 @@ export default function ActopassProducts() {
             loopFillGroupWithBlank={false}
             spaceBetween={20}
             grabCursor={true}
-            breakpoints={{
-              320: { slidesPerView: 1 },
-              480: { slidesPerView: 2, slidesPerGroup: 1 },
-              768: { slidesPerView: 3, slidesPerGroup: 2 },
-              1024: { slidesPerView: 3, slidesPerGroup: 2 },
-              1440: { slidesPerView: 5, slidesPerGroup: 2 },
-            }}
+            // breakpoints={{
+            //   320: { slidesPerView: 1 },
+            //   480: { slidesPerView: 2, slidesPerGroup: 1 },
+            //   768: { slidesPerView: 3, slidesPerGroup: 2 },
+            //   1024: { slidesPerView: 3, slidesPerGroup: 2 },
+            //   1440: { slidesPerView: 5, slidesPerGroup: 2 },
+            // }}
             className={mycss.asSliderSwiper}
           >
             {products.map((product, index) => (
