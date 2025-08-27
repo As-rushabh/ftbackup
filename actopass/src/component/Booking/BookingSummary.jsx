@@ -102,8 +102,6 @@ const BookingSummary = () => {
   useEffect(() => {
     if (!bookingData) {
       navigate(`/event/${eventMasterId}/booking-flow`, { replace: true });
-    } else {
-      navigate("/");
     }
   }, [bookingData, navigate, eventMasterId]);
 
