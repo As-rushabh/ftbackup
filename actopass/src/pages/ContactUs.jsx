@@ -193,16 +193,28 @@ export default function ContactUs() {
                 <Phone sx={{ mr: 1, color: theme.palette.primary.main }} />
                 <Typography
                   variant="body1"
-                  fontWeight={500}
-                  color="text.primary"
+                  color="text.darker"
+                  // fontWeight="600"
+                  component="a"
+                  href="tel:+919898953581"
+                  sx={{
+                    textDecoration: "none",
+                    color: "inherit",
+                    "&:hover": {
+                      color: "text.darker", // Optional hover color
+                    },
+                  }}
                 >
-                  <Link
+                  {/* <Link
                     href="tel:+919898953581"
-                    target="_blank"
-                    style={{ color: "black", textDecoration: "none" }}
-                  >
-                    +91 98989 53581
-                  </Link>
+                    style={{
+                      color: "black",
+                      textDecoration: "none",
+                      cursor: "pointer",
+                    }}
+                  > */}
+                  +91 98989 53581
+                  {/* </Link> */}
                 </Typography>
               </Box>
 
@@ -211,16 +223,28 @@ export default function ContactUs() {
                 <Email sx={{ mr: 1, color: theme.palette.primary.main }} />
                 <Typography
                   variant="body1"
-                  fontWeight={500}
-                  color="text.primary"
+                  color="text.darker"
+                  // fontWeight="600"
+                  component="a"
+                  href="mailto:info@fastticket.live"
+                  sx={{
+                    textDecoration: "none",
+                    color: "inherit",
+                    "&:hover": {
+                      color: "text.darker", // Optional hover color
+                    },
+                  }}
                 >
-                  <Link
+                  {/* <Link
                     href="mailto:info@fastticket.live"
-                    target="_blank"
-                    style={{ color: "black", textDecoration: "none" }}
-                  >
-                    info@fastticket.live
-                  </Link>
+                    style={{
+                      color: "black",
+                      textDecoration: "none",
+                      cursor: "pointer",
+                    }}
+                  > */}
+                  info@fastticket.live
+                  {/* </Link> */}
                 </Typography>
               </Box>
 
@@ -243,14 +267,14 @@ export default function ContactUs() {
                 />
                 <Box>
                   <Typography
-                    variant="subtitle2"
-                    fontWeight={600}
+                    variant="body1"
+                    // fontWeight={600}
                     color="text.primary"
                     sx={{ mb: 0.5 }}
                   >
                     Opening Hours:
                   </Typography>
-                  <Typography variant="body2" color="text.primary">
+                  <Typography variant="body1" color="text.primary">
                     Mon to Fri: 10:00 AM – 06:00 PM
                   </Typography>
                 </Box>

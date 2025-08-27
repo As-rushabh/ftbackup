@@ -1,33 +1,18 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Box, useMediaQuery } from "@mui/material";
-import { motion } from "framer-motion";
-import desktopLoader from "../../images/Loader/FT_Ani_web.mp4";
-import mobileLoader from "../../images/Loader/FT_Ani_light.mp4";
+import desktopLoader from "../../images/Loader/FT_Ani_web.mp4"; // Desktop video
+import mobileLoader from "../../images/Loader/FT_Ani_light.mp4"; // Mobile video
 
 const Loader = ({ children }) => {
   const [loading, setLoading] = useState(true);
-  const [alreadyPlayed, setAlreadyPlayed] = useState(false);
-  const isMobile = useMediaQuery("(max-width:768px)");
+  const isMobile = useMediaQuery("(max-width:768px)"); // Detect mobile or desktop
 
-
-  useEffect(() => {
-    const hasPlayed = localStorage.getItem("loaderPlayed");
-    if (hasPlayed) {
-      setAlreadyPlayed(true);
-      setLoading(false);
-    }
-  }, []);
-
-
+  // Hide loader ONLY when the video finishes
   const handleVideoEnd = () => {
-
-    localStorage.setItem("loaderPlayed", "true");
-
     setLoading(false);
   };
 
-  // ✅ Show loader only on first visit
-  if (!alreadyPlayed && loading) {
+  if (loading) {
     return (
       <Box
         sx={{
@@ -39,21 +24,19 @@ const Loader = ({ children }) => {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          backgroundColor: "#000",
+          backgroundColor: "#000", // Match video background
           zIndex: 9999,
-          overflow: "hidden",
         }}
       >
-        <motion.video
-          key={isMobile ? "mobile" : "desktop"}
+        <video
           src={isMobile ? mobileLoader : desktopLoader}
           autoPlay
           muted
           playsInline
-          onEnded={handleVideoEnd}
+          onEnded={handleVideoEnd} // Loader hides ONLY after video finishes
           style={{
-            width: "100vw",
-            height: "100vh",
+            width: "100%",
+            height: "100%",
             objectFit: "cover",
           }}
         />

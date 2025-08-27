@@ -42,7 +42,10 @@ export default function PopupButton({ heading, subheading }) {
       {/* Trigger Button */}
       <button
         className={styles["khelaiya-popup-btn"]}
-        onClick={() => setOpen(true)}
+        onClick={(e) => {
+          e.currentTarget.blur(); // 👈 Prevent focus conflict
+          setOpen(true);
+        }}
       >
         Join as a Khelaiya!
       </button>
@@ -63,7 +66,7 @@ export default function PopupButton({ heading, subheading }) {
       >
         <DialogTitle sx={{ py: 3, textAlign: "center" }}>
           <Typography
-            variant="h5"
+            component="div" // ✅ Prevents rendering <h5>/<h6> inside <h2>
             sx={{
               fontFamily: "baltster !important",
               typography: { xs: "h6", sm: "h6", md: "h5" },
@@ -71,7 +74,12 @@ export default function PopupButton({ heading, subheading }) {
           >
             {heading}
           </Typography>
-          <Typography variant="subtitle1" color="#000">
+
+          <Typography
+            variant="subtitle1"
+            color="#000"
+            component="p" // ✅ Makes subtitle render as <p>, avoiding nesting issues
+          >
             {subheading}
           </Typography>
 

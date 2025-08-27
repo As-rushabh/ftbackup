@@ -70,7 +70,7 @@ export default function Footer() {
           </Grid>
 
           {/* Legal */}
-          <Grid size={{ xs: 6, sm: 4, md: 3 }}>
+          <Grid size={{ xs: 6, sm: 3, md: 3 }}>
             <Typography
               variant="h6"
               fontWeight="bold"
@@ -100,7 +100,7 @@ export default function Footer() {
           </Grid>
 
           {/* Download & Payments */}
-          <Grid size={{ xs: 12, sm: 5, md: 4 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Typography
               variant="h6"
               fontWeight="bold"
@@ -116,6 +116,7 @@ export default function Footer() {
             <Box
               sx={{
                 display: "flex",
+                flexWrap: "wrap",
                 justifyContent: { xs: "center", sm: "left", md: "flex-start" },
                 gap: 1,
                 mb: 2,
@@ -207,13 +208,24 @@ export default function Footer() {
             />
           </Box>{" "}
           by{" "}
-          <Link
-            href="https://actoscript.com/"
-            target="_blank"
-            style={{ color: "#000", textDecoration: "none" }}
+          <Box
+            onClick={() =>
+              window.open(
+                "https://actoscript.com/",
+                "_blank",
+                "noopener,noreferrer"
+              )
+            }
+            sx={{
+              color: "#000",
+              textDecoration: "none",
+              cursor: "pointer",
+              display: "inline-block",
+              "&:hover": { textDecoration: "underline" },
+            }}
           >
             Actoscript | A Right Click
-          </Link>
+          </Box>
         </Typography>
 
         <Box sx={{ mt: 0, mb: 3 }}>

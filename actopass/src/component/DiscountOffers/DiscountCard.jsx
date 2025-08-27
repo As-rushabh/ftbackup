@@ -18,6 +18,7 @@ import DiscountIcon from "@mui/icons-material/LocalOffer";
 import InfoIcon from "@mui/icons-material/Info";
 import { theme } from "../../utils/Fonts";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
+import TermsAndConditions from "./TermsAndConditions";
 
 const getDiscountLabel = (offer) => {
   if (offer.DiscountValueType === "Percentage") {
@@ -130,7 +131,7 @@ const DiscountCard = ({ offer }) => {
               <LocalOfferIcon
                 sx={{
                   fontSize: { xs: 16, sm: 18, md: 18 },
-                  color: "action.active",
+                  color: "text.darker",
                 }}
               />
               <Box
@@ -143,8 +144,8 @@ const DiscountCard = ({ offer }) => {
               >
                 <Typography
                   variant="body2"
-                  sx={{ fontSize: { xs: "12px" } }}
-                  color="text.secondary"
+                  sx={{ fontSize: { xs: "12px" }, fontWeight: "800" }}
+                  color="text.darker"
                 >
                   Code:
                 </Typography>
@@ -171,20 +172,20 @@ const DiscountCard = ({ offer }) => {
             <CalendarMonthIcon
               sx={{
                 fontSize: { xs: 16, sm: 18, md: 18 },
-                color: "action.active",
+                color: "text.darker",
               }}
             />
             <Typography
               variant="body2"
-              color="text.secondary"
-              sx={{ fontSize: { xs: "12px" } }}
+              color="text.darker"
+              sx={{ fontSize: { xs: "12px" }, fontWeight: "800" }}
             >
               {dayjs(ActiveDate).format("DD MMM YYYY")}
             </Typography>
           </Stack>
 
           {/* View Terms & Conditions */}
-          <Stack
+          {/* <Stack
             direction="row"
             spacing={1}
             alignItems="center"
@@ -203,7 +204,7 @@ const DiscountCard = ({ offer }) => {
             />
             <Typography
               variant="body2"
-              color="text.secondary"
+              color="text.darker"
               noWrap={isMobile} // ellipsis only on mobile
               sx={{
                 ...(isMobile && {
@@ -216,6 +217,25 @@ const DiscountCard = ({ offer }) => {
             >
               View Terms & Conditions
             </Typography>
+          </Stack> */}
+          <Stack
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            sx={{
+              mt: 0.5,
+              cursor: "pointer",
+              // "&:hover": { textDecoration: "underline" },
+            }}
+            onClick={(e) => e.stopPropagation()} // prevent card click navigation
+          >
+            <TermsAndConditions
+              variant="body2"
+              color="text.darker"
+              noWrap={isMobile}
+              termsHtml={String(TermsConditions || "")}
+              description={String(Description || "")}
+            />
           </Stack>
         </Stack>
       </CardContent>

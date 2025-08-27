@@ -48,7 +48,6 @@ const AppBreadcrumbs = () => {
     "ticket-details": "Ticket Details",
     "booking-flow": "Booking Flow",
     "booking-summary": "Booking Summary",
-    // add both variants to be safe
     bookingsummary: "Booking Summary",
     search: "Search",
     "discounts-offers": "Offers",
@@ -132,17 +131,79 @@ const AppBreadcrumbs = () => {
             </Link>
 
             {pathnames.map((value, index) => {
+              // 🎯 Special handling for artist & organizer detail pages: /artist/:id/:slug or /organizer/:id/:slug
+              if (
+                pathnames[0] === "artist" ||
+                pathnames[0] === "organizer" ||
+                pathnames[0] === "sponsor"
+              ) {
+                if (index === pathnames.length - 1) {
+                  return (
+                    <Typography
+                      key={value}
+                      sx={{
+                        fontWeight: 400,
+                        color: theme.palette.primary.dark,
+                      }}
+                    >
+                      {formatSegment(value)}
+                    </Typography>
+                  );
+                }
+                return null;
+              }
+
+              // 🔹 Special handling for booking summary pages
+              if (
+                pathnames[0] === "event" &&
+                pathnames[1] === "bookingsummary"
+              ) {
+                const eventMasterId = pathnames[2];
+
+                // ✅ Make "Event" clickable → /event/:eventMasterId
+                if (index === 0) {
+                  return (
+                    <Link
+                      key="event"
+                      component={RouterLink}
+                      to={`/event/${eventMasterId}`}
+                      underline="hover"
+                      sx={{
+                        fontWeight: 400,
+                        color: theme.palette.text.secondary,
+                        "&:hover": { color: theme.palette.primary.dark },
+                      }}
+                    >
+                      Event Detail
+                    </Link>
+                  );
+                }
+
+                // ✅ "Booking Summary" → non-clickable
+                if (index === 1) {
+                  return (
+                    <Typography
+                      key="bookingsummary"
+                      sx={{
+                        fontWeight: 400,
+                        color: theme.palette.primary.dark,
+                      }}
+                    >
+                      Booking Summary
+                    </Typography>
+                  );
+                }
+
+                // ✅ Hide eventMasterId in breadcrumbs
+                return null;
+              }
+
               // 🔹 Skip ID segments for these patterns
               if (
-                (pathnames[0] === "artist" && index === 1) || // /artist/:id
-                (pathnames[0] === "organizer" && index === 1) || // /organizer/:id
-                (pathnames[0] === "sponsor" && index === 1) || // /sponsor/:id
+                (pathnames[0] === "sponsor" && index === 1) ||
                 (pathnames[0] === "your-orders" &&
                   pathnames[1] === "ticket-details" &&
-                  index === 2) || // /your-orders/ticket-details/:BookTicketid
-                (pathnames[0] === "event" &&
-                  pathnames[1] === "bookingsummary" &&
-                  index === 2) // /event/bookingsummary/:eventMasterId → hide ID
+                  (index === 1 || index === 2))
               ) {
                 return null;
               }
@@ -154,16 +215,10 @@ const AppBreadcrumbs = () => {
 
               // 🔹 Non-clickable pages
               const isSpecialPage =
-                pathnames[0] === "artist" ||
-                pathnames[0] === "organizer" ||
                 pathnames[0] === "services" ||
                 pathnames[0] === "sponsor" ||
                 (pathnames[0] === "your-orders" &&
                   pathnames[1] === "ticket-details" &&
-                  index === 1) ||
-                // Only make "Booking Summary" (index 1) non-clickable; keep "Event" (index 0) clickable
-                (pathnames[0] === "event" &&
-                  pathnames[1] === "bookingsummary" &&
                   index === 1);
 
               if (isLast || isSpecialPage) {
@@ -171,7 +226,7 @@ const AppBreadcrumbs = () => {
                   <Typography
                     key={to}
                     sx={{
-                      fontWeight: isLast ? 400 : 400,
+                      fontWeight: 400,
                       color: isLast
                         ? theme.palette.primary.dark
                         : theme.palette.text.secondary,

@@ -82,7 +82,15 @@ const FounderSection = () => {
             <Divider sx={{ my: 3 }} />
 
             <Box sx={{ display: "flex", gap: 4, alignItems: "center" }}>
-              <img src={images.Companys} alt="Actoscript" height={60} />
+              <img
+                src={images.Companys}
+                alt="Actoscript"
+                style={{
+                  width: "max-content",
+                  maxWidth: "100%",
+                  height: "auto",
+                }}
+              />
             </Box>
           </Grid>
         </Grid>

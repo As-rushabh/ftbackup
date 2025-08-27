@@ -43,14 +43,36 @@ const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
       sx={{
         cursor: "pointer",
         width: "fit-content",
-        "&:hover": {
-          textDecoration: "underline",
-          color: theme.palette.primary.dark,
-        },
+        // "&:hover": {
+        //   textDecoration: "underline",
+        //   color: theme.palette.primary.dark,
+        // },
       }}
     >
-      <InfoIcon color="" fontSize="small" />
-      <Typography variant="body2" color="text">
+      <InfoIcon
+        color="primary"
+        fontSize="small"
+        sx={{
+          fontSize: { xs: 16, sm: 18, md: 18 },
+          color: "primary.main",
+        }}
+      />
+      <Typography
+        variant="body2"
+        color="primary.main"
+        sx={{
+          fontSize: { xs: "12px", md: "12px" },
+          fontWeight: 800,
+          textDecoration: "underline",
+          // Ellipsis only on mobile
+          overflow: { xs: "hidden", md: "visible" },
+          whiteSpace: { xs: "nowrap", md: "normal" },
+          textOverflow: { xs: "ellipsis", md: "unset" },
+          display: "block",
+          maxWidth: { xs: "120px", md: "none" }, // adjust width for mobile ellipsis
+          cursor: "pointer",
+        }}
+      >
         View Terms & Conditions
       </Typography>
     </Stack>
@@ -61,7 +83,9 @@ const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
       {isMobile ? (
         termsTrigger
       ) : (
-          termsTrigger
+        <Tooltip title={plainText} arrow>
+          {termsTrigger}
+        </Tooltip>
       )}
 
       <Dialog

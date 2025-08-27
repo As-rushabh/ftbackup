@@ -70,7 +70,7 @@ export default function About() {
               sx={{
                 position: "absolute",
                 bottom: "-90px",
-                width: "3%",
+                width: {xs: "10%", sm: "5%", md: "3%" },
                 top: "15px",
               }}
             />

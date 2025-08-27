@@ -76,25 +76,20 @@ const FooterBanner = () => {
               <Typography variant="body2" color="text.darker" fontWeight="600">
                 Have questions? Reach out to us anytime
               </Typography>
-              <Link
+              <Stack
+                component="a"
                 href="https://wa.me/919898953581"
                 target="_blank"
                 rel="noopener noreferrer"
+                direction="row"
+                alignItems="center"
+                spacing={1}
+                justifyContent="center"
+                sx={{ cursor: "pointer", textDecoration: "none" }}
               >
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  spacing={1}
-                  justifyContent="center"
-                >
-                  <BsWhatsapp size={30} color="#25D366" />
-                  <img
-                    style={{ cursor: "pointer" }}
-                    src={images.chatonline}
-                    alt="chatonline"
-                  />
-                </Stack>
-              </Link>
+                <BsWhatsapp size={30} color="#25D366" />
+                <img src={images.chatonline} alt="chatonline" />
+              </Stack>
             </Stack>
           </Grid>
 
@@ -114,7 +109,20 @@ const FooterBanner = () => {
               <Typography variant="body2" color="text.darker" fontWeight="600">
                 We’re here to help, Call us now
               </Typography>
-              <Typography variant="body2" color="text.darker" fontWeight="600">
+              <Typography
+                variant="body2"
+                color="text.darker"
+                fontWeight="600"
+                component="a"
+                href="tel:+919898953581"
+                sx={{
+                  textDecoration: "none",
+                  color: "inherit",
+                  "&:hover": {
+                    color: "text.darker", // Optional hover color
+                  },
+                }}
+              >
                 +91 98989 53581
               </Typography>
               <Typography variant="body2" color="text.darker" fontWeight="600">
