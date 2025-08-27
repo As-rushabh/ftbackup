@@ -92,20 +92,21 @@ export default function Mainslider() {
       <Box sx={{ width: "100%", margin: "0 auto" }}>
         <Box className={styles.sliderWrapper}>
           <Swiper
-            modules={[Navigation, Keyboard, Pagination]}
+            modules={[Navigation, Keyboard, Pagination, Autoplay]} // ✅ Added Autoplay
             keyboard={{ enabled: true }}
             autoplay={{
-              delay: 5000,
+              delay: 2000,
               disableOnInteraction: false,
             }}
             spaceBetween={20}
             centeredSlides={true}
-            loop={true}
+            // loop={true}  
             pagination={{
               clickable: true,
               dynamicBullets: true,
             }}
             slidesPerView={1}
+            speed={1000}
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
               setIsSwiperReady(true);
