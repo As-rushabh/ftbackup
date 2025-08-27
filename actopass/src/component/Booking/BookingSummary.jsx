@@ -925,11 +925,11 @@ const BookingSummary = () => {
                       fontWeight="bold"
                       color={theme.palette.primary.main}
                     >
-                      &nbsp;{totalTickets}
+                      &nbsp;{totalTickets} Tickets
                     </Typography>
-                    <Typography variant="caption" color="text.primary">
+                    {/* <Typography variant="caption" color="text.primary">
                       Tickets
-                    </Typography>
+                    </Typography> */}
                   </Box>
                   <Typography variant="subtitle1" fontWeight="bold">
                     {bookingData.eventName}
