@@ -205,7 +205,7 @@ function TicketCard({ ticket }) {
                             fontSize: { xs: "13px", sm: "15px" },
                           }}
                         >
-                          {item.TicketType}
+                          {item.TicketName}
                         </Typography>
                       </Box>
                       <Typography
