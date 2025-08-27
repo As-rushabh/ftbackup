@@ -1,6 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
+  eventData: null,
+  selectedPass: null,
   bookingData: null,
   paymentPayload: null,
   passType: null,
@@ -11,6 +13,11 @@ const bookingSlice = createSlice({
   name: "booking",
   initialState,
   reducers: {
+    setBookingFlowData: (state, action) => {
+      const { eventData, selectedPass } = action.payload;
+      state.eventData = eventData;
+      state.selectedPass = selectedPass;
+    },
     setBookingData: (state, action) => {
       state.bookingData = action.payload;
     },
@@ -30,14 +37,20 @@ const bookingSlice = createSlice({
     clearBookingData: (state) => {
       state.bookingData = null;
     },
+    clearBookingFlowData: (state) => {
+      state.eventData = null;
+      state.selectedPass = null;
+    },
   },
 });
 
 export const {
+  setBookingFlowData,
   setBookingData,
   setPaymentInitResponse,
   clearPaymentInitResponse,
   clearBookingData,
+  clearBookingFlowData,
 } = bookingSlice.actions;
 
 export default bookingSlice.reducer;

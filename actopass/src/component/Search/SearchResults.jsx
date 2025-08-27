@@ -14,26 +14,45 @@ import {
   Divider,
   useTheme,
   useMediaQuery,
+  Fade,
+  InputAdornment,
+  ClickAwayListener,
+  SwipeableDrawer,
+  alpha,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import CloseIcon from "@mui/icons-material/Close";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useSearchEventsAndCitiesQuery } from "../../Redux/Apislice/Search";
 
+// Mobile-optimized SearchBox component
 export default function SearchBox({ navigate, onClose }) {
   const [keyword, setKeyword] = useState("");
   const [showResults, setShowResults] = useState(false);
   const wrapperRef = useRef();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isTablet = useMediaQuery(theme.breakpoints.between("sm", "md"));
 
   const inputRef = useRef(null);
+
   useEffect(() => {
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
+    // Focus input when component mounts
+    setTimeout(() => {
+      if (inputRef.current) {
+        inputRef.current.focus();
+
+        // For mobile devices, ensure virtual keyboard appears
+        if (isMobile) {
+          inputRef.current.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        }
+      }
+    }, 100);
   }, []);
 
   // API Call
@@ -58,7 +77,6 @@ export default function SearchBox({ navigate, onClose }) {
     setShowResults(false);
     setKeyword("");
 
-    // Close the drawer on mobile after selection
     if (onClose) {
       onClose();
     }
@@ -75,7 +93,6 @@ export default function SearchBox({ navigate, onClose }) {
     setShowResults(false);
     setKeyword("");
 
-    // Close the drawer on mobile
     if (onClose) {
       onClose();
     }
@@ -86,263 +103,335 @@ export default function SearchBox({ navigate, onClose }) {
   const handleClearSearch = () => {
     setKeyword("");
     setShowResults(false);
+    inputRef.current.focus();
+  };
+
+  const handleClose = () => {
+    setShowResults(false);
+    setKeyword("");
+    if (onClose) onClose();
+  };
+
+  // Calculate appropriate number of columns based on screen size
+  const getGridColumns = () => {
+    if (isMobile) return 2;
+    if (isTablet) return 3;
+    return 4;
+  };
+
+  // Calculate items to show based on screen size
+  const itemsToShow = () => {
+    if (isMobile) return 4;
+    if (isTablet) return 6;
+    return 8;
   };
 
   return (
     <Box
-      ref={wrapperRef}
       sx={{
-        position: "relative",
-        width: "100%",
-        maxWidth: 800,
-        height: isMobile ? "100%" : "auto",
-        p: isMobile ? 2 : 0,
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        bgcolor: "background.paper",
       }}
     >
-      {/* Search Input with Close Button for Mobile */}
-      <Box sx={{ display: "flex", alignItems: "center", mb: isMobile ? 2 : 0 }}>
+      {/* Search Header - Sticky for mobile */}
+      <Box
+        sx={{
+          p: 2,
+          display: "flex",
+          alignItems: "center",
+          gap: 1,
+          borderBottom: 1,
+          borderColor: "divider",
+          position: "sticky",
+          top: 0,
+          bgcolor: "background.paper",
+          zIndex: 10,
+        }}
+      >
+        {isMobile && (
+          <IconButton onClick={handleClose} sx={{ mr: 1 }} aria-label="Go back">
+            <ArrowBackIcon />
+          </IconButton>
+        )}
         <TextField
           fullWidth
           variant="outlined"
-          placeholder="Search events..."
+          placeholder="Search events, cities..."
           value={keyword}
           onChange={handleSearch}
           onFocus={() => keyword && setShowResults(true)}
           inputRef={inputRef}
           InputProps={{
             startAdornment: (
-              <SearchIcon sx={{ color: "action.active", mr: 1 }} />
+              <InputAdornment position="start">
+                <SearchIcon sx={{ color: "text.secondary" }} />
+              </InputAdornment>
+            ),
+            endAdornment: keyword && (
+              <InputAdornment position="end">
+                <IconButton
+                  aria-label="Clear search"
+                  onClick={handleClearSearch}
+                  edge="end"
+                  size="small"
+                >
+                  <CloseIcon fontSize="small" />
+                </IconButton>
+              </InputAdornment>
             ),
             sx: {
               borderRadius: 2,
-              backgroundColor: "background.paper",
+              backgroundColor: "action.hover",
+              "& .MuiOutlinedInput-notchedOutline": {
+                border: "none",
+              },
             },
           }}
           sx={{
             "& .MuiOutlinedInput-root": {
-              "& fieldset": {
-                borderColor: "divider",
-              },
-              "&:hover fieldset": {
-                borderColor: "primary.main",
-              },
-              "&.Mui-focused fieldset": {
-                borderColor: "primary.main",
-                boxShadow: "0 0 0 2px rgba(25, 118, 210, 0.2)",
+              "&.Mui-focused": {
+                backgroundColor: "background.paper",
+                boxShadow: (theme) =>
+                  `0 0 0 2px ${alpha(theme.palette.primary.main, 0.2)}`,
               },
             },
           }}
         />
-
-        {isMobile && (
-          <IconButton
-            onClick={onClose}
-            sx={{ ml: 1 }}
-            aria-label="Close search"
-          >
+        {!isMobile && (
+          <IconButton onClick={handleClose} aria-label="Close search">
             <CloseIcon />
           </IconButton>
         )}
       </Box>
 
-      {/* Results Dropdown */}
-      {showResults && keyword && (
-        <Paper
-          elevation={4}
-          sx={{
-            position: isMobile ? "static" : "absolute",
-            top: isMobile ? "auto" : "110%",
-            left: 0,
-            right: 0,
-            zIndex: 1200,
-            borderRadius: 2,
-            overflow: "hidden",
-            maxHeight: isMobile ? "calc(100% - 80px)" : "80vh",
-            overflowY: "auto",
-            mt: isMobile ? 2 : 0,
-          }}
-        >
-          {/* Header */}
-          <Box
-            sx={{
-              p: 2,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              bgcolor: "background.paper",
-              borderBottom: "1px solid",
-              borderColor: "divider",
-            }}
-          >
-            <Typography
-              variant="h6"
-              sx={{ display: "flex", alignItems: "center" }}
-            >
-              <SearchIcon sx={{ mr: 1 }} />
-              Search Results
-            </Typography>
-            <IconButton onClick={() => setShowResults(false)}>
-              <CloseIcon />
-            </IconButton>
+      {/* Results Area */}
+      <Box
+        sx={{
+          flex: 1,
+          overflow: "auto",
+          p: isMobile ? 1 : 2,
+          pt: 1,
+        }}
+      >
+        {isLoading && (
+          <Box sx={{ display: "flex", justifyContent: "center", p: 4 }}>
+            <CircularProgress />
           </Box>
+        )}
 
-          {/* Loading State */}
-          {isLoading && (
-            <Box sx={{ p: 4, display: "flex", justifyContent: "center" }}>
-              <CircularProgress />
-            </Box>
-          )}
+        {!isLoading && showResults && keyword && (
+          <>
+            {results.length > 0 ? (
+              <>
+                <Typography
+                  variant="subtitle2"
+                  color="text.secondary"
+                  sx={{ mb: 2, px: 1 }}
+                >
+                  {results.length} result{results.length !== 1 ? "s" : ""} found
+                </Typography>
 
-          {/* Results */}
-          {!isLoading && results.length > 0 ? (
-            <>
-              <Grid container spacing={2} sx={{ p: 2 }}>
-                {results.slice(0, isMobile ? 4 : 6).map((item) => (
-                  <Grid size={{ xs: 6, sm: 4, md: 4 }} key={item.EventMasterid}>
-                    <Card
-                      onClick={() => handleCardClick(item)}
-                      sx={{
-                        height: "100%",
-                        display: "flex",
-                        flexDirection: "column",
-                        transition: "all 0.2s ease",
-                        cursor: "pointer",
-                        "&:hover": {
-                          transform: "translateY(-4px)",
-                          boxShadow: 6,
-                        },
-                      }}
+                <Grid container spacing={isMobile ? 1 : 2}>
+                  {results.slice(0, itemsToShow()).map((item) => (
+                    <Grid
+                      size={{ xs: 6, sm: 6, md: 4 }}
+                      key={item.EventMasterid}
                     >
-                      <CardMedia
-                        component="img"
-                        height={
-                          isMobile
-                            ? "max-content"
-                            : { xs: 160, sm: 200, md: 240 }
-                        }
-                        image={item.EventMainImage}
-                        alt={item.EventName}
-                        sx={{ objectFit: "cover" }}
-                      />
-                      <CardContent
+                      <Card
+                        onClick={() => handleCardClick(item)}
                         sx={{
-                          flexGrow: 1,
-                          p: isMobile ? 1 : 2,
-                          pb: isMobile ? "8px !important" : "16px !important",
+                          height: "100%",
                           display: "flex",
                           flexDirection: "column",
-                          gap: isMobile ? 0.8 : 1.2, // Better spacing between elements
+                          cursor: "pointer",
+                          borderRadius: 2,
+                          boxShadow: 1,
+                          transition: "all 0.2s ease-in-out",
+                          "&:hover, &:active": {
+                            transform: "translateY(-2px)",
+                            boxShadow: 4,
+                          },
+                          "&:active": {
+                            transform: "translateY(0)",
+                          },
                         }}
                       >
-                        {/* Event Name */}
-                        <Typography
-                          variant={isMobile ? "body1" : "subtitle1"}
-                          fontWeight={600}
-                          noWrap
-                          sx={{
-                            lineHeight: 1.3,
-                          }}
+                        <CardMedia
+                          component="img"
+                          height={isMobile ? 190 : 200}
+                          image={item.EventMainImage}
+                          alt={item.EventName}
+                          sx={{ objectFit: "cover" }}
+                        />
+                        <CardContent
+                          sx={{ flexGrow: 1, p: isMobile ? 1 : 1.5 }}
                         >
-                          {item.EventName}
-                        </Typography>
-
-                        {/* Location */}
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 0.5,
-                          }}
-                        >
-                          <LocationOnIcon
-                            color="action"
-                            sx={{ fontSize: 18, marginLeft: "-4px" }}
-                          />
                           <Typography
-                            variant="body2"
-                            color="text.secondary"
-                            noWrap
-                            sx={{ lineHeight: 1.4 }}
+                            variant={isMobile ? "body2" : "body1"}
+                            fontWeight={600}
+                            sx={{
+                              display: "-webkit-box",
+                              WebkitLineClamp: 2,
+                              WebkitBoxOrient: "vertical",
+                              overflow: "hidden",
+                              mb: 1,
+                              lineHeight: 1.3,
+                            }}
                           >
-                            {item.CityName}
+                            {item.EventName}
                           </Typography>
-                        </Box>
 
-                        {/* Date */}
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 0.5,
-                          }}
-                        >
-                          <CalendarTodayIcon
-                            color="action"
-                            sx={{ fontSize: 16 }}
-                          />
-                          <Typography
-                            variant="body2"
-                            color="text.secondary"
-                            sx={{ lineHeight: 1.4 }}
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              mb: 0.5,
+                            }}
                           >
-                            {new Date(item.UpcomingDate).toLocaleDateString(
-                              "en-IN",
-                              {
-                                day: "numeric",
-                                month: "short",
-                                year: "numeric",
-                              }
-                            )}
-                          </Typography>
-                        </Box>
-                      </CardContent>
-                    </Card>
-                  </Grid>
-                ))}
-              </Grid>
+                            <LocationOnIcon
+                              sx={{
+                                fontSize: 16,
+                                color: "text.secondary",
+                                mr: 0.5,
+                              }}
+                            />
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                              noWrap
+                            >
+                              {item.CityName}
+                            </Typography>
+                          </Box>
 
-              {/* View All Button */}
-              {results.length > (isMobile ? 4 : 6) && (
-                <>
-                  <Divider />
-                  <Box
-                    sx={{
-                      position: isMobile ? "static" : "sticky",
-                      bottom: 0,
-                      bgcolor: "#fff",
-                      p: 2,
-                      borderTop: "1px solid",
-                      borderColor: "divider",
-                    }}
-                  >
-                    <Button
-                      fullWidth
-                      variant="contained"
-                      onClick={handleViewAll}
-                      sx={{
-                        py: 1.5,
-                        borderRadius: 1,
-                        textTransform: "none",
-                        fontWeight: 600,
-                      }}
-                    >
-                      View All Results ({results.length})
-                    </Button>
-                  </Box>
-                </>
-              )}
-            </>
-          ) : (
-            !isLoading && (
-              <Box sx={{ p: 3, textAlign: "center" }}>
-                <Typography color="text.secondary">
-                  No results found for "{keyword}"
+                          <Box sx={{ display: "flex", alignItems: "center" }}>
+                            <CalendarTodayIcon
+                              sx={{
+                                fontSize: 14,
+                                color: "text.secondary",
+                                mr: 0.5,
+                              }}
+                            />
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                            >
+                              {new Date(item.UpcomingDate).toLocaleDateString(
+                                "en-IN",
+                                {
+                                  day: "numeric",
+                                  month: "short",
+                                  year: "numeric",
+                                }
+                              )}
+                            </Typography>
+                          </Box>
+                        </CardContent>
+                      </Card>
+                    </Grid>
+                  ))}
+                </Grid>
+
+                {results.length > itemsToShow() && (
+                  <>
+                    <Divider sx={{ my: 2 }} />
+                    <Box sx={{ p: 1 }}>
+                      <Button
+                        fullWidth
+                        variant="outlined"
+                        onClick={handleViewAll}
+                        sx={{
+                          py: 1.5,
+                          borderRadius: 2,
+                          textTransform: "none",
+                          fontWeight: 600,
+                        }}
+                      >
+                        View All Results ({results.length})
+                      </Button>
+                    </Box>
+                  </>
+                )}
+              </>
+            ) : (
+              <Box sx={{ textAlign: "center", py: 4, px: 2 }}>
+                <SearchIcon
+                  sx={{ fontSize: 48, color: "text.disabled", mb: 1 }}
+                />
+                <Typography variant="h6" color="text.secondary" gutterBottom>
+                  No results found
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Try different keywords or search for events in different
+                  cities
                 </Typography>
               </Box>
-            )
-          )}
-        </Paper>
-      )}
+            )}
+          </>
+        )}
+
+        {!keyword && !isLoading && (
+          <Box sx={{ textAlign: "center", py: 4, px: 2 }}>
+            <SearchIcon sx={{ fontSize: 48, color: "text.disabled", mb: 1 }} />
+            <Typography variant="h6" color="text.secondary" gutterBottom>
+              Search for events
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Find events by name, location, or date
+            </Typography>
+          </Box>
+        )}
+      </Box>
     </Box>
+  );
+}
+
+// Updated Drawer implementation for better mobile experience
+export function SearchDrawer({ searchOpen, setSearchOpen, navigate }) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
+  return (
+    <SwipeableDrawer
+      anchor="top"
+      open={searchOpen}
+      onClose={() => setSearchOpen(false)}
+      onOpen={() => setSearchOpen(true)}
+      disableSwipeToOpen={false}
+      swipeAreaWidth={0}
+      ModalProps={{
+        keepMounted: true, // Better mobile performance
+      }}
+      PaperProps={{
+        sx: {
+          height: "100vh",
+          bgcolor: "background.paper",
+          borderRadius: 0,
+        },
+      }}
+    >
+      <SearchBox navigate={navigate} onClose={() => setSearchOpen(false)} />
+    </SwipeableDrawer>
+  );
+}
+
+// Updated IconButton implementation
+export function SearchButton({ setSearchOpen }) {
+  return (
+    <IconButton
+      onClick={() => setSearchOpen(true)}
+      sx={{
+        color: "primary.contrastText",
+        p: 1,
+        "&:active": {
+          transform: "scale(0.95)",
+        },
+      }}
+      aria-label="Search"
+    >
+      <SearchIcon />
+    </IconButton>
   );
 }

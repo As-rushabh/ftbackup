@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   Box,
   Typography,
@@ -82,26 +82,30 @@ const BookingSummary = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
+  const { eventMasterId } = useParams();
+
   // const reduxBookingData = useSelector((state) => state.booking.bookingData);
 
   // const bookingData = location.state || reduxBookingData;
+  const reduxBookingData = useSelector((state) => state.booking.bookingData);
 
+  // ek state banaviye je redux ya location.state ma fallback thay
   const [bookingData, setBookingData] = useState(() => {
-    return location?.state?.bookingData || null;
+    return reduxBookingData || location?.state?.bookingData || null;
   });
+  useEffect(() => {
+    if (reduxBookingData) {
+      setBookingData(reduxBookingData);
+    }
+  }, [reduxBookingData]);
 
-  // useEffect(() => {
-  //   if (!bookingData) {
-  //     enqueueSnackbar("Booking data missing. Redirecting back.", {
-  //       variant: "error",
-  //     });
-  //     navigate("/", { replace: true });
-  //   }
-  // }, [bookingData, enqueueSnackbar, navigate]);
-
-  // if (!bookingData) {
-  //   return null;
-  // }
+  useEffect(() => {
+    if (!bookingData) {
+      navigate(`/event/${eventMasterId}/booking-flow`, { replace: true });
+    } else {
+      navigate("/");
+    }
+  }, [bookingData, navigate, eventMasterId]);
 
   useEffect(() => {
     const updateTracking = async () => {
@@ -110,14 +114,9 @@ const BookingSummary = () => {
     };
     updateTracking();
   }, []);
-  // const reduxBookingData = useSelector((state) => state.booking.bookingData);
-  // const bookingData = location.state || reduxBookingData;
-  // useEffect(() => {
-  //   if (bookingData) {
-  //     dispatch(setBookingData(location.state));
-  //   }
-  // }, [location.state, reduxBookingData, dispatch]);
-  const [submitEventAnswers] = useSubmitEventAnswersMutation();
+  if (!bookingData) return null;
+
+  // const [submitEventAnswers] = useSubmitEventAnswersMutation();
 
   const [checkAvailability, { isLoading, isSuccess, isError, data, error }] =
     useCheckAvailabilityMutation();
@@ -491,7 +490,7 @@ const BookingSummary = () => {
       };
 
       try {
-        if (PaymentGatWayType === "Phonepe") {
+        if (PaymentGatWayType === "Phonepes") {
           const res = await createPayment(paymentData).unwrap();
           if (res?.redirectUrl) {
             window.location.replace(res.redirectUrl);
@@ -538,7 +537,7 @@ const BookingSummary = () => {
                       : bookingData?.passType === "Session Pass"
                       ? "Season"
                       : "single",
-                };                         
+                };
                 const Finaltrack = await trackBooking(trackingPayload).unwrap();
 
                 if (Finaltrack?.StatusCode === "1") {

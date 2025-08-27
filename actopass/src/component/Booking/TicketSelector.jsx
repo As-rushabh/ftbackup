@@ -28,6 +28,7 @@ const TicketSelector = ({
   selectedTime,
   isSeasonPass,
 }) => {
+
   const theme = useTheme();
   const [expandedTicket, setExpandedTicket] = useState(null);
 

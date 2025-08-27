@@ -21,7 +21,7 @@ import StepIcon from "@mui/material/StepIcon";
 import EastIcon from "@mui/icons-material/East";
 import WestIcon from "@mui/icons-material/West";
 import Skeleton from "@mui/material/Skeleton";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { MdCurrencyRupee } from "react-icons/md";
 import { skipToken } from "@reduxjs/toolkit/query";
@@ -48,7 +48,10 @@ import { useSelector } from "react-redux";
 import { theme } from "../../utils/Fonts";
 import CustomStepIcon from "./CustomStepIcon";
 import _ from "lodash";
-import { setBookingData } from "../../Redux/Slice/bookingSlice";
+import {
+  setBookingData,
+  setBookingFlowData,
+} from "../../Redux/Slice/bookingSlice";
 const steps = ["Venue", "Date & Time", "Tickets"];
 
 export default function BookingFlow() {
@@ -73,58 +76,53 @@ export default function BookingFlow() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { eventMasterId } = useParams();
+  const { eventData: reduxEventData, selectedPass: reduxSelectedPass } =
+    useSelector((state) => state.booking);
+
   const selectedPass = location?.state?.selectedPass;
   const eventData = location?.state?.eventData;
 
-  const eventMasterId = eventData?.EventMasterid;
-  // const {
-  //   activeStep,
-  //   selectedVenue,
-  //   selectedPass,
-  //   selectedCombo,
-  //   selectedSession,
-  //   selectedDates,
-  //   selectedTime,
-  //   selectedTickets,
-  // } = useSelector((state) => state.booking);
-  // useEffect(() => {
-  //   if (!selectedPass || !eventData) {
-  //     enqueueSnackbar("Session expired. Redirecting back.", {
-  //       variant: "error",
-  //     });
-  //     navigate("/", { replace: true });
-  //   }
-  // }, [selectedPass, eventData, navigate]);
+  useEffect(() => {
+    if (eventData && selectedPass) {
+      dispatch(setBookingFlowData({ eventData, selectedPass }));
+    } else if (!reduxEventData || !reduxSelectedPass) {
+      navigate(`/event/${eventMasterId}`);
+    } else {
+      navigate("/");
+    }
+  }, [
+    eventData,
+    selectedPass,
+    reduxEventData,
+    reduxSelectedPass,
+    dispatch,
+    navigate,
+    eventMasterId,
+  ]);
 
-  // const stateFromNav = useMemo(() => location.state, [location.state]);
-  // const storedSession = useMemo(() => {
-  //   const item = localStorage.getItem("bookingSession");
-  //   return item ? JSON.parse(item) : null;
-  // }, []);
+  // Priority: location → redux
+  const finalEventData = eventData || reduxEventData;
+  const finalSelectedPass = selectedPass || reduxSelectedPass;
 
-  // // use fallback logic only once
-  // const { selectedPass, eventData } = useMemo(() => {
-  //   return stateFromNav || storedSession || {};
-  // }, [stateFromNav, storedSession]);
+  if (!finalEventData || !finalSelectedPass) {
+    return null;
+  }
 
-  // useEffect(() => {
-  //   if (!selectedPass || !eventData) {
-  //     navigate("/", { replace: true });
-  //   }
-  // }, []);
+  // const eventMasterId = eventData?.EventMasterid;
 
   const isSinglePass = selectedPass === "Single Day Pass";
   const isComboPass = selectedPass === "Combo Pass";
   const isSeasonPass = selectedPass === "Session Pass";
 
-  // ✅ Get Venues - common to all passes
+  //  Get Venues - common to all passes
   const { data: venueData = [], isLoading: isVenuesLoading } =
     useGetListofVenuesQuery({
       eventMasterId: eventData?.EventMasterid,
       OrganizerLoginid: eventData?.OrganizerLoginid,
     });
 
-  // ✅ Get Date & Time - only needed for Single Day & Combo
+  //  Get Date & Time - only needed for Single Day & Combo
   const { data: dateTimeData = [], isLoading: isDateTimeLoading } =
     useGetEventsDateTimeQuery(
       selectedVenue && (isSinglePass || isComboPass)
@@ -132,7 +130,7 @@ export default function BookingFlow() {
         : skipToken
     );
 
-  // ✅ Ticket Types - only for Single Day Pass
+  //  Ticket Types - only for Single Day Pass
   const { data: ticketTypeData = [], isLoading: isTicketTypeLoading } =
     useGetTicketTypeQuery(
       isSinglePass && eventData?.EventMasterid
@@ -225,9 +223,12 @@ export default function BookingFlow() {
       : selectedPass === "Combo Pass"
       ? comboPassTicketData
       : seasonPassTicketData;
-
   const ticketData = rawTicketData.map((ticket) => ({
-    name: ticket.TicketType || ticket.TypeName,
+    name:
+      ticket.TicketName !== ticket.TicketType
+        ? ticket.TicketName
+        : ticket.TicketType,
+
     price: ticket.Price,
     oldPrice: ticket.OldPrice,
     showOldPrice: ticket.OldPrice > ticket.Price,
@@ -503,6 +504,7 @@ export default function BookingFlow() {
     // dispatch(setBookingData(bookingData));
 
     if (eventMasterId) {
+      dispatch(setBookingData(bookingData));
       navigate(`/event/bookingsummary/${eventMasterId}`, {
         state: { eventMasterId, bookingData },
       });

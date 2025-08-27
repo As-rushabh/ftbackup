@@ -19,7 +19,7 @@ export default function Artistslider() {
   const swiperRef = useRef(null);
   const isFetchingRef = useRef(false);
   const [pageIndex, setPageIndex] = useState(1);
-  const [limit] = useState(10);
+  const [limit] = useState(50);
   const [artistList, setArtistList] = useState([]);
   const [hasFetchedAll, setHasFetchedAll] = useState(false);
   const [processedList, setProcessedList] = useState([]);

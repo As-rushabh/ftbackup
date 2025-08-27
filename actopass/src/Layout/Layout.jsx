@@ -63,6 +63,7 @@ import SearchResults from "../component/Search/SearchResults";
 import SeoHandler from "../component/SEO/SeoHandler";
 import { images } from "../component/image";
 import SearchBox from "../component/Search/SearchResults";
+import DesktopSearch from "../component/Search/DesktopSearch";
 
 export default function Layout() {
   const context = useContext(UNSAFE_NavigationContext);
@@ -165,9 +166,10 @@ export default function Layout() {
             display={{ xs: "none", sm: "none", md: "flex" }}
             alignItems="center"
             justifyContent="space-between"
+            sx={{ flexWrap: "nowrap" }}
           >
             {/* Logo */}
-            <Grid size={{ xs: 0, sm: 0, md: 2 }}>
+            <Grid size={{ md: 2 }} sx={{ flexShrink: 0 }}>
               <Box
                 component="img"
                 onClick={handleLogoClick}
@@ -188,7 +190,7 @@ export default function Layout() {
               />
             </Grid>
             {/* Search */}
-            <Grid size={{ xs: 8, sm: 7, md: 6 }}>
+            <Grid size={{ md: 6 }} sx={{ flexGrow: 1, minWidth: 0 }}>
               {/* <Box
                 ref={wrapperRef}
                 sx={{
@@ -242,17 +244,19 @@ export default function Layout() {
                   </Box>
                 )}
               </Box> */}
-              <SearchBox navigate={navigate} />
+              {/* <SearchBox navigate={navigate} /> */}
+              <DesktopSearch navigate={navigate} />
             </Grid>
             <Grid
-              size={{ xs: 4, sm: 5, md: 4 }}
+              size={{ md: 4 }}
               sx={{
                 display: "flex",
                 justifyContent: "flex-end",
                 alignItems: "center",
                 gap: { xs: 2, md: 2 },
                 mt: { xs: 2, md: 0 },
-                flexWrap: "wrap",
+
+                flexShrink: 0,
               }}
             >
               {/* City Selector */}

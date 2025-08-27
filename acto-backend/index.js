@@ -118,6 +118,7 @@ app.get("/gateway/artists/:page/:limit", async (req, res) => {
     res.status(500).json({ message: "Server Error" });
   }
 });
+
 // organizer
 app.get("/gateway/organizer/list", async (req, res) => {
   try {
@@ -291,8 +292,6 @@ app.post("/gateway/auth/get-user", async (req, res) => {
 // Proxy for UpdateMobileNo
 
 app.put("/gateway/auth/update-mobile", async (req, res) => {
-
-
   const authHeader = req.headers["authorization"];
 
   try {
