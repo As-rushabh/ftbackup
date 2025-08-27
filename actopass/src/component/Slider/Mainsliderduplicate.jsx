@@ -2,7 +2,7 @@ import React, { useRef, useEffect, useState } from "react";
 import { Box, Container, Skeleton } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Navigation, Pagination, Autoplay, Keyboard } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -178,14 +178,14 @@ export default function Mainslider() {
                       {content}
                     </Box>
                   ) : slide.link ? (
-                    <a
+                    <Link
                       href={slide.link}
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ display: "block" }}
                     >
                       {content}
-                    </a>
+                    </Link>
                   ) : (
                     content
                   )}

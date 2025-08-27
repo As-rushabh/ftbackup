@@ -75,17 +75,17 @@ const CountdownTimer = ({ targetDate }) => {
               border: "3px solid transparent !important",
               borderRadius: "10px !important",
               "@media (max-width:420px)": {
-                minWidth: 60, // smaller box
+                minWidth: 70, // smaller box
                 p: 0.5, // less padding
               },
             }}
           >
             <Typography
               variant="h5"
-              fontWeight="bold"
+              // fontWeight="bold"
               sx={{
                 "@media (max-width:420px)": {
-                  fontSize: "1.1rem", // smaller number font
+                  // fontSize: "1.1rem", // smaller number font
                 },
               }}
             >
@@ -96,7 +96,7 @@ const CountdownTimer = ({ targetDate }) => {
               sx={{
                 textTransform: "capitalize",
                 "@media (max-width:420px)": {
-                  fontSize: "0.75rem", // smaller label font
+                  // fontSize: "0.75rem", // smaller label font
                 },
               }}
             >
@@ -113,7 +113,7 @@ const CountdownTimer = ({ targetDate }) => {
                 mx: { xs: 0.5, md: 1 },
                 fontWeight: "bold",
                 "@media (max-width:420px)": {
-                  fontSize: "1rem", // smaller colon
+                  // fontSize: "2rem", // smaller colon
                   mx: 0.2,
                 },
               }}

@@ -152,18 +152,29 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
 
   return (
     <>
-      <Accordion defaultExpanded sx={styles.accordion}>
+      <Accordion
+        // defaultExpanded
+        sx={styles.accordion}
+      >
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
-          sx={styles.accordionSummary}
-          
+          sx={{
+            ...styles.accordionSummary,
+            minHeight: "auto !important", // Remove default min-height
+            "&.Mui-expanded": {
+              minHeight: "auto !important", // Even when expanded
+            },
+            "& .MuiAccordionSummary-content": {
+              margin: 0, // Remove extra content margin
+            },
+          }}
         >
-          <Typography fontWeight={600} variant="h6" mt={0} m={0}>
+          <Typography fontWeight={600} variant="h6" sx={{ m: 0, p: 0 }}>
             Venue Location
           </Typography>
         </AccordionSummary>
 
-        <AccordionDetails sx={{ px: 0 }}>
+        <AccordionDetails sx={{ px: 0 }} m={0}>
           {/* Media Slider */}
           {media.length > 0 && (
             <Box

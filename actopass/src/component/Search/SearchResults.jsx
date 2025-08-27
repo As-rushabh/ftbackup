@@ -215,42 +215,76 @@ export default function SearchBox({ navigate, onClose }) {
                     >
                       <CardMedia
                         component="img"
-                        height={isMobile ? "max-content" : { xs: 160, sm: 200, md: 240 }}
+                        height={
+                          isMobile
+                            ? "max-content"
+                            : { xs: 160, sm: 200, md: 240 }
+                        }
                         image={item.EventMainImage}
                         alt={item.EventName}
                         sx={{ objectFit: "cover" }}
                       />
-                      <CardContent sx={{ flexGrow: 1, p: isMobile ? 1.5 : 2 }}>
+                      <CardContent
+                        sx={{
+                          flexGrow: 1,
+                          p: isMobile ? 1 : 2,
+                          pb: isMobile ? "8px !important" : "16px !important",
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: isMobile ? 0.8 : 1.2, // Better spacing between elements
+                        }}
+                      >
+                        {/* Event Name */}
                         <Typography
-                          gutterBottom
                           variant={isMobile ? "body1" : "subtitle1"}
+                          fontWeight={600}
                           noWrap
+                          sx={{
+                            lineHeight: 1.3,
+                          }}
                         >
                           {item.EventName}
                         </Typography>
+
+                        {/* Location */}
                         <Box
-                          sx={{ display: "flex", alignItems: "center", mt: 1 }}
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 0.5,
+                          }}
                         >
                           <LocationOnIcon
                             color="action"
-                            sx={{ fontSize: 16, mr: 0.5 }}
+                            sx={{ fontSize: 18, marginLeft: "-4px" }}
                           />
                           <Typography
                             variant="body2"
                             color="text.secondary"
                             noWrap
+                            sx={{ lineHeight: 1.4 }}
                           >
                             {item.CityName}
                           </Typography>
                         </Box>
+
+                        {/* Date */}
                         <Box
-                          sx={{ display: "flex", alignItems: "center", mt: 1 }}
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 0.5,
+                          }}
                         >
                           <CalendarTodayIcon
                             color="action"
-                            sx={{ fontSize: 16, mr: 0.5 }}
+                            sx={{ fontSize: 16 }}
                           />
-                          <Typography variant="body2" color="text.secondary">
+                          <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{ lineHeight: 1.4 }}
+                          >
                             {new Date(item.UpcomingDate).toLocaleDateString(
                               "en-IN",
                               {

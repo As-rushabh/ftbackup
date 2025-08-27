@@ -53,6 +53,7 @@ export const theme = createTheme({
     text: {
       primary: "#000000",
       secondary: "#999999",
+      darker: "#424242",
     },
     custom: {
       venueHoverBg: "#f3e9ff",

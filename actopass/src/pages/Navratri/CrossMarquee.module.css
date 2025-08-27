@@ -55,5 +55,8 @@
         font-size: 1.1rem;
         gap: 30px;
     }
-        .wrapper {}
+        .wrapper {
+            rotate: 356deg;
+            margin: 40px 0;
+        }
 }

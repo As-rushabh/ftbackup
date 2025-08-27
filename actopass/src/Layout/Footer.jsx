@@ -121,7 +121,7 @@ export default function Footer() {
                 mb: 2,
               }}
             >
-              <a
+              <Link
                 href="https://play.google.com/store/apps/details?id=com.actopass&amp;pcampaignid=web_share"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -132,8 +132,8 @@ export default function Footer() {
                   alt="Google Play Store"
                   sx={{ height: 40 }}
                 />
-              </a>
-              <a
+              </Link>
+              <Link
                 href="https://apps.apple.com/in/app/fast-tickets/id6504971466"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -144,7 +144,7 @@ export default function Footer() {
                   alt="Apple App Store"
                   sx={{ height: 40 }}
                 />
-              </a>
+              </Link>
             </Box>
             <Typography
               fontWeight="bold"
@@ -193,7 +193,7 @@ export default function Footer() {
           sx={{
             my: 1,
             fontSize: { xs: "14px", md: "16px" },
-            color: "#505050",
+            color: "#000000",
           }}
         >
           © {new Date().getFullYear()} FastTicket. All Rights Reserved. Made
@@ -207,13 +207,13 @@ export default function Footer() {
             />
           </Box>{" "}
           by{" "}
-          <a
+          <Link
             href="https://actoscript.com/"
             target="_blank"
-            style={{ color: "black", textDecoration: "none" }}
+            style={{ color: "#000", textDecoration: "none" }}
           >
             Actoscript | A Right Click
-          </a>
+          </Link>
         </Typography>
 
         <Box sx={{ mt: 0, mb: 3 }}>

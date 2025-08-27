@@ -252,7 +252,7 @@ export default function CitySelector({ isExplorePage }) {
           </Button>
 
           {/* Only show CityGrid & Other Cities on larger screens */}
-          {!isMobile && (
+          {/* {!isMobile && ( */}
             <>
               <CityGrid allCities={allCities} onSelect={handleSelectCity} />
 
@@ -321,7 +321,7 @@ export default function CitySelector({ isExplorePage }) {
                 </Button>
               </Box>
             </>
-          )}
+          {/* )} */}
         </DialogContent>
       </Dialog>
     </>

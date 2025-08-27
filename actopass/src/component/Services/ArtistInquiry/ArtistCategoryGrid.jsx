@@ -15,6 +15,7 @@ import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
 import AlbumIcon from '@mui/icons-material/Album';
 import PublicIcon from '@mui/icons-material/Public';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { Link } from 'react-router-dom';
 
 const artistData = [
   {
@@ -92,7 +93,7 @@ const ArtistCategoryGrid = () => {
                 </Typography>
               </CardContent>
 
-              <a
+              <Link
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -112,8 +113,7 @@ const ArtistCategoryGrid = () => {
                 >
                   <ArrowForwardIcon />
                 </IconButton>
-              </a>
-              
+              </Link>
             </Card>
           </Box>
         ))}

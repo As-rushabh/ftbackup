@@ -19,7 +19,7 @@ const features = [
   {
     icon: <ConfirmationNumberIcon color="secondary" fontSize="large" />,
     title: "Official Ticket Seller",
-    description: "Used by 6m+ people",
+    description: "Used by over 6m+ people",
   },
   {
     icon: <HeadsetMicIcon color="secondary" fontSize="large" />,
@@ -52,7 +52,7 @@ const TicketFeatureCard = () => {
 
       <Grid container spacing={2}>
         {features.map((feature, idx) => (
-          <Grid size={{ xs: 12, sm: 6 }} key={idx}>
+          <Grid size={{ xs: 6, sm: 6 }} key={idx}>
             <Box
               display="flex"
               gap={1.5}

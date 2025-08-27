@@ -26,19 +26,20 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
 
-  const visibleSlides = isMobile ? 2 : 5;
+  // ✅ Different visible slides for artist & organizer
+  const visibleSlides =
+    type === "organizer" ? (isMobile ? 3 : 6) : isMobile ? 3 : 5;
+
   const shouldEnableSlider = items.length > visibleSlides;
 
   const handleClick = (item) => {
     if (type === "artist" && item.ArtistMasterid) {
-      // navigate(`/artist/${item.ArtistMasterid}`);
       navigate(
         `/artist/${item.ArtistMasterid}/${generateSlug(item.ArtistName)}`,
         { state: item }
       );
     }
     if (type === "organizer" && item.OrganizerLoginid) {
-      // navigate(`/organizer/${item.OrganizerLoginid}`, { state: item });
       navigate(
         `/organizer/${item.OrganizerLoginid}/${generateSlug(
           item.OrganizerName
@@ -57,7 +58,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
             items.some(
               (item) => item.OrganizerPhotopath && item.OrganizerName
             ))) && (
-          <Box sx={{ mt: 1, mb: 0, position: "relative" }}>
+          <Box sx={{ mt: 3, mb: 0, position: "relative" }}>
             <Typography variant="h6" fontWeight={600} gutterBottom>
               {title}
             </Typography>
@@ -84,9 +85,11 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
               style={{
                 maxWidth: 700,
                 width: "100%",
+                margin: "0px",
                 borderRadius: 12,
                 overflow: "hidden",
-                paddingBottom: 20,
+                gap: "10px"
+                // paddingBottom: 20,
               }}
             >
               {items
@@ -96,16 +99,16 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                     : item.OrganizerPhotopath && item.OrganizerName
                 )
                 .map((item, i) => (
-                  <SwiperSlide key={i}>
+                  <SwiperSlide key={i} >
                     {type === "artist" ? (
-                      // Artist Card
+                      // 🎨 Artist Card
                       <Box
                         onClick={() => handleClick(item)}
                         sx={{
                           backdropFilter: "blur(10px)",
                           borderRadius: 4,
                           mx: "auto",
-                          mb: 2,
+                          mb: 1,
                           width: 120,
                           textAlign: "center",
                           transition: "transform 0.3s ease",
@@ -143,7 +146,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                         </Tooltip>
                       </Box>
                     ) : (
-                      // Organizer Card
+                      // 🧩 Organizer Card
                       <Box
                         onClick={() => handleClick(item)}
                         sx={{
@@ -161,6 +164,9 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                           "&:hover": {
                             borderColor: "#d1b3ff",
                           },
+                          width: 100, // ✅ Smaller organizer card width
+                          mx: "auto",
+                           mb:"0px"
                         }}
                       >
                         <Box

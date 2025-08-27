@@ -512,8 +512,8 @@ export default function LoginModal() {
             <>
               <Box
                 sx={{
-                  py: 4,
-                  px: 5,
+                  py: { xs: 2, md: 4 },
+                  px: { xs: 2, md: 4 },
                   textAlign: "left",
                   color: "#fff",
                 }}
@@ -529,6 +529,7 @@ export default function LoginModal() {
                 <Box
                   sx={{
                     display: "flex",
+                    justifyContent: "center",
                     alignItems: "center",
                     flexWrap: "wrap",
                     gap: 1,

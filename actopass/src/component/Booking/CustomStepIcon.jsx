@@ -10,7 +10,7 @@ const iconsMap = {
   3: <ConfirmationNumberIcon />,
 };
 
-const MotionBox = motion(Box);
+const MotionBox = motion.create(Box);
 
 const CustomStepIcon = (props) => {
   const { active, completed, icon } = props;

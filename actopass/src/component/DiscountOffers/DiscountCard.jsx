@@ -7,6 +7,8 @@ import {
   Chip,
   Stack,
   Box,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 
 import dayjs from "dayjs";
@@ -48,6 +50,9 @@ const DiscountCard = ({ offer }) => {
     TermsConditions,
     Description,
   } = offer;
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm")); // detect mobile
 
   return (
     <Card
@@ -106,7 +111,7 @@ const DiscountCard = ({ offer }) => {
       </Box>
 
       {/* Card content */}
-      <CardContent sx={{ p: 2 }}>
+      <CardContent sx={{ p: 1, pb: "8px !important" }}>
         <Stack spacing={1.5}>
           {/* Discount Type */}
           <Typography
@@ -114,6 +119,7 @@ const DiscountCard = ({ offer }) => {
             fontWeight={700}
             color="text.primary"
             lineHeight="1"
+            sx={{ fontSize: { xs: "14px" } }}
           >
             {DiscountType}
           </Typography>
@@ -121,20 +127,58 @@ const DiscountCard = ({ offer }) => {
           {/* Discount Code */}
           {DisCountCode && (
             <Stack direction="row" spacing={1} alignItems="center">
-              <LocalOfferIcon sx={{ fontSize: 18, color: "action.active" }} />
-              <Typography variant="body2" color="text.secondary">
-                Code:
-              </Typography>
-              <Typography variant="body2" color="text.priamry">
-                <b>{DisCountCode}</b>
-              </Typography>
+              <LocalOfferIcon
+                sx={{
+                  fontSize: { xs: 16, sm: 18, md: 18 },
+                  color: "action.active",
+                }}
+              />
+              <Box
+                sx={{
+                  display: "flex",
+                  // flexWrap: "wrap",
+                  // flexDirection: { xs: "column", sm: "row", md: "row" },
+                  gap: { xs: 0.5, sm: 1, md: 1 },
+                }}
+              >
+                <Typography
+                  variant="body2"
+                  sx={{ fontSize: { xs: "12px" } }}
+                  color="text.secondary"
+                >
+                  Code:
+                </Typography>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    ...(isMobile && {
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      maxWidth: "100%",
+                    }),
+                    fontSize: { xs: "12px" },
+                  }}
+                  color="text.priamry"
+                >
+                  <b>{DisCountCode}</b>
+                </Typography>
+              </Box>
             </Stack>
           )}
 
           {/* Validity Date */}
           <Stack direction="row" spacing={1} alignItems="center">
-            <CalendarMonthIcon sx={{ fontSize: 18, color: "action.active" }} />
-            <Typography variant="body2" color="text.secondary">
+            <CalendarMonthIcon
+              sx={{
+                fontSize: { xs: 16, sm: 18, md: 18 },
+                color: "action.active",
+              }}
+            />
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ fontSize: { xs: "12px" } }}
+            >
               {dayjs(ActiveDate).format("DD MMM YYYY")}
             </Typography>
           </Stack>
@@ -151,8 +195,25 @@ const DiscountCard = ({ offer }) => {
             }}
             onClick={(e) => e.stopPropagation()} // prevent card click navigation
           >
-            <InfoIcon sx={{ fontSize: 20, color: "action.active" }} />
-            <Typography variant="body2" color="text.secondary" fontWeight={500}>
+            <InfoIcon
+              sx={{
+                fontSize: { xs: 16, sm: 18, md: 18 },
+                color: "action.active",
+              }}
+            />
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              noWrap={isMobile} // ellipsis only on mobile
+              sx={{
+                ...(isMobile && {
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  maxWidth: "100%",
+                }),
+                fontSize: { xs: "12px" },
+              }}
+            >
               View Terms & Conditions
             </Typography>
           </Stack>

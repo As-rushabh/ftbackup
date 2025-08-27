@@ -103,7 +103,7 @@ export default function About() {
               }}
             />
 
-            <Typography
+            <Box
               variant="body1"
               align={isXs ? "left" : "center"}
               sx={{ fontSize: "16px" }}
@@ -124,7 +124,7 @@ export default function About() {
                 sales or a customer searching for exclusive perks, we bring the
                 best of both worlds together.
               </Typography>
-            </Typography>
+            </Box>  
             <Box
               component="img"
               src={images.vactor2}

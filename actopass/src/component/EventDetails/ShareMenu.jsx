@@ -47,8 +47,16 @@ export default function ShareMenu() {
 
   return (
     <>
-      <IconButton onClick={handleClick}  sx={{ backgroundColor:"rgba(242,242,242,0.3)"}} >
-        <ShareIcon/>
+      <IconButton
+        onClick={handleClick}
+        size="small"
+        sx={{
+          bgcolor: "#f5f5f5",
+          borderRadius: "50%",
+          boxShadow: "0px 1px 3px rgba(0,0,0,0.2)",
+        }}
+      >
+        <ShareIcon />
       </IconButton>
 
       <Menu

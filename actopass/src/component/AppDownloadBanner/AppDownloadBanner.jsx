@@ -2,6 +2,7 @@ import React from "react";
 import { Box, Typography, Grid, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { images } from "../image"; // your image imports
+import { Link } from "react-router-dom";
 
 const DownloadApp = () => {
   const theme = useTheme();
@@ -79,7 +80,7 @@ const DownloadApp = () => {
                 justifyContent={isMobile ? "center" : "flex-start"}
                 flexWrap="wrap"
               >
-                <a
+                <Link
                   href="https://play.google.com/store/apps/details?id=com.actopass&amp;pcampaignid=web_share"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -90,8 +91,8 @@ const DownloadApp = () => {
                     alt="Google Play Store"
                     sx={{ height: { xs: 40, sm: 30, md: 35 } }}
                   />
-                </a>
-                <a
+                </Link>
+                <Link
                   href="https://apps.apple.com/in/app/fast-tickets/id6504971466"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -102,7 +103,7 @@ const DownloadApp = () => {
                     alt="Apple App Store"
                     sx={{ height: { xs: 40, sm: 30, md: 35 } }}
                   />
-                </a>
+                </Link>
               </Box>
             </Box>
           </Grid>

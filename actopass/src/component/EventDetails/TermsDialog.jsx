@@ -17,9 +17,13 @@ export const TermsDialog = ({ handleToggle, TermsConditions }) => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
+          p: 0,
+          pb: 2
         }}
       >
-        <Typography fontWeight={700}>Terms & Conditions</Typography>
+        <Typography variant="h6" sx={{p: "0px !important"}} fontWeight={700}>
+          Terms & Conditions
+        </Typography>
         <IconButton onClick={handleToggle}>
           <CloseIcon />
         </IconButton>

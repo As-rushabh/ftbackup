@@ -15,6 +15,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import MapEmbed from "../component/Maps/SimpleMap";
 import { useContactUsMutation } from "../Redux/Apislice/ContactUs";
+import { Link } from "react-router-dom";
 
 export default function ContactUs() {
   const theme = useTheme();
@@ -195,13 +196,13 @@ export default function ContactUs() {
                   fontWeight={500}
                   color="text.primary"
                 >
-                  <a
+                  <Link
                     href="tel:+919898953581"
                     target="_blank"
                     style={{ color: "black", textDecoration: "none" }}
                   >
                     +91 98989 53581
-                  </a>
+                  </Link>
                 </Typography>
               </Box>
 
@@ -213,13 +214,13 @@ export default function ContactUs() {
                   fontWeight={500}
                   color="text.primary"
                 >
-                  <a
+                  <Link
                     href="mailto:info@fastticket.live"
                     target="_blank"
                     style={{ color: "black", textDecoration: "none" }}
                   >
                     info@fastticket.live
-                  </a>
+                  </Link>
                 </Typography>
               </Box>
 

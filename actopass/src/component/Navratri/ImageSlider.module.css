@@ -95,8 +95,10 @@
 
 @media (max-width: 600px) {
   .sliderImage {
-    width: 120px;
-    height: 120px;
+    width: 160px;
+    height: 160px;
+    padding: 5px;
+    border-radius: 0px;
   }
 
   .title {
@@ -113,5 +115,8 @@
 
   .fadeBottom {
     background: linear-gradient(to top, #481277 0%, transparent 100%);
+  }
+  .sliderTrack{
+    gap: 10px;
   }
 }

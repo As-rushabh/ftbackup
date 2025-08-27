@@ -190,7 +190,7 @@ export default function ListYourShowLogin() {
   };
 
   return (
-    <Grid container spacing={4} wrap="wrap-reverse" sx={{ minHeight: "85vh" }}>
+    <Grid container spacing={0} wrap="wrap-reverse" sx={{ minHeight: "85vh" }}>
       {/* LEFT SIDE */}
       <Grid
         size={{ xs: 12, md: 6 }}
@@ -221,8 +221,8 @@ export default function ListYourShowLogin() {
           backgroundImage: `url(${images.listyourshowimage})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          px: 2,
-          py: 4,
+          px: { xs: 4, md: 2 },
+          py: { xs: 8, md: 4 },
           overflow: "hidden", // Prevents overlay from spilling
           "&::before": {
             content: '""',

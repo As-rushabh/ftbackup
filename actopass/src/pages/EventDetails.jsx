@@ -65,6 +65,7 @@ import { useTrackVisitorMutation } from "../Redux/Apislice/visitorsTracking";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import { setTrackingId } from "../Redux/Slice/trackingSlice";
 import { useDispatch } from "react-redux";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -109,6 +110,11 @@ function AboutEvent({ text }) {
   );
 }
 export default function EventDetails() {
+
+    const navigates = useNavigate();
+    const themes = useTheme();
+    const isMobile = useMediaQuery(themes.breakpoints.down("sm"));
+  
   const [scrolled, setScrolled] = useState(false);
 
   React.useEffect(() => {
@@ -326,8 +332,8 @@ export default function EventDetails() {
         sx={{
           width: "100%",
           backgroundColor: "white",
-          py: 2,
-          px: 2,
+          py: 1.5,
+          // px: 2,
           position: "sticky",
           top: 0,
           zIndex: 11,
@@ -342,17 +348,35 @@ export default function EventDetails() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            gap: 1,
           }}
         >
-          {/* LEFT: Thumbnail + Title */}
+          {/* LEFT: Back Button (Mobile) + Title */}
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
-              gap: 2,
+              gap: 1,
               minWidth: 0,
+              flex: 1,
             }}
           >
+            {/* ✅ Show Back Button Only on Mobile */}
+            {isMobile && (
+              <IconButton
+                onClick={() => navigate(-1)}
+                size="small"
+                sx={{
+                  bgcolor: "#f5f5f5",
+                  borderRadius: "50%",
+                  boxShadow: "0px 1px 3px rgba(0,0,0,0.2)",
+                }}
+              >
+                <ArrowBackIcon fontSize="small" />
+                
+              </IconButton>
+            )}
+
             {/* Title */}
             <Typography
               variant="h6"
@@ -377,7 +401,7 @@ export default function EventDetails() {
       <Container maxWidth="lg">
         <Grid container spacing={4}>
           {/* Left Section */}
-          <Grid size={{ xs: 12, md: 8 }} sx={{ mb: 2}}>
+          <Grid size={{ xs: 12, md: 8 }} sx={{ mb: 3 }}>
             <Grid container spacing={3}>
               {/* Event Image */}
               <Grid size={{ xs: 12, md: 5 }}>
@@ -493,7 +517,7 @@ export default function EventDetails() {
                           }}
                         >
                           <CalendarMonthIcon
-                            sx={{ fontSize: 18, color: "#a855f7" }}
+                            sx={{ fontSize: 18, color: "#a5a5a5" }}
                           />
                           <Typography
                             variant="caption"
@@ -521,7 +545,7 @@ export default function EventDetails() {
                           }}
                         >
                           <AccessTimeIcon
-                            sx={{ fontSize: 18, color: "#a855f7" }}
+                            sx={{ fontSize: 18, color: "#a5a5a5" }}
                           />
                           <Typography
                             variant="caption"
@@ -596,8 +620,9 @@ export default function EventDetails() {
                     alignItems="center"
                     sx={{ cursor: "pointer" }}
                     onClick={handleToggle}
+                    p={0}
                   >
-                    <Typography fontWeight={600} variant="h6">
+                    <Typography fontWeight={600} variant="h6" m={0}>
                       Terms & Conditions
                     </Typography>
                     <ChevronRightIcon />
@@ -626,7 +651,7 @@ export default function EventDetails() {
               {/* Note */}
               {Note && (
                 <Grid size={{ xs: 12 }}>
-                  <NoteAccordion Note={Note} />
+                  <NoteAccordion Note={Note} m={0} />
                 </Grid>
               )}
 
@@ -683,7 +708,7 @@ export default function EventDetails() {
             </Box>
           </Grid>
         </Grid>
-        <Box sx={{ display: { xs: "block", sm: "block", md: "none" } }} >
+        <Box sx={{ display: { xs: "block", sm: "block", md: "none" } }}>
           <EventInfoCard
             EventStartDate={EventStartDate}
             EventEndDate={EventEndDate}

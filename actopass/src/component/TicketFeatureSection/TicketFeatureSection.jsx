@@ -79,7 +79,7 @@ const TicketFeatureSection = () => {
             </Typography>
             <Typography
               variant="body2"
-              color="textSecondary"
+              color="text.darker"
               sx={
                 {
                   // mt: 0.5,

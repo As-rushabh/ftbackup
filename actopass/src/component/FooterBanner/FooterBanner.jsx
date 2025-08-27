@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import { BsWhatsapp } from "react-icons/bs";
 import { images } from "../image";
+import { Link } from "react-router-dom";
 
 const FooterBanner = () => {
   const theme = useTheme();
@@ -39,9 +40,7 @@ const FooterBanner = () => {
         >
           {/* Left Side - Logo */}
           <Grid
-            item
-            xs={12}
-            md={4} // 33.33%
+            size={{ xs: 12, md: 4 }} // 33.33%
             sx={{
               width: { xs: "100%", md: "33.33%" },
               display: "flex",
@@ -62,8 +61,7 @@ const FooterBanner = () => {
 
           {/* Center - Chat */}
           <Grid
-            xs={12}
-            md={4} // 33.33%
+            size={{ xs: 12, md: 4 }}
             sx={{
               width: { xs: "100%", md: "33.33%" },
               display: "flex",
@@ -75,10 +73,10 @@ const FooterBanner = () => {
               spacing={2}
               alignItems={{ xs: "center", md: "left" }}
             >
-              <Typography variant="body2" color="#848484" fontWeight="600">
+              <Typography variant="body2" color="text.darker" fontWeight="600">
                 Have questions? Reach out to us anytime
               </Typography>
-              <a
+              <Link
                 href="https://wa.me/919898953581"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -96,15 +94,13 @@ const FooterBanner = () => {
                     alt="chatonline"
                   />
                 </Stack>
-              </a>
+              </Link>
             </Stack>
           </Grid>
 
           {/* Right Side - Hotline */}
           <Grid
-            item
-            xs={12}
-            md={4} // 33.33%
+            size={{ xs: 12, md: 4 }} // 33.33%
             sx={{
               width: { xs: "100%", md: "33.33%" },
               display: "flex",
@@ -112,16 +108,16 @@ const FooterBanner = () => {
             }}
           >
             <Box sx={{ maxWidth: 250, width: "100%" }}>
-              <Typography variant="body2" color="#848484" fontWeight="bold">
+              <Typography variant="body2" color="text.darker" fontWeight="bold">
                 Ticket hotline
               </Typography>
-              <Typography variant="body2" color="#848484" fontWeight="600">
+              <Typography variant="body2" color="text.darker" fontWeight="600">
                 We’re here to help, Call us now
               </Typography>
-              <Typography variant="body2" color="#848484" fontWeight="600">
+              <Typography variant="body2" color="text.darker" fontWeight="600">
                 +91 98989 53581
               </Typography>
-              <Typography variant="body2" color="#848484" fontWeight="600">
+              <Typography variant="body2" color="text.darker" fontWeight="600">
                 Mon to Fri: 10:00AM – 6:00PM
               </Typography>
             </Box>
