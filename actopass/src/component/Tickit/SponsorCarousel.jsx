@@ -19,19 +19,6 @@ export default function SponsorCarousel({ eventId }) {
   if (isLoading) {
     return (
       <Box mt={4} mb={4} px={2}>
-        <Typography
-          variant="h5"
-          mb={3}
-          fontWeight="bold"
-          sx={{
-            textAlign: "center",
-            letterSpacing: "0.5px",
-            color: "primary.main",
-          }}
-        >
-          Event Sponsors
-        </Typography>
-
         <Swiper
           spaceBetween={24}
           slidesPerView={3}
@@ -84,21 +71,8 @@ export default function SponsorCarousel({ eventId }) {
   }
 
   return (
-    <Box mt={4} mb={4} px={2}>
+    <Box mt={6} mb={4} px={2}>
       {/* Title */}
-      <Typography
-        variant="h5"
-        mb={3}
-        fontWeight="bold"
-        sx={{
-          textAlign: "center",
-          letterSpacing: "0.5px",
-          color: "primary.main",
-        }}
-      >
-        Event Sponsors
-      </Typography>
-
       {/* Carousel */}
       <Swiper
         modules={[Autoplay]}
@@ -121,7 +95,9 @@ export default function SponsorCarousel({ eventId }) {
             <Box
               onClick={() =>
                 navigate(
-                  `/sponsor/${sponsor.EventMaster_Sponsorid}/${generateSlug(sponsor.SponsorName)}`
+                  `/sponsor/${sponsor.EventMaster_Sponsorid}/${generateSlug(
+                    sponsor.SponsorName
+                  )}`
                 )
               }
               sx={{

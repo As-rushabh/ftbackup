@@ -6,6 +6,8 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "swiper/css";
 import "swiper/css/navigation";
 import EventHeading from "../Eventsection/EventHeading";
+import { useNavigate } from "react-router-dom";
+
 import { images } from "../image";
 const place1 = "Experience the Joy of Festivals No Matter Where You Are";
 const place2 = "Festive Vibes, Anytime,";
@@ -14,38 +16,38 @@ const place3 = "Anywhere";
 const destinations = [
   {
     id: "1",
-    title: "Vadodara",
+    title: "VADODARA",
     image: `${images.Vadodara}`,
   },
   {
     id: "2",
-    title: "Agra",
+    title: "AGRA",
     image: `${images.Agra}`,
   },
   {
     id: "3",
-    title: "Goa",
+    title: "GOA",
     image: `${images.goGoa}`,
   },
   {
     id: "4",
-    title: "Kanpur",
+    title: "KANPUR",
     image: `${images.Kanpur}`,
   },
 
   {
     id: "5",
-    title: "Ahemdabad",
+    title: "AHMEDABAD",
     image: `${images.Ahemdabad}`,
   },
   {
     id: "6",
-    title: "Varanasi",
+    title: "VARANASI",
     image: `${images.Varanasi}`,
   },
   {
     id: "7",
-    title: "Prayagraj",
+    title: "PRAYAGRAJ",
     image: `${images.Prayagraj}`,
   },
 ];
@@ -53,6 +55,7 @@ const destinations = [
 const DestinationSlider = () => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
+  const navigate = useNavigate();
 
   return (
     <>
@@ -131,18 +134,22 @@ const DestinationSlider = () => {
                 1200: { slidesPerView: 5 },
               }}
             >
-              {destinations.map((artist) => (
-                <SwiperSlide key={artist.id}>
-                  <Box textAlign="center">
+              {destinations.map((city) => (
+                <SwiperSlide key={city.id}>
+                  <Box
+                    textAlign="center"
+                    onClick={() => navigate(`/explore?city=${city.title}`)}
+                    sx={{ cursor: "pointer" }}
+                  >
                     <Avatar
-                      src={artist.image}
-                      alt={artist.title}
+                      src={city.image}
+                      alt={city.title}
                       sx={{
                         width: { xs: "160px", sm: "180px", md: "200px" },
                         height: { xs: "160px", sm: "180px", md: "200px" },
                         margin: "0 auto",
                         transition: "transform 0.3s ease",
-                        // cursor: "pointer",
+                        "&:hover": { transform: "scale(1.05)" },
                       }}
                     />
                     <Typography
@@ -150,7 +157,7 @@ const DestinationSlider = () => {
                       fontSize="0.9rem"
                       sx={{ textAlign: "center" }}
                     >
-                      {artist.title}
+                      {city.title}
                     </Typography>
                   </Box>
                 </SwiperSlide>

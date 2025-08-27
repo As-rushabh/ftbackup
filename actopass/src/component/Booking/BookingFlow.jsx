@@ -76,7 +76,6 @@ export default function BookingFlow() {
   const selectedPass = location?.state?.selectedPass;
   const eventData = location?.state?.eventData;
 
-
   const eventMasterId = eventData?.EventMasterid;
   // const {
   //   activeStep,
@@ -1204,7 +1203,10 @@ export default function BookingFlow() {
                       sm: 0,
                       // md: "16px auto 16px auto",
                     }}
-                    sx={{ textAlign: { xs: "center", md: "center" }, display: { xs: "none", sm: "block", md: "block"} }}
+                    sx={{
+                      textAlign: { xs: "center", md: "center" },
+                      display: { xs: "none", sm: "block", md: "block" },
+                    }}
                   >
                     <Button
                       variant="contained"
@@ -1239,7 +1241,10 @@ export default function BookingFlow() {
                   sm: 0,
                   md: "16px auto 16px auto",
                 }}
-                sx={{ textAlign: { xs: "center", md: "center" }, display: { xs: "block", sm: "none", md: "none"}  }}
+                sx={{
+                  textAlign: { xs: "center", md: "center" },
+                  display: { xs: "block", sm: "none", md: "none" },
+                }}
               >
                 <Button
                   variant="contained"

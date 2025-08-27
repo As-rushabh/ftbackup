@@ -1,4 +1,5 @@
 import { api } from "../Api";
+
 export const paymentApi = api.injectEndpoints({
   endpoints: (builder) => ({
     comboPass: builder.mutation({
@@ -22,6 +23,15 @@ export const paymentApi = api.injectEndpoints({
         body: payload,
       }),
     }),
+
+    // Booking Success Tracking
+    bookingSuccessTracking: builder.mutation({
+      query: (payload) => ({
+        url: "gateway/booking-success-tracking",
+        method: "POST",
+        body: payload,
+      }),
+    }),
   }),
 });
 
@@ -29,4 +39,5 @@ export const {
   useComboPassMutation,
   useSessionPassMutation,
   useSinglePassMutation,
+  useBookingSuccessTrackingMutation, 
 } = paymentApi;

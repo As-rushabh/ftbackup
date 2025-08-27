@@ -193,7 +193,7 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
         <Tooltip title={event.AddressLandMark}>
           <Typography
             variant="body2"
-            component="div" 
+            component="div"
             sx={{
               ...styles.address,
               display: "flex",
@@ -309,6 +309,11 @@ const Explore = () => {
       setAllEvents([]);
       setPage(INITIAL_PAGE);
     }
+    if (urlCity) {
+      dispatch(setCity(urlCity));
+      setAllEvents([]);
+      setPage(INITIAL_PAGE);
+    }
   }, [urlCity, selectedCity, dispatch]);
   useEffect(() => {
     if (data && !isError) {
@@ -316,6 +321,15 @@ const Explore = () => {
         page === INITIAL_PAGE ? events : [...prev, ...events]
       );
     } else if (isError && page === INITIAL_PAGE) {
+      setAllEvents([]);
+    }
+    if (!isError) {
+      if (page === INITIAL_PAGE) {
+        setAllEvents(events);
+      } else {
+        setAllEvents((prev) => [...prev, ...events]);
+      }
+    } else {
       setAllEvents([]);
     }
   }, [data, events, isError, page]);
