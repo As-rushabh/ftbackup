@@ -56,6 +56,17 @@ const FooterBanner = () => {
                   height: "auto",
                 }}
               />
+              <Typography
+                variant="body2"
+                color="text.darker"
+                fontWeight="600"
+                sx={{
+                  mt: 1,
+                  maxWidth: { xs: "100%", sm: "100%", md: "220px" },
+                }}
+              >
+                Entertainment discovery and monetisation platform.
+              </Typography>
             </Box>
           </Grid>
 
@@ -117,9 +128,9 @@ const FooterBanner = () => {
                 href="tel:+919898953581"
                 sx={{
                   textDecoration: "none",
-                  color: "inherit",
+                  color: "text.darker",
                   "&:hover": {
-                    color: "text.darker", // Optional hover color
+                    color: "text.primary",
                   },
                 }}
               >

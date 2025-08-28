@@ -41,7 +41,7 @@ export default function About() {
       icon: `${images.service4mp4}`,
     },
   ];
-  const theme = useTheme();
+    const theme = useTheme();
     const isXs = useMediaQuery(theme.breakpoints.down("xs"));
   return (
     <>
@@ -158,7 +158,7 @@ export default function About() {
                     sx={{
                       position: "absolute",
                       bottom: "-15px",
-                      width: { xs: "7%", sm: "5.5%", md: "2.5%" },
+                      width: { xs: "7%", sm: "4%", md: "2.5%" },
                       left: "-35px",
                     }}
                   >

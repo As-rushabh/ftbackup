@@ -9,7 +9,7 @@
   position: relative;
   width: 100%;
   margin: auto;
-  padding: 20px 0 0 0;
+  padding: 16px 0 0 0;
 }
 
 .asSliderBox .swiper-slide {
@@ -39,6 +39,7 @@
   overflow: hidden;
   width: 100%;
   background-color: #f9f9f9;
+  border-radius: 12px;
 }
 
 .asProductImage {

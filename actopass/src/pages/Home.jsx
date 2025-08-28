@@ -12,6 +12,7 @@ import FooterBanner from "../component/FooterBanner/FooterBanner";
 import DestinationSlider from "../component/Slider/DestinationSlider";
 import Mainslider from "../component/Slider/Mainsliderduplicate";
 import { useTrackVisitorMutation } from "../Redux/Apislice/visitorsTracking";
+// import ActopassProducts from "../component/Slider/TopEventSlider";
 
 export default function Home() {
   const text1 = "Events You Love, Booked Your Way";
@@ -51,6 +52,7 @@ export default function Home() {
       <Mainslider />
 
       <Container>
+        {/* <ActopassProducts /> */}
         {/* <Slider /> */}
         <Events
           text1={text1}

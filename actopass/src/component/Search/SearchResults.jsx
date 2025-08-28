@@ -266,7 +266,11 @@ export default function SearchBox({ navigate, onClose }) {
                           sx={{ objectFit: "cover" }}
                         />
                         <CardContent
-                          sx={{ flexGrow: 1, p: isMobile ? 1 : 1.5 }}
+                          sx={{
+                            flexGrow: 1,
+                            p: isMobile ? 1 : 1.5,
+                            pb: isMobile ? "8px !important" : "12px !important",
+                          }}
                         >
                           <Typography
                             variant={isMobile ? "body2" : "body1"}

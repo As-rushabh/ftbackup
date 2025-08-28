@@ -29,6 +29,7 @@ export default function EventHeadingBTN({
         sx={{
           textAlign: "left",
           mt: { xs: 3, md: 8 },
+          mb: { xs: 2, md: 2 },
           // mb: { xs: 3, md: 8 },
           display: "flex",
           flexWrap: "wrap",
@@ -191,7 +192,9 @@ export default function EventHeadingBTN({
         <Button
           variant="body1"
           endIcon={
-            <ArrowForwardIosIcon sx={{ fontSize: "14px !important", color: "#696969" }} />
+            <ArrowForwardIosIcon
+              sx={{ fontSize: "14px !important", color: "#696969" }}
+            />
           }
           sx={{
             padding: "0px",

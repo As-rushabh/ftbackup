@@ -52,7 +52,7 @@ const styles = {
     // border: "1px solid #eee",
     borderRadius: "12px",
     overflow: "hidden",
-    marginTop: "16px",
+    // marginTop: "16px",
     boxShadow: "0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)",
     transition: "transform 0.25s ease, box-shadow 0.25s ease",
     "&:hover": {
@@ -471,7 +471,7 @@ const Explore = () => {
           </Box> */}
         </Box>
         <Divider sx={{ borderBottom: "1px solid #e0e0e0", mb: 2 }} />
-        <Typography variant="body1" color="text.secondary" mb={0}>
+        <Typography variant="body1" color="text.secondary" mb={2}>
           {!isLoading && !isError && selectedCity
             ? `${totalRecords} events found in ${selectedCity}`
             : "0 events found"}

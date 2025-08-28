@@ -131,7 +131,7 @@ const AppBreadcrumbs = () => {
             </Link>
 
             {pathnames.map((value, index) => {
-              // 🎯 Special handling for artist & organizer detail pages: /artist/:id/:slug or /organizer/:id/:slug
+              // Special handling for artist & organizer detail pages: /artist/:id/:slug or /organizer/:id/:slug
               if (
                 pathnames[0] === "artist" ||
                 pathnames[0] === "organizer" ||
@@ -153,14 +153,14 @@ const AppBreadcrumbs = () => {
                 return null;
               }
 
-              // 🔹 Special handling for booking summary pages
+              // Special handling for booking summary pages
               if (
                 pathnames[0] === "event" &&
                 pathnames[1] === "bookingsummary"
               ) {
                 const eventMasterId = pathnames[2];
 
-                // ✅ Make "Event" clickable → /event/:eventMasterId
+                // Make "Event" clickable → /event/:eventMasterId
                 if (index === 0) {
                   return (
                     <Link
@@ -179,7 +179,7 @@ const AppBreadcrumbs = () => {
                   );
                 }
 
-                // ✅ "Booking Summary" → non-clickable
+                // "Booking Summary" → non-clickable
                 if (index === 1) {
                   return (
                     <Typography
@@ -194,11 +194,11 @@ const AppBreadcrumbs = () => {
                   );
                 }
 
-                // ✅ Hide eventMasterId in breadcrumbs
+                // Hide eventMasterId in breadcrumbs
                 return null;
               }
 
-              // 🔹 Skip ID segments for these patterns
+              // Skip ID segments for these patterns
               if (
                 (pathnames[0] === "sponsor" && index === 1) ||
                 (pathnames[0] === "your-orders" &&
@@ -213,7 +213,7 @@ const AppBreadcrumbs = () => {
               const label =
                 breadcrumbNameMap[value.toLowerCase()] || formatSegment(value);
 
-              // 🔹 Non-clickable pages
+              // Non-clickable pages
               const isSpecialPage =
                 pathnames[0] === "services" ||
                 pathnames[0] === "sponsor" ||
