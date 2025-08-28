@@ -1,3 +1,4 @@
+import React from "react";
 import {
   Container,
   Box,
@@ -16,7 +17,6 @@ import {
 } from "@mui/material";
 
 import { useParams, useLocation, useNavigate } from "react-router-dom";
-import React from "react";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import NearMeIcon from "@mui/icons-material/NearMe";
@@ -28,8 +28,9 @@ import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import EventIcon from "@mui/icons-material/Event";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
-import SponsorCarousel from "./SponsorCarousel";
 import { generateSlug } from "../../utils/generateSlug";
+import SponsorGrid from "./SponsorCarousel";
+import SponsorSlider from "./SponsorSlider";
 
 export default function TicketDetail() {
   const navigate = useNavigate();
@@ -135,7 +136,7 @@ export default function TicketDetail() {
         <Box
           sx={{
             display: "flex",
-            flexDirection: { xs: "column", sm: "row" }, // stack on xs
+            flexDirection: { xs: "column", sm: "row" },
             gap: { xs: 2, sm: 3 },
             flexWrap: "nowrap",
             alignItems: { xs: "center", sm: "flex-start" },
@@ -279,7 +280,12 @@ export default function TicketDetail() {
               </Typography>
 
               {/* Location Link */}
-              <Typography variant="body2" color="text.secondary" mt={0.5}>
+              <Typography
+                variant="body2"
+                component="div"
+                color="text.secondary"
+                mt={0.5}
+              >
                 <Link
                   href={`https://www.google.com/maps?q=${encodeURIComponent(
                     EventAddress
@@ -325,7 +331,11 @@ export default function TicketDetail() {
                   {ticket.BookingTicketQty} Ticket(s)
                 </Typography>
                 <Typography variant="h6" fontWeight="bold">
-                  {ticket.TicketName}
+                  {ticket.TicketName &&
+                  ticket.TicketType &&
+                  ticket.TicketName !== ticket.TicketType
+                    ? ticket.TicketName
+                    : ticket.TicketType || ticket.ComboName || ticket.TypeName}
                 </Typography>
                 <Typography variant="body1" color="text.secondary">
                   Booking ID: {ticket.BookingId}
@@ -468,55 +478,13 @@ export default function TicketDetail() {
       </Card>
       {/* sponser */}
 
-      <SponsorCarousel eventId={EventMasterid} />
-
       {/* Sponsor Static Banner Section */}
-      <Box mt={4}>
-        <Typography
-          variant="h6"
-          fontWeight="bold"
-          gutterBottom
-          sx={{ color: "#333" }}
-        >
-          Sponsors
-        </Typography>
-        <Grid container spacing={2}>
-          {SubBannerDeatils?.map((banner) => (
-            <Grid
-              size={{ xs: 6, sm: 4, md: 3 }}
-              key={banner.EventMaster_Bannerid}
-            >
-              <Card
-                sx={{
-                  borderRadius: 2,
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-                  overflow: "hidden",
-                  transition: "transform 0.2s",
-                  "&:hover": { transform: "scale(1.05)" },
-                }}
-                onClick={() =>
-                  navigate(
-                    `/sponsor/${banner.EventMaster_Bannerid}/${generateSlug(
-                      banner.BannerTitle || "sponsor Details"
-                    )}`
-                  )
-                }
-              >
-                <CardMedia
-                  component="img"
-                  image={banner.EventMaster_BannerImage}
-                  alt={`Banner ${banner.EventMaster_Bannerid}`}
-                  sx={{
-                    width: "100%",
-                    height: 150,
-                    objectFit: "cover",
-                  }}
-                />
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-      </Box>
+      <SponsorSlider
+        SubBannerDeatils={SubBannerDeatils}
+        navigate={navigate}
+        generateSlug={generateSlug}
+      />
+      <SponsorGrid eventId={EventMasterid} />
     </Container>
   );
 }

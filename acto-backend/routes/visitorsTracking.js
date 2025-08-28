@@ -30,7 +30,7 @@ router.post("/visitors-tracking", async (req, res) => {
     const data = await response.json();
     res.status(response.status).json(data);
   } catch (err) {
-    console.error("❌ visitors-tracking error:", err);
+    console.error(" visitors-tracking error:", err);
     res.status(500).json({ message: "Server error" });
   }
 });

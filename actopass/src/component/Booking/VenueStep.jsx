@@ -68,7 +68,7 @@ const VenueStep = ({
                     }}
                     sx={{
                       p: 2,
-                      mb: 1,
+                      mb: 2,
                       borderRadius: 2,
                       cursor: "pointer",
                       backgroundColor: isSelected

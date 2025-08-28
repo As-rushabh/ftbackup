@@ -28,19 +28,23 @@ const TicketSelector = ({
   selectedTime,
   isSeasonPass,
 }) => {
-
   const theme = useTheme();
   const [expandedTicket, setExpandedTicket] = useState(null);
+  // Create a unique key for each ticket
+  const getTicketKey = (ticket) => {
+    return `${ticket.Ticket_ID}`;
+  };
 
-  const addTicket = (ticketName) => {
+  const addTicket = (ticket) => {
     const total = Object.values(selectedTickets).reduce(
       (sum, qty) => sum + qty,
       0
     );
     if (total < 10) {
+      const ticketKey = getTicketKey(ticket);
       setSelectedTickets((prev) => ({
         ...prev,
-        [ticketName]: (prev[ticketName] || 0) + 1,
+        [ticketKey]: (prev[ticketKey] || 0) + 1,
       }));
     } else {
       enqueueSnackbar("You can select a maximum of 10 tickets.", {
@@ -49,14 +53,15 @@ const TicketSelector = ({
     }
   };
 
-  const removeTicket = (ticketName) => {
+  const removeTicket = (ticket) => {
+    const ticketKey = getTicketKey(ticket);
     setSelectedTickets((prev) => {
-      const newQty = (prev[ticketName] || 0) - 1;
+      const newQty = (prev[ticketKey] || 0) - 1;
       if (newQty <= 0) {
-        const { [ticketName]: _, ...rest } = prev;
+        const { [ticketKey]: _, ...rest } = prev;
         return rest;
       }
-      return { ...prev, [ticketName]: newQty };
+      return { ...prev, [ticketKey]: newQty };
     });
   };
 
@@ -74,7 +79,18 @@ const TicketSelector = ({
       </Stack>
     );
   }
-
+  if (!ticketData || ticketData.length === 0) {
+    return (
+      <Box textAlign="center" py={4}>
+        <Typography variant="h6" color="text.secondary" fontWeight={600}>
+          No tickets available
+        </Typography>
+        <Typography variant="body2" color="text.secondary" mt={1}>
+          Please check again later.
+        </Typography>
+      </Box>
+    );
+  }
   return (
     <Stack spacing={2}>
       <Typography
@@ -102,12 +118,13 @@ const TicketSelector = ({
       </Typography>
 
       {ticketData.map((ticket, index) => {
-        const quantity = selectedTickets[ticket.name] || 0;
+        const ticketKey = getTicketKey(ticket);
+        const quantity = selectedTickets[ticketKey] || 0;
         const isAdded = quantity > 0;
 
         return (
           <Box
-            key={ticket.name || index}
+            key={ticketKey}
             display="flex"
             flexDirection={{ xs: "column", sm: "row" }}
             justifyContent="space-between"
@@ -341,6 +358,7 @@ const TicketSelector = ({
               {quantity > 0 && (
                 <Typography
                   variant="body2"
+                  component="div"
                   fontWeight={500}
                   color={theme.palette.primary.main}
                   mt={0.5}
@@ -376,7 +394,7 @@ const TicketSelector = ({
               ) : !isAdded ? (
                 <Button
                   variant="contained"
-                  onClick={() => addTicket(ticket.name)}
+                  onClick={() => addTicket(ticket)}
                   sx={{
                     backgroundColor: theme.palette.primary.main,
                     color: "#fff",
@@ -401,7 +419,7 @@ const TicketSelector = ({
                 <Box display="flex" alignItems="center" gap={1}>
                   <Button
                     variant="outlined"
-                    onClick={() => removeTicket(ticket.name)}
+                    onClick={() => removeTicket(ticket)}
                     sx={{
                       width: 28,
                       height: 28,
@@ -425,7 +443,7 @@ const TicketSelector = ({
 
                   <Button
                     variant="outlined"
-                    onClick={() => addTicket(ticket.name)}
+                    onClick={() => addTicket(ticket)}
                     sx={{
                       width: 28,
                       height: 28,

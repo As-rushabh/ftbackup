@@ -88,7 +88,7 @@ const EventDynamicForm = ({
 
       setShowCropper(false);
     } catch (err) {
-      console.error("Image upload failed ❌", err);
+      console.error("Image upload failed", err);
     }
   };
   useEffect(() => {

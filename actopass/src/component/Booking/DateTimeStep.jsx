@@ -20,75 +20,82 @@ const DateTimeStep = ({
 }) => {
   const theme = useTheme();
 
+
   if (isSeasonPass) return null;
   const isDisabled = selectedPass === "Session Pass";
+
   return (
     <>
       {/* Combo Quantity */}
       {selectedPass === "Combo Pass" && (
-        <>
-          <Typography variant="h6" fontWeight="bold" mb={2}>
-            Select Combo Quantity
-          </Typography>
-          <Box display="flex" flexWrap="wrap" gap={2}>
-            {isComboQtyLoading ? (
-              Array.from({ length: 2 }).map((_, i) => (
-                <Skeleton
-                  key={i}
-                  variant="rectangular"
-                  width={120}
-                  height={60}
-                  sx={{ borderRadius: 2 }}
-                />
-              ))
-            ) : ComboQtyData?.length ? (
-              ComboQtyData.map((combo, index) => {
-                const isSelected = selectedCombo === combo;
-                return (
-                  <Button
-                    key={index}
-                    variant={isSelected ? "contained" : "outlined"}
-                    onClick={() => setSelectedCombo(combo)}
-                    sx={{
-                      width: { xs: "45%", sm: "32%", md: "auto" },
-                      px: 3,
-                      py: 1.2,
-                      borderRadius: "8px",
-                      fontWeight: 600,
-                      fontSize: "0.85rem",
-                      textTransform: "uppercase",
-                      minWidth: 120,
-                      borderColor: isSelected
-                        ? theme.palette.primary.main
-                        : theme.palette.secondary.dark,
+        <Box display="flex" flexWrap="wrap" gap={2}>
+          {/* 🔄 Loading skeletons */}
+          {isComboQtyLoading ? (
+            Array.from({ length: 2 }).map((_, i) => (
+              <Skeleton
+                key={i}
+                variant="rectangular"
+                width={120}
+                height={60}
+                sx={{ borderRadius: 2 }}
+              />
+            ))
+          ) : ComboQtyData?.length > 0 ? (
+            /* ✅ Combo Qty Buttons */
+            ComboQtyData.map((combo, index) => {
+              const isSelected = selectedCombo === combo;
+              return (
+                <Button
+                  key={index}
+                  variant={isSelected ? "contained" : "outlined"}
+                  onClick={() => setSelectedCombo(combo)}
+                  sx={{
+                    width: { xs: "45%", sm: "32%", md: "auto" },
+                    px: 3,
+                    py: 1.2,
+                    borderRadius: "10px",
+                    fontWeight: 600,
+                    fontSize: "0.9rem",
+                    textTransform: "uppercase",
+                    minWidth: 120,
+                    borderColor: isSelected
+                      ? theme.palette.primary.main
+                      : theme.palette.grey[400],
+                    backgroundColor: isSelected
+                      ? theme.palette.primary.main
+                      : "#fff",
+                    color: isSelected ? "#fff" : theme.palette.primary.main,
+                    boxShadow: isSelected
+                      ? "0 4px 12px rgba(148, 47, 250, 0.35)"
+                      : "none",
+                    transition: "all 0.3s ease",
+                    "&:hover": {
                       backgroundColor: isSelected
-                        ? theme.palette.primary.main
-                        : "#ffffff",
-                      color: isSelected
-                        ? "#ffffff"
-                        : theme.palette.primary.main,
-                      boxShadow: isSelected
-                        ? "0 4px 8px rgba(148, 47, 250, 0.3)"
-                        : "none",
-                      transition: "all 0.3s ease",
-                      "&:hover": {
-                        backgroundColor: isSelected
-                          ? theme.palette.primary.dark
-                          : theme.palette.custom.venueHoverBg,
-                        borderColor: theme.palette.primary.main,
-                      },
-                    }}
-                  >
-                    {combo.TicketQty} Tickets
-                  </Button>
-                );
-              })
-            ) : (
-              <Typography>No combo data found</Typography>
-            )}
-          </Box>
-        </>
+                        ? theme.palette.primary.dark
+                        : theme.palette.grey[100],
+                      borderColor: theme.palette.primary.main,
+                      transform: "scale(1.05)",
+                    },
+                  }}
+                >
+                  {combo.TicketQty} Tickets
+                </Button>
+              );
+            })
+          ) : (
+            /* ❌ No Data fallback */
+            <Box textAlign="center" py={4} width="100%">
+              <Typography variant="h6" color="text.secondary" fontWeight={600}>
+                No tickets available
+              </Typography>
+              <Typography variant="body2" color="text.secondary" mt={1}>
+                Please check again later.
+              </Typography>
+            </Box>
+          )}
+        </Box>
       )}
+
       {isDisabled && (
         <Typography
           variant="body2"
@@ -116,6 +123,7 @@ const DateTimeStep = ({
           }}
         >
           {isDateTimeLoading ? (
+            // loading skeleton
             Array.from({ length: 3 }).map((_, i) => (
               <Box key={i} sx={{ mb: 3 }}>
                 <Skeleton variant="text" width={120} height={24} />
@@ -131,16 +139,15 @@ const DateTimeStep = ({
                 />
               </Box>
             ))
-          ) : (
+          ) : dateTimeData && dateTimeData.length > 0 ? (
             <>
+              {/* Date Selection */}
               <Typography
                 variant="h6"
                 fontWeight="bold"
                 textAlign="left"
                 gutterBottom
-                sx={{
-                  color: theme.palette.text.primary,
-                }}
+                sx={{ color: theme.palette.text.primary }}
                 mb={2}
                 mt={2}
               >
@@ -160,7 +167,7 @@ const DateTimeStep = ({
                         disabled={isDisabled}
                         sx={{
                           width: { xs: "45%", sm: "32%", md: "auto" },
-                          px: {xs: 2, sm: 3, md: 3},
+                          px: { xs: 2, sm: 3, md: 3 },
                           py: 1,
                           borderRadius: 2,
                           borderColor: isSelected
@@ -198,9 +205,7 @@ const DateTimeStep = ({
                     fontWeight="bold"
                     textAlign="left"
                     gutterBottom
-                    sx={{
-                      color: theme.palette.text.primary,
-                    }}
+                    sx={{ color: theme.palette.text.primary }}
                     mt={3}
                     mb={1}
                   >
@@ -246,6 +251,15 @@ const DateTimeStep = ({
                 </>
               )}
             </>
+          ) : (
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              textAlign="center"
+              sx={{ my: 4 }}
+            >
+              🚫 No ticket data available
+            </Typography>
           )}
         </Box>
       )}

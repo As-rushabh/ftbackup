@@ -297,7 +297,7 @@ router.post("/verify-payment", async (req, res) => {
       trackingRes,
     });
   } catch (error) {
-    console.error("❌ Error in /verify-payment:", error);
+    console.error(" Error in /verify-payment:", error);
     return res
       .status(500)
       .json({ status: "fail", message: "Internal Server Error" });
