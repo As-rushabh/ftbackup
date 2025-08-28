@@ -205,7 +205,7 @@ router.post("/verify-and-finalize", async (req, res) => {
         .json({ success: false, message: "Payment not completed" });
     }
   } catch (err) {
-    console.error("❌ verify-and-finalize error", err);
+    console.error(" verify-and-finalize error", err);
     return res
       .status(500)
       .json({ success: false, message: "Error verifying payment" });

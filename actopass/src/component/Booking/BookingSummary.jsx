@@ -526,7 +526,9 @@ const BookingSummary = () => {
               // Direct success page redirect (skip Razorpay)
               try {
                 const trackingPayload = {
-                  BookTicket_Tempid: BookTicket_Tempid || BookTicket_Tempids,
+                  BookTicket_Tempid:
+                    BookTicket_Tempid.toString() ||
+                    BookTicket_Tempids.toString(),
                   TransactionId: Transcation_OrderId,
                   TranscationDate: new Date().toISOString(),
                   BookTicket_Type:
@@ -548,7 +550,7 @@ const BookingSummary = () => {
                   }&passType=${trackingPayload.BookTicket_Type}`;
                 }
               } catch (err) {
-                console.error("❌ Tracking error:", err);
+                console.error(" Tracking error:", err);
                 enqueueSnackbar("Booking tracking failed", {
                   variant: "error",
                 });
@@ -586,7 +588,7 @@ const BookingSummary = () => {
           });
         }
       } catch (err) {
-        console.error("❌ Payment error:", err);
+        console.error(" Payment error:", err);
         enqueueSnackbar(err?.data?.message || "Unexpected error occurred.", {
           variant: "error",
         });
@@ -696,7 +698,7 @@ const BookingSummary = () => {
   //   try {
   //     const response = await submitEventAnswers(payload).unwrap();
   //   } catch (err) {
-  //     console.error("❌ Failed to submit form answers", err);
+  //     console.error(" Failed to submit form answers", err);
   //   }
   // };
 
@@ -923,11 +925,11 @@ const BookingSummary = () => {
                       fontWeight="bold"
                       color={theme.palette.primary.main}
                     >
-                      &nbsp;{totalTickets} Tickets
+                      &nbsp;{totalTickets}
                     </Typography>
-                    {/* <Typography variant="caption" color="text.primary">
+                    <Typography variant="caption" color="text.primary">
                       Tickets
-                    </Typography> */}
+                    </Typography>
                   </Box>
                   <Typography variant="subtitle1" fontWeight="bold">
                     {bookingData.eventName}

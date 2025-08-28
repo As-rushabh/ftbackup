@@ -205,7 +205,13 @@ function TicketCard({ ticket }) {
                             fontSize: { xs: "13px", sm: "15px" },
                           }}
                         >
-                          {item.TicketName}
+                          {item.TicketName &&
+                          item.TicketType &&
+                          item.TicketName !== item.TicketType
+                            ? item.TicketName
+                            : item.TicketType ||
+                              item.ComboName ||
+                              item.TypeName}
                         </Typography>
                       </Box>
                       <Typography

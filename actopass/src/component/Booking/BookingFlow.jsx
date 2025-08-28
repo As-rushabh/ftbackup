@@ -223,29 +223,35 @@ export default function BookingFlow() {
       : selectedPass === "Combo Pass"
       ? comboPassTicketData
       : seasonPassTicketData;
-  const ticketData = rawTicketData.map((ticket) => ({
-    name:
-      ticket.TicketName !== ticket.TicketType
-        ? ticket.TicketName
-        : ticket.TicketType,
 
-    price: ticket.Price,
-    oldPrice: ticket.OldPrice,
-    showOldPrice: ticket.OldPrice > ticket.Price,
-    EventPriceSchedularId: ticket.EventPriceSchedularId,
-    available: ticket.AvailableTicket,
-    fastFilling: ticket.AvailableTicket > 0 && ticket.AvailableTicket <= 10,
-    isSoldOut: ticket.AvailableTicket === 0,
-    SubDetails: ticket.SubDetails || [],
-    TicketTypeid:
-      ticket.TicketTypeid ||
-      ticket.EventMaster_TicketTypeid ||
-      ticket.EventMaster_ComoboTypeid,
 
-    comboTypeid: ticket.EventMaster_ComoboTypeid,
-    SessionTypeid: ticket.EventMaster_SessionTypeid,
-    // quantity: ticket.TicketQty,
-  }));
+  const ticketData = Array.isArray(rawTicketData)
+    ? rawTicketData.map((ticket) => ({
+        name:
+          ticket.TicketName &&
+          ticket.TicketType &&
+          ticket.TicketName !== ticket.TicketType
+            ? ticket.TicketName
+            : ticket.TicketType || ticket.ComboName || ticket.TypeName,
+
+        price: ticket.Price,
+        oldPrice: ticket.OldPrice,
+        showOldPrice: ticket.OldPrice > ticket.Price,
+        EventPriceSchedularId: ticket.EventPriceSchedularId,
+        available: ticket.AvailableQty,
+        fastFilling: ticket.AvailableQty > 0 && ticket.AvailableQty <= 10,
+        isSoldOut: ticket.AvailableQty === 0,
+        SubDetails: ticket.SubDetails || [],
+        TicketTypeid:
+          ticket.TicketTypeid ||
+          ticket.EventMaster_TicketTypeid ||
+          ticket.EventMaster_ComoboTypeid,
+        Ticket_ID: ticket.EventMaster_TicketTypeid || ticket.TicketTypeid,
+        comboTypeid: ticket.EventMaster_ComoboTypeid,
+        SessionTypeid: ticket.EventMaster_SessionTypeid,
+      }))
+    : [];
+
   // const comboTicketData = comboPassTicketData.map((combo) => ({
   //   name: combo.ComboName || combo.TicketType,
   //   price: combo.Price,
@@ -275,8 +281,8 @@ export default function BookingFlow() {
 
   const totalAmount = useMemo(
     () =>
-      Object.entries(selectedTickets).reduce((sum, [ticketName, qty]) => {
-        const ticket = ticketData.find((t) => t.name === ticketName);
+      Object.entries(selectedTickets).reduce((sum, [ticketKey, qty]) => {
+        const ticket = ticketData.find((t) => `${t.Ticket_ID}` === ticketKey);
         return ticket ? sum + ticket.price * qty : sum;
       }, 0),
     [selectedTickets, ticketData]
@@ -396,8 +402,8 @@ export default function BookingFlow() {
   };
   const handleProceedToSummary = (formData = null) => {
     const totalAmount = Object.entries(selectedTickets).reduce(
-      (sum, [ticketName, qty]) => {
-        const ticket = ticketData.find((t) => t.name === ticketName);
+      (sum, [ticketKey, qty]) => {
+        const ticket = ticketData.find((t) => `${t.Ticket_ID}` === ticketKey);
         return ticket ? sum + ticket.price * qty : sum;
       },
       0
@@ -443,8 +449,8 @@ export default function BookingFlow() {
           : formatToISO(selectedDate || selectedDates[0], selectedTime),
 
       SubDeatils: Object.entries(selectedTickets)
-        .map(([ticketName, qty]) => {
-          const ticket = ticketData.find((t) => t.name === ticketName);
+        .map(([ticketKey, qty]) => {
+          const ticket = ticketData.find((t) => `${t.Ticket_ID}` === ticketKey);
           if (!ticket || qty <= 0) return null;
 
           return {
@@ -480,8 +486,8 @@ export default function BookingFlow() {
       time: selectedTime,
       eventStartDate: eventData?.EventStartDate,
       ticketDetails: Object.entries(selectedTickets)
-        .map(([ticketName, qty]) => {
-          const ticket = ticketData.find((t) => t.name === ticketName);
+        .map(([ticketKey, qty]) => {
+          const ticket = ticketData.find((t) => `${t.Ticket_ID}` === ticketKey);
           if (!ticket || qty <= 0) return null;
 
           return {
@@ -1192,9 +1198,9 @@ export default function BookingFlow() {
                       Total:{" "}
                       <MdCurrencyRupee style={{ verticalAlign: "middle" }} />
                       {Object.entries(selectedTickets)
-                        .reduce((sum, [ticketName, qty]) => {
+                        .reduce((sum, [ticketKey, qty]) => {
                           const ticket = ticketData.find(
-                            (t) => t.name === ticketName
+                            (t) => `${t.Ticket_ID}` === ticketKey
                           );
                           return ticket ? sum + ticket.price * qty : sum;
                         }, 0)

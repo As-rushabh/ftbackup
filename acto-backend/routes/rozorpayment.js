@@ -51,7 +51,6 @@ router.post("/verify-payment", async (req, res) => {
       BookTicket_Tempids,
       passType,
     } = req.body;
-   
 
     //  Step 3: Handle Additional Form Submission
     let additionalFormResult = null;
@@ -122,7 +121,7 @@ router.post("/verify-payment", async (req, res) => {
       additionalFormResult,
     });
   } catch (error) {
-    console.error("❌ Error in /verify-payment:", error);
+    console.error(" Error in /verify-payment:", error);
     return res
       .status(500)
       .json({ success: false, message: "Internal Server Error" });

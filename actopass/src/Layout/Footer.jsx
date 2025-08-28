@@ -12,7 +12,7 @@ import gpayimg from "../images/Footer/image_15_200x.webp";
 import footlogo from "../images/Logo/Logo.png";
 import payments from "../images/Footer/00PAYMENT.avif";
 import { Link } from "react-router-dom";
-import PaymentIcons from "../component/Footer/PaymentIcons";  
+import PaymentIcons from "../component/Footer/PaymentIcons";
 import { images } from "../component/image";
 
 export default function Footer() {
@@ -191,6 +191,7 @@ export default function Footer() {
         <img src={footlogo} alt="FastTicket Logo" height={30} />
         <Typography
           variant="body2"
+          component="div"
           sx={{
             my: 1,
             fontSize: { xs: "14px", md: "16px" },
@@ -235,7 +236,7 @@ export default function Footer() {
             target="_blank"
           >
             <FacebookIcon
-              sx={{ color: "#1877F2", fontSize: { xs: 26, md: 32 } }} // Facebook Blue
+              sx={{ color: "#1877F2", fontSize: { xs: 26, md: 32 } }}
             />
           </IconButton>
 
@@ -271,9 +272,7 @@ export default function Footer() {
             aria-label="Twitter"
             target="_blank"
           >
-            <XIcon
-              sx={{ color: "#000000", fontSize: { xs: 22, md: 28 } }} // Twitter/X Black
-            />
+            <XIcon sx={{ color: "#000000", fontSize: { xs: 22, md: 28 } }} />
           </IconButton>
 
           <IconButton
@@ -282,7 +281,7 @@ export default function Footer() {
             target="_blank"
           >
             <YouTubeIcon
-              sx={{ color: "#FF0000", fontSize: { xs: 28, md: 32 } }} // YouTube Red
+              sx={{ color: "#FF0000", fontSize: { xs: 28, md: 32 } }}
             />
           </IconButton>
         </Box>

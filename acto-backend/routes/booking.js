@@ -121,7 +121,7 @@ router.post("/start-payment", async (req, res) => {
       PhonepeDetails,
     });
   } catch (err) {
-    console.error("❌ Start payment error:", err.message);
+    console.error(" Start payment error:", err.message);
     return res.status(500).json({
       success: false,
       message: "Server error while initiating payment",

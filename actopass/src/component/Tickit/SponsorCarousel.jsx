@@ -1,12 +1,9 @@
-import { Box, Typography, CircularProgress, Skeleton } from "@mui/material";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-import "swiper/css";
+import { Box, Typography, Skeleton, Grid } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useGetSponsorListQuery } from "../../Redux/Apislice/Sponser";
 import { generateSlug } from "../../utils/generateSlug";
 
-export default function SponsorCarousel({ eventId }) {
+export default function SponsorGrid({ eventId }) {
   const navigate = useNavigate();
   const { data, isLoading, isError } = useGetSponsorListQuery(
     { eventId },
@@ -15,83 +12,78 @@ export default function SponsorCarousel({ eventId }) {
 
   const sponsors = data?.Sponsors || [];
 
-  // Skeleton Loader (looks like the sponsor cards)
+  // Skeleton Loader
   if (isLoading) {
     return (
-      <Box mt={4} mb={4} px={2}>
-        <Swiper
-          spaceBetween={24}
-          slidesPerView={3}
-          breakpoints={{
-            320: { slidesPerView: 1 },
-            640: { slidesPerView: 2 },
-            960: { slidesPerView: 3 },
-            1280: { slidesPerView: 4 },
-          }}
-        >
+      <Box mt={4} px={2}>
+        <Grid container spacing={2}>
           {Array.from({ length: 4 }).map((_, i) => (
-            <SwiperSlide key={i}>
+            <Grid item xs={6} sm={4} md={3} key={i}>
               <Box
                 sx={{
-                  borderRadius: "16px",
-                  p: 2.5,
+                  borderRadius: "20px",
+                  p: 3,
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  boxShadow: "0px 4px 12px rgba(148,47,250,0.15)",
+                  backdropFilter: "blur(6px)",
+                  boxShadow: "0 6px 18px rgba(148,47,250,0.15)",
+                  background: "rgba(255,255,255,0.6)",
                 }}
               >
                 <Skeleton
                   variant="rectangular"
                   width="100%"
                   height={150}
-                  sx={{ borderRadius: "12px" }}
+                  sx={{ borderRadius: "14px" }}
                 />
-                <Skeleton
-                  variant="text"
-                  width="70%"
-                  height={28}
-                  sx={{ mt: 2 }}
-                />
-                <Skeleton variant="text" width="50%" height={20} />
+                <Skeleton variant="text" width="70%" sx={{ mt: 2 }} />
+                <Skeleton variant="text" width="50%" />
               </Box>
-            </SwiperSlide>
+            </Grid>
           ))}
-        </Swiper>
+        </Grid>
       </Box>
     );
   }
 
   if (isError || sponsors.length === 0) {
     return (
-      <Typography textAlign="center" py={4} color="text.secondary">
-        No sponsors found for this event.
-      </Typography>
+      <Box>
+        <Typography textAlign="center" py={4} color="text.secondary">
+          No sponsors found for this event.
+        </Typography>
+      </Box>
     );
   }
 
   return (
     <Box mt={6} mb={4} px={2}>
       {/* Title */}
-      {/* Carousel */}
-      <Swiper
-        modules={[Autoplay]}
-        spaceBetween={24}
-        slidesPerView={3}
-        autoplay={{
-          delay: 2500,
-          disableOnInteraction: false,
-        }}
-        loop={true}
-        breakpoints={{
-          320: { slidesPerView: 1 },
-          640: { slidesPerView: 2 },
-          960: { slidesPerView: 3 },
-          1280: { slidesPerView: 4 },
-        }}
-      >
+      {/* <Box textAlign="center" mb={4}>
+        <Typography
+          variant="h4"
+          fontWeight="bold"
+          sx={{
+            background: "linear-gradient(90deg, #FF7B7B, #942FFA)",
+            backgroundClip: "text",
+            textFillColor: "transparent",
+          }}
+        >
+          Our Trusted Sponsors
+        </Typography>
+        <Typography variant="subtitle1" sx={{ color: "text.secondary", mt: 1 }}>
+          Powering innovation & success together
+        </Typography>
+      </Box> */}
+
+      {/* Grid */}
+      <Grid container spacing={3}>
         {sponsors.map((sponsor) => (
-          <SwiperSlide key={sponsor.EventMaster_Sponsorid}>
+          <Grid
+            size={{ xs: 6, sm: 4, md: 3 }}
+            key={sponsor.EventMaster_Sponsorid}
+          >
             <Box
               onClick={() =>
                 navigate(
@@ -101,17 +93,23 @@ export default function SponsorCarousel({ eventId }) {
                 )
               }
               sx={{
-                borderRadius: "16px",
-                backgroundColor: "primary.light",
-                p: 2.5,
+                borderRadius: "20px",
+                background: "linear-gradient(135deg, #f9f9f9, #ffffff)",
+                p: 3,
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                transition: "all 0.3s ease",
-                boxShadow: "0px 4px 12px rgba(148,47,250,0.15)",
+                transition: "all 0.35s ease",
+                boxShadow: "0px 6px 20px rgba(0,0,0,0.08)",
+                cursor: "pointer",
+                position: "relative",
+                overflow: "hidden",
                 "&:hover": {
-                  transform: "translateY(-6px)",
-                  backgroundColor: "custom.venueHoverBg",
+                  transform: "translateY(-8px) scale(1.03)",
+                  boxShadow: "0px 12px 28px rgba(148,47,250,0.25)",
+                },
+                "&:hover .sponsor-name": {
+                  color: "#942FFA",
                 },
               }}
             >
@@ -123,29 +121,41 @@ export default function SponsorCarousel({ eventId }) {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  borderRadius: "12px",
+                  borderRadius: "16px",
                   overflow: "hidden",
+                  background:
+                    "linear-gradient(145deg, rgba(148,47,250,0.05), rgba(148,47,250,0.15))",
                 }}
               >
                 <img
                   src={sponsor.SponsorLogo}
-                  alt={sponsor.c}
+                  alt={sponsor.SponsorName}
                   style={{
                     maxWidth: "100%",
                     maxHeight: "100%",
                     objectFit: "contain",
-                    transition: "transform 0.3s ease",
+                    transition: "transform 0.4s ease",
                   }}
+                  onMouseOver={(e) =>
+                    (e.currentTarget.style.transform = "scale(1.08)")
+                  }
+                  onMouseOut={(e) =>
+                    (e.currentTarget.style.transform = "scale(1)")
+                  }
                 />
               </Box>
 
               {/* Name */}
               <Typography
+                className="sponsor-name"
                 variant="subtitle1"
                 fontWeight="600"
                 mt={2}
                 textAlign="center"
-                sx={{ color: "text.primary" }}
+                sx={{
+                  color: "text.primary",
+                  transition: "color 0.3s ease",
+                }}
               >
                 {sponsor.SponsorName}
               </Typography>
@@ -155,13 +165,14 @@ export default function SponsorCarousel({ eventId }) {
                 variant="body2"
                 color="text.secondary"
                 textAlign="center"
+                sx={{ fontStyle: "italic" }}
               >
                 {sponsor.SponsorTitle}
               </Typography>
             </Box>
-          </SwiperSlide>
+          </Grid>
         ))}
-      </Swiper>
+      </Grid>
     </Box>
   );
 }
