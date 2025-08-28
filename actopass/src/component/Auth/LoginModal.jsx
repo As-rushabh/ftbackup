@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -38,7 +38,7 @@ export default function LoginModal() {
   const dispatch = useDispatch();
   const isOpen = useSelector((state) => state.auth.showLoginModal);
   const { enqueueSnackbar } = useSnackbar();
-
+  const [resendTimer, setResendTimer] = useState(0);
   const [step, setStep] = useState("login");
   const [isLoading, setIsLoading] = useState(false);
   const [loginData, setLoginData] = useState(null);
@@ -199,6 +199,7 @@ export default function LoginModal() {
     setStep("login");
     formik.resetForm();
     setProfilePreview("");
+    setResendTimer(0);
   };
 
   const handleImageUpload = (e) => {
@@ -245,6 +246,18 @@ export default function LoginModal() {
     handleImageUpload(e);
   };
 
+  const handleResend = () => {
+    if (resendTimer > 0) return;
+    handleLogin(loginData?.MobileNo);
+    setResendTimer(30);
+  };
+
+  useEffect(() => {
+    if (resendTimer > 0) {
+      const timer = setTimeout(() => setResendTimer(resendTimer - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [resendTimer]);
   return (
     <Dialog open={isOpen} onClose={handleClose} maxWidth="sm" fullWidth>
       <DialogTitle sx={{ p: 0 }}>
@@ -672,24 +685,19 @@ export default function LoginModal() {
                     "Verify"
                   )}
                 </Button>
-                <Box>
-                  <Typography
-                    variant="body2"
-                    component="span"
-                    sx={{
-                      cursor: "pointer",
-                      color: "primary.dark",
-                      "&:hover": { textDecoration: "underline" },
-                      size: "small",
-                      textAlign: "left",
-                    }}
-                    onClick={handleLogin}
-                    color="primary"
-                    style={{ cursor: "pointer" }}
-                  >
-                    Didn’t get the OTP? Resend
-                  </Typography>
-                </Box>
+                <Typography
+                  variant="body2"
+                  component="span"
+                  sx={{
+                    cursor: resendTimer === 0 ? "pointer" : "default",
+                    color: "primary.dark",
+                  }}
+                  onClick={handleResend}
+                >
+                  {resendTimer > 0
+                    ? `Resend in ${resendTimer}s`
+                    : "Didn’t get the OTP? Resend"}
+                </Typography>
               </Box>
             </>
           )}

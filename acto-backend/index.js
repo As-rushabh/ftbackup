@@ -141,7 +141,7 @@ const otpStore = new Map();
 app.post("/gateway/auth/search-mobile", async (req, res) => {
   try {
     const response = await fetch(
-      `${process.env.API_BASE_URL}/api/Mobile_Login/SearchMobileNo`,
+      `${process.env.API_BASE_URL}/api/Mobile_Login/SearchMobileNoNew`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
