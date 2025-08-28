@@ -325,7 +325,7 @@ export default function TicketDetail() {
                   {ticket.BookingTicketQty} Ticket(s)
                 </Typography>
                 <Typography variant="h6" fontWeight="bold">
-                  {ticket.TicketType}
+                  {ticket.TicketName}
                 </Typography>
                 <Typography variant="body1" color="text.secondary">
                   Booking ID: {ticket.BookingId}
