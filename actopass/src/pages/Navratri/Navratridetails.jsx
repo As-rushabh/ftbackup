@@ -146,7 +146,7 @@ export default function Navratridetails() {
     (section) => section?.SectionName === "EventDetails"
   );
   const Eventmaster = eventSection?.EventData || {};
-
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
   const {
     EventName,
     EventMainImage,
@@ -239,7 +239,7 @@ export default function Navratridetails() {
       IpAddress,
       Mobile_LoginId,
       IsClickOnEvent: true,
-      // IsNewCustomer: true,
+      IsNewCustomer: user?.IsNewCustomer,
       IsClickOnVenues: false,
       IsClickOnDateTime: false,
       IsClickOnTicketType: false,
@@ -670,7 +670,7 @@ export default function Navratridetails() {
                           rowGap={1}
                           columnGap={1}
                           flexWrap="wrap"
-                          my={{ xs: 1, md: 2}}
+                          my={{ xs: 1, md: 2 }}
                           sx={{ marginTop: "24px !important" }}
                         >
                           {/* Event Date */}
@@ -843,7 +843,7 @@ export default function Navratridetails() {
         {/* Cross Marquee */}
         <CrossMarquee
           items={marqueeTexts}
-          bgColor="#ffbf00"
+          bgColor="#facc15"
           textColor="#000"
           speed={60}
         />

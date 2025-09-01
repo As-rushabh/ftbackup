@@ -44,6 +44,7 @@ function TicketCard({ ticket }) {
     });
   };
 
+
   return (
     <Container sx={{ mt: 4, px: 0 }}>
       {/* Desktop View Booking Button */}

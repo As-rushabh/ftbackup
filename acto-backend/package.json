@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "Fast Ticket",
   "license": "ISC",
-  "author": "",
+  "author": "Actoscript",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
     "dev": "node index.js",
-    "Actopass": "pm2 start src/index.js -i max --no-autorestart --kill-timeout 120000 --name Actopass"
+    "Actopass": "pm2 start index.js -i max --no-autorestart --kill-timeout 120000 --name Fast-backend"
   },
   "dependencies": {
     "body-parser": "^2.2.0",

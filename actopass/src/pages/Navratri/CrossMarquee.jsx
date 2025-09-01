@@ -5,11 +5,11 @@ const CrossMarquee = ({
   items = [],
   bgColor = "#000",
   textColor = "#fff",
-  speed = 20, 
+  speed = 20,
 }) => {
-  const repeatedItems = [...items, ...items]; 
+  const repeatedItems = [...items, ...items];
   return (
-    <div className={styles.wrapper} style={{ backgroundColor: bgColor,  }}>
+    <div className={styles.wrapper} style={{ backgroundColor: bgColor }}>
       <div
         className={styles.marquee}
         style={{ animationDuration: `${speed}s` }}
@@ -20,7 +20,6 @@ const CrossMarquee = ({
               key={idx}
               className={styles.item}
               style={{ color: "#481277" }}
-              
             >
               {text}
             </span>

@@ -21,7 +21,7 @@ import { useGetCityQuery } from "../../Redux/Apislice/City";
 import { setCity } from "../../Redux/Slice/citySlice";
 import CityGrid from "./CityGrid";
 import { images } from "../image";
-
+import { useThemeColors } from "../../utils/ThemeContext";
 const allCities = [
   { name: "Surat", image: images.surat },
   { name: "Ahmedabad", image: images.Ahmedabad },
@@ -55,7 +55,7 @@ export default function CitySelector({ isExplorePage }) {
       value ? value.charAt(0).toUpperCase() + value.slice(1).toLowerCase() : "",
     []
   );
-
+  const { cityText } = useThemeColors();
   // Filter cities when search changes
   // useEffect(() => {
   //   if (otherCities) {
@@ -93,26 +93,36 @@ export default function CitySelector({ isExplorePage }) {
   const handleGetLocation = () => {
     if (navigator.geolocation) {
       setIsLocating(true);
-      setGeoError(null); // Clear previous errors
+      setGeoError(null);
+
       navigator.geolocation.getCurrentPosition(
         async (position) => {
           try {
             const { latitude, longitude } = position.coords;
             const res = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
+              `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`,
+              {
+                headers: {
+                  "User-Agent": "YourAppName/1.0 (your@email.com)",
+                },
+              }
             );
-            if (!res.ok) throw new Error("Geocoding failed");
 
+            if (!res.ok) throw new Error("Geocoding failed");
             const data = await res.json();
+
+            //  Prefer city → town → village → municipality
             const detectedCity =
-              data.address?.city || data.address?.town || data.address?.village;
+              data.address?.city ||
+              data.address?.town ||
+              data.address?.village ||
+              data.address?.municipality ||
+              data.address?.state_district;
 
             if (detectedCity) {
               const formattedCity = detectedCity.toLowerCase();
               dispatch(setCity(formattedCity));
               setLocation(formatCityName(detectedCity));
-
-              //  Auto-close modal after selecting city
               setOpen(false);
               setSearch("");
               setShowAllCities(false);
@@ -150,7 +160,8 @@ export default function CitySelector({ isExplorePage }) {
           cursor: "pointer",
           fontSize: "16px",
           fontWeight: 500,
-          color: { xs: "primary.contrastText", md: "text.primary" },
+          // color: { xs: "primary.contrastText", md: "text.primary" },
+          color: cityText,
         }}
       >
         {formatCityName(city)}
@@ -180,7 +191,6 @@ export default function CitySelector({ isExplorePage }) {
         <DialogTitle
           variant="h6"
           sx={{
-
             fontWeight: 500,
             // fontSize: "20px",
             px: 3,
@@ -253,74 +263,74 @@ export default function CitySelector({ isExplorePage }) {
 
           {/* Only show CityGrid & Other Cities on larger screens */}
           {/* {!isMobile && ( */}
-            <>
-              <CityGrid allCities={allCities} onSelect={handleSelectCity} />
+          <>
+            <CityGrid allCities={allCities} onSelect={handleSelectCity} />
 
-              {showAllCities && (
-                <Box mt={4}>
-                  <Typography
-                    variant="subtitle1"
-                    align="center"
-                    gutterBottom
-                    sx={{
-                      color: "#333",
-                      fontWeight: 600,
-                      fontSize: "16px",
-                    }}
-                  >
-                    Other Cities
-                  </Typography>
-                  <hr
-                    style={{
-                      border: "none",
-                      borderTop: "1px solid #e0e0e0",
-                      margin: "3px 0 20px",
-                    }}
-                  />
-                  <Grid container spacing={2}>
-                    {otherCities?.slice(0, 30).map((city) => (
-                      <Grid size={{ xs: 6, sm: 3, md: 2 }} key={city.CityId}>
-                        <Typography
-                          onClick={() =>
-                            handleSelectCity(city.CityName.toLowerCase())
-                          }
-                          sx={{
-                            fontSize: "12px",
-                            color: "#666",
-                            cursor: "pointer",
-                            textAlign: "left",
-                            "&:hover": { color: "#8466f1", fontWeight: 500 },
-                          }}
-                        >
-                          {city.CityName}
-                        </Typography>
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Box>
-              )}
-
-              {/* Toggle Cities */}
-              <Box mt={3} textAlign="center">
-                <Button
-                  onClick={() => setShowAllCities(!showAllCities)}
-                  variant="text"
-                  disableRipple
+            {showAllCities && (
+              <Box mt={4}>
+                <Typography
+                  variant="subtitle1"
+                  align="center"
+                  gutterBottom
                   sx={{
-                    color: "#8466f1",
-                    textTransform: "none",
-                    fontWeight: 500,
-                    fontSize: "14px",
-                    "&:hover": {
-                      backgroundColor: "transparent",
-                      textDecoration: "underline",
-                    },
+                    color: "#333",
+                    fontWeight: 600,
+                    fontSize: "16px",
                   }}
                 >
-                  {showAllCities ? "Hide All Cities" : "View All Cities"}
-                </Button>
+                  Other Cities
+                </Typography>
+                <hr
+                  style={{
+                    border: "none",
+                    borderTop: "1px solid #e0e0e0",
+                    margin: "3px 0 20px",
+                  }}
+                />
+                <Grid container spacing={2}>
+                  {otherCities?.slice(0, 30).map((city) => (
+                    <Grid size={{ xs: 6, sm: 3, md: 2 }} key={city.CityId}>
+                      <Typography
+                        onClick={() =>
+                          handleSelectCity(city.CityName.toLowerCase())
+                        }
+                        sx={{
+                          fontSize: "12px",
+                          color: "#666",
+                          cursor: "pointer",
+                          textAlign: "left",
+                          "&:hover": { color: "#8466f1", fontWeight: 500 },
+                        }}
+                      >
+                        {city.CityName}
+                      </Typography>
+                    </Grid>
+                  ))}
+                </Grid>
               </Box>
-            </>
+            )}
+
+            {/* Toggle Cities */}
+            <Box mt={3} textAlign="center">
+              <Button
+                onClick={() => setShowAllCities(!showAllCities)}
+                variant="text"
+                disableRipple
+                sx={{
+                  color: "#8466f1",
+                  textTransform: "none",
+                  fontWeight: 500,
+                  fontSize: "14px",
+                  "&:hover": {
+                    backgroundColor: "transparent",
+                    textDecoration: "underline",
+                  },
+                }}
+              >
+                {showAllCities ? "Hide All Cities" : "View All Cities"}
+              </Button>
+            </Box>
+          </>
           {/* )} */}
         </DialogContent>
       </Dialog>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Box, Typography } from "@mui/material";
 import { motion } from "framer-motion";
 import logoSrc from "../../images/Logo/logoicon.png";
-// import loadervid from "../../images/Loader/FT_Ani_light.mp4";
+import loadervid from "../../images/Loader/FT_Ani_web.mp4";
 
 const Loader = ({ children }) => {
   const [loading, setLoading] = useState(true);
@@ -46,7 +46,7 @@ const Loader = ({ children }) => {
             repeatType: "reverse",
           }}
           sx={{
-            maxWidth: { xs: "100px", md: "150px" }, // ✅ Responsive image
+            maxWidth: { xs: "100px", md: "150px" }, 
             height: "auto",
           }}
         />
@@ -72,7 +72,7 @@ const Loader = ({ children }) => {
               fontWeight: "500",
               color: "#333",
               textAlign: "center",
-              fontSize: { xs: "14px", md: "18px" }, // ✅ Responsive text size
+              fontSize: { xs: "14px", md: "18px" }, 
             }}
           >
             Loading your FastTicket journey…

@@ -1,8 +1,15 @@
 import React from "react";
-import { Box, Typography, Button, useTheme, useMediaQuery } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Button,
+  useTheme,
+  useMediaQuery,
+} from "@mui/material";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { useNavigate } from "react-router-dom";
-
+import { useDispatch, useSelector } from "react-redux";
+import { setCity } from "../../Redux/Slice/citySlice";
 export default function EventHeadingBTN({
   text1,
   text2,
@@ -16,13 +23,14 @@ export default function EventHeadingBTN({
   cityName,
 }) {
   const navigate = useNavigate();
-
+  const dispatch = useDispatch();
   const handleClick = () => {
+    dispatch(setCity(cityName.toLowerCase()));
     navigate(`/explore?city=${cityName}`);
   };
-  
-    const theme = useTheme();
-    const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+
+  const theme = useTheme();
+  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
   return (
     <>
       <Box

@@ -18,10 +18,7 @@ import {
   CircularProgress,
   Drawer,
 } from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
-import MenuIcon from "@mui/icons-material/Menu";
 
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import LogoutIcon from "@mui/icons-material/Logout";
 import LoginIcon from "@mui/icons-material/Login";
@@ -34,12 +31,13 @@ import {
   UNSAFE_NavigationContext,
 } from "react-router-dom";
 import { useContext } from "react";
-
+import { useThemeColors } from "../utils/ThemeContext";
 import { useSelector, useDispatch } from "react-redux";
 
 import { styled } from "@mui/material/styles";
 
 import Logoimg from "../images/Logo/Logo.png";
+import whitelog from "../images/Logo/logowhite.png";
 import AppBreadcrumbs from "./AppBreadcrumbs";
 import Stack from "@mui/material/Stack";
 
@@ -61,9 +59,10 @@ import LoginModal from "../component/Auth/LoginModal";
 import SearchBar from "../component/Search/SearchBar";
 import SearchResults from "../component/Search/SearchResults";
 import SeoHandler from "../component/SEO/SeoHandler";
-import { images } from "../component/image";
+
 import SearchBox from "../component/Search/SearchResults";
 import DesktopSearch from "../component/Search/DesktopSearch";
+import { images } from "../component/image";
 
 export default function Layout() {
   const context = useContext(UNSAFE_NavigationContext);
@@ -82,7 +81,7 @@ export default function Layout() {
       </Box>
     );
   }
-
+  const theme = useThemeColors();
   const navigate = useNavigate();
   const location = useLocation();
   const [anchorEl, setAnchorEl] = useState(null);
@@ -150,7 +149,7 @@ export default function Layout() {
       dispatch(login(JSON.parse(storedUser)));
     }
   }, [dispatch]);
-
+  const { headerBg, headerText, isNavratri, footerBg } = useThemeColors();
   return (
     <>
       <ScrollToTop />
@@ -158,266 +157,232 @@ export default function Layout() {
 
       {/* HEADER */}
       {!hideLayout && (
-        <Container maxWidth="lg" sx={{ px: { xs: 0, md: 4 } }}>
-          <Grid
-            container
-            spacing={{ xs: 0, sm: 0, md: 2 }}
-            py={{ xs: 2, md: 3 }}
-            display={{ xs: "none", sm: "none", md: "flex" }}
-            alignItems="center"
-            justifyContent="space-between"
-            sx={{ flexWrap: "nowrap" }}
-          >
-            {/* Logo */}
-            <Grid size={{ md: 2 }} sx={{ flexShrink: 0 }}>
-              <Box
-                component="img"
-                onClick={handleLogoClick}
-                src={Logoimg}
-                alt="Logo"
-                sx={{
-                  maxWidth: {
-                    xs: "120px",
-                    sm: "120px",
-                    md: "120px",
-                    lg: "150px",
-                  },
-                  height: "auto",
-                  cursor: "pointer",
-                  verticalAlign: "bottom",
-                  display: { xs: "block", sm: "block", md: "block" },
-                }}
-              />
-            </Grid>
-            {/* Search */}
-            <Grid size={{ md: 6 }} sx={{ flexGrow: 1, minWidth: 0 }}>
-              {/* <Box
-                ref={wrapperRef}
-                sx={{
-                  position: "relative",
-                  maxWidth: { xs: "100%", sm: "100%", md: "100%" },
-                  display: "flex",
-                  justifyContent: {
-                    xs: "flex-start",
-                    sm: "flex-start",
-                    md: "flex-end",
-                  },
-                }}
-              >
-                <SearchBar
-                  className="ignore-outside-click"
-                  inputValue={inputValue}
-                  setInputValue={setInputValue}
-                  onSearch={(value) => {
-                    setKeyword(value);
-                    setShowResults(Boolean(value));
-                  }}
-                  onFocus={() => {
-                    if (keyword) setShowResults(true);
-                  }}
-                  onCancel={() => {
-                    setKeyword("");
-                    setShowResults(false);
-                  }}
-                />
-
-                {showResults && keyword && (
-                  <Box
-                    className="ignore-outside-click"
-                    sx={{
-                      position: "absolute",
-                      top: "100%",
-                      left: { xs: "00px", sm: "30px", md: "30px" },
-                      width: "100%",
-                      zIndex: 1200,
-                    }}
-                  >
-                    <SearchResults
-                      keyword={keyword}
-                      setShowResults={setShowResults}
-                      onSearch={(value) => {
-                        setKeyword(value);
-                        setShowResults(Boolean(value));
-                      }}
-                      setInputValue={setInputValue}
-                    />
-                  </Box>
-                )}
-              </Box> */}
-              {/* <SearchBox navigate={navigate} /> */}
-              <DesktopSearch navigate={navigate} />
-            </Grid>
+        <Box
+          sx={{
+            backgroundColor: headerBg,
+            color: headerText,
+          }}
+        >
+          <Container maxWidth="lg" sx={{ px: { xs: 0, md: 4 } }}>
             <Grid
-              size={{ md: 4 }}
+              container
+              spacing={{ xs: 0, sm: 0, md: 2 }}
+              py={{ xs: 2, md: 3 }}
+              display={{ xs: "none", sm: "none", md: "flex" }}
+              alignItems="center"
+              justifyContent="space-between"
               sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                alignItems: "center",
-                gap: { xs: 2, md: 2 },
-                mt: { xs: 2, md: 0 },
-
-                flexShrink: 0,
+                flexWrap: "nowrap",
+                backgroundColor: headerBg,
+                color: headerText,
               }}
             >
-              {/* City Selector */}
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  minWidth: 0,
-                  maxWidth: { xs: 120, sm: 160, md: 200, xl: 180 },
-                  overflow: "hidden",
-                }}
-              >
-                <LocationOnIcon
-                  sx={{ color: "#8466f1", mr: 1, fontSize: "20px" }}
+              {/* Logo */}
+              <Grid size={{ md: 2 }} sx={{ flexShrink: 0 }}>
+                <Box
+                  component="img"
+                  onClick={handleLogoClick}
+                  src={isNavratri ? images.logowhite : images.logo}
+                  alt="Logo"
+                  sx={{
+                    maxWidth: {
+                      xs: "120px",
+                      sm: "120px",
+                      md: "120px",
+                      lg: "150px",
+                    },
+                    height: "auto",
+                    cursor: "pointer",
+                    verticalAlign: "bottom",
+                    display: { xs: "block", sm: "block", md: "block" },
+                  }}
                 />
-                <CitySelector />
-              </Box>
-
-              {/* User Avatar + Name */}
-              <Box
+              </Grid>
+              {/* Search */}
+              <Grid size={{ md: 6 }} sx={{ flexGrow: 1, minWidth: 0 }}>
+                <DesktopSearch navigate={navigate} />
+              </Grid>
+              <Grid
+                size={{ md: 4 }}
                 sx={{
                   display: "flex",
+                  justifyContent: "flex-end",
                   alignItems: "center",
-                  cursor: "pointer",
-                  gap: 1,
+                  gap: { xs: 2, md: 2 },
+                  mt: { xs: 2, md: 0 },
+
+                  flexShrink: 0,
                 }}
-                onClick={handleMenu}
               >
-                <IconButton
-                  size="large"
-                  color="inherit"
-                  aria-label="account"
-                  aria-controls="menu-appbar"
-                  aria-haspopup="true"
-                  sx={{ p: 0 }}
+                {/* City Selector */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    minWidth: 0,
+                    maxWidth: { xs: 120, sm: 160, md: 200, xl: 180 },
+                    overflow: "hidden",
+                  }}
                 >
-                  {user?.Profile_Image || user?.Profile_Image_Base64 ? (
-                    <Avatar
-                      alt={user?.FullName}
-                      src={
-                        user?.Profile_Image_Base64
-                          ? `data:image/jpeg;base64,${user.Profile_Image_Base64}`
-                          : user?.Profile_Image
-                      }
-                      sx={{ width: 32, height: 32 }}
-                      onError={(e) => {
-                        e.target.onerror = null;
-                      }}
-                    />
-                  ) : (
-                    <Avatar sx={{ width: 32, height: 32 }}>
-                      {user?.FullName ? (
-                        user.FullName.charAt(0).toUpperCase()
-                      ) : (
-                        <AccountCircle />
-                      )}
-                    </Avatar>
+                  <LocationOnIcon
+                    sx={{
+                      color: isNavratri ? "#ffffff" : "#8466f1",
+                      mr: 1,
+                      fontSize: "20px",
+                    }}
+                  />
+
+                  <CitySelector />
+                </Box>
+
+                {/* User Avatar + Name */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    cursor: "pointer",
+                    gap: 1,
+                  }}
+                  onClick={handleMenu}
+                >
+                  <IconButton
+                    size="large"
+                    color="inherit"
+                    aria-label="account"
+                    aria-controls="menu-appbar"
+                    aria-haspopup="true"
+                    sx={{ p: 0 }}
+                  >
+                    {user?.Profile_Image || user?.Profile_Image_Base64 ? (
+                      <Avatar
+                        alt={user?.FullName}
+                        src={
+                          user?.Profile_Image_Base64
+                            ? `data:image/jpeg;base64,${user.Profile_Image_Base64}`
+                            : user?.Profile_Image
+                        }
+                        sx={{ width: 32, height: 32 }}
+                        onError={(e) => {
+                          e.target.onerror = null;
+                        }}
+                      />
+                    ) : (
+                      <Avatar sx={{ width: 32, height: 32 }}>
+                        {user?.FullName ? (
+                          user.FullName.charAt(0).toUpperCase()
+                        ) : (
+                          <AccountCircle />
+                        )}
+                      </Avatar>
+                    )}
+                  </IconButton>
+
+                  {user?.FullName && (
+                    <Tooltip title={user.FullName} arrow>
+                      <Typography
+                        variant="body2"
+                        noWrap
+                        sx={{
+                          maxWidth: 70,
+                          display: { xs: "none", sm: "block" },
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {user.FullName}
+                      </Typography>
+                    </Tooltip>
                   )}
-                </IconButton>
+                </Box>
 
-                {user?.FullName && (
-                  <Tooltip title={user.FullName} arrow>
-                    <Typography
-                      variant="body2"
-                      noWrap
-                      sx={{
-                        maxWidth: 70,
-                        display: { xs: "none", sm: "block" },
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {user.FullName}
-                    </Typography>
-                  </Tooltip>
-                )}
-              </Box>
+                <Menu
+                  id="menu-appbar"
+                  anchorEl={anchorEl}
+                  anchorOrigin={{ vertical: "top", horizontal: "right" }}
+                  transformOrigin={{ vertical: "top", horizontal: "right" }}
+                  keepMounted
+                  open={open}
+                  onClose={handleClose}
+                  PaperProps={{
+                    sx: {
+                      mt: 0,
+                      top: "70px !important",
+                    },
+                  }}
+                >
+                  {isAuthenticated && user
+                    ? [
+                        <MenuItem
+                          key="account"
+                          onClick={() => {
+                            handleClose();
+                            navigate("/Profile");
+                          }}
+                          sx={menuItemStyles}
+                        >
+                          <AccountCircleIcon sx={iconStyles} />
+                          My Account
+                        </MenuItem>,
 
-              <Menu
-                id="menu-appbar"
-                anchorEl={anchorEl}
-                anchorOrigin={{ vertical: "top", horizontal: "right" }}
-                transformOrigin={{ vertical: "top", horizontal: "right" }}
-                keepMounted
-                open={open}
-                onClose={handleClose}
-                PaperProps={{
-                  sx: {
-                    mt: 0,
-                    top: "70px !important",
-                  },
-                }}
-              >
-                {isAuthenticated && user
-                  ? [
-                      <MenuItem
-                        key="account"
-                        onClick={() => {
-                          handleClose();
-                          navigate("/Profile");
-                        }}
-                        sx={menuItemStyles}
-                      >
-                        <AccountCircleIcon sx={iconStyles} />
-                        My Account
-                      </MenuItem>,
+                        <MenuItem
+                          key="orders"
+                          onClick={() => {
+                            handleClose();
+                            navigate("/your-orders");
+                          }}
+                          sx={menuItemStyles}
+                        >
+                          <ReceiptLongIcon sx={iconStyles} />
+                          Your Order
+                        </MenuItem>,
 
-                      <MenuItem
-                        key="orders"
-                        onClick={() => {
-                          handleClose();
-                          navigate("/your-orders");
-                        }}
-                        sx={menuItemStyles}
-                      >
-                        <ReceiptLongIcon sx={iconStyles} />
-                        Your Order
-                      </MenuItem>,
-
-                      <MenuItem
-                        key="logout"
-                        onClick={() => {
-                          handleClose();
-                          localStorage.removeItem("user");
-                          dispatch(logout());
-                          dispatch(clearAuth());
-                          localStorage.removeItem("MobileNo");
-                          navigate("/", { replace: true });
-                          window.location.reload();
-                          // dispatch(openLoginModal());
-                        }}
-                        sx={menuItemStyles}
-                      >
-                        <LogoutIcon sx={iconStyles} />
-                        Logout
-                      </MenuItem>,
-                    ]
-                  : [
-                      <MenuItem
-                        key="login"
-                        onClick={() => {
-                          handleClose();
-                          handleLogin();
-                        }}
-                        sx={menuItemStyles}
-                      >
-                        <LoginIcon sx={iconStyles} />
-                        Login
-                      </MenuItem>,
-                    ]}
-              </Menu>
+                        <MenuItem
+                          key="logout"
+                          onClick={() => {
+                            handleClose();
+                            localStorage.removeItem("user");
+                            dispatch(logout());
+                            dispatch(clearAuth());
+                            localStorage.removeItem("MobileNo");
+                            navigate("/", { replace: true });
+                            window.location.reload();
+                            // dispatch(openLoginModal());
+                          }}
+                          sx={menuItemStyles}
+                        >
+                          <LogoutIcon sx={iconStyles} />
+                          Logout
+                        </MenuItem>,
+                      ]
+                    : [
+                        <MenuItem
+                          key="login"
+                          onClick={() => {
+                            handleClose();
+                            handleLogin();
+                          }}
+                          sx={menuItemStyles}
+                        >
+                          <LoginIcon sx={iconStyles} />
+                          Login
+                        </MenuItem>,
+                      ]}
+                </Menu>
+              </Grid>
             </Grid>
-          </Grid>
-        </Container>
-
+          </Container>
+        </Box>
         // Mobile Header Component
       )}
       {/* NAVBAR */}
       {!hideLayout && (
-        <Box sx={{ width: "100%", backgroundColor: "#f2f2f2" }}>
+        <Box
+          sx={{
+            width: "100%",
+            backgroundColor: isNavratri ? "#eec400" : "#f2f2f2",
+          }}
+        >
           <Container maxWidth="lg" disableGutters>
             <Grid size={{ xs: 12 }}>
               <Navbar />
@@ -438,7 +403,7 @@ export default function Layout() {
 
       {/* FOOTER */}
       {!hideLayout && (
-        <Box sx={{ backgroundColor: "#f9f9f9" }}>
+        <Box sx={{ backgroundColor: footerBg }}>
           <Container maxWidth="xl" disableGutters>
             <Grid>
               <Grid size={{ xs: 12 }}>

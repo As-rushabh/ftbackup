@@ -1,4 +1,3 @@
-
 import React from "react";
 
 import {
@@ -28,19 +27,23 @@ const OrgImageSlider = ({
   return (
     <Container maxWidth="lg" sx={{ pt: { xs: 2, md: 0 } }}>
       <Box className={styles.orgSliderWrapper} sx={{ mb: 0 }}>
-        {title && (
-          <Typography
-            variant={isMobile ? "h5" : "h4"}
-            sx={{ fontFamily: "baltster !important" }}
-            className={styles.orgTitle}
-          >
-            {title}
-          </Typography>
-        )}
-        {subheading && (
-          <Typography variant="subtitle1" className={styles.orgSubheading}>
-            {subheading}
-          </Typography>
+        {Array.isArray(sponsorList) && sponsorList.length > 0 && (
+          <>
+            {title && (
+              <Typography
+                variant={isMobile ? "h5" : "h4"}
+                sx={{ fontFamily: "baltster !important" }}
+                className={styles.orgTitle}
+              >
+                {title}
+              </Typography>
+            )}
+            {subheading && (
+              <Typography variant="subtitle1" className={styles.orgSubheading}>
+                {subheading}
+              </Typography>
+            )}
+          </>
         )}
 
         <Box className={styles.orgSliderContainer} sx={{ pt: 0 }}>
@@ -79,6 +82,5 @@ const OrgImageSlider = ({
     </Container>
   );
 };
-
 
 export default OrgImageSlider;

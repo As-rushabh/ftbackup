@@ -47,7 +47,7 @@ export default function BlogDetails() {
   return (
     <Box>
       {/* Hero Image */}
-      <Container maxWidth="lg" sx={{ py: 6 }}>
+      <Container maxWidth="lg" sx={{ py: 0 }}>
         <Box
           sx={{
             position: "relative",
@@ -111,7 +111,7 @@ export default function BlogDetails() {
       {/* Content */}
       <Container maxWidth="lg" sx={{ py: 6 }}>
         {/* Back Button */}
-        <Button
+        {/* <Button
           variant="outlined"
           color="text"
           startIcon={<ArrowBackIcon />}
@@ -124,7 +124,7 @@ export default function BlogDetails() {
           }}
         >
           Back to Blogs
-        </Button>
+        </Button> */}
 
         <Box
           sx={{

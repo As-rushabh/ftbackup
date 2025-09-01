@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   Box,
@@ -60,6 +60,7 @@ import SearchBar from "../component/Search/SearchBar";
 import SearchResults from "../component/Search/SearchResults";
 import CitySelector from "../component/CityBox/CityBox";
 import SearchBox from "../component/Search/SearchResults";
+import { useThemeColors } from "../utils/ThemeContext";
 export default function Navbar() {
   const handleLogoClick = () => navigate("/home");
   const navigate = useNavigate();
@@ -77,6 +78,9 @@ export default function Navbar() {
   const [inputValue, setInputValue] = useState("");
   const [keyword, setKeyword] = useState("");
   const [showResults, setShowResults] = useState(false);
+  const [showHeader, setShowHeader] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const { headerBg, headerText, isNavratri, footerBg } = useThemeColors();
   const open = Boolean(anchorEl);
   const handleLogin = () => {
     dispatch(openLoginModal());
@@ -102,6 +106,18 @@ export default function Navbar() {
       handleClose();
     }
   };
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > lastScrollY && window.scrollY > 60) {
+        setShowHeader(false);
+      } else {
+        setShowHeader(true);
+      }
+      setLastScrollY(window.scrollY);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
 
   const handleMenuOpen = (event) => setAnchorEl(event.currentTarget);
   const handleMenuClose = () => setAnchorEl(null);
@@ -297,12 +313,16 @@ export default function Navbar() {
             justifyContent: "space-between",
             px: 2,
             py: 1.5,
-            position: "sticky !important",
+            position: "fixed",
             top: 0,
-            zIndex: 20,
+            left: 0,
+            right: 0,
+            zIndex: 1200,
             bgcolor: "primary.dark",
             color: "#fff",
             borderBottom: "1px solid #e0e0e0",
+            transform: showHeader ? "translateY(0)" : "translateY(-100%)",
+            transition: "transform 0.3s ease-in-out",
           }}
         >
           {/* LOGO */}
@@ -352,7 +372,7 @@ export default function Navbar() {
             </IconButton>
           </Box>
         </Box>
-
+        <Box sx={{ height: 64 }} />
         {/* DRAWER */}
         <Drawer
           anchor="right"
@@ -373,7 +393,9 @@ export default function Navbar() {
                 justifyContent: "space-between",
                 alignItems: "center",
                 p: 2,
-                bgcolor: "#9c27b0",
+                // bgcolor: "#9c27b0",
+                backgroundImage:
+                  "radial-gradient(circle, #5c0067 0%, #00d4ff 100%)",
                 color: "#fff",
               }}
             >

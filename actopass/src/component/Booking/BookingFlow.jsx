@@ -82,7 +82,7 @@ export default function BookingFlow() {
 
   const selectedPass = location?.state?.selectedPass;
   const eventData = location?.state?.eventData;
-
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
   useEffect(() => {
     if (eventData && selectedPass) {
       dispatch(setBookingFlowData({ eventData, selectedPass }));
@@ -223,7 +223,6 @@ export default function BookingFlow() {
       : selectedPass === "Combo Pass"
       ? comboPassTicketData
       : seasonPassTicketData;
-
 
   const ticketData = Array.isArray(rawTicketData)
     ? rawTicketData.map((ticket) => ({
@@ -729,6 +728,7 @@ export default function BookingFlow() {
       DeviceType,
       IpAddress,
       Mobile_LoginId,
+      IsNewCustomer: user?.IsNewCustomer,
       OrganizerLoginId: eventData?.OrganizerLoginid,
       IsClickOnEvent: true,
       IsClickOnVenues: false,
@@ -822,13 +822,13 @@ export default function BookingFlow() {
                 alt="Logo"
                 sx={{
                   my: 1,
-                  maxHeight: "40px", // pehla karta motu
-                  maxWidth: "250px", // proportion maintain
+                  maxHeight: "40px",
+                  maxWidth: "150px",
                   width: "auto",
                   height: "auto",
                   objectFit: "contain",
                   cursor: "pointer",
-                  display: "block", // extra ensure
+                  display: "block",
                 }}
                 onClick={() => navigate("/")}
               />
@@ -900,9 +900,17 @@ export default function BookingFlow() {
               alignItems="center"
               justifyContent="center"
               flexGrow={1}
-              gap={1}
+              sx={{
+                position: "absolute",
+                left: "50%",
+                transform: "translateX(-50%)",
+              }}
             >
-              <IconButton onClick={() => navigate(-1)} size="small">
+              <IconButton
+                onClick={() => navigate(-1)}
+                size="small"
+                sx={{ mr: 1 }}
+              >
                 <ArrowBackIosNewIcon fontSize="small" />
               </IconButton>
               {selectedVenueData && (

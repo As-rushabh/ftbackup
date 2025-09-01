@@ -10,11 +10,20 @@ import {
 } from "@mui/material";
 
 function OrganizerDetailsPage() {
-  const { id, slug } = useParams();
+  const { slug } = useParams();
   const { state } = useLocation();
   const organizer = state;
 
-  const displayName = organizer?.OrganizerName || slug?.replace(/-/g, " ");
+  //  Normalize data so both APIs map to the same structure
+  const displayName =
+    organizer?.OrganizerName ||
+    organizer?.Name ||
+    decodeURIComponent(slug)?.replace(/-/g, " ");
+
+  const companyName = organizer?.OrganizerCompanyName || organizer?.CompanyName;
+  const photo = organizer?.OrganizerPhotopath || organizer?.PHOTOPATH || null;
+  const contact = organizer?.ContactNumber || organizer?.MobileNo || null;
+  const email = organizer?.Email || organizer?.EmailId || null;
 
   if (!organizer) {
     return (
@@ -39,7 +48,7 @@ function OrganizerDetailsPage() {
             left: 0,
             width: "100%",
             height: "100%",
-            backgroundImage: `url(${organizer.OrganizerPhotopath})`,
+            backgroundImage: `url(${photo})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             filter: "blur(10px) brightness(0.6)",
@@ -61,6 +70,7 @@ function OrganizerDetailsPage() {
             zIndex: 2,
           }}
         />
+
         {/* Title */}
         <Box
           sx={{
@@ -79,9 +89,9 @@ function OrganizerDetailsPage() {
           <Typography variant="h3" fontWeight="bold">
             {displayName}
           </Typography>
-          {organizer.OrganizerCompanyName && (
+          {companyName && (
             <Typography variant="subtitle1" mt={1}>
-              {organizer.OrganizerCompanyName}
+              {companyName}
             </Typography>
           )}
         </Box>
@@ -102,9 +112,9 @@ function OrganizerDetailsPage() {
             zIndex: 2,
           }}
         >
-          {organizer.OrganizerPhotopath && (
+          {photo && (
             <Avatar
-              src={organizer.OrganizerPhotopath}
+              src={photo}
               alt={displayName}
               variant="rounded"
               sx={{
@@ -115,6 +125,7 @@ function OrganizerDetailsPage() {
                 borderRadius: 2,
                 objectFit: "cover",
                 boxShadow: 3,
+                backgroundColor: "currentColor",
               }}
             />
           )}
@@ -126,25 +137,25 @@ function OrganizerDetailsPage() {
             >
               {displayName}
             </Typography>
-            {organizer.OrganizerCompanyName && (
+            {companyName && (
               <Typography
                 variant="subtitle1"
                 color="text.secondary"
                 sx={{ textAlign: { xs: "center", md: "left" } }}
               >
-                {organizer.OrganizerCompanyName}
+                {companyName}
               </Typography>
             )}
 
-            <Box mt={2}>
-              {organizer.ContactNumber && (
+            {/* <Box mt={2}>
+              {contact && (
                 <Typography>
-                  <strong>Contact:</strong> {organizer.ContactNumber}
+                  <strong>Contact:</strong> {contact}
                 </Typography>
               )}
-              {organizer.Email && (
+              {email && (
                 <Typography>
-                  <strong>Email:</strong> {organizer.Email}
+                  <strong>Email:</strong> {email}
                 </Typography>
               )}
               {organizer.City && (
@@ -157,7 +168,7 @@ function OrganizerDetailsPage() {
                   <strong>State:</strong> {organizer.State}
                 </Typography>
               )}
-            </Box>
+            </Box> */}
           </Box>
         </Paper>
       </Container>
