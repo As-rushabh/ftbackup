@@ -480,9 +480,9 @@ export default function LoginModal() {
                 >
                   If you don’t have an account yet, we’ll create one for you
                 </Typography>
-                <Box display="flex" gap={1} mt={3}>
+                <Box display="flex" gap={1} mt={2}>
                   <TextField
-                    sx={{ width: { xs: "25%", md: "15%" } }}
+                    sx={{ width: { xs: "30%", md: "15%" } }}
                     value="+91"
                     disabled
                   />

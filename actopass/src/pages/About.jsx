@@ -276,7 +276,8 @@ export default function About() {
                       sx={{
                         height: 80,
                         width: 80,
-                        mb: 1,
+                        // mb: 1,
+                        m: "0 auto 8px auto",
                         borderRadius: 2,
                         objectFit: "contain",
                         background: "white",

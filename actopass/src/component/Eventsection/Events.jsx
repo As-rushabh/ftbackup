@@ -164,7 +164,7 @@ export default function Events({
         </Grid>
 
         {/* More Events Button */}
-        <Box textAlign="center" mt={1} mb={4}>
+        <Box textAlign="center" mt={4} mb={4}>
           {!isLoading &&
             events.length > 8 && ( 
               <Box

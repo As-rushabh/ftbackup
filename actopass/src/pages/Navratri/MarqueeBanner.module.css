@@ -1,0 +1,133 @@
+/* Main Wrapper */
+
+@font-face {
+    font-family: 'baltster';
+    src: url('../src/component/Navratri/BaltsterRegular.ttf') format('truetype');
+    font-weight: unset;
+}
+
+
+.bannerWrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background-color: #481277;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Marquee Containers */
+.marqueeContainer {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    padding: 6px 0;
+    overflow: hidden;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Yellow Strip */
+.yellowMarquee {
+    top: 45%;
+    transform: rotate(-3deg);
+    background-color: #b87333;
+}
+
+/* Brown Strip */
+.brownMarquee {
+    top: 45%;
+    transform: rotate(3deg);
+    background-color: #ffb800;
+}
+
+/* Marquee Track */
+.marqueeTrack {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    animation: scroll 15s linear infinite;
+}
+
+.reverseAnimation {
+    animation-direction: reverse;
+    animation-duration: 18s;
+}
+
+/* Marquee Text */
+.marqueeText {
+    font-family: "baltster" !important;
+    font-weight: normal !important;
+    color: #fff;
+    margin: 0 24px;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+/* Marquee Icons */
+.marqueeIcon {
+    width: 38px;
+    height: 38px;
+    margin: 0 16px;
+    object-fit: contain;
+}
+
+/* Keyframes */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .bannerWrapper {
+        height: 180px;
+    }
+
+    .marqueeText {
+        font-size: 16px;
+        margin: 0 16px;
+    }
+
+    .marqueeIcon {
+        width: 26px;
+        height: 26px;
+        margin: 0 12px;
+    }
+                        .yellowMarquee {
+                            transform: rotate(-7deg);
+                        }
+            
+                        .brownMarquee {
+                            transform: rotate(7deg);
+                        }
+}
+
+@media (max-width: 600px) {
+    .bannerWrapper {
+        height: 140px;
+    }
+
+    .marqueeText {
+        font-size: 13px;
+        margin: 0 12px;
+    }
+
+    .marqueeIcon {
+        width: 24px;
+        height: 24px;
+        margin: 0 8px;
+    }
+        .yellowMarquee {
+                transform: rotate(-8deg);
+        }
+                .brownMarquee {
+                        transform: rotate(8deg);
+                }
+}
