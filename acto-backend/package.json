@@ -7,8 +7,8 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "dev": "node index.js",
-    "Actopass": "pm2 start index.js -i max --no-autorestart --kill-timeout 120000 --name Fast-backend"
+    "dev": "nodemon index.js",
+    "Fastticket_Back": "pm2 start index.js -i max --no-autorestart --kill-timeout 120000 --name Fast-backend"
   },
   "dependencies": {
     "body-parser": "^2.2.0",
