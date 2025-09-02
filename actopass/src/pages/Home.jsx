@@ -30,7 +30,7 @@ export default function Home() {
     (state) => state.tracking
   );
   const [trackVisitor] = useTrackVisitorMutation();
-
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
   useEffect(() => {
     const handleTrack = async () => {
       try {
@@ -39,6 +39,7 @@ export default function Home() {
           DeviceType,
           IpAddress,
           Mobile_LoginId,
+          IsNewCustomer: user?.IsNewCustomer,
         });
       } catch (err) {
         console.error("Tracking failed", err);

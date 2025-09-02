@@ -218,6 +218,7 @@ app.post("/gateway/auth/verify-otp", async (req, res) => {
         Profile_Image: data?.Profile_Image || "",
         AuthorizationKey: data?.AuthorizationKey || "",
         IsKhelaiyaRegistered: data?.IsKhelaiyaRegistered || false,
+        IsNewCustomer: data?.IsNewCustomer,
       },
     });
   } else {

@@ -7,8 +7,9 @@ import "swiper/css";
 import "swiper/css/navigation";
 import EventHeading from "../Eventsection/EventHeading";
 import { useNavigate } from "react-router-dom";
-
+import { useDispatch, useSelector } from "react-redux";
 import { images } from "../image";
+import { setCity } from "../../Redux/Slice/citySlice";
 // const place1 = "Experience the Joy of Festivals No Matter Where You Are";
 const place1 = "Feel the Joy of Festivals Wherever You Are";
 const place2 = "Festive Vibes, Anytime,";
@@ -17,38 +18,38 @@ const place3 = "Anywhere";
 const destinations = [
   {
     id: "1",
-    title: "VADODARA",
+    title: "Vadodara",
     image: `${images.Vadodara}`,
   },
   {
     id: "2",
-    title: "AGRA",
+    title: "Agra",
     image: `${images.Agra}`,
   },
   {
     id: "3",
-    title: "GOA",
+    title: "Goa",
     image: `${images.goGoa}`,
   },
   {
     id: "4",
-    title: "KANPUR",
+    title: "Kanpur",
     image: `${images.Kanpur}`,
   },
 
   {
     id: "5",
-    title: "AHMEDABAD",
+    title: "Ahmedabad",
     image: `${images.Ahemdabad}`,
   },
   {
     id: "6",
-    title: "VARANASI",
+    title: "Varanasi",
     image: `${images.Varanasi}`,
   },
   {
     id: "7",
-    title: "PRAYAGRAJ",
+    title: "Prayagraj",
     image: `${images.Prayagraj}`,
   },
 ];
@@ -57,7 +58,7 @@ const DestinationSlider = () => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const navigate = useNavigate();
-
+  const dispatch = useDispatch();
   return (
     <>
       <Box
@@ -139,7 +140,10 @@ const DestinationSlider = () => {
                 <SwiperSlide key={city.id}>
                   <Box
                     textAlign="center"
-                    onClick={() => navigate(`/explore?city=${city.title}`)}
+                    onClick={() => {
+                      dispatch(setCity(city.title));
+                      navigate(`/explore?city=${city.title}`);
+                    }}
                     sx={{ cursor: "pointer" }}
                   >
                     <Avatar

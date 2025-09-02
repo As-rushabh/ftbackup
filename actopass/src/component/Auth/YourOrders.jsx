@@ -14,6 +14,7 @@ import HistoryIcon from "@mui/icons-material/History";
 import { useGetUserTicketsQuery } from "../../Redux/Apislice/TickitSlice";
 import { setUser } from "../../Redux/Slice/Authslice";
 import { skipToken } from "@reduxjs/toolkit/query";
+import TicketCardSkeleton from "../Tickit/TicketCardSkeleton";
 
 export default function YourOrders() {
   const [tabValue, setTabValue] = useState(0);
@@ -72,14 +73,7 @@ export default function YourOrders() {
 
   const renderTickets = () => {
     if (isLoading && pageIndex === 1) {
-      return [...Array(3)].map((_, i) => (
-        <Skeleton
-          key={i}
-          variant="rectangular"
-          height={150}
-          sx={{ mb: 2, borderRadius: 2 }}
-        />
-      ));
+      return [...Array(3)].map((_, i) => <TicketCardSkeleton key={i} />);
     }
 
     if (allTickets?.length > 0) {
@@ -92,14 +86,7 @@ export default function YourOrders() {
           {/* Load more skeletons */}
           {isFetching &&
             pageIndex > 1 &&
-            [...Array(2)].map((_, i) => (
-              <Skeleton
-                key={i}
-                variant="rectangular"
-                height={150}
-                sx={{ mb: 2, borderRadius: 2 }}
-              />
-            ))}
+            [...Array(2)].map((_, i) => <TicketCardSkeleton key={i} />)}
 
           {/* Load More Button */}
           {!isFetching && hasMore && (

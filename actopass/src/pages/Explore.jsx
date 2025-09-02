@@ -144,8 +144,8 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
 
   const parsedDate = parse(cleanedDateStr, "MMM d yyyy h:mmaaa", new Date());
 
-    const theme = useTheme();
-    const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const shortFormat = !isNaN(parsedDate)
     ? format(parsedDate, "dd MMM yyyy")
@@ -326,18 +326,23 @@ const Explore = () => {
   }, [isFetching, hasMore]);
 
   // Effects
+  // useEffect(() => {
+  //   if (urlCity && urlCity !== selectedCity) {
+  //     dispatch(setCity(urlCity));
+  //     setAllEvents([]);
+  //     setPage(INITIAL_PAGE);
+  //   }
+  //   if (urlCity) {
+  //     dispatch(setCity(urlCity));
+  //     setAllEvents([]);
+  //     setPage(INITIAL_PAGE);
+  //   }
+  // }, [urlCity, selectedCity, dispatch]);
   useEffect(() => {
-    if (urlCity && urlCity !== selectedCity) {
-      dispatch(setCity(urlCity));
-      setAllEvents([]);
-      setPage(INITIAL_PAGE);
-    }
-    if (urlCity) {
-      dispatch(setCity(urlCity));
-      setAllEvents([]);
-      setPage(INITIAL_PAGE);
-    }
-  }, [urlCity, selectedCity, dispatch]);
+    setAllEvents([]);
+    setPage(INITIAL_PAGE);
+  }, [selectedCity]);
+
   useEffect(() => {
     if (data && !isError) {
       setAllEvents((prev) =>
@@ -379,8 +384,13 @@ const Explore = () => {
       <Box
         component="img"
         src={images.nofoundEvents}
-        alt="No Events Found"
-        sx={{ width: "100%", maxWidth: 350, mx: "auto" }}
+        alt="Error Loading Events"
+        sx={{
+          width: "100%",
+          maxWidth: { xs: 200, sm: 300, md: 350, lg: 400 },
+          height: "auto",
+          mx: "auto",
+        }}
       />
       <Typography color="text.secondary" mt={2}>
         No events found for <strong>{selectedCity}</strong>.
@@ -393,15 +403,18 @@ const Explore = () => {
     const isCityNotFound = error?.data?.title === "City Not Found in database";
     if (isCityNotFound) return null;
 
-    
-
     return (
       <Box textAlign="center" mt={4}>
         <Box
           component="img"
           src={images.nofoundEvents}
           alt="Error Loading Events"
-          sx={{ width: "100%", maxWidth: 350, mx: "auto" }}
+          sx={{
+            width: "100%",
+            maxWidth: { xs: 200, sm: 300, md: 350, lg: 400 },
+            height: "auto",
+            mx: "auto",
+          }}
         />
         <Typography color="error" mt={2}>
           No events found for <strong>{selectedCity}</strong>.
@@ -492,7 +505,7 @@ const Explore = () => {
               sx={styles.gridItem}
             >
               <EventCard
-                event={event}
+                event={isLoading ? null : event}
                 isLoading={isLoading}
                 onClick={handleClick}
               />

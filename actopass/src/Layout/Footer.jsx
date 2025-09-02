@@ -14,7 +14,7 @@ import payments from "../images/Footer/00PAYMENT.avif";
 import { Link } from "react-router-dom";
 import PaymentIcons from "../component/Footer/PaymentIcons";
 import { images } from "../component/image";
-
+import { useThemeColors } from "../utils/ThemeContext";
 export default function Footer() {
   const resourceLinks = [
     { label: "Logo Center", path: "/logo-center" },
@@ -32,11 +32,9 @@ export default function Footer() {
     // { label: "List Your Events", path: "/list-your-events" },
     { label: "List Your Show", path: "/list-your-show" },
   ];
-
+  const { footerBg, headerText, isNavratri, linkHover } = useThemeColors();
   return (
-    <Box
-      sx={{ backgroundColor: "#f9f9f9", pt: 6, borderTop: "1px solid #eee" }}
-    >
+    <Box sx={{ backgroundColor: footerBg, pt: 6, borderTop: "1px solid #eee" }}>
       <Container maxWidth="lg">
         <Grid container spacing={4} justifyContent="space-between">
           {/* Resources */}
@@ -47,7 +45,7 @@ export default function Footer() {
               gutterBottom
               sx={{
                 fontSize: "16px",
-                color: "#202020",
+                color: isNavratri ? headerText : "#202020",
               }}
             >
               RESOURCES
@@ -59,7 +57,7 @@ export default function Footer() {
                   sx={{
                     my: 1.5,
                     display: "block",
-                    color: "#505050",
+                    color: isNavratri ? headerText : "#505050",
                     "&:hover": { color: "#000" },
                   }}
                 >
@@ -77,7 +75,7 @@ export default function Footer() {
               gutterBottom
               sx={{
                 fontSize: "16px",
-                color: "#202020",
+                color: isNavratri ? headerText : "#202020",
               }}
             >
               LEGAL
@@ -89,7 +87,7 @@ export default function Footer() {
                   sx={{
                     my: 1.5,
                     display: "block",
-                    color: "#505050",
+                    color: isNavratri ? headerText : "#505050",
                     "&:hover": { color: "#000" },
                   }}
                 >
@@ -107,7 +105,7 @@ export default function Footer() {
               gutterBottom
               sx={{
                 fontSize: "16px",
-                color: "#202020",
+                color: isNavratri ? headerText : "#202020",
                 textAlign: { xs: "center", sm: "left", md: "left" },
               }}
             >
@@ -152,7 +150,7 @@ export default function Footer() {
               variant="h6"
               sx={{
                 fontSize: "16px",
-                color: "#202020",
+                color: isNavratri ? headerText : "#202020",
                 textAlign: { xs: "center", sm: "left", md: "left" },
               }}
             >
@@ -186,16 +184,21 @@ export default function Footer() {
           flexDirection: "column",
           alignItems: "center",
           textAlign: "center",
+          pb: { xs: 8, sm: 0 },
         }}
       >
-        <img src={footlogo} alt="FastTicket Logo" height={30} />
+        <img
+          src={isNavratri ? images.logowhite : images.logo}
+          alt="FastTicket Logo"
+          height={30}
+        />
         <Typography
           variant="body2"
           component="div"
           sx={{
             my: 1,
             fontSize: { xs: "14px", md: "16px" },
-            color: "#000000",
+            color: isNavratri ? headerText : "#000",
           }}
         >
           © {new Date().getFullYear()} FastTicket. All Rights Reserved. Made
@@ -218,7 +221,7 @@ export default function Footer() {
               )
             }
             sx={{
-              color: "#000",
+              color: isNavratri ? headerText : "#000",
               textDecoration: "none",
               cursor: "pointer",
               display: "inline-block",

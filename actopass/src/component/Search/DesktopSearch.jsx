@@ -24,13 +24,14 @@ import CloseIcon from "@mui/icons-material/Close";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import { useSearchEventsAndCitiesQuery } from "../../Redux/Apislice/Search";
+import { useThemeColors } from "../../utils/ThemeContext";
 
 export default function DesktopSearch({ navigate }) {
   const [keyword, setKeyword] = useState("");
   const [showResults, setShowResults] = useState(false);
   const wrapperRef = useRef();
   const theme = useTheme();
-
+  const { headerBg, headerText } = useThemeColors();
   const { data, isLoading } = useSearchEventsAndCitiesQuery(
     {
       pageIndex: 1,
@@ -120,10 +121,20 @@ export default function DesktopSearch({ navigate }) {
           }}
           sx={{
             "& .MuiOutlinedInput-root": {
+              backgroundColor: "#f5f5f5",
+              borderRadius: "8px",
+              "& input": {
+                color: "#000",
+                "::placeholder": {
+                  color: "#000",
+                },
+              },
+              "& .MuiSvgIcon-root": {
+                color: "#555",
+              },
               "&.Mui-focused": {
-                backgroundColor: "background.paper",
-                boxShadow: (theme) =>
-                  `0 0 0 2px ${alpha(theme.palette.primary.main, 0.2)}`,
+                backgroundColor: "#fff",
+                boxShadow: "0 0 0 2px rgba(25, 118, 210, 0.25)",
               },
             },
           }}

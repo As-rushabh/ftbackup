@@ -13,6 +13,8 @@ import PhonePeRedirectHandler from "../component/Booking/PhonePepedirectHandler"
 // import RozorPaymentSuccess from "../component/Booking/RozorPaymentSuccess";
 import ErrorPage from "../pages/ErrorPage";
 import RozerpayFinal from "../component/Booking/RozerpayFinal";
+import { ThemeProvider } from "../utils/ThemeContext";
+
 const Home = Loadable(lazy(() => import("../pages/Home")));
 const Explore = Loadable(lazy(() => import("../pages/Explore")));
 const About = Loadable(lazy(() => import("../pages/About")));
@@ -92,7 +94,11 @@ export default function AppRoutes() {
   const router = createBrowserRouter([
     {
       path: "/",
-      element: <Layout />,
+      element: (
+        <ThemeProvider>
+          <Layout />
+        </ThemeProvider>
+      ),
       children: [
         { index: true, element: <Home /> },
         { path: "explore", element: <Explore /> },

@@ -15,6 +15,8 @@ import {
   DialogActions,
   Skeleton,
   Grid,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import Backdrop from "@mui/material/Backdrop";
 
@@ -51,6 +53,7 @@ import { theme } from "../../utils/Fonts";
 import { getIpAddress } from "../../utils/UseIp";
 import { useHandleRazorpayPayment } from "./useHandleRazorpayPayment";
 import { useBookingSuccessTrackingMutation } from "../../Redux/Apislice/paymentApi";
+import ProceedButton from "./ProceedButton";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -67,6 +70,8 @@ const BookingSummary = () => {
   const dispatch = useDispatch();
   const [trackVisitor] = useTrackVisitorMutation();
   const { handleRazorpayPayment } = useHandleRazorpayPayment();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const {
     DeviceUniqueId,
     DeviceType,
@@ -308,7 +313,7 @@ const BookingSummary = () => {
       IpAddress,
       Mobile_LoginId,
       OrganizerLoginId: bookingData?.OrganizerLoginId,
-
+      IsNewCustomer: user?.IsNewCustomer,
       IsClickOnEvent: true,
       IsClickOnVenues: true,
       IsClickOnDateTime: true,
@@ -871,7 +876,7 @@ const BookingSummary = () => {
                   elevation={3}
                   sx={(theme) => ({
                     boxShadow: `inset 0 0 0 1px ${theme.palette.divider}`,
-                    maxWidth: 430,
+                    maxWidth: isMobile ? "100%" : 430,
                     mx: "auto",
                     py: 3,
                     px: 2.5,
@@ -951,7 +956,6 @@ const BookingSummary = () => {
                       px: 1.5,
                     }}
                   />
-
                   {loadingCoupons ? (
                     <>
                       {[1].map((_, i) => (
@@ -1114,7 +1118,6 @@ const BookingSummary = () => {
                       )}
                     </>
                   )}
-
                   <Typography variant="body2" gutterBottom>
                     {bookingData.date
                       .split(", May")
@@ -1212,7 +1215,6 @@ const BookingSummary = () => {
                       </Typography>
                     </Box> */}
                   </Stack>
-
                   {/* Donation Section */}
                   {/* <Box bgcolor="#f8f8f8" p={2} borderRadius={1.5} mt={2}>
                   <Box
@@ -1272,7 +1274,6 @@ const BookingSummary = () => {
                       <Rupee fontSize={15} amount={finalTotal.toFixed(2)} />
                     </Typography>
                   </Box>
-
                   <Typography
                     variant="caption"
                     display="block"
@@ -1282,7 +1283,6 @@ const BookingSummary = () => {
                   >
                     Your IP Address: {ip || "Loading..."}
                   </Typography>
-
                   {/* <Button
                   fullWidth
                   variant="contained"
@@ -1317,7 +1317,7 @@ const BookingSummary = () => {
                     ? "Checking Availability..."
                     : "Proceed to Pay"}
                 </Button> */}
-                  <Button
+                  {/* <Button
                     variant="contained"
                     fullWidth
                     onClick={onProceedClick}
@@ -1338,7 +1338,15 @@ const BookingSummary = () => {
                     ) : (
                       "Proceed to Pay"
                     )}
-                  </Button>
+                  </Button> */}
+                  {isMobile ? (
+                    ""
+                  ) : (
+                    <ProceedButton
+                      onProceedClick={onProceedClick}
+                      clicked={clicked}
+                    />
+                  )}
                 </Paper>
               </Box>
             </Grid>
@@ -1363,6 +1371,11 @@ const BookingSummary = () => {
           </Grid>
         </Container>
       </Box>
+      {isMobile ? (
+        <ProceedButton onProceedClick={onProceedClick} clicked={clicked} />
+      ) : (
+        ""
+      )}
     </>
   );
 };

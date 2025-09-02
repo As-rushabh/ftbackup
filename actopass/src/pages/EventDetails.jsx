@@ -112,7 +112,7 @@ export default function EventDetails() {
   const isMobile = useMediaQuery(themes.breakpoints.down("sm"));
 
   const [scrolled, setScrolled] = useState(false);
-
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
   React.useEffect(() => {
     const handleScroll = () => {
       const offset = window.scrollY;
@@ -180,7 +180,7 @@ export default function EventDetails() {
       IpAddress,
       Mobile_LoginId,
       IsClickOnEvent: true,
-      // IsNewCustomer: true,
+      IsNewCustomer: user?.IsNewCustomer,
       IsClickOnVenues: false,
       IsClickOnDateTime: false,
       IsClickOnTicketType: false,

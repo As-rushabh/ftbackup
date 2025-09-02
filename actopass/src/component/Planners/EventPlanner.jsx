@@ -7,6 +7,8 @@ import "swiper/css";
 import "swiper/css/navigation";
 import EventHeading from "../Eventsection/EventHeading";
 import { useGetOrganizerQuery } from "../../Redux/Apislice/Eventplanner";
+import { useNavigate } from "react-router-dom";
+import { generateSlug } from "../../utils/generateSlug";
 
 const planner1 = "Bringing Your Vision to Life";
 const planner2 = "Event";
@@ -16,7 +18,7 @@ export default function EventPlanner() {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const swiperRef = useRef(null);
-
+  const navigate = useNavigate();
   const { data: organizers = [], isLoading } = useGetOrganizerQuery();
   const organizersList = Array.isArray(organizers) ? organizers : [];
 
@@ -36,7 +38,7 @@ export default function EventPlanner() {
 
   return (
     <>
-      <Box sx={{ mt: { xs: 3, md  : 8 }, mb: { xs: 3, md: 8 } }}>
+      <Box sx={{ mt: { xs: 3, md: 8 }, mb: { xs: 3, md: 8 } }}>
         <EventHeading
           planner1={planner1}
           planner2={planner2}
@@ -119,39 +121,47 @@ export default function EventPlanner() {
                   </SwiperSlide>
                 ))
               : organizersList.map((organizer) => (
-                  <SwiperSlide key={organizer.organizerId}>
+                  <SwiperSlide key={organizer.OrganizerLoginid}>
                     <Box
-                      textAlign="center"
+                      onClick={() =>
+                        navigate(
+                          `/organizer/${organizer.EmpId}/${generateSlug(organizer.CompanyName)}`,
+                          { state: organizer }
+                        )
+                      }
                       sx={{
-                        backgroundColor: "#f0f0f0",
-                        // borderRadius: "10px",
-                        borderRadius: "50%",
-                        overflow: "hidden",
-                        margin: "0 auto",
-                        // height: 200,
+                        backgroundColor: "rgba(33, 34, 34, 0.1)",
+                        borderRadius: "20px",
+                        boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
                         width: { xs: "160px", sm: "180px", md: "200px" },
                         height: { xs: "160px", sm: "180px", md: "200px" },
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        margin: "0 auto",
+                        cursor: "pointer",
+                        transition: "transform 0.3s ease",
+                        "&:hover": {
+                          transform: "scale(1.05)",
+                          boxShadow: "0 6px 14px rgba(0,0,0,0.15)",
+                        },
                       }}
                     >
                       <img
                         src={organizer.PHOTOPATH}
                         alt={organizer.CompanyName}
                         style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                          transition: "transform 0.3s ease",
-                          cursor: "pointer",
+                          maxWidth: "80%",
+                          maxHeight: "80%",
+                          objectFit: "contain",
                           display: "block",
-                          backgroundColor: "#d8d8d8ff",
-                          borderRadius: "50%",
-                          overflow:"hidden",
                         }}
                       />
-                      <Typography mt={1} fontSize="0.9rem">
-                        {organizer.CompanyName}
-                      </Typography>
                     </Box>
+
+                    <Typography mt={1} fontSize="0.9rem" textAlign="center">
+                      {organizer.CompanyName}
+                    </Typography>
                   </SwiperSlide>
                 ))}
           </Swiper>
