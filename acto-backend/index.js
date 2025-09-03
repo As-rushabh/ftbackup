@@ -136,6 +136,7 @@ app.get("/gateway/organizer/list", async (req, res) => {
 // auth
 // Proxy for SearchMobileNo
 const otpStore = new Map();
+console.log("otpStore after set:", Array.from(otpStore.entries()));
 
 // Search Mobile
 app.post("/gateway/auth/search-mobile", async (req, res) => {
@@ -152,17 +153,15 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
     const data = await response.json();
 
     const { AuthorizationKey, otp, MobileNo } = data;
-    const mobile = req.body?.MobileNo || req.body?.mobile;
-
+    // const mobile = req.body?.MobileNo || req.body?.mobile;
+    const mobile = (req.body?.MobileNo || req.body?.mobile || "").toString();
     if (otp && mobile) {
-      // OTP sathe user data store karo
-      otpStore.set(mobile.toString(), {
+      otpStore.set(mobile, {
         otp: otp.toString(),
         userData: data,
       });
-      // Optional: auto delete after 3 min
-      // setTimeout(() => otpStore.delete(mobile.toString()), 3 * 60 * 1000);
       console.log("Stored OTP & user data:", mobile, otp);
+      console.log("Current otpStore:", Array.from(otpStore.entries()));
     }
 
     res.json({
@@ -502,6 +501,22 @@ app.get("/gateway/ticket/types/:eventMasterId", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+// Ticket Types API
+app.get("/gateway/ticket/types/:eventMasterId/:eventDate", async (req, res) => {
+  const { eventMasterId, eventDate } = req.params;
+
+  const url = `${process.env.API_BASE_URL}/api/TicketType/${eventMasterId}/${eventDate}`;
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("Ticket Types error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
 //session pass id
 app.get("/gateway/ticket/session/types/:sessionId", async (req, res) => {
   const { sessionId } = req.params;
@@ -822,12 +837,14 @@ app.get("/gateway/search/city-wise/:page/:size", async (req, res) => {
   )}`;
 
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
     const response = await fetch(url, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
     });
+    clearTimeout(timeout);
 
     const contentType = response.headers.get("content-type");
 

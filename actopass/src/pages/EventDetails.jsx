@@ -67,6 +67,7 @@ import { setTrackingId } from "../Redux/Slice/trackingSlice";
 import { useDispatch } from "react-redux";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { setBookingFlowData } from "../Redux/Slice/bookingSlice";
+import EventMediaSlider from "../component/EventDetails/EventMediaSlider";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -245,9 +246,7 @@ export default function EventDetails() {
     //   "bookingSession",
     //   JSON.stringify({ selectedPass: option, eventData })
     // );
-    dispatch(
-      setBookingFlowData({ eventData, selectedPass: option })
-    );
+    dispatch(setBookingFlowData({ eventData, selectedPass: option }));
     navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
       state: { selectedPass: option, eventData },
     });
@@ -304,6 +303,7 @@ export default function EventDetails() {
     Organizer,
     TermsConditions,
     Note,
+    EventMaster_multipleImage,
     PaymentGatWayType,
     PhonepeDetails,
     RozarPayDetails,
@@ -402,7 +402,7 @@ export default function EventDetails() {
             <Grid container spacing={3}>
               {/* Event Image */}
               <Grid size={{ xs: 12, md: 5 }}>
-                <Box
+                {/* <Box
                   component="img"
                   src={EventMainImage || images.nofound}
                   alt={EventName || "Event Image"}
@@ -418,7 +418,8 @@ export default function EventDetails() {
                     borderBottom: "1px solid #eee",
                     display: "block",
                   }}
-                />
+                /> */}
+                <EventMediaSlider media={EventMaster_multipleImage} />
               </Grid>
 
               {/* Event Info */}

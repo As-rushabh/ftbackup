@@ -80,6 +80,7 @@ import TicketOptionDialog from "../../component/EventDetails/TicketOptionDialog"
 import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import { setTrackingId } from "../../Redux/Slice/trackingSlice";
 import PopupButton from "../../component/Navratri/PopupButton";
+import EventMediaSlider from "../../component/EventDetails/EventMediaSlider";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -165,6 +166,7 @@ export default function Navratridetails() {
     CityName,
     MinumPrice,
     EventMaster_Venu_multipleImage,
+    EventMaster_multipleImage,
   } = Eventmaster;
 
   const ticketSection = data?.data?.find(
@@ -525,7 +527,7 @@ export default function Navratridetails() {
                 <Grid container spacing={10} rowSpacing={5}>
                   {/* Event Image */}
                   <Grid size={{ xs: 12, md: 5 }}>
-                    <Box
+                    {/* <Box
                       component="img"
                       src={EventMainImage || images.nofound}
                       alt={EventName || "Event Image"}
@@ -543,7 +545,8 @@ export default function Navratridetails() {
                         backgroundColor: "#f9f9f9",
                         border: "3px solid #ffffffe9",
                       }}
-                    />
+                    /> */}
+                    <EventMediaSlider media={EventMaster_multipleImage} />
                   </Grid>
 
                   {/* Event Info */}

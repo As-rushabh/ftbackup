@@ -3,11 +3,16 @@ import { api } from "../Api";
 export const CityWiseslice = api.injectEndpoints({
   endpoints: (builder) => ({
     getwiseCity: builder.query({
-      query: ({ city = "", page = 1, size = 12 }) =>
-        `gateway/search/city-wise/${page}/${size}?searchBy=${encodeURIComponent(
+      query: ({ city = "", page = 1, size = 12 }) => {
+        if (!city) return `gateway/search/city-wise/${page}/${size}`;
+        return `gateway/search/city-wise/${page}/${size}?searchBy=${encodeURIComponent(
           city
-        )}`,
-      providesTags: ["City"],
+        )}`;
+      },
+
+      // providesTags: ["City"],
+      providesTags: (result, error, { city }) => [{ type: "City", id: city }],
+
       transformResponse: (response) => {
         const data = response?.data || {};
         return {
@@ -35,8 +40,19 @@ export const CityWiseslice = api.injectEndpoints({
       query: ({ eventMasterId }) => `gateway/event/datetime/${eventMasterId}`,
     }),
 
+    // getTicketType: builder.query({
+    //   query: ({ eventMasterId }) => `gateway/ticket/types/${eventMasterId}`,
+    // }),
+    // getTicketType: builder.query({
+    //   query: ({ eventMasterId }) => `gateway/ticket/types/${eventMasterId}`,
+    // }),
     getTicketType: builder.query({
-      query: ({ eventMasterId }) => `gateway/ticket/types/${eventMasterId}`,
+      query: ({ eventMasterId, eventDate }) => {
+        if (eventDate) {
+          return `gateway/ticket/types/${eventMasterId}/${eventDate}`;
+        }
+        return `gateway/ticket/types/${eventMasterId}`;
+      },
     }),
 
     getComboQtyDetails: builder.query({

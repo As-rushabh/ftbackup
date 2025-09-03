@@ -61,6 +61,7 @@ export default function BookingFlow() {
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
   const [selectedDates, setSelectedDates] = useState([]);
+  const [selectedEventDate, setSelectedEventDate] = useState(null);
 
   const [selectedTickets, setSelectedTickets] = useState({});
   const [selectedCombo, setSelectedCombo] = useState(null);
@@ -126,17 +127,22 @@ export default function BookingFlow() {
   const { data: dateTimeData = [], isLoading: isDateTimeLoading } =
     useGetEventsDateTimeQuery(
       selectedVenue && (isSinglePass || isComboPass)
-        ? { eventMasterId: selectedVenue || EventMasterid }
+        ? { eventMasterId: selectedVenue || eventData?.EventMasterid }
         : skipToken
     );
 
   //  Ticket Types - only for Single Day Pass
+
   const { data: ticketTypeData = [], isLoading: isTicketTypeLoading } =
     useGetTicketTypeQuery(
       isSinglePass && eventData?.EventMasterid
-        ? { eventMasterId: selectedVenue || eventData?.EventMasterid }
+        ? {
+            eventMasterId: selectedVenue || eventData?.EventMasterid,
+            eventDate: selectedEventDate || null,
+          }
         : skipToken
     );
+
   const [trackVisitor] = useTrackVisitorMutation();
   const {
     DeviceUniqueId,
@@ -1090,6 +1096,7 @@ export default function BookingFlow() {
                   setSelectedTime={setSelectedTime}
                   setSelectedDate={setSelectedDate}
                   setSelectedDates={setSelectedDates}
+                  setSelectedEventDate={setSelectedEventDate}
                 />
               )}
 

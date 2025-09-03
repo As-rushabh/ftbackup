@@ -17,12 +17,55 @@ const DateTimeStep = ({
   setSelectedTime,
   setSelectedDate,
   setSelectedDates,
+  setSelectedEventDate,
 }) => {
   const theme = useTheme();
 
-
   if (isSeasonPass) return null;
   const isDisabled = selectedPass === "Session Pass";
+  const selectedEvent = dateTimeData
+    ?.filter((event) => event.EventMasterid === selectedVenue)
+    .find((event) => event.EventDate === selectedDates[0])
+    ?.EventTime.find((timeObj) => timeObj.DisplayTime === selectedTime);
+
+  React.useEffect(() => {
+    if (selectedEvent?.EventDate) {
+      setSelectedEventDate(selectedEvent.EventDate);
+    }
+  }, [selectedEvent, setSelectedEventDate]);
+
+  React.useEffect(() => {
+    if (dateTimeData && dateTimeData.length > 0 && selectedDates.length === 0) {
+      const firstEvent = dateTimeData.find(
+        (event) => event.EventMasterid === selectedVenue
+      );
+
+      if (firstEvent) {
+        const firstDate = firstEvent.EventDate;
+        const firstTime = firstEvent.EventTime?.[0]?.DisplayTime;
+
+        if (firstDate) {
+          setSelectedDates([firstDate]);
+          setSelectedDate(firstDate);
+        }
+
+        if (firstTime) {
+          setSelectedTime(firstTime);
+        }
+
+        //  EventDate backend mate set karvo hoy to
+        setSelectedEventDate(firstDate);
+      }
+    }
+  }, [
+    dateTimeData,
+    selectedVenue,
+    selectedDates.length,
+    setSelectedDates,
+    setSelectedDate,
+    setSelectedTime,
+    setSelectedEventDate,
+  ]);
 
   return (
     <>
@@ -158,6 +201,7 @@ const DateTimeStep = ({
                   .filter((event) => event.EventMasterid === selectedVenue)
                   .map((event) => {
                     const date = event.EventDate;
+
                     const isSelected = selectedDates.includes(date);
                     return (
                       <Button
@@ -216,6 +260,7 @@ const DateTimeStep = ({
                       .find((event) => event.EventMasterid === selectedVenue)
                       ?.EventTime.map((timeObj) => {
                         const isSelected = selectedTime === timeObj.DisplayTime;
+
                         return (
                           <Button
                             key={timeObj.DisplayTime}

@@ -110,6 +110,51 @@ const styles = {
     color: theme.palette.text.primary,
   },
 };
+// Skeleton for loading state
+const EventCardSkeleton = () => {
+  return (
+    <Card sx={{ borderRadius: 2, overflow: "hidden", boxShadow: 1 }}>
+      {/* Image placeholder */}
+      <Skeleton
+        variant="rectangular"
+        height={220}
+        animation="wave"
+        sx={{ borderBottom: "1px solid #eee" }}
+      />
+
+      {/* Card Content */}
+      <CardContent sx={{ p: { xs: "10px !important", md: "16px !important" } }}>
+        {/* Event name */}
+        <Skeleton
+          variant="text"
+          width="70%"
+          height={28}
+          animation="wave"
+          sx={{ mb: 1 }}
+        />
+
+        {/* Address / Location */}
+        <Skeleton
+          variant="text"
+          width="50%"
+          height={20}
+          animation="wave"
+          sx={{ mb: 2 }}
+        />
+
+        {/* Price & Date */}
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+        >
+          <Skeleton variant="text" width="30%" height={24} animation="wave" />
+          <Skeleton variant="text" width="40%" height={20} animation="wave" />
+        </Stack>
+      </CardContent>
+    </Card>
+  );
+};
 
 // EventCard Component
 const EventCard = React.memo(({ event, isLoading, onClick }) => {
@@ -343,21 +388,37 @@ const Explore = () => {
     setPage(INITIAL_PAGE);
   }, [selectedCity]);
 
+  // useEffect(() => {
+  //   if (data && !isError) {
+  //     setAllEvents((prev) =>
+  //       page === INITIAL_PAGE ? events : [...prev, ...events]
+  //     );
+  //   } else if (isError && page === INITIAL_PAGE) {
+  //     setAllEvents([]);
+  //   }
+  //   if (!isError) {
+  //     if (page === INITIAL_PAGE) {
+  //       setAllEvents(events);
+  //     } else {
+  //       setAllEvents((prev) => [...prev, ...events]);
+  //     }
+  //   } else {
+  //     setAllEvents([]);
+  //   }
+  // }, [data, events, isError, page]);
   useEffect(() => {
     if (data && !isError) {
-      setAllEvents((prev) =>
-        page === INITIAL_PAGE ? events : [...prev, ...events]
-      );
-    } else if (isError && page === INITIAL_PAGE) {
-      setAllEvents([]);
-    }
-    if (!isError) {
       if (page === INITIAL_PAGE) {
         setAllEvents(events);
       } else {
-        setAllEvents((prev) => [...prev, ...events]);
+        setAllEvents((prev) => {
+          const newEvents = events.filter(
+            (ev) => !prev.some((p) => p.EventMasterid === ev.EventMasterid)
+          );
+          return [...prev, ...newEvents];
+        });
       }
-    } else {
+    } else if (isError && page === INITIAL_PAGE) {
       setAllEvents([]);
     }
   }, [data, events, isError, page]);
@@ -491,7 +552,12 @@ const Explore = () => {
         </Typography>
 
         {isError && renderErrorState()}
-        {!isLoading && allEvents.length === 0 && !isError && renderEmptyState()}
+
+        {!isLoading &&
+          !isFetching &&
+          allEvents.length === 0 &&
+          !isError &&
+          renderEmptyState()}
         {/* {isError}
         {!isLoading && allEvents.length === 0 && !isError} */}
         <Grid container spacing={2} mb={5}>
@@ -504,11 +570,15 @@ const Explore = () => {
               key={index}
               sx={styles.gridItem}
             >
-              <EventCard
-                event={isLoading ? null : event}
-                isLoading={isLoading}
-                onClick={handleClick}
-              />
+              {isLoading ? (
+                <EventCardSkeleton />
+              ) : (
+                <EventCard
+                  event={event}
+                  isLoading={false}
+                  onClick={handleClick}
+                />
+              )}
             </Grid>
           ))}
         </Grid>
