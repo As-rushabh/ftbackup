@@ -3,10 +3,10 @@ import { images } from "../image";
 
 const CityGrid = ({ allCities, onSelect }) => {
   return (
-    <Grid container spacing={3} sx={{ mt: 3 }} justifyContent="space-between">
+    <Grid container spacing={2} sx={{ mt: 3 }} justifyContent="space-between">
       {allCities.map((city) => (
         <Grid
-          size={{ xs: 6, sm: 2, md: 2 }}
+          size={{ xs: 4, sm: 2, md: 2 }}
           key={city.name}
           textAlign="center"
         >

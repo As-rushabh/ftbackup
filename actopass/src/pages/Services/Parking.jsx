@@ -75,10 +75,11 @@ export default function RFID() {
             }}
           >
             <Typography variant="h6" sx={{ color: "#fff", maxWidth: 500 }}>
-              Schedule parking in advance
+              Hassle-Free Parking Starts Here
             </Typography>
             <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
-              Easier with these Smart Features
+              With our clever method, you can save time, track availability in
+              real time, and reserve your spot before the event.
             </Typography>
           </Box>
         </Box>

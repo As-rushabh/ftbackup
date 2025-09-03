@@ -115,13 +115,17 @@ export default function Footer() {
               sx={{
                 display: "flex",
                 flexWrap: "wrap",
-                justifyContent: { xs: "center", sm: "left", md: "flex-start" },
+                justifyContent: {
+                  xs: "center",
+                  sm: "flex-start",
+                  md: "flex-start",
+                },
                 gap: 1,
                 mb: 2,
               }}
             >
-              <Link
-                href="https://play.google.com/store/apps/details?id=com.actopass&amp;pcampaignid=web_share"
+              <a
+                href="https://play.google.com/store/apps/details?id=com.actopass&pcampaignid=web_share"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -131,8 +135,9 @@ export default function Footer() {
                   alt="Google Play Store"
                   sx={{ height: 40 }}
                 />
-              </Link>
-              <Link
+              </a>
+
+              <a
                 href="https://apps.apple.com/in/app/fast-tickets/id6504971466"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -143,7 +148,7 @@ export default function Footer() {
                   alt="Apple App Store"
                   sx={{ height: 40 }}
                 />
-              </Link>
+              </a>
             </Box>
             <Typography
               fontWeight="bold"

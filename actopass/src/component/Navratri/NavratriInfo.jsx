@@ -45,7 +45,7 @@ export default function EventInfoCard({
           }}
           className={navbtn.navratribtn}
         >
-          {isCombo ? "Select Tickets" : "Book Now"}
+          {isCombo ? "Book Pass Now" : "Book Now"}
         </Button>
       </Box>
 

@@ -50,7 +50,7 @@ export default function Vendor() {
       <Container maxWidth="lg">
         <Box
           sx={{
-            display: "flex",  
+            display: "flex",
             flexDirection: isMobile ? "column" : "row",
             minHeight: "auto",
             backgroundImage: `url(${
@@ -122,55 +122,55 @@ export default function Vendor() {
       {/* Props Section Start */}
       <VendorRight
         title="Decorators"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Convert common areas into remarkable gathering places. Expert decorators bring ideas to life with imaginative setups, lighting, and designs that complement the concept of your event."
         buttonText="Chat with Us"
         image={images.decorators}
       />
       <VendorLeft
         title="Catering companies"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="The main focus of each celebration is the food. Professional catering staff guarantee mouthwatering dishes, perfect presentation, and rapid service that delights customers."
         buttonText="Chat with Us"
         image={images.cateringcompanies}
       />
       <VendorRight
         title="Photographers and videographers"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Cherish every important moment. Expert photographers and videographers create breathtaking images that capture memories and make your event one to remember."
         buttonText="Chat with Us"
         image={images.photographersandvideographers}
       />
       <VendorLeft
         title="Florists"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Florists enhance the colour, scent, and brightness of your event decor with everything from luxurious bouquets to huge floral arrangements."
         buttonText="Chat with Us"
         image={images.florists}
       />
       <VendorRight
         title="Sound and A/V"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="The overall feeling is formed by excellent sound and images. For a seamless experience, professional A/V teams supply top-notch lighting, projection, and audio."
         buttonText="Chat with Us"
         image={images.soundandav}
       />
       <VendorLeft
         title="Bartenders and sommeliers"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Expert drink service, high-end drinks, and unique cocktails will add to the visitor pleasure."
         buttonText="Chat with Us"
         image={images.bartenders}
       />
       <VendorRight
         title="Sanitation service"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="There is no negotiating cleanliness. Expert sanitation members maintain the space clean, guaranteeing everyone's comfort and safety."
         buttonText="Chat with Us"
         image={images.sanitationservice}
       />
       <VendorLeft
         title="Security agencies"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Throughout the event, dependable security personnel guarantee continuous crowd control, VIP protection, and a secure atmosphere."
         buttonText="Chat with Us"
         image={images.securityagencies}
       />
       <VendorRight
         title="Marketing agencies"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Expand the audience for your event. Marketing professionals manage ticket sales campaigns, social media buzz, and promote to increase visibility and attendance."
         buttonText="Chat with Us"
         image={images.marketingagencies}
       />

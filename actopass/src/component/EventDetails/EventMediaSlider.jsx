@@ -11,6 +11,8 @@ const EventMediaSlider = ({ media }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
 
+  const isSingleSlide = media?.length <= 1; // ✅ Check if only one slide
+
   return (
     <div style={{ position: "relative" }}>
       <Swiper
@@ -20,7 +22,7 @@ const EventMediaSlider = ({ media }) => {
           delay: 3000,
           disableOnInteraction: false,
         }}
-        loop
+        loop={!isSingleSlide} // ✅ Disable loop if single slide
         spaceBetween={10}
         slidesPerView={1}
         style={{ borderRadius: "16px", overflow: "hidden" }}
@@ -33,10 +35,14 @@ const EventMediaSlider = ({ media }) => {
           swiper.params.navigation.prevEl = prevRef.current;
           swiper.params.navigation.nextEl = nextRef.current;
         }}
-        navigation={{
-          prevEl: prevRef.current,
-          nextEl: nextRef.current,
-        }}
+        navigation={
+          !isSingleSlide
+            ? {
+                prevEl: prevRef.current,
+                nextEl: nextRef.current,
+              }
+            : false
+        } // ✅ Disable navigation if single slide
       >
         {media?.map((item, idx) => (
           <SwiperSlide key={idx}>
@@ -70,52 +76,56 @@ const EventMediaSlider = ({ media }) => {
         ))}
       </Swiper>
 
-      {/* Custom Arrows */}
-      <button
-        ref={prevRef}
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "10px",
-          transform: "translateY(-50%)",
-          background: "rgba(0,0,0,0.5)",
-          borderRadius: "50%",
-          border: "none",
-          width: "40px",
-          height: "40px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          cursor: "pointer",
-          color: "#fff",
-          zIndex: 10,
-        }}
-      >
-        <FaChevronLeft size={20} />
-      </button>
+      {/* ✅ Hide arrows if single slide */}
+      {!isSingleSlide && (
+        <>
+          <button
+            ref={prevRef}
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "10px",
+              transform: "translateY(-50%)",
+              background: "rgba(0,0,0,0.5)",
+              borderRadius: "50%",
+              border: "none",
+              width: "40px",
+              height: "40px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              color: "#fff",
+              zIndex: 10,
+            }}
+          >
+            <FaChevronLeft size={20} />
+          </button>
 
-      <button
-        ref={nextRef}
-        style={{
-          position: "absolute",
-          top: "50%",
-          right: "10px",
-          transform: "translateY(-50%)",
-          background: "rgba(0,0,0,0.5)",
-          borderRadius: "50%",
-          border: "none",
-          width: "40px",
-          height: "40px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          cursor: "pointer",
-          color: "#fff",
-          zIndex: 10,
-        }}
-      >
-        <FaChevronRight size={20} />
-      </button>
+          <button
+            ref={nextRef}
+            style={{
+              position: "absolute",
+              top: "50%",
+              right: "10px",
+              transform: "translateY(-50%)",
+              background: "rgba(0,0,0,0.5)",
+              borderRadius: "50%",
+              border: "none",
+              width: "40px",
+              height: "40px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              color: "#fff",
+              zIndex: 10,
+            }}
+          >
+            <FaChevronRight size={20} />
+          </button>
+        </>
+      )}
     </div>
   );
 };

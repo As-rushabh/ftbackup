@@ -134,8 +134,12 @@ function TicketCard({ ticket }) {
                 </Typography>
 
                 {/*  */}
-                <Typography variant="body2" noWrap sx={{ mt: 0.5 }}>
+                {/* <Typography variant="body2" noWrap sx={{ mt: 0.5 }}>
                   {EventDate} | {EventTime}
+                </Typography> */}
+                <Typography variant="body2" noWrap sx={{ mt: 0.5 }}>
+                  {EventDate === "Session Pass" ? "Season Pass" : EventDate} |{" "}
+                  {EventTime}
                 </Typography>
                 <Typography
                   variant="body2"

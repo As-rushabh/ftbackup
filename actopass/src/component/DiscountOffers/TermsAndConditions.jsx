@@ -9,7 +9,6 @@ import {
   IconButton,
   useMediaQuery,
   useTheme,
-  Tooltip,
 } from "@mui/material";
 import InfoIcon from "@mui/icons-material/Info";
 import CloseIcon from "@mui/icons-material/Close";
@@ -26,14 +25,6 @@ const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
   const safeTerms = String(termsHtml || "");
   const safeDescription = String(description || "");
 
-  // Plain-text preview for tooltip (strip tags, collapse spaces)
-  const plainText =
-    (safeTerms
-      .replace(/<[^>]+>/g, "")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 100) || "") + (safeTerms ? "..." : "");
-
   const termsTrigger = (
     <Stack
       direction="row"
@@ -43,10 +34,6 @@ const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
       sx={{
         cursor: "pointer",
         width: "fit-content",
-        // "&:hover": {
-        //   textDecoration: "underline",
-        //   color: theme.palette.primary.dark,
-        // },
       }}
     >
       <InfoIcon
@@ -64,12 +51,11 @@ const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
           fontSize: { xs: "12px", md: "12px" },
           fontWeight: 800,
           textDecoration: "underline",
-          // Ellipsis only on mobile
           overflow: { xs: "hidden", md: "visible" },
           whiteSpace: { xs: "nowrap", md: "normal" },
           textOverflow: { xs: "ellipsis", md: "unset" },
           display: "block",
-          maxWidth: { xs: "120px", md: "none" }, // adjust width for mobile ellipsis
+          maxWidth: { xs: "120px", md: "none" },
           cursor: "pointer",
         }}
       >
@@ -80,13 +66,7 @@ const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
 
   return (
     <Box>
-      {isMobile ? (
-        termsTrigger
-      ) : (
-        <Tooltip title={plainText} arrow>
-          {termsTrigger}
-        </Tooltip>
-      )}
+      {termsTrigger}
 
       <Dialog
         open={open}
@@ -118,7 +98,6 @@ const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
             overflowY: "auto",
           }}
         >
-          {/* IMPORTANT: use __html (double underscore) */}
           <Box
             sx={{ fontSize: "20px", fontWeight: "600", mb: 1 }}
             dangerouslySetInnerHTML={{

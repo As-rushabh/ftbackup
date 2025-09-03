@@ -152,8 +152,8 @@ export default function AppRoutes() {
             { path: "food", element: <Food /> },
             { path: "parking", element: <Parking /> },
             { path: "sponsor", element: <Sponsor /> },
-            { path: "artist-inquiry", element: <ArtistInquiry /> },
-            { path: "artist-info", element: <ArtistInfo /> },
+            // { path: "artist-inquiry", element: <ArtistInquiry /> },
+            // { path: "artist-info", element: <ArtistInfo /> },
             { path: "vendor-regestration", element: <VendorRegestration /> },
             {
               path: "testimonial-performance",
