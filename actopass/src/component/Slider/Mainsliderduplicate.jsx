@@ -18,7 +18,7 @@ export default function Mainslider() {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const [isSwiperReady, setIsSwiperReady] = useState(false);
-  const cityName = useSelector((state) => state.city?.selectedCity || "Surat");
+  const cityName = useSelector((state) => state.city?.selectedCity);
   const { data, isLoading } = useGetAlldataQuery({ cityName });
 
   const [slides, setSlides] = useState([]);
@@ -28,6 +28,7 @@ export default function Mainslider() {
       const announcementSections = data.find(
         (section) => section.SectionName === "AnnouncementBanner"
       );
+
       if (announcementSections?.SubDetails?.length > 0) {
         const parsedSlides = announcementSections.SubDetails.map((item) => {
           const url = item.AnnounceBannerImage;
@@ -50,9 +51,13 @@ export default function Mainslider() {
         });
 
         setSlides(parsedSlides);
+      } else {
+        setSlides([]);
       }
+    } else {
+      setSlides([]);
     }
-  }, [data]);
+  }, [data, cityName]);
 
   const handlePrev = () => {
     if (swiperRef.current) {
@@ -100,7 +105,7 @@ export default function Mainslider() {
             }}
             spaceBetween={20}
             centeredSlides={true}
-            // loop={true}  
+            // loop={true}
             pagination={{
               clickable: true,
               dynamicBullets: true,
