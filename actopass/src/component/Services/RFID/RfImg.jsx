@@ -66,10 +66,12 @@ export default function RfImg() {
               What is the purpose of an RFID system, and How does it work?
             </Typography>
             <Typography variant="body1" color="text.secondary">
-              Before the ticket is printed, the RFID data is encoded on the tag.
-              When encoding is completed, the ticket is fed forward for
-              printing. An error message prints over the ticket if the tag does
-              not read or its data does not verify, voiding the ticket for use.
+              We offer a comprehensive, user-friendly online pass distribution
+              solution that makes it easy to distribute, manage, and check
+              printed or digital passes with RFID security built in. Your event
+              will be smarter, faster, and more secure with Fastticket RFID
+              technology, providing organisers total control and guests with a
+              flawless experience.
             </Typography>
           </Grid>
         </Grid>

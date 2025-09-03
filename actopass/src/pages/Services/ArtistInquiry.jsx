@@ -110,24 +110,25 @@ export default function ArtistInquiry() {
       <Box sx={{ backgroundColor: "#f5f5f5", py: 3 }}>
         <Container>
           {/* <FancyHeading title="Why with us?" /> */}
-          <Typography variant="h6" textAlign="center" fontWeight="bold">Why with us?</Typography>
+          <Typography variant="h6" textAlign="center" fontWeight="bold">
+            Why with us?
+          </Typography>
           <Typography
             variant="body1"
             sx={{ textAlign: "center", mx: 4, py: 2 }}
           >
-            With our in-depth and unparalleled knowledge of the entertainment
-            landscape, we are able to build the right alliances with artists and
-            clients. In the long time that we have been in business, we have
-            been recognised within the industry for our work, but the greatest
-            recognition has been the trust of long-term clients and artists who
-            work with us again and again.
+            Our extensive knowledge of the entertainment sector enables us to
+            form the best connection with customers and artists. Although our
+            work has received recognition for its excellence throughout the
+            years, our greatest success is the loyalty of our performers and
+            long-term prospects.
           </Typography>
         </Container>
       </Box>
 
       <FoodLeft
-        title="Hire Artist to Mesmerize the Crowd"
-        description="Hire singers from the Artist Booking Co. to add that additional touch of musical enchantment and make your event one that everyone will remember! Singer booking can be the ideal choice of entertainment whether you’re seeking up-front, stand-out vocals to impress your guests at a huge celebration like a wedding or birthday bash or you need some ambient background music for a cocktail party, corporate event, or after-dinner entertainment."
+        title="Hire Artists to Enhance your Audience"
+        description="Live performers will add excitement, passion, and energy to every stage, making your event one to remember. We connect you with the right talent to create the ideal atmosphere, whether it's energetic bands for festivals, soulful vocalists for weddings, or background music for business gatherings. Add a spark to your celebration with professional artists who know how to captivate audiences."
         buttonText="Chat with Us"
         image={images.hireartist}
       />

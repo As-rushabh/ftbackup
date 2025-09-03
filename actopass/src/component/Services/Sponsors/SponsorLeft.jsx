@@ -55,7 +55,8 @@ export default function SponsorLeft({
                 </ul>
             </Typography> */}
           <Box
-                      component="ul"
+            component="ul"
+            variant="subtitle1"
                       sx={{
                         listStyleType: "disc",
                         pl: "1.5rem",
@@ -64,15 +65,16 @@ export default function SponsorLeft({
                       }}
                     >
                       {(listItems || []).map((item, index) => (
-                        <Box
+                        <Typography
                           component="li"
+                          variant="body1"
                           key={index}
                           sx={{
                             mb: 1,
                           }}
                         >
                           {item}
-                        </Box>
+                        </Typography>
                       ))}
                     </Box>
           <Button

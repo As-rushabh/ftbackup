@@ -7,20 +7,25 @@ import {
   IconButton,
   Typography,
   Button,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import styles from "../Navratri/PopupButton.module.css";
+import { images } from "../image"; // 👈 Add your playstore & appstore images here
 
 export default function PopupButton({ heading, subheading }) {
   const [open, setOpen] = useState(false);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm")); // ✅ Detect Mobile
 
   // Links
   const playStoreLink =
-    "https://play.google.com/store/apps/details?id=com.actopass&amp;pcampaignid=web_share";
+    "https://play.google.com/store/apps/details?id=com.actopass&pcampaignid=web_share";
   const appStoreLink =
     "https://apps.apple.com/in/app/fast-tickets/id6504971466";
 
-  // Detect platform
+  // Detect platform for mobile button
   const getStoreLink = () => {
     const ua = navigator.userAgent || navigator.vendor || window.opera;
     if (/android/i.test(ua)) {
@@ -43,7 +48,7 @@ export default function PopupButton({ heading, subheading }) {
       <button
         className={styles["khelaiya-popup-btn"]}
         onClick={(e) => {
-          e.currentTarget.blur(); // 👈 Prevent focus conflict
+          e.currentTarget.blur();
           setOpen(true);
         }}
       >
@@ -66,7 +71,7 @@ export default function PopupButton({ heading, subheading }) {
       >
         <DialogTitle sx={{ py: 3, textAlign: "center" }}>
           <Typography
-            component="div" // ✅ Prevents rendering <h5>/<h6> inside <h2>
+            component="div"
             sx={{
               fontFamily: "baltster !important",
               typography: { xs: "h6", sm: "h6", md: "h5" },
@@ -75,11 +80,7 @@ export default function PopupButton({ heading, subheading }) {
             {heading}
           </Typography>
 
-          <Typography
-            variant="subtitle1"
-            color="#000"
-            component="p" // ✅ Makes subtitle render as <p>, avoiding nesting issues
-          >
+          <Typography variant="subtitle1" color="#000" component="p">
             {subheading}
           </Typography>
 
@@ -93,21 +94,57 @@ export default function PopupButton({ heading, subheading }) {
         </DialogTitle>
 
         <DialogContent dividers sx={{ textAlign: "center" }}>
-          <Button
-            variant="contained"
-            color="primary"
-            size="large"
-            onClick={handleStoreRedirect}
-            sx={{
-              borderRadius: 3,
-              px: 4,
-              py: 1.5,
-              textTransform: "none",
-              fontSize: "1rem",
-            }}
-          >
-            Get the App
-          </Button>
+          {isMobile ? (
+            // ✅ Mobile view → Single button
+            <Button
+              variant="contained"
+              color="primary"
+              size="large"
+              onClick={handleStoreRedirect}
+              sx={{
+                borderRadius: 3,
+                px: 4,
+                py: 1.5,
+                textTransform: "none",
+                fontSize: "1rem",
+              }}
+            >
+              Get the App
+            </Button>
+          ) : (
+            // ✅ Desktop view → Two images side by side
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                gap: 2,
+                mt: 1,
+              }}
+            >
+              <Box
+                component="img"
+                src={images.playstoreimg}
+                alt="Get it on Google Play"
+                sx={{
+                  width: 160,
+                  height: "auto",
+                  cursor: "pointer",
+                }}
+                onClick={() => window.open(playStoreLink, "_blank")}
+              />
+              <Box
+                component="img"
+                src={images.appstoreimg}
+                alt="Download on the App Store"
+                sx={{
+                  width: 160,
+                  height: "auto",
+                  cursor: "pointer",
+                }}
+                onClick={() => window.open(appStoreLink, "_blank")}
+              />
+            </Box>
+          )}
         </DialogContent>
       </Dialog>
     </Box>

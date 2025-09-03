@@ -79,8 +79,10 @@ export default function Venue() {
               Venue ticketing solutions
             </Typography>
             <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
-              Our venue ticketing solutions provide an easy-to-use booking
-              system, allowing you to customize your event page.
+              Event administration is made simple with our venue ticketing
+              solutions. You can guarantee an effortless experience for both
+              planners and participants members with an easy booking system and
+              customisable event pages.
             </Typography>
           </Box>
         </Box>

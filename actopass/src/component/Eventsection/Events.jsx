@@ -189,7 +189,7 @@ export default function Events({
                 alignItems: "center",
                 gap: 1,
                 px: 4,
-                py: 2,
+                py: { xs: 1.5, md: 2},
                 fontSize: "0.9rem",
                 fontWeight: 600,
                 background: "linear-gradient(135deg, #6D5DFB 0%, #46C2FF 100%)",

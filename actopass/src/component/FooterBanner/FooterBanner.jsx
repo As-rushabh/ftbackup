@@ -65,7 +65,7 @@ const FooterBanner = () => {
                   maxWidth: { xs: "100%", sm: "100%", md: "220px" },
                 }}
               >
-                Entertainment discovery and monetisation platform.
+                Entertainment discovery and monetization platform.
               </Typography>
             </Box>
           </Grid>

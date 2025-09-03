@@ -153,7 +153,7 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
   return (
     <>
       <Accordion
-        // defaultExpanded
+        defaultExpanded
         sx={styles.accordion}
       >
         <AccordionSummary

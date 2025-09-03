@@ -15,6 +15,7 @@ import RFIDright from "../../component/Services/RFID/RFIDright";
 import InquiryForm from "../../component/Services/InquiryForm";
 import FancyHeading from "../../component/Services/FancyHeading";
 import RfImg from "../../component/Services/RFID/RfImg";
+import SponsorLeft from "../../component/Services/Sponsors/SponsorLeft";
 
 export default function RFID() {
   const theme = useTheme();
@@ -86,11 +87,10 @@ export default function RFID() {
             }}
           >
             <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
-              Welcome to our world-class event ticketing solution! At Actopass,
-              we are the industry leaders in providing exceptional ticketing
-              services and marketing solutions for events and attractions. With
-              our comprehensive suite of tools and expertise, we ensure your
-              events are set up for unparalleled success.
+              Greetings from Fastticket, where experience and technology meet!
+              Our specialities include cashless payment systems, smooth
+              ticketing services, and event marketing solutions that allow
+              planners to provide top-notch events and attractions.
             </Typography>
           </Box>
         </Box>
@@ -105,15 +105,29 @@ export default function RFID() {
         />
       </Container>
 
-      <RFIDleft
+      {/* <RFIDleft
         title="RFID Cashless Solutions"
         description="Enable cashless transactions during your event using RFID Technology. Event goers will be provided RFID wristbands that are scannable by our Access Control App. This can be used for purchases, redeeming vouchers and access control accreditation."
         buttonText="Chat with Us"
         image={images.rfidcashlesssolutions}
+      /> */}
+      <SponsorLeft
+        title="RFID Cashless Solutions"
+        listItems={[
+          "Our RFID systems power your entire event, not just the payments:",
+          "Audience is being tracked in real time.",
+          "Secure access and prevent fraud.",
+          "Data-driven insights for preparing the future.",
+          "Each ticket contains built-in RFID data. If verification fails, the tag is immediately withdrawn to ensure that only valid entries are allowed to get through.",
+        ]}
+        buttonText="Chat with Us"
+        image={images.needsponsorships}
       />
+
+      
       <RFIDright
         title="Powerful Event Marketing Services"
-        description="Enable cashless transactions during your event using RFID Technology. Event goers will be provided RFID wristbands that are scannable by our Access Control App. This can be used for purchases, redeeming vouchers and access control accreditation."
+        description="Your event will glow thanks to our marketing suite. Before, during, and after your event, we guarantee optimal reach and involvement with data-driven strategies, branding tools, and targeted marketing."
         buttonText="Chat with Us"
         image={images.powerfuleventmarketingservices}
       />

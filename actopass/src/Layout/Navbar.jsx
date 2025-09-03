@@ -280,16 +280,16 @@ export default function Navbar() {
       icon: <EmojiEventsOutlinedIcon fontSize="small" />,
       path: "/services/sponsor",
     },
-    {
-      label: "Artist Inquiry",
-      icon: <PersonSearchOutlinedIcon fontSize="small" />,
-      path: "/services/artist-inquiry",
-    },
-    {
-      label: "Artist Info",
-      icon: <InfoOutlinedIcon fontSize="small" />,
-      path: "/services/artist-info",
-    },
+    // {
+    //   label: "Artist Inquiry",
+    //   icon: <PersonSearchOutlinedIcon fontSize="small" />,
+    //   path: "/services/artist-inquiry",
+    // },
+    // {
+    //   label: "Artist Info",
+    //   icon: <InfoOutlinedIcon fontSize="small" />,
+    //   path: "/services/artist-info",
+    // },
     {
       label: "Vendor Regestration",
       icon: <StorefrontOutlinedIcon fontSize="small" />,
@@ -393,9 +393,10 @@ export default function Navbar() {
                 justifyContent: "space-between",
                 alignItems: "center",
                 p: 2,
+                backgroundColor: "#481277",
                 // bgcolor: "#9c27b0",
-                backgroundImage:
-                  "radial-gradient(circle, #5c0067 0%, #00d4ff 100%)",
+                // backgroundImage:
+                //   "radial-gradient(circle, #5c0067 0%, #00d4ff 100%)",
                 color: "#fff",
               }}
             >

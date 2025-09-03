@@ -138,7 +138,8 @@ export default function SearchBox({ navigate, onClose }) {
       {/* Search Header - Sticky for mobile */}
       <Box
         sx={{
-          p: 2,
+          p: 0,
+          pb: 2,
           display: "flex",
           alignItems: "center",
           gap: 1,
@@ -151,7 +152,7 @@ export default function SearchBox({ navigate, onClose }) {
         }}
       >
         {isMobile && (
-          <IconButton onClick={handleClose} sx={{ mr: 1 }} aria-label="Go back">
+          <IconButton onClick={handleClose} sx={{ mr: 0 }} aria-label="Go back">
             <ArrowBackIcon />
           </IconButton>
         )}

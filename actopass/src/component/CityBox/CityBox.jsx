@@ -11,9 +11,11 @@ import {
   Grid,
   useTheme,
   useMediaQuery,
+  IconButton,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import CloseIcon from "@mui/icons-material/Close";
 import Autocomplete from "@mui/material/Autocomplete";
 import { TbCurrentLocation } from "react-icons/tb";
 import { useDispatch, useSelector } from "react-redux";
@@ -22,6 +24,7 @@ import { setCity } from "../../Redux/Slice/citySlice";
 import CityGrid from "./CityGrid";
 import { images } from "../image";
 import { useThemeColors } from "../../utils/ThemeContext";
+
 const allCities = [
   { name: "Surat", image: images.surat },
   { name: "Ahmedabad", image: images.Ahmedabad },
@@ -45,30 +48,27 @@ export default function CitySelector({ isExplorePage }) {
   const [location, setLocation] = useState(null);
   const [geoError, setGeoError] = useState(null);
   const [isLocating, setIsLocating] = useState(false);
-  const { data: otherCities, error, isLoading } = useGetCityQuery();
+  const { data: otherCities } = useGetCityQuery();
   const dispatch = useDispatch();
   const city = useSelector((state) => state.city.selectedCity);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const { cityText } = useThemeColors();
+
   const formatCityName = useCallback(
     (value) =>
       value ? value.charAt(0).toUpperCase() + value.slice(1).toLowerCase() : "",
     []
   );
-  const { cityText } = useThemeColors();
+
+  // ✅ Always open "View All Cities" by default on mobile
+  useEffect(() => {
+    if (open && isMobile) {
+      setShowAllCities(true);
+    }
+  }, [open, isMobile]);
+
   // Filter cities when search changes
-  // useEffect(() => {
-  //   if (otherCities) {
-  //     if (search === "") {
-  //       setFilteredCities(otherCities);
-  //     } else {
-  //       const filtered = otherCities.filter((c) =>
-  //         c.CityName.toLowerCase().includes(search.toLowerCase())
-  //       );
-  //       setFilteredCities(filtered);
-  //     }
-  //   }
-  // }, [search, otherCities]);
   useEffect(() => {
     if (!otherCities) return;
     const timeout = setTimeout(() => {
@@ -93,36 +93,26 @@ export default function CitySelector({ isExplorePage }) {
   const handleGetLocation = () => {
     if (navigator.geolocation) {
       setIsLocating(true);
-      setGeoError(null);
-
+      setGeoError(null); // Clear previous errors
       navigator.geolocation.getCurrentPosition(
         async (position) => {
           try {
             const { latitude, longitude } = position.coords;
             const res = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`,
-              {
-                headers: {
-                  "User-Agent": "YourAppName/1.0 (your@email.com)",
-                },
-              }
+              `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
             );
-
             if (!res.ok) throw new Error("Geocoding failed");
-            const data = await res.json();
 
-            //  Prefer city → town → village → municipality
+            const data = await res.json();
             const detectedCity =
-              data.address?.city ||
-              data.address?.town ||
-              data.address?.village ||
-              data.address?.municipality ||
-              data.address?.state_district;
+              data.address?.city || data.address?.town || data.address?.village;
 
             if (detectedCity) {
               const formattedCity = detectedCity.toLowerCase();
               dispatch(setCity(formattedCity));
               setLocation(formatCityName(detectedCity));
+
+              //  Auto-close modal after selecting city
               setOpen(false);
               setSearch("");
               setShowAllCities(false);
@@ -160,7 +150,6 @@ export default function CitySelector({ isExplorePage }) {
           cursor: "pointer",
           fontSize: "16px",
           fontWeight: 500,
-          // color: { xs: "primary.contrastText", md: "text.primary" },
           color: cityText,
         }}
       >
@@ -171,37 +160,54 @@ export default function CitySelector({ isExplorePage }) {
       {/* Dialog */}
       <Dialog
         open={open}
-        aria-labelledby="city-selector-dialog-title"
         onClose={() => setOpen(false)}
         fullWidth
         maxWidth="md"
+        fullScreen={isMobile}
         PaperProps={{
           sx: {
-            mt: 2,
-            borderRadius: "12px",
-            border: "2px solid #ddd",
+            mt: isMobile ? 0 : 2,
+            borderRadius: isMobile ? "0px" : "12px",
+            border: isMobile ? "none" : "2px solid #ddd",
+            height: isMobile ? "100vh" : "auto",
+            position: "relative",
           },
         }}
         sx={{
           "& .MuiDialog-container": {
-            alignItems: "flex-start",
+            alignItems: isMobile ? "stretch" : "flex-start",
           },
         }}
       >
+        {/* Close Icon */}
+        <IconButton
+          onClick={() => setOpen(false)}
+          sx={{
+            position: "absolute",
+            top: isMobile ? 15 : 15,
+            right: isMobile ? 10 : 15,
+            // backgroundColor: "#f5f5f5",
+            // boxShadow: 1,
+            // "&:hover": {
+            //   // backgroundColor: "#e0e0e0",
+            // },
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+
         <DialogTitle
           variant="h6"
           sx={{
             fontWeight: 500,
-            // fontSize: "20px",
             px: 3,
             pt: 3,
           }}
-          id="city-selector-dialog-title"
         >
           Select Your City
         </DialogTitle>
 
-        <DialogContent sx={{ px: 3, pb: 3 }}>
+        <DialogContent sx={{ px: { xs: 0, md: 3 }, pb: 3 }}>
           {/* Search */}
           <Autocomplete
             aria-label="Search for city"
@@ -214,6 +220,7 @@ export default function CitySelector({ isExplorePage }) {
             }}
             renderInput={(params) => (
               <TextField
+                sx={{ px: { xs: 2, md: 0 } }}
                 {...params}
                 placeholder="Search for your city"
                 variant="outlined"
@@ -238,6 +245,7 @@ export default function CitySelector({ isExplorePage }) {
             size="small"
             disabled={isLocating}
             sx={{
+              mx: { xs: 2, md: 0 },
               borderColor: "#d9d9d9",
               color: "#9e9e9e",
               backgroundColor: "#fafafa",
@@ -261,8 +269,7 @@ export default function CitySelector({ isExplorePage }) {
             {isLocating ? "Detecting..." : "Detect My Location"}
           </Button>
 
-          {/* Only show CityGrid & Other Cities on larger screens */}
-          {/* {!isMobile && ( */}
+          {/* City Grid + Other Cities */}
           <>
             <CityGrid allCities={allCities} onSelect={handleSelectCity} />
 
@@ -289,16 +296,27 @@ export default function CitySelector({ isExplorePage }) {
                 />
                 <Grid container spacing={2}>
                   {otherCities?.slice(0, 30).map((city) => (
-                    <Grid size={{ xs: 6, sm: 3, md: 2 }} key={city.CityId}>
+                    <Grid
+                      size={{ xs: 12, sm: 3, md: 2 }}
+                      key={city.CityId}
+                      sx={{
+                        borderBottom: {
+                          xs: "1px solid #e1e1e1",
+                          md: "0px",
+                        },
+                        pb: { xs: 2, md: 0 },
+                      }}
+                    >
                       <Typography
+                        variant="body2"
                         onClick={() =>
                           handleSelectCity(city.CityName.toLowerCase())
                         }
                         sx={{
-                          fontSize: "12px",
                           color: "#666",
                           cursor: "pointer",
                           textAlign: "left",
+                          px: { xs: 2, md: 0 },
                           "&:hover": { color: "#8466f1", fontWeight: 500 },
                         }}
                       >
@@ -310,28 +328,29 @@ export default function CitySelector({ isExplorePage }) {
               </Box>
             )}
 
-            {/* Toggle Cities */}
-            <Box mt={3} textAlign="center">
-              <Button
-                onClick={() => setShowAllCities(!showAllCities)}
-                variant="text"
-                disableRipple
-                sx={{
-                  color: "#8466f1",
-                  textTransform: "none",
-                  fontWeight: 500,
-                  fontSize: "14px",
-                  "&:hover": {
-                    backgroundColor: "transparent",
-                    textDecoration: "underline",
-                  },
-                }}
-              >
-                {showAllCities ? "Hide All Cities" : "View All Cities"}
-              </Button>
-            </Box>
+            {/* Toggle Cities Button — Hidden on Mobile */}
+            {!isMobile && (
+              <Box mt={3} textAlign="center">
+                <Button
+                  onClick={() => setShowAllCities(!showAllCities)}
+                  variant="text"
+                  disableRipple
+                  sx={{
+                    color: "#8466f1",
+                    textTransform: "none",
+                    fontWeight: 500,
+                    fontSize: "14px",
+                    "&:hover": {
+                      backgroundColor: "transparent",
+                      textDecoration: "underline",
+                    },
+                  }}
+                >
+                  {showAllCities ? "Hide All Cities" : "View All Cities"}
+                </Button>
+              </Box>
+            )}
           </>
-          {/* )} */}
         </DialogContent>
       </Dialog>
     </>

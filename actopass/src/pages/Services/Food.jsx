@@ -93,7 +93,8 @@ export default function Venue() {
               Serve the Flavour of Navratri!
             </Typography>
             <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
-              Want to set up a food stall at Suvarn Navratri 2025?
+              Planning to set up a food stall at the Event? Here’s why it’s the
+              best choice for food entrepreneurs and brands:
             </Typography>
           </Box>
         </Box>
@@ -112,21 +113,21 @@ export default function Venue() {
 
       <FoodLeft
         title="Massive Crowd Daily"
-        description="Lorem ipsum is a dummy or placeholder text commonly used in graphic design, publishing, and web development. Its purpose is to permit a page layout to be ..."
+        description="Every evening attracts thousands of audience—a perfect chance to showcase your flavours and grow your customer base."
         buttonText="Chat with Us"
         image={images.massivefooddaily}
       />
 
       <FoodRight
         title="Premium AC Dome Setup"
-        description="Lorem ipsum is a dummy or placeholder text commonly used in graphic design, publishing, and web development. Its purpose is to permit a page layout to be ..."
+        description="Your food gets served in a well-planned, air-conditioned dome that keeps both you and your customers comfortable."
         buttonText="Chat with Us"
         image={images.premiumacdomesetup}
       />
 
       <FoodLeft
         title="Clean & Managed Food Zone"
-        description="Lorem ipsum is a dummy or placeholder text commonly used in graphic design, publishing, and web development. Its purpose is to permit a page layout to be ..."
+        description="We maintain a dedicated, hygienic food court area with proper waste management, ensuring a safe and enjoyable dining experience."
         buttonText="Chat with Us"
         image={images.cleanmanagedfoodzone}
       />

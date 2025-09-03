@@ -1,8 +1,7 @@
 import React from "react";
 import { Box, Typography, Grid, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import { images } from "../image"; // your image imports
-import { Link } from "react-router-dom";
+import { images } from "../image";
 
 const DownloadApp = () => {
   const theme = useTheme();
@@ -50,25 +49,15 @@ const DownloadApp = () => {
         }}
       >
         <Grid container spacing={2} justifyContent="center">
-          <Grid size={{ xs: 12, md: 12 }}>
+          <Grid item xs={12} md={12}>
             <Box textAlign={isMobile ? "center" : "left"} color="#000">
               <Typography
-                variant={
-                  isXs || isSm ? "h6" : isMd ? "h5" : "h4" // fallback for lg/xl
-                }
+                variant={isXs || isSm ? "h6" : isMd ? "h5" : "h4"}
                 fontWeight="bold"
-                // gutterBottom
-                // mb={{ xs: 1, sm: 1, md: 2 }}
               >
                 Download the app
               </Typography>
-              <Typography
-                // variant="body1"
-                variant={
-                  isXs || isSm ? "body1" : isMd ? "body1" : "body1" // fallback for lg/xl
-                }
-                mb={{ xs: 1, sm: 1, md: 1 }}
-              >
+              <Typography variant="body1" mb={{ xs: 1, sm: 1, md: 1 }}>
                 Be the first to enjoy app-only benefits <br />
                 and special offers
               </Typography>
@@ -80,8 +69,8 @@ const DownloadApp = () => {
                 justifyContent={isMobile ? "center" : "flex-start"}
                 flexWrap="wrap"
               >
-                <Link
-                  href="https://play.google.com/store/apps/details?id=com.actopass&amp;pcampaignid=web_share"
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.actopass&pcampaignid=web_share"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -91,8 +80,8 @@ const DownloadApp = () => {
                     alt="Google Play Store"
                     sx={{ height: { xs: 40, sm: 30, md: 35 } }}
                   />
-                </Link>
-                <Link
+                </a>
+                <a
                   href="https://apps.apple.com/in/app/fast-tickets/id6504971466"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -103,7 +92,7 @@ const DownloadApp = () => {
                     alt="Apple App Store"
                     sx={{ height: { xs: 40, sm: 30, md: 35 } }}
                   />
-                </Link>
+                </a>
               </Box>
             </Box>
           </Grid>
