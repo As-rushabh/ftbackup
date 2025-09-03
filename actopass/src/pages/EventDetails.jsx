@@ -600,6 +600,15 @@ export default function EventDetails() {
                 />
               </Grid>
 
+              {/* Venue Info & Map */}
+              <Grid size={{ xs: 12 }}>
+                <EventAccordion
+                  EventAddress={EventAddress}
+                  MapUrl={MapUrl}
+                  media={Eventmaster?.EventMaster_Venu_multipleImage}
+                />
+              </Grid>
+
               {/* Artist & Organizer */}
               {Organizer && ArtistMaster && (
                 <Grid size={{ xs: 12 }}>
@@ -652,15 +661,6 @@ export default function EventDetails() {
                   <NoteAccordion Note={Note} m={0} />
                 </Grid>
               )}
-
-              {/* Venue Info & Map */}
-              <Grid size={{ xs: 12 }}>
-                <EventAccordion
-                  EventAddress={EventAddress}
-                  MapUrl={MapUrl}
-                  media={Eventmaster?.EventMaster_Venu_multipleImage}
-                />
-              </Grid>
             </Grid>
           </Grid>
 

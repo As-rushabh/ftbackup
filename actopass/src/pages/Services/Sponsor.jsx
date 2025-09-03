@@ -82,8 +82,10 @@ export default function Sponsor() {
               What Is Event Sponsorship?
             </Typography>
             <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
-              Event management is a complex task that requires meticulous
-              planning and execution
+              Event sponsorship is when brands or companies support an event
+              with money or services in exchange for visibility and audience
+              engagement. It helps organisers reduce costs and gives sponsors a
+              strong platform to connect with people.
             </Typography>
           </Box>
         </Box>
@@ -102,9 +104,9 @@ export default function Sponsor() {
         title="Why Do Events Need Sponsorships?"
         listItems={[
           "Financial Support",
-          "Enhanced Visibility",
-          "Added Value",
-          "Credibility",
+          "More Visibility",
+          "Added Value for Attendees",
+          "Credibility & Trust",
           "Networking Opportunities",
         ]}
         buttonText="Chat with Us"
@@ -114,10 +116,10 @@ export default function Sponsor() {
       <SponsorRight
         title="Types of Event Sponsors"
         listItems={[
-          "Financial or Cash Sponsorship",
-          "In-Kind Sponsorships",
-          "Media Event Sponsorships",
-          "Promotional Partner Sponsorship",
+          "Financial / Cash",
+          "In-Kind (products or services)",
+          "Media Partners",
+          "Promotional Partners",
         ]}
         buttonText="Chat with Us"
         image={images.eventsponsors}
@@ -126,11 +128,11 @@ export default function Sponsor() {
       <SponsorLeft
         title="How To Get Sponsors For Your Event"
         listItems={[
-          "Review Past Event Expenses",
-          "Forecast Revenue",
-          "Consider Event Scale",
-          "Account For Marketing Costs",
-          "Include Contingency Funds",
+          "Review costs & revenue goals",
+          "Match sponsors with your audience",
+          "Study competitors & trends",
+          "Decide on local vs. global brands",
+          // "Include Contingency Funds",
         ]}
         buttonText="Chat with Us"
         image={images.getsponsors}
@@ -139,11 +141,11 @@ export default function Sponsor() {
       <SponsorRight
         title="Identify Your Target Sponsors"
         listItems={[
-          "Audience Surveys",
+          "Audience Insights & Surveys ",
           "Competitor Analysis",
           "Industry Trends",
-          "Segment Your Audience",
-          "Consider Local vs. Global Sponsors",
+          "Audience Segmentation",
+          "Local vs. Global Reach",
         ]}
         buttonText="Chat with Us"
         image={images.targetsponsors}

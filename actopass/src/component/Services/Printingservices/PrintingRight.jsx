@@ -62,7 +62,7 @@ export default function PrintingRight({
             }}
           >
             {(listItems || []).map((item, index) => (
-              <Box
+              <Typography
                 component="li"
                 key={index}
                 sx={{
@@ -70,7 +70,7 @@ export default function PrintingRight({
                 }}
               >
                 {item}
-              </Box>
+              </Typography>
             ))}
           </Box>
           <Button

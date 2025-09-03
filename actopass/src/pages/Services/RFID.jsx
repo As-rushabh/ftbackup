@@ -114,17 +114,16 @@ export default function RFID() {
       <SponsorLeft
         title="RFID Cashless Solutions"
         listItems={[
-          "Our RFID systems power your entire event, not just the payments:",
-          "Audience is being tracked in real time.",
-          "Secure access and prevent fraud.",
-          "Data-driven insights for preparing the future.",
-          "Each ticket contains built-in RFID data. If verification fails, the tag is immediately withdrawn to ensure that only valid entries are allowed to get through.",
+          "Get rid of all currency by using our RFID wristbands:",
+          "Access Control: Use a quick scan to allow or deny entrance.",
+          "Purchases & Vouchers: Guests can easily purchase food, beverages, or items.",
+          "Faster Transactions: Shorten lines and make an event professionalised.",
+          // "Each ticket contains built-in RFID data. If verification fails, the tag is immediately withdrawn to ensure that only valid entries are allowed to get through.",
         ]}
         buttonText="Chat with Us"
         image={images.needsponsorships}
       />
 
-      
       <RFIDright
         title="Powerful Event Marketing Services"
         description="Your event will glow thanks to our marketing suite. Before, during, and after your event, we guarantee optimal reach and involvement with data-driven strategies, branding tools, and targeted marketing."

@@ -42,56 +42,54 @@ export default function TestimonialPerformance() {
   ];
   return (
     <div>
-              <MarketingSection />
-              <Box sx={{ backgroundColor:"#fafafa", py: 2 }}>
-                <TestimonialLeft
-                  title="Exhibitions and conventions"
-                  description="Undoubltedly, Platinumlist has the biggest number of active Desi clientele in the Middle East. Combining tools such as digital marketing via Facebook, Instagram, Twitter as well as....."
-                  buttonText="Chat with Us"
-                  image={images.exhibitions}  
-                />
-                <TestimonialRight
-                  title="Concerts"
-                  description="Precise targeting and segmentation is one of the main drivers of a successful marketing campaign. Platinumlist marketing team used advance user segmentation techniques by buyers' interests, behavior..."
-                  buttonText="Chat with Us"
-                  image={images.concerts}                  
-                />
+      <MarketingSection />
+      <Box sx={{ backgroundColor: "#fafafa", py: 2 }}>
+        <TestimonialLeft
+          title="Exhibitions and conventions"
+          description="You may easily promote and run conventions or exhibitions with the help of FastTicket. Everything, from seamless ticketing to digital marketing, is planned to draw in the correct crowd and guarantee easy admission."
+          buttonText="Chat with Us"
+          image={images.exhibitions}
+        />
+        <TestimonialRight
+          title="Concerts"
+          description="Whether it's a comedy show, concert, or cultural festival, FastTicket allows for accurate crowd targeting according to behaviour and interests.Increased audience, more ticket sales, and more satisfied guests."
+          buttonText="Chat with Us"
+          image={images.concerts}
+        />
 
-                <TestimonialLeft
-                  title="Targeted Email Marketing"
-                  description="Never send a boring email again. We craft beautifully-designed, bespoke email campaigns, with carefully curated content. Over the years, we have grown quality and comprehensive data of our subscribers’ profiles, inluding interests and demographics. "
-                  buttonText="Chat with Us"
-                  image={images.emailmarketing}
-                />
-                <TestimonialRight
-                  title="Digital Marketing and Social Media Management"
-                  description="Don’t have time to manage the ever-evolving realm of Digital? We always make sure we are on top of our Digital Marketing game. Our social media experts will save you from all the hassle, making sure to get the optimal conversions for your investment."
-                  buttonText="Chat with Us"
-                  image={images.digitalmarketingsmm}                  
-                />
+        <TestimonialLeft
+          title="Targeted Email Marketing"
+          description="No dull emails here. You can send your audience stunning, customised campaigns with FastTicket. With captivating material that encourages clicks and sales, you can connect with people who enjoy your events. "
+          buttonText="Chat with Us"
+          image={images.emailmarketing}
+        />
+        <TestimonialRight
+          title="Digital Marketing and Social Media Management"
+          description="Running ads can be overwhelming. Our team helps you manage Facebook, Instagram, and other digital platforms to generate real leads and conversions for your event."
+          buttonText="Chat with Us"
+          image={images.digitalmarketingsmm}
+        />
 
-                <TestimonialLeft
-                  title="Banner Advertising"
-                  description="Average impressions per week: 130,000 to 400,000 One of the most effective ways to convert customers is to leverage the power of display banner ads. Through the years, we have seen significant numbers of conversions coming from website banners."
-                  buttonText="Chat with Us"
-                  image={images.banneradvertising}
-                />
-                <TestimonialRight
-                  title="SMS Marketing"
-                  description="Average deliverability rate: 99.9% If you have a message that demands urgent delivery such as limited time offers or last minute promotions, SMS marketing is one of the best ways to reach your clientele on an immediate basis."
-                  buttonText="Chat with Us"
-                  image={images.smsmarketing}                  
-                />
+        <TestimonialLeft
+          title="Banner Advertising"
+          description="Your event gets seen. With FastTicket banners, you can tap into thousands of weekly impressions and convert browsers into buyers directly on your platform."
+          buttonText="Chat with Us"
+          image={images.banneradvertising}
+        />
+        <TestimonialRight
+          title="SMS Marketing"
+          description="Need urgency? Last-minute offers or quick updates? FastTicket SMS campaigns reach your audience instantly with a 99%+ delivery rate."
+          buttonText="Chat with Us"
+          image={images.smsmarketing}
+        />
 
-                <TestimonialLeft
-                  title="In-store Marketing"
-                  description="Accessibility to hundreds of partner outlets Flyer placements in hundreds of our strategically-located physical partner outlets greatly adds to your product’s visibility nationwide."
-                  buttonText="Chat with Us"
-                  image={images.instoermarketing}
-                />
-                
-              </Box>
-
+        <TestimonialLeft
+          title="In-store Marketing"
+          description="FastTicket connects you to hundreds of partner outlets where flyers and promotions increase your event’s visibility and boost sales."
+          buttonText="Chat with Us"
+          image={images.instoermarketing}
+        />
+      </Box>
 
       {/* <Exhibitions/>
       <Concerts />
@@ -105,11 +103,9 @@ export default function TestimonialPerformance() {
         <InquiryForm />
       </Box> */}
 
-
       {/* <FAQsection faqs={Testimonialfaqs} /> */}
 
-      <FooterBanner/>
-
+      <FooterBanner />
     </div>
-  )
+  );
 }

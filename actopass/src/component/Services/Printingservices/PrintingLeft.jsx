@@ -81,7 +81,7 @@ export default function PrintingLeft({
             }}
           >
             {(listItems || []).map((item, index) => (
-              <Box
+              <Typography
                 component="li"
                 key={index}
                 sx={{
@@ -89,12 +89,12 @@ export default function PrintingLeft({
                 }}
               >
                 {item}
-              </Box>
+              </Typography>
             ))}
           </Box>
           <Button
             variant="outlined"
-            href="https://wa.me/919898953581" 
+            href="https://wa.me/919898953581"
             target="_blank"
           >
             {buttonText}

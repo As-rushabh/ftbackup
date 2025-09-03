@@ -64,7 +64,7 @@ export default function VenueLeft({
                       }}
                     >
                       {(listItems || []).map((item, index) => (
-                        <Box
+                        <Typography
                           component="li"
                           key={index}
                           sx={{
@@ -72,7 +72,7 @@ export default function VenueLeft({
                           }}
                         >
                           {item}
-                        </Box>
+                        </Typography>
                       ))}
                     </Box>
           <Button

@@ -27,16 +27,14 @@ export default function MarketingSection() {
             variant={isMobile ? "h6" : "h5"}
             sx={{ my: 2, fontWeight: 600 }}
           >
-            Track overall marketing performance with advanced analytics for
-            FastTicket Marketing Automation
+            Trusted by Event Organisers Across India
           </Typography>
           <Typography
             variant={isMobile ? "body1" : "body1"}
             sx={{ my: 2, color: "#a1a1a1" }}
           >
-            Lorem Ipsum has been the industry's standard dummy text ever since
-            the 1500s, when an unknown printer took a galley of type and
-            scrambled it to make a type
+            The success of your events serves as a barometer for our success.
+            Here are the organisers' thoughts on FastTicket.
           </Typography>
           <Button
             variant="contained"
@@ -144,16 +142,15 @@ export default function MarketingSection() {
               }}
             >
               <Typography variant="h6" sx={{ my: 2 }}>
-                What Makes the Services Industry Different?
+                Why Organisers Choose FastTicket
               </Typography>
               <Typography variant="body1" sx={{ my: 2, color: "#F6F6F6" }}>
-                The services industry sets itself apart by delivering value
-                through expertise, experiences, and customized solutions instead
-                of tangible products. Its success hinges on customer
-                satisfaction, trust, and seamless interactions. In today's
-                world, performance marketing plays a crucial role in amplifying
-                visibility and driving results, making service delivery more
-                efficient and measurable.
+                It's zero hassle from ticket sales to scanning, everything in
+                one platform. A full Control to real-time dashboard with live
+                sales, entries, and revenue tracking. The speed & accuracy with
+                fast scanning with no queues, no duplicate entries. Easy
+                transparent revenue to instant reports, no hidden charges, 100%
+                clarity totally stress free.
               </Typography>
             </Box>
 
@@ -167,23 +164,22 @@ export default function MarketingSection() {
               }}
             >
               <Typography variant="h6" sx={{ my: 2 }}>
-                What are the key functionalities service industries should look
-                for in a FastTicket?
+                Key Functionalities Organisers Get with FastTicket
               </Typography>
               <Box component="ul" sx={{ listStyle: "none", p: 0, mb: "20px" }}>
                 {[
-                  "Integrated document management",
-                  "Single system omnichannel communication",
-                  "Vendor and contractor management",
-                  "Sales order and purchasing order generation",
-                  "Billing and payments",
-                  "Marketing automation to generate leads",
-                  "Campaign management",
+                  "Organisers of Functionalities Get all tickets, attendee information, and reporting in one location with FastTicket Centralised Records.",
+                  "Reach your audience over WhatsApp, SMS, and email with omnichannel communication.",
+                  "Access for Vendors and Staff: Control vendor and worker passes to prevent gate turmoil.",
+                  "Real-time ticket sales and clear payments are made possible by smart sales tracking.",
+                  "Secure Payments: Instant billing reports and several gateways.",
+                  "Automated marketing: discounts, referral vouchers, and early-bird deals.",
+                  " You can manage your event more efficiently and intelligently with FastTicket than just selling tickets.",
                 ].map((text, index) => (
                   <Box
                     component="li"
                     key={index}
-                    sx={{ display: "flex", alignItems: "center", mb: 1 }}
+                    sx={{ display: "flex", alignItems: "flex-start", mb: 1 }}
                   >
                     <CheckRoundedIcon sx={{ color: "green", pr: 1 }} />
                     <Typography variant="body1" sx={{ color: "#121410" }}>

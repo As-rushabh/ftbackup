@@ -99,22 +99,22 @@ export default function Venue() {
 
       <VenueLeft
         title="Selecting the Perfect Event Venue"
-        description="One of the most critical decisions event organizers and managers face is choosing the right venue. The venue sets the stage for your event and can greatly impact its success."
+        description="One of the most crucial decisions for event organizers is choosing the right venue. It sets the tone, defines the experience, and plays a big role in the event’s success."
         buttonText="Chat with Us"
         image={images.eventvenue}
       />
       <VenueRight
         title="Why Choosing the Right Venue is Important"
-        description="Selecting the right venue is paramount because it directly influences the overall experience of your attendees and the success of your event. Here are a few reasons why."
+        description="The right venue doesn’t just host your event, it enhances it. From comfort to convenience, every detail shapes how attendees feel and engage."
         buttonText="Chat with Us"
         image={images.rightvenue}
       />
       <VenueLeft
         title="Selecting the Perfect Event Venue"
         listItems={[
-          "Number and Size of Rooms",
-          "Seating Arrangements",
-          "Foot Traffic Flow",
+          "Capacity & Space Flexibility",
+          "Seating & Layout Options ",
+          "Accessibility & Flow ",
         ]}
         buttonText="Chat with Us"
         image={images.eventvenue}
@@ -130,8 +130,8 @@ export default function Venue() {
         <PrintingRight
           title="1. Location"
           listItems={[
-            "Access: Choose a venue that is easily accessible for your attendees.Consider the proximity to major highways.",
-            "Accommodations: Take into account the availability of nearby hotels or accommodations.",
+            "Accessibility: Ensure it’s easy to reach via major roads and public transport.",
+            "Where to Stay: Look for hotels in the area and places for out-of-town visitors to stay.",
           ]}
           buttonText="Chat with Us"
           image={images.hoardings}
@@ -139,8 +139,8 @@ export default function Venue() {
         <PrintingLeft
           title="2. Capacity"
           listItems={[
-            "Space: Evaluate the available space in the venue and ensure it can comfortably accommodate the anticipated number.",
-            "Additional Areas: Assess whether the venue can provide additional areas you require, such as breakout rooms for workshops.",
+            "Space: Match the venue size with your expected audience.",
+            "Additional Areas: If necessary, look for additional areas like VIP lounges or workshops.",
           ]}
           buttonText="Chat with Us"
           image={images.magazineandnewspaper}
@@ -148,8 +148,8 @@ export default function Venue() {
         <PrintingRight
           title="3. Technical Amenities"
           listItems={[
-            "Audiovisual Equipment: Check if the venue provides reliable equipment that meets your event’s requirements.",
-            "Lighting and Staging: valuate the venue’s lighting options, as it can significantly impact your event’s ambiance and visual appeal.",
+            "A/V Equipment: Reliable sound and visual systems are essential.",
+            "Lighting & Staging: A well-designed setup improves atmosphere and participation.",
           ]}
           buttonText="Chat with Us"
           image={images.hoardings}
@@ -157,7 +157,7 @@ export default function Venue() {
         <PrintingLeft
           title="4. Ambiance and Style"
           listItems={[
-            "Decor and Atmosphere: The venue’s decor and ambiance should align with the theme and purpose of your event.",
+            "Make sure the design, arrangement, and atmosphere complement the concept and brand of your event.",
           ]}
           buttonText="Chat with Us"
           image={images.magazineandnewspaper}
@@ -165,8 +165,8 @@ export default function Venue() {
         <PrintingRight
           title="5. Budget"
           listItems={[
-            "Transparent Pricing: Inquire about the venue’s rental fees, additional charges, and any hidden costs upfront.",
-            "Negotiation: Don’t hesitate to negotiate with the venue to find a mutually beneficial agreement.",
+            "Transparency: Clarify fees, additional charges, and hidden costs upfront.",
+            "Flexibility: Negotiate where possible for the best deal.",
           ]}
           buttonText="Chat with Us"
           image={images.hoardings}

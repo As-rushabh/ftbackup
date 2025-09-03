@@ -78,10 +78,12 @@ export default function PrintingService() {
             }}
           >
             <Typography variant="body1" sx={{ color: "#fff", maxWidth: 500 }}>
-              Print designs appear on printed media like business cards,
-              billboards or brochures rather than digital spaces like websites.
-              Just like digital designs, the goal of print design is to use
-              visual graphics to communicate a specific message to viewers.
+              Print designs play a vital role in making any event or brand
+              memorable. Unlike digital designs, print is tangible from a
+              ticket in hand to a brochure on a table, every piece leaves a
+              lasting impression. Our printing services ensure premium quality,
+              eye-catching visuals, and professional finishes tailored for your
+              event or business.
             </Typography>
           </Box>
         </Box>
@@ -95,10 +97,9 @@ export default function PrintingService() {
           textAlign="center"
         />
       </Container>
-      <PrintingRight  
+      <PrintingRight
         title="Belt"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an
-            unknown printer took a galley of type and scrambled it to make a type."
+        description="Premium printed belts that are the ideal balance of practicality and brand awareness, combining functionality and style."
         buttonText="Chat with Us"
         image={images.belt}
       />
@@ -107,7 +108,7 @@ export default function PrintingService() {
 
       <PrintingLeft
         title="Invitation Box Printing"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Customised and elegant invitation boxes that create a mood for your event before it even starts."
         buttonText="Chat with Us"
         image={images.invitationboxprinting}
       />
@@ -116,7 +117,7 @@ export default function PrintingService() {
 
       <PrintingRight
         title="Print Of Tickets"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Superior ticket printing that aims to make an impression and provide easy entrance management, with clear information and a long-lasting finish."
         buttonText="Chat with Us"
         image={images.printoftickets}
       />
@@ -125,7 +126,7 @@ export default function PrintingService() {
 
       <PrintingLeft
         title="Marketing"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="We provide expert marketing prints for flyers and brochures that successfully convey your brand and attract attention. "
         buttonText="Chat with Us"
         image={images.marketing}
       />
@@ -133,7 +134,7 @@ export default function PrintingService() {
 
       <PrintingRight
         title="Cap"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Stylish, cosy caps with superior prints to maintain your brand's visibility"
         buttonText="Chat with Us"
         image={images.cap}
       />
@@ -141,7 +142,7 @@ export default function PrintingService() {
 
       <PrintingLeft
         title="Brochures"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Superior flyers, brochures, and booklets to successfully market your event, goods, or services."
         buttonText="Chat with Us"
         image={images.brouchre}
       />
@@ -150,7 +151,7 @@ export default function PrintingService() {
 
       <PrintingRight
         title="Hoardings"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Banners and large-format hoardings that draw attention and raise awareness of an event."
         buttonText="Chat with Us"
         image={images.hoardings}
       />
@@ -158,7 +159,7 @@ export default function PrintingService() {
 
       <PrintingLeft
         title="Magazines And Newspapers"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="Ads in print media are planned and positioned to maximise visibility and strengthen your brand."
         buttonText="Chat with Us"
         image={images.magazineandnewspaper}
       />
@@ -166,7 +167,7 @@ export default function PrintingService() {
 
       <PrintingRight
         title="Stationary"
-        description="Lorem Ipsum has been the industry's standard dummy text ever since the 1500s isss, when an unknown printer took a galley of type and scrambled it to make a type."
+        description="High-quality printed stationery that consistently and consistently elevates your brand."
         buttonText="Chat with Us"
         image={images.stationary}
       />

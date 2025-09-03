@@ -92,19 +92,21 @@ export default function Vendor() {
                 fontWeight: 600,
               }}
             >
-              Anyone who sells goods or services.
+              Event Management Services Partners
             </Typography>
             <Typography
-              variant="h6"
+              variant="body1"
               sx={{
-                color: "#555",
+                color: "#000000ff",
                 maxWidth: "80%",
                 margin: "0 auto",
-                fontWeight: 300,
+                fontWeight: 500,
               }}
             >
-              Event management is a complex task that requires meticulous
-              planning and execution
+              Event management is a difficult undertaking that requires careful
+              preparation and the appropriate group of experts. Every detail
+              counts, from the choice of location to the visitor experience. The
+              following important service providers assure the success of event
             </Typography>
           </Box>
         </Box>

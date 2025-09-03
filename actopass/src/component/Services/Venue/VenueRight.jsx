@@ -62,9 +62,9 @@ export default function VenueRight({ title, description, listItems, buttonText, 
             sx={{ listStyleType: "disc", pl: "1.5rem", mb: 2, color: "#555" }}
           >
             {(listItems || []).map((item, index) => (
-              <Box component="li" key={index} sx={{ mb: 1 }}>
+              <Typography component="li" key={index} sx={{ mb: 1 }}>
                 {item}
-              </Box>
+              </Typography>
             ))}
           </Box>
           <Button
