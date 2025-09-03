@@ -135,10 +135,7 @@ app.get("/gateway/organizer/list", async (req, res) => {
 });
 // auth
 // Proxy for SearchMobileNo
-const otpStore = new Map();
-console.log("otpStore after set:", Array.from(otpStore.entries()));
-
-// Search Mobile
+// Search Mobile → faqat OTP return karo
 app.post("/gateway/auth/search-mobile", async (req, res) => {
   try {
     const response = await fetch(
@@ -152,22 +149,8 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
 
     const data = await response.json();
 
-    const { AuthorizationKey, otp, MobileNo } = data;
-    // const mobile = req.body?.MobileNo || req.body?.mobile;
-    const mobile = (req.body?.MobileNo || req.body?.mobile || "").toString();
-    if (otp && mobile) {
-      otpStore.set(mobile, {
-        otp: otp.toString(),
-        userData: data,
-      });
-      console.log("Stored OTP & user data:", mobile, otp);
-      console.log("Current otpStore:", Array.from(otpStore.entries()));
-    }
-
     res.json({
       ...data,
-      hasOtp: !!otp,
-      hasAuthorizationKey: !!AuthorizationKey,
     });
   } catch (err) {
     console.error("search-mobile error:", err);
@@ -175,57 +158,23 @@ app.post("/gateway/auth/search-mobile", async (req, res) => {
   }
 });
 
-// Verify OTP
+// Verify OTP → direct external API verify
 app.post("/gateway/auth/verify-otp", async (req, res) => {
-  const { mobile, otp } = req.body;
-  const entry = otpStore.get(mobile.toString());
+  try {
+    const response = await fetch(
+      `${process.env.API_BASE_URL}/api/Mobile_Login/VerifyOtpNew`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body),
+      }
+    );
 
-  if (!entry) {
-    return res
-      .status(400)
-      .json({ success: false, message: "OTP expired or not found" });
-  }
-
-  if (entry.otp !== otp.toString()) {
-    return res.status(401).json({ success: false, message: "Invalid OTP" });
-  }
-
-  // OTP valid → remove from store
-  otpStore.delete(mobile.toString());
-
-  const data = entry.userData;
-  const isExistingUser = data?.response === "0";
-  const bearerToken = `Bearer ${data?.AuthorizationKey}`;
-
-  if (isExistingUser) {
-    return res.json({
-      success: true,
-      message: "OTP verified",
-      isExistingUser: true,
-      bearer: bearerToken,
-      user: {
-        MobileNo: data?.MobileNo,
-        Mobile_Loginid: data?.Mobile_Loginid || "",
-        FirstName: data?.FirstName || "",
-        LastName: data?.LastName || "",
-        FullName: data?.FullName || "",
-        Gender: data?.Gender || "",
-        DOB: data?.DOB || "",
-        CityName: data?.CityName || "",
-        CityId: data?.CityId || "",
-        UserCode: data?.UserCode || "",
-        Profile_Image: data?.Profile_Image || "",
-        AuthorizationKey: data?.AuthorizationKey || "",
-        IsKhelaiyaRegistered: data?.IsKhelaiyaRegistered || false,
-        IsNewCustomer: data?.IsNewCustomer,
-      },
-    });
-  } else {
-    return res.json({
-      success: true,
-      message: "OTP verified",
-      isExistingUser: false,
-    });
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error("verify-otp error:", err);
+    res.status(500).json({ message: "Server error" });
   }
 });
 

@@ -255,7 +255,12 @@ export default function Layout() {
                   >
                     {user?.Profile_Image || user?.Profile_Image_Base64 ? (
                       <Avatar
-                        alt={user?.FullName}
+                        alt={
+                          user?.FullName ||
+                          user?.FirstName ||
+                          user?.MobileNo ||
+                          "User"
+                        }
                         src={
                           user?.Profile_Image_Base64
                             ? `data:image/jpeg;base64,${user.Profile_Image_Base64}`
@@ -270,6 +275,10 @@ export default function Layout() {
                       <Avatar sx={{ width: 32, height: 32 }}>
                         {user?.FullName ? (
                           user.FullName.charAt(0).toUpperCase()
+                        ) : user?.FirstName ? (
+                          user.FirstName.charAt(0).toUpperCase()
+                        ) : user?.MobileNo ? (
+                          user.MobileNo.charAt(0)
                         ) : (
                           <AccountCircle />
                         )}

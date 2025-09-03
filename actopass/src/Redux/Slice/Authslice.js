@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+
 const getInitialAuthState = () => {
   if (typeof window !== "undefined") {
     const storedUser = JSON.parse(localStorage.getItem("user"));
@@ -9,6 +10,7 @@ const getInitialAuthState = () => {
       showLoginModal: false,
       isAuthenticated: isAuthenticated || false,
       user: storedUser || null,
+      otpData: null, 
     };
   }
 
@@ -16,6 +18,7 @@ const getInitialAuthState = () => {
     showLoginModal: false,
     isAuthenticated: false,
     user: null,
+    otpData: null, 
   };
 };
 
@@ -30,6 +33,15 @@ const authSlice = createSlice({
     closeLoginModal: (state) => {
       state.showLoginModal = false;
     },
+
+    // 🔹 store OTP + user data temporarily
+    setOtpData: (state, action) => {
+      state.otpData = action.payload;
+    },
+    clearOtpData: (state) => {
+      state.otpData = null;
+    },
+
     login: (state, action) => {
       const userData = action.payload;
       state.isAuthenticated = true;
@@ -45,10 +57,12 @@ const authSlice = createSlice({
     logout: (state) => {
       state.isAuthenticated = false;
       state.user = null;
+      state.otpData = null; // clear OTP too
       localStorage.removeItem("user");
       localStorage.setItem("isAuthenticated", "false");
       sessionStorage.removeItem("AuthorizationKey");
     },
+
     setUser: (state, action) => {
       const userData = action.payload;
       state.user = userData;
@@ -60,14 +74,15 @@ const authSlice = createSlice({
         sessionStorage.setItem("AuthorizationKey", userData.AuthorizationKey);
       }
     },
+
     clearAuth: (state) => {
       state.isAuthenticated = false;
       state.user = null;
       state.showLoginModal = false;
+      state.otpData = null; 
       localStorage.removeItem("user");
       localStorage.removeItem("isAuthenticated");
       localStorage.removeItem("AuthorizationKey");
-      localStorage.removeItem(" ");
       sessionStorage.removeItem("AuthorizationKey");
     },
   },
@@ -76,9 +91,12 @@ const authSlice = createSlice({
 export const {
   openLoginModal,
   closeLoginModal,
+  setOtpData,
+  clearOtpData,
   login,
   logout,
   setUser,
   clearAuth,
 } = authSlice.actions;
+
 export default authSlice.reducer;

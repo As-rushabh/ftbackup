@@ -23,7 +23,13 @@ import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useDispatch, useSelector } from "react-redux";
-import { closeLoginModal, login, setUser } from "../../Redux/Slice/Authslice";
+import {
+  closeLoginModal,
+  login,
+  setUser,
+  setOtpData,
+  clearOtpData,
+} from "../../Redux/Slice/Authslice";
 import {
   useCheckMobileExistsMutation,
   useCreateMobilenumberMutation,
@@ -43,12 +49,11 @@ export default function LoginModal() {
   const [isLoading, setIsLoading] = useState(false);
   const [loginData, setLoginData] = useState(null);
   const [profilePreview, setProfilePreview] = useState("");
-
+  const otpData = useSelector((state) => state.auth.otpData);
   const { data: cityData = [] } = useGetCityQuery();
   const [checkMobileExists] = useCheckMobileExistsMutation();
   const [createMobilenumber] = useCreateMobilenumberMutation();
   const [verifyOtp] = useVerifyOtpMutation();
-
   const validationSchemas = {
     login: Yup.object({
       mobile: Yup.string()
@@ -79,7 +84,6 @@ export default function LoginModal() {
       profileImage: "",
     },
     validationSchema: validationSchemas[step],
-    enableReinitialize: true,
     onSubmit: async (values) => {
       if (step === "login") await handleLogin(values.mobile);
       if (step === "otp") await handleOtp(values.otp);
@@ -91,11 +95,25 @@ export default function LoginModal() {
     try {
       setIsLoading(true);
       const res = await checkMobileExists(mobile).unwrap();
-      if (res?.hasOtp) {
-        setLoginData({ ...res, MobileNo: mobile });
+
+      if (res?.otp) {
+        // 🔹 Save OTP data in Redux
+        dispatch(
+          setOtpData({
+            otp: res.otp?.toString(),
+            mobile: mobile.toString(),
+            user: res,
+            isExistingUser: !res.IsNewCustomer,
+          })
+        );
+
+        // 🔹 Save loginData locally → Resend ma use thase
+        setLoginData({ MobileNo: mobile });
+
         if (res?.AuthorizationKey) {
           localStorage.setItem("AuthorizationKey", res.AuthorizationKey);
         }
+
         setStep("otp");
       } else {
         enqueueSnackbar("OTP not sent. Try again.", { variant: "warning" });
@@ -107,34 +125,22 @@ export default function LoginModal() {
     }
   };
 
-  const handleOtp = async (otp) => {
-    try {
-      setIsLoading(true);
-
-      const res = await verifyOtp({
-        mobile: loginData?.MobileNo,
-        otp: otp,
-      }).unwrap();
-      if (!res.success) {
-        enqueueSnackbar(res.message || "Invalid OTP", { variant: "error" });
-        return;
-      }
-
-      if (res.isExistingUser) {
-        storeUser(res.user);
-        enqueueSnackbar("Login successful!", { variant: "success" });
-        handleClose();
-      } else {
-        enqueueSnackbar("OTP verified! Complete your profile", {
-          variant: "success",
-        });
-        setStep("register");
-      }
-    } catch (err) {
-      enqueueSnackbar("OTP verification failed", { variant: "error" });
-    } finally {
-      setIsLoading(false);
+  const handleOtp = (otp) => {
+    if (!otpData) {
+      enqueueSnackbar("OTP expired. Please try again.", { variant: "error" });
+      setStep("login");
+      return;
     }
+
+    if (otpData.otp !== otp.toString()) {
+      enqueueSnackbar("Invalid OTP", { variant: "error" });
+      return;
+    }
+
+    storeUser(otpData.userData || otpData.user);
+    enqueueSnackbar("Login successful!", { variant: "success" });
+    dispatch(clearOtpData());
+    handleClose();
   };
 
   const handleRegister = async (values) => {
@@ -248,7 +254,17 @@ export default function LoginModal() {
 
   const handleResend = () => {
     if (resendTimer > 0) return;
-    handleLogin(loginData?.MobileNo);
+
+    const mobile = loginData?.MobileNo || otpData?.mobile;
+    if (!mobile) {
+      enqueueSnackbar("Something went wrong. Please login again.", {
+        variant: "error",
+      });
+      setStep("login");
+      return;
+    }
+
+    handleLogin(mobile);
     setResendTimer(30);
   };
 
@@ -631,7 +647,11 @@ export default function LoginModal() {
                         otp[index] = val;
                         formik.setFieldValue("otp", otp.join(""));
 
-                        // Focus next input if not last and valid input
+                        // ✅ validation sirf 4 chars pachi trigger
+                        if (otp.join("").length === 4) {
+                          formik.validateField("otp");
+                        }
+
                         if (val && index < 3) {
                           const nextInput = document.querySelector(
                             `input[name=otp-${index + 1}]`
@@ -655,7 +675,7 @@ export default function LoginModal() {
                   ))}
                 </Box>
 
-                {formik.touched.otp && formik.errors.otp && (
+                {formik.errors.otp && formik.values.otp.length === 4 && (
                   <Typography
                     color="error"
                     variant="caption"
