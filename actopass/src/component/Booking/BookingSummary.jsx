@@ -109,6 +109,7 @@ const BookingSummary = () => {
       navigate(`/event/${eventMasterId}/booking-flow`, { replace: true });
     }
   }, [bookingData, navigate, eventMasterId]);
+  console.log("bookingData", bookingData);
 
   useEffect(() => {
     const updateTracking = async () => {
@@ -798,12 +799,7 @@ const BookingSummary = () => {
                     gutterBottom
                     sx={{ textAlign: { xs: "center", sm: "", md: "left" } }}
                   >
-                    {bookingData.date
-                      ?.split(", May")
-                      .map((part, index) =>
-                        index === 0 ? part.trim() : `May ${part.trim()}`
-                      )
-                      .join(" | ") ?? bookingData?.eventStartDate}
+                    {bookingData.date}
                     {bookingData.time ? `, ${bookingData.time}` : ""}
                   </Typography>
                 </Box>
@@ -1118,15 +1114,16 @@ const BookingSummary = () => {
                       )}
                     </>
                   )}
-                  <Typography variant="body2" gutterBottom>
-                    {bookingData.date
-                      .split(", May")
-                      .map((part, index) =>
-                        index === 0 ? part.trim() : `May ${part.trim()}`
-                      )
-                      .join(" | ") || bookingData?.eventStartDate}
+                  <Typography
+                    variant="body2"
+                    color="text.primary"
+                    gutterBottom
+                    sx={{ textAlign: { xs: "center", sm: "", md: "left" } }}
+                  >
+                    {bookingData.date}
                     {bookingData.time ? `, ${bookingData.time}` : ""}
                   </Typography>
+
                   <Divider sx={{ my: 2 }} />
                   {/* Ticket list */}
                   {bookingData.ticketDetails?.some((t) => t.quantity > 0) && (

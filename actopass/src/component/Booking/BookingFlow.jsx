@@ -62,6 +62,10 @@ export default function BookingFlow() {
   const [selectedTime, setSelectedTime] = useState("");
   const [selectedDates, setSelectedDates] = useState([]);
   const [selectedEventDate, setSelectedEventDate] = useState(null);
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState({
+    date: null,
+    time: null,
+  });
 
   const [selectedTickets, setSelectedTickets] = useState({});
   const [selectedCombo, setSelectedCombo] = useState(null);
@@ -487,8 +491,15 @@ export default function BookingFlow() {
           ?.find((v) => v.EventMasterid === selectedVenue)?.EventAddress ||
         "N/A",
 
-      date: selectedDates.length > 1 ? selectedDates.join(", ") : selectedDate,
-      time: selectedTime,
+      // date: selectedDates.length > 1 ? selectedDates.join(", ") : selectedDate,
+      // time: selectedTime,
+      //  aa line replace karo
+      date:
+        selectedTimeSlot.date ??
+        (selectedDates.length > 1 ? selectedDates.join(", ") : selectedDate),
+
+      time: selectedTimeSlot.time ?? selectedTime,
+
       eventStartDate: eventData?.EventStartDate,
       ticketDetails: Object.entries(selectedTickets)
         .map(([ticketKey, qty]) => {
@@ -1114,6 +1125,10 @@ export default function BookingFlow() {
                   selectedDates={selectedDates}
                   selectedTime={selectedTime}
                   isSeasonPass={isSeasonPass}
+                  /* 🔽 add these */
+                  dateTimeData={dateTimeData}
+                  selectedVenue={selectedVenue}
+                  setSelectedTimeSlot={setSelectedTimeSlot}
                 />
               )}
             </motion.div>

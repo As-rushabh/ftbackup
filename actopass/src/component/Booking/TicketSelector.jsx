@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Box,
   Typography,
@@ -27,9 +27,29 @@ const TicketSelector = ({
   selectedDates,
   selectedTime,
   isSeasonPass,
+  /* 🔽 new */
+  dateTimeData,
+  selectedVenue,
+  setSelectedTimeSlot,
 }) => {
   const theme = useTheme();
   const [expandedTicket, setExpandedTicket] = useState(null);
+
+  const venueEvents = React.useMemo(
+    () => (dateTimeData || []).filter((e) => e.EventMasterid === selectedVenue),
+    [dateTimeData, selectedVenue]
+  );
+
+  const dayIndexByDate = React.useMemo(() => {
+    // Sort by SRNO if present, fallback to Time/date order
+    const sorted = [...venueEvents].sort((a, b) => {
+      if (a.SRNO != null && b.SRNO != null) return a.SRNO - b.SRNO;
+      return new Date(a.Time) - new Date(b.Time);
+    });
+    const map = new Map();
+    sorted.forEach((e, idx) => map.set(e.EventDate, idx + 1)); // Day 1..N
+    return map;
+  }, [venueEvents]);
   // Create a unique key for each ticket
   const getTicketKey = (ticket) => {
     return `${ticket.Ticket_ID}`;
@@ -64,6 +84,35 @@ const TicketSelector = ({
       return { ...prev, [ticketKey]: newQty };
     });
   };
+
+  useEffect(() => {
+    const formattedDates =
+      Array.isArray(selectedDates) && selectedDates.length > 1
+        ? [...selectedDates]
+            .map((d) => dayIndexByDate.get(d))
+            .sort((a, b) => (a ?? 999) - (b ?? 999))
+            .map((n) => `Day ${n}`)
+            .join(", ")
+        : selectedDate
+        ? new Date(selectedDate).toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          })
+        : null;
+
+    setSelectedTimeSlot((prev) => ({
+      ...prev,
+      date: formattedDates,
+      time: selectedTime,
+    }));
+  }, [
+    selectedDates,
+    selectedDate,
+    selectedTime,
+    dayIndexByDate,
+    setSelectedTimeSlot,
+  ]);
 
   if (isLoading) {
     return (
@@ -227,41 +276,61 @@ const TicketSelector = ({
               </Box>
 
               {/* Date & Time */}
+              {/* Date & Time */}
               {isSeasonPass !== "Season Pass" && (
-                <Box
-                  mt={0.5}
-                  display="flex"
-                  flexWrap="wrap"
-                  alignItems="center"
-                  gap={{ xs: 0.7, md: 2 }}
-                >
-                  {(selectedDate || selectedDates?.length > 0) && (
-                    <Box display="flex" alignItems="center">
-                      <CalendarMonthIcon
-                        sx={{
-                          fontSize: 14,
-                          color: "text.secondary",
-                          mr: 0.5,
-                        }}
-                      />
-                      <Typography variant="caption" color="text.secondary">
-                        {selectedDate
-                          ? selectedDate.toString()
-                          : selectedDates.join(", ")}
+                <Box mt={0.5} display="flex" flexDirection="column" gap={0.8}>
+                  {Array.isArray(selectedDates) && selectedDates.length > 1 ? (
+                    <Box display="flex" alignItems="center" gap={0.8}>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: "flex", alignItems: "center" }}
+                      >
+                        {[...selectedDates]
+                          .map((d) => dayIndexByDate.get(d))
+                          .sort((a, b) => (a ?? 999) - (b ?? 999))
+                          .map((n) => `Day ${n}`)
+                          .join(", ")}
                       </Typography>
                     </Box>
-                  )}
-
-                  {selectedTime && (
-                    <Box display="flex" alignItems="center">
-                      <AccessTimeIcon
+                  ) : selectedDate ? (
+                    // Single date fallback
+                    <Box display="flex" alignItems="center" gap={0.8}>
+                      <CalendarMonthIcon
                         sx={{
-                          fontSize: 14,
+                          fontSize: 16,
                           color: "text.secondary",
-                          mr: 0.5,
+                          verticalAlign: "middle",
                         }}
                       />
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: "flex", alignItems: "center" }}
+                      >
+                        {new Date(selectedDate).toLocaleDateString("en-GB", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })}
+                      </Typography>
+                    </Box>
+                  ) : null}
+
+                  {selectedTime && (
+                    <Box display="flex" alignItems="center" gap={0.8}>
+                      <AccessTimeIcon
+                        sx={{
+                          fontSize: 16,
+                          color: "text.secondary",
+                          verticalAlign: "middle",
+                        }}
+                      />
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: "flex", alignItems: "center" }}
+                      >
                         {selectedTime}
                       </Typography>
                     </Box>

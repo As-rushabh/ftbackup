@@ -34,38 +34,56 @@ const DateTimeStep = ({
     }
   }, [selectedEvent, setSelectedEventDate]);
 
+  // 🟢 Default date/time for first render (Single / Season / etc.)
   React.useEffect(() => {
     if (dateTimeData && dateTimeData.length > 0 && selectedDates.length === 0) {
-      const firstEvent = dateTimeData.find(
+      const venueEvents = dateTimeData.filter(
         (event) => event.EventMasterid === selectedVenue
       );
 
-      if (firstEvent) {
-        const firstDate = firstEvent.EventDate;
-        const firstTime = firstEvent.EventTime?.[0]?.DisplayTime;
+      if (venueEvents.length > 0) {
+        const firstDate = venueEvents[0]?.EventDate;
+        const firstTime = venueEvents[0]?.EventTime?.[0]?.DisplayTime;
 
         if (firstDate) {
           setSelectedDates([firstDate]);
           setSelectedDate(firstDate);
         }
-
         if (firstTime) {
           setSelectedTime(firstTime);
         }
-
-        //  EventDate backend mate set karvo hoy to
         setSelectedEventDate(firstDate);
       }
     }
-  }, [
-    dateTimeData,
-    selectedVenue,
-    selectedDates.length,
-    setSelectedDates,
-    setSelectedDate,
-    setSelectedTime,
-    setSelectedEventDate,
-  ]);
+  }, [dateTimeData, selectedVenue, selectedDates.length]);
+
+  // 🟢 When Combo is selected, auto-pick N dates
+  React.useEffect(() => {
+    if (
+      selectedPass === "Combo Pass" &&
+      selectedCombo &&
+      dateTimeData &&
+      dateTimeData.length > 0
+    ) {
+      const venueEvents = dateTimeData.filter(
+        (event) => event.EventMasterid === selectedVenue
+      );
+
+      const limit = selectedCombo?.TicketQty || 1;
+      const defaultDates = venueEvents.slice(0, limit).map((e) => e.EventDate);
+      const firstDate = venueEvents[0]?.EventDate;
+      const firstTime = venueEvents[0]?.EventTime?.[0]?.DisplayTime;
+
+      if (defaultDates.length > 0) {
+        setSelectedDates(defaultDates);
+        setSelectedDate(firstDate);
+      }
+      if (firstTime) {
+        setSelectedTime(firstTime);
+      }
+      setSelectedEventDate(firstDate);
+    }
+  }, [selectedPass, selectedCombo, dateTimeData, selectedVenue]);
 
   return (
     <>
@@ -196,47 +214,78 @@ const DateTimeStep = ({
               >
                 Select Date
               </Typography>
-              <Box display="flex" gap={{ xs: 1, md: 2 }} flexWrap="wrap" mb={3}>
+
+              <Box display="flex" gap={{ xs: 2, md: 3 }} flexWrap="wrap" mb={3}>
                 {dateTimeData
                   .filter((event) => event.EventMasterid === selectedVenue)
-                  .map((event) => {
+                  .map((event, idx, arr) => {
                     const date = event.EventDate;
-
+                    const dayLabel = arr.length > 1 ? `Day ${idx + 1}` : "";
                     const isSelected = selectedDates.includes(date);
+
                     return (
-                      <Button
+                      <Box
                         key={date}
-                        variant={isSelected ? "contained" : "outlined"}
-                        onClick={() => toggleDateSelection(date)}
-                        disabled={isDisabled}
-                        sx={{
-                          width: { xs: "45%", sm: "32%", md: "auto" },
-                          px: { xs: 2, sm: 3, md: 3 },
-                          py: 1,
-                          borderRadius: 2,
-                          borderColor: isSelected
-                            ? theme.palette.primary.main
-                            : theme.palette.secondary.dark,
-                          backgroundColor: isSelected
-                            ? theme.palette.primary.main
-                            : theme.palette.primary.contrastText,
-                          color: isSelected
-                            ? theme.palette.primary.contrastText
-                            : theme.palette.primary.main,
-                          fontWeight: 600,
-                          "&:hover": {
-                            backgroundColor: isSelected
-                              ? theme.palette.primary.dark
-                              : theme.palette.primary.light,
-                          },
-                        }}
+                        textAlign="center"
+                        display="flex"
+                        flexDirection="column"
                       >
-                        {new Date(date).toLocaleDateString("en-GB", {
-                          weekday: "short",
-                          day: "2-digit",
-                          month: "short",
-                        })}
-                      </Button>
+                        {/* 🎨 Day Label as separate badge */}
+                        {dayLabel && (
+                          <Typography
+                            variant="caption"
+                            sx={{
+                              display: "inline-block",
+                              px: 0,
+                              py: 0,
+                              mb: 0,
+                              borderRadius: "8px",
+                              fontWeight: 600,
+                              fontSize: "0.75rem",
+                              color: theme.palette.primary.MainLight,
+                            }}
+                          >
+                            {dayLabel}
+                          </Typography>
+                        )}
+
+                        {/* Date Button */}
+                        <Button
+                          variant={isSelected ? "contained" : "outlined"}
+                          onClick={() => toggleDateSelection(date, dayLabel)}
+                          disabled={isDisabled}
+                          sx={{
+                            width: { xs: "45%", sm: "32%", md: "auto" },
+                            px: { xs: 2, sm: 3, md: 3 },
+                            py: 1,
+                            borderRadius: 2,
+                            fontWeight: 600,
+                            borderColor: isSelected
+                              ? theme.palette.primary.main
+                              : theme.palette.secondary.dark,
+                            backgroundColor: isSelected
+                              ? theme.palette.primary.main
+                              : theme.palette.primary.contrastText,
+                            color: isSelected
+                              ? theme.palette.primary.contrastText
+                              : theme.palette.primary.main,
+                            boxShadow: isSelected
+                              ? "0 4px 12px rgba(148, 47, 250, 0.35)"
+                              : "none",
+                            "&:hover": {
+                              backgroundColor: isSelected
+                                ? theme.palette.primary.dark
+                                : theme.palette.grey[100],
+                            },
+                          }}
+                        >
+                          {new Date(date).toLocaleDateString("en-GB", {
+                            weekday: "short",
+                            day: "2-digit",
+                            month: "short",
+                          })}
+                        </Button>
+                      </Box>
                     );
                   })}
               </Box>
