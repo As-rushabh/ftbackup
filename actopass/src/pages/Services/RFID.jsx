@@ -6,7 +6,6 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-// import RFIDFaq from '../../component/Services/RFID/RFIDFaq';
 import FooterBanner from "../../component/FooterBanner/FooterBanner";
 import { images } from "../../component/image";
 import FAQsection from "../../images/Services/CommonFaq/FAQsection";
@@ -64,7 +63,7 @@ export default function RFID() {
               isMobile
                 ? images.mainbannerrfidmobile
                 : images.mainbannerrfidmobile
-            })`, // You can change this
+            })`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             overflow: "hidden",
@@ -78,7 +77,7 @@ export default function RFID() {
           <Box
             sx={{
               flex: 1,
-              // bgcolor: 'rgba(0, 0, 0, 0.7)',
+             
               display: "flex",
               justifyContent: "flexStart",
               alignItems: "center",
@@ -99,18 +98,13 @@ export default function RFID() {
       <Container sx={{ pt: 0, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          // subtitle="Lorem ipsum dolor sit amet, consectetur"
+          
           title="Powerful ticketing technology that works hard as much as you do"
           textAlign="center"
         />
       </Container>
 
-      {/* <RFIDleft
-        title="RFID Cashless Solutions"
-        description="Enable cashless transactions during your event using RFID Technology. Event goers will be provided RFID wristbands that are scannable by our Access Control App. This can be used for purchases, redeeming vouchers and access control accreditation."
-        buttonText="Chat with Us"
-        image={images.rfidcashlesssolutions}
-      /> */}
+     
       <SponsorLeft
         title="RFID Cashless Solutions"
         listItems={[
@@ -118,7 +112,6 @@ export default function RFID() {
           "Access Control: Use a quick scan to allow or deny entrance.",
           "Purchases & Vouchers: Guests can easily purchase food, beverages, or items.",
           "Faster Transactions: Shorten lines and make an event professionalised.",
-          // "Each ticket contains built-in RFID data. If verification fails, the tag is immediately withdrawn to ensure that only valid entries are allowed to get through.",
         ]}
         buttonText="Chat with Us"
         image={images.needsponsorships}

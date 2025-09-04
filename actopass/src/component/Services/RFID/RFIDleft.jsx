@@ -37,7 +37,7 @@ export default function RFIDleft({
           sx={{
             width: { xs: "100%", md: "45%" },
             textAlign: "left",
-            mb: isMobile ? 0 : 0, // no margin on mobile
+            mb: isMobile ? 0 : 0, 
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
@@ -48,7 +48,7 @@ export default function RFIDleft({
           </Typography>
           <Button
             variant="outlined"
-            href="https://wa.me/919898953581" // replace with your number (country code + number, no spaces or + sign)
+            href="https://wa.me/919898953581" 
             target="_blank"
           >
             {buttonText}
@@ -60,7 +60,7 @@ export default function RFIDleft({
           sx={{
             width: { xs: "100%", md: "45%" },
             textAlign: isMobile ? "center" : "right",
-            mt: isMobile ? 2 : 0, // optional spacing below text only for mobile
+            mt: isMobile ? 2 : 0, 
           }}
         >
           <Box

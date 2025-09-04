@@ -52,8 +52,7 @@ export default function Home() {
     <>
       <Mainslider />
 
-      <Container>
-        {/* <ActopassProducts /> */}
+      <Container>        
         {/* <Slider /> */}
         <Events
           text1={text1}

@@ -49,5 +49,4 @@ export const TermsDialog = ({ handleToggle, TermsConditions }) => {
   );
 };
 
-// Example TermsConditions HTML
 const TermsConditions = `<div><p><span style="color: rgb(67, 67, 67); font-family: Roboto, Arial; font-size: 13.3333px; letter-spacing: normal;">No Refunds.</span></p></div>`;

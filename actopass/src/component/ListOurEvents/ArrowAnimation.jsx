@@ -1,5 +1,5 @@
 import React from "react";
-import "/src/index.css"; // We'll put styles in a separate CSS file
+import "/src/index.css"; 
 
 const ArrowAnimation = () => {
   return (

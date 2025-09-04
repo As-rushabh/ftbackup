@@ -12,7 +12,7 @@ export const NoteAccordion = ({ Note }) => {
   return (
     <Box sx={{ width: "100%" }}>
       <Accordion
-        // defaultExpanded
+      
         elevation={0}
         square
         sx={{
@@ -34,9 +34,9 @@ export const NoteAccordion = ({ Note }) => {
             "&::before": { display: "none" },
             px: 0,
             py: 0,
-            minHeight: "unset !important", // ✅ Remove default min-height
+            minHeight: "unset !important", 
             "& .MuiAccordionSummary-content": {
-              margin: 0, // ✅ Remove default bottom margin
+              margin: 0, 
             },
           }}
         >
@@ -44,8 +44,8 @@ export const NoteAccordion = ({ Note }) => {
             variant="h6"
             sx={{
               fontWeight: 600,
-              margin: "0px !important", // ✅ Removes default Typography margins
-              // lineHeight: 1.4,
+              margin: "0px !important", 
+          
             }}
             m={0}
           >

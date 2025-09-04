@@ -21,27 +21,25 @@ const LottieSlider = ({ artists = [] }) => {
 
   const [lottieAnimations, setLottieAnimations] = useState([]);
   const [activeIndex, setActiveIndex] = useState(0);
-
+  async function fetchAnimations() {
+    try {
+      const animations = await Promise.all(
+        artists.map(async (artist) => {
+          const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
+            artist.ArtistImage
+          )}`;
+          const res = await fetch(apiUrl);
+          if (!res.ok) throw new Error("Failed to load Lottie JSON");
+          const json = await res.json();
+          return { data: json, artist };
+        })
+      );
+      setLottieAnimations(animations);
+    } catch (error) {
+      console.error("Error loading Lottie animations:", error);
+    }
+  }
   useEffect(() => {
-    const fetchAnimations = async () => {
-      try {
-        const animations = await Promise.all(
-          artists.map(async (artist) => {
-            const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
-              artist.ArtistImage
-            )}`;
-            const res = await fetch(apiUrl);
-            if (!res.ok) throw new Error("Failed to load Lottie JSON");
-            const json = await res.json();
-            return { data: json, artist };
-          })
-        );
-        setLottieAnimations(animations);
-      } catch (error) {
-        console.error("Error loading Lottie animations:", error);
-      }
-    };
-
     if (artists.length) {
       fetchAnimations();
     }

@@ -194,27 +194,17 @@ export default function ContactUs() {
                 <Typography
                   variant="body1"
                   color="text.darker"
-                  // fontWeight="600"
                   component="a"
                   href="tel:+919898953581"
                   sx={{
                     textDecoration: "none",
                     color: "inherit",
                     "&:hover": {
-                      color: "text.darker", // Optional hover color
+                      color: "text.darker",
                     },
                   }}
                 >
-                  {/* <Link
-                    href="tel:+919898953581"
-                    style={{
-                      color: "black",
-                      textDecoration: "none",
-                      cursor: "pointer",
-                    }}
-                  > */}
                   +91 98989 53581
-                  {/* </Link> */}
                 </Typography>
               </Box>
 
@@ -224,25 +214,18 @@ export default function ContactUs() {
                 <Typography
                   variant="body1"
                   color="text.darker"
-                  // fontWeight="600"
+                
                   component="a"
                   href="mailto:info@fastticket.live"
                   sx={{
                     textDecoration: "none",
                     color: "inherit",
                     "&:hover": {
-                      color: "text.darker", // Optional hover color
+                      color: "text.darker", 
                     },
                   }}
                 >
-                  {/* <Link
-                    href="mailto:info@fastticket.live"
-                    style={{
-                      color: "black",
-                      textDecoration: "none",
-                      cursor: "pointer",
-                    }}
-                  > */}
+                  
                   info@fastticket.live
                   {/* </Link> */}
                 </Typography>
@@ -268,7 +251,7 @@ export default function ContactUs() {
                 <Box>
                   <Typography
                     variant="body1"
-                    // fontWeight={600}
+                   
                     color="text.primary"
                     sx={{ mb: 0.5 }}
                   >

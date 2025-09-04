@@ -34,7 +34,7 @@ const authSlice = createSlice({
       state.showLoginModal = false;
     },
 
-    // 🔹 store OTP + user data temporarily
+
     setOtpData: (state, action) => {
       state.otpData = action.payload;
     },
@@ -57,7 +57,7 @@ const authSlice = createSlice({
     logout: (state) => {
       state.isAuthenticated = false;
       state.user = null;
-      state.otpData = null; // clear OTP too
+      state.otpData = null; 
       localStorage.removeItem("user");
       localStorage.setItem("isAuthenticated", "false");
       sessionStorage.removeItem("AuthorizationKey");

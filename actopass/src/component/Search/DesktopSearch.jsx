@@ -1,4 +1,3 @@
-// DesktopSearch.jsx
 import React, { useState, useRef } from "react";
 import {
   Box,

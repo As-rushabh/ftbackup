@@ -11,16 +11,15 @@ import ShareIcon from "@mui/icons-material/Share";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import TwitterIcon from "@mui/icons-material/X";
-import { useLocation } from "react-router-dom"; // <-- Import useLocation
+import { useLocation } from "react-router-dom"; 
 
 export default function Navratrisharemenu() {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
   const currentUrl = window.location.href;
-  const location = useLocation(); // <-- Get current location
+  const location = useLocation(); 
 
-  // Detect if on /navratri path
-//   const isNavratriPage = location.pathname.startsWith("/navratri/");
+
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);

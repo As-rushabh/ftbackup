@@ -57,7 +57,7 @@ export default function Venue() {
             minHeight: "auto",
             backgroundImage: `url(${
               isMobile ? images.mainbannermobilevenue : images.mainbannervenue
-            })`, // You can change this
+            })`, 
             backgroundSize: "cover",
             backgroundPosition: "center",
             overflow: "hidden",
@@ -91,7 +91,6 @@ export default function Venue() {
       <Container sx={{ pt: 2, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          // subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="How to Choose the Right Event Venue"
           textAlign="center"
         />

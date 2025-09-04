@@ -28,11 +28,11 @@ import { Search } from "@mui/icons-material";
 import CitySelector from "../component/CityBox/CityBox";
 import { images } from "../component/image";
 
-// Constants
+
 const PAGE_SIZE = 12;
 const INITIAL_PAGE = 1;
 
-// Styles
+
 
 const styles = {
   tagsContainer: {
@@ -49,10 +49,10 @@ const styles = {
   },
 
   gridItem: {
-    // border: "1px solid #eee",
+
     borderRadius: "12px",
     overflow: "hidden",
-    // marginTop: "16px",
+
     boxShadow: "0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)",
     transition: "transform 0.25s ease, box-shadow 0.25s ease",
     "&:hover": {
@@ -71,15 +71,13 @@ const styles = {
   cardMedia: {
     width: "100%",
     height: "auto",
-    // aspectRatio: "4 / 5",
+
     objectFit: "cover",
     borderBottom: "1px solid #eee",
   },
 
   eventName: {
-    // fontSize: "1rem",
     fontWeight: 500,
-    // color: theme.palette.primary.main,
     display: "-webkit-box",
     WebkitLineClamp: 1,
     WebkitBoxOrient: "vertical",
@@ -87,7 +85,7 @@ const styles = {
     textOverflow: "ellipsis",
     cursor: "default",
     lineHeight: 1.4,
-    // mb: 1,
+
   },
   address: {
     display: "flex",
@@ -101,16 +99,13 @@ const styles = {
   },
   price: {
     fontWeight: 500,
-    // fontSize: "0.95rem",
     color: theme.palette.text.primary,
   },
   dateTime: {
     fontWeight: 500,
-    // fontSize: "0.85rem",
     color: theme.palette.text.primary,
   },
 };
-// Skeleton for loading state
 const EventCardSkeleton = () => {
   return (
     <Card sx={{ borderRadius: 2, overflow: "hidden", boxShadow: 1 }}>
@@ -156,7 +151,7 @@ const EventCardSkeleton = () => {
   );
 };
 
-// EventCard Component
+
 const EventCard = React.memo(({ event, isLoading, onClick }) => {
   if (isLoading) {
     return (
@@ -224,60 +219,7 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
             {event.EventName}
           </Typography>
         </Tooltip>
-        {/* <Box sx={styles.tagsContainer}>
-          {event.TAGMASTERID?.split("/")
-            .slice(0, 3)
-            .map((tag, index) => (
-              <Chip
-                key={index}
-                label={tag.trim()}
-                variant="outlined"
-                size="small"
-                sx={styles.tag}
-              />
-            ))}
-        </Box> */}
-
-        {/* old code for address */}
-        {/* <Tooltip title={event.AddressLandMark}>
-          <Typography variant="body2" sx={styles.address}>
-            <MdLocationOn style={{ marginRight: 4 }} />
-            {event.AddressLandMark}
-          </Typography>
-        </Tooltip> */}
-
-        {/* Commented location */}
-        {/* <Tooltip title={event.AddressLandMark}>
-          <Typography
-            variant="body2"
-            component="div"
-            sx={{
-              ...styles.address,
-              display: "flex",
-              alignItems: "center",
-              maxWidth: 200,
-            }}
-          >
-            <Box sx={{ flexShrink: 0, mr: 0.5 }}>
-              <MdLocationOn />
-            </Box>
-            <Box
-              // variant="body1"
-              // component="span"
-              sx={{
-                overflow: "hidden",
-                whiteSpace: "nowrap",
-                textOverflow: "ellipsis",
-                display: "block",
-                flexGrow: 1,
-                mb: "3px",
-              }}
-            >
-              {event.AddressLandMark}
-            </Box>
-          </Typography>
-        </Tooltip> */}
-
+      
         <Stack
           sx={{
             display: "flex",
@@ -288,8 +230,7 @@ const EventCard = React.memo(({ event, isLoading, onClick }) => {
           }}
           mt={{ sm: 0, md: 1 }}
         >
-          <Stack
-            // variant="body2"
+          <Stack        
             direction="row"
             alignItems="center"
             spacing={0.5}
@@ -314,7 +255,7 @@ EventCard.propTypes = {
   onClick: PropTypes.func.isRequired,
 };
 
-// Main Component
+
 const Explore = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -370,42 +311,10 @@ const Explore = () => {
     }
   }, [isFetching, hasMore]);
 
-  // Effects
-  // useEffect(() => {
-  //   if (urlCity && urlCity !== selectedCity) {
-  //     dispatch(setCity(urlCity));
-  //     setAllEvents([]);
-  //     setPage(INITIAL_PAGE);
-  //   }
-  //   if (urlCity) {
-  //     dispatch(setCity(urlCity));
-  //     setAllEvents([]);
-  //     setPage(INITIAL_PAGE);
-  //   }
-  // }, [urlCity, selectedCity, dispatch]);
   useEffect(() => {
     setAllEvents([]);
     setPage(INITIAL_PAGE);
   }, [selectedCity]);
-
-  // useEffect(() => {
-  //   if (data && !isError) {
-  //     setAllEvents((prev) =>
-  //       page === INITIAL_PAGE ? events : [...prev, ...events]
-  //     );
-  //   } else if (isError && page === INITIAL_PAGE) {
-  //     setAllEvents([]);
-  //   }
-  //   if (!isError) {
-  //     if (page === INITIAL_PAGE) {
-  //       setAllEvents(events);
-  //     } else {
-  //       setAllEvents((prev) => [...prev, ...events]);
-  //     }
-  //   } else {
-  //     setAllEvents([]);
-  //   }
-  // }, [data, events, isError, page]);
   useEffect(() => {
     if (!data || isError) {
       if (page === INITIAL_PAGE) {
@@ -426,18 +335,7 @@ const Explore = () => {
     }
   }, [data, events, isError, page, selectedCity]);
 
-  // Render helpers
-  // const renderErrorState = () => (
-  //   <Typography color="error" textAlign="center" mt={4}>
-  //     Failed to load events. {error?.data?.title || "Please try again later."}
-  //   </Typography>
-  // );
 
-  // const renderEmptyState = () => (
-  //   <Typography color="text.secondary" textAlign="center" mt={4}>
-  //     No events found for city <strong>{selectedCity}</strong>.
-  //   </Typography>
-  // );
   const renderEmptyState = () => (
     <Box textAlign="center" mt={4}>
       <Box
@@ -458,7 +356,6 @@ const Explore = () => {
   );
 
   const renderErrorState = () => {
-    // Only show if it's NOT a "city not found" scenario
     const isCityNotFound = error?.data?.title === "City Not Found in database";
     if (isCityNotFound) return null;
 
@@ -503,44 +400,7 @@ const Explore = () => {
             Events in {selectedCity || "Your City"}
           </Typography>
 
-          {/* <Box sx={{ position: "relative" }}>
-            <Box
-              onClick={() => setOpenCitySelector(true)}
-              sx={{
-                border: "1px solid #ccc",
-                borderRadius: 3,
-                padding: "0px 16px 0px 0px",
-                display: "flex",
-                alignItems: "center",
-                gap: 1,
-                cursor: "pointer",
-                width: "fit-content",
-                bgcolor: "#fff",
-                "&:hover": { borderColor: "#999" },
-              }}
-            >
-              <Box
-                sx={{
-                  backgroundColor: "#a78ffc",
-                  padding: "5px 5px 0px 8px",
-                  borderRadius: "10px 0px 0 10px",
-                  cursor: "default",
-                }}
-              >
-                <Search sx={{ color: "#ffffff", fontSize: "1.5rem" }} />
-              </Box>
-
          
-              <Box>
-                <CitySelector
-                  open={openCitySelector}
-                  setOpen={setOpenCitySelector}
-                  selectedCity={selectedCity}
-                  isExplorePage={isExplorePage}
-                />
-              </Box>
-            </Box>
-          </Box> */}
         </Box>
         <Divider sx={{ borderBottom: "1px solid #e0e0e0", mb: 2 }} />
         <Typography variant="body1" color="text.secondary" mb={2}>
@@ -556,8 +416,7 @@ const Explore = () => {
           allEvents.length === 0 &&
           !isError &&
           renderEmptyState()}
-        {/* {isError}
-        {!isLoading && allEvents.length === 0 && !isError} */}
+      
         <Grid container spacing={2} mb={5}>
           {(isLoading
             ? Array.from({ length: PAGE_SIZE })

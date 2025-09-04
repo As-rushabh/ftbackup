@@ -9,8 +9,6 @@ export const CityWiseslice = api.injectEndpoints({
           city
         )}`;
       },
-
-      // providesTags: ["City"],
       providesTags: (result, error, { city }) => [{ type: "City", id: city }],
 
       transformResponse: (response) => {

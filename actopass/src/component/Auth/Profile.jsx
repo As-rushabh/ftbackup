@@ -95,7 +95,6 @@ export default function Profile() {
         const payload = buildPayload();
         await updateMobileNumber(payload).unwrap();
 
-        // backend mathi fresh user
         const freshUser = await getUser(user.MobileNo).unwrap();
         dispatch(setUser(freshUser));
         localStorage.setItem("user", JSON.stringify(freshUser));
@@ -117,7 +116,6 @@ export default function Profile() {
       const payload = buildPayload({ [field]: value });
       await updateMobileNumber(payload).unwrap();
 
-      // fresh user call
       const freshUser = await getUser(user.MobileNo).unwrap();
       dispatch(setUser(freshUser));
       localStorage.setItem("user", JSON.stringify(freshUser));
@@ -129,7 +127,7 @@ export default function Profile() {
       setIsLoading(false);
     }
   };
-  // Dependency-free image compressor
+
   const compressImage = (file) => {
     return new Promise((resolve) => {
       const img = new Image();
@@ -352,11 +350,6 @@ export default function Profile() {
                     name="FullName"
                     label="Full Name"
                     value={formik.values.FullName}
-                    // onChange={async (e) => {
-                    //   formik.handleChange(e);
-                    //   if (isMobileOrTablet)
-                    //     await autoSaveField("FullName", e.target.value);
-                    // }}
                     onChange={formik.handleChange}
                     error={
                       formik.touched.FullName && Boolean(formik.errors.FullName)
@@ -364,7 +357,6 @@ export default function Profile() {
                     helperText={
                       formik.touched.FullName && formik.errors.FullName
                     }
-                    // disabled={!isEditable && !isMobileOrTablet}
                     disabled={!isEditable}
                   />
                 </Grid>
@@ -381,13 +373,7 @@ export default function Profile() {
                       placeholder: "YYYY-MM-DD",
                     }}
                     value={formik.values.DOB}
-                    // onChange={async (e) => {
-                    //   formik.handleChange(e);
-                    //   if (isMobileOrTablet)
-                    //     await autoSaveField("DOB", e.target.value);
-                    // }}
                     onChange={formik.handleChange}
-                    // disabled={!isEditable && !isMobileOrTablet}
                     disabled={!isEditable}
                   />
                 </Grid>
@@ -400,17 +386,11 @@ export default function Profile() {
                     name="Gender"
                     label="Gender"
                     value={formik.values.Gender}
-                    // onChange={async (e) => {
-                    //   formik.handleChange(e);
-                    //   if (isMobileOrTablet)
-                    //     await autoSaveField("Gender", e.target.value);
-                    // }}
                     onChange={formik.handleChange}
                     error={
                       formik.touched.Gender && Boolean(formik.errors.Gender)
                     }
                     helperText={formik.touched.Gender && formik.errors.Gender}
-                    // disabled={!isEditable && !isMobileOrTablet}
                     disabled={!isEditable}
                   >
                     <MenuItem value="Male">Men</MenuItem>
@@ -428,21 +408,10 @@ export default function Profile() {
                       cities.find((c) => c.CityId === formik.values.CityId) ||
                       null
                     }
-                    // onChange={async (e, newValue) => {
-                    //   if (!isEditable && !isMobileOrTablet) return;
-                    //   if (!isEditable) return;
-                    //   formik.setFieldValue("CityId", newValue?.CityId || "");
-                    //   if (isMobileOrTablet)
-                    //     await autoSaveField(
-                    //       "CityId",
-                    //       Number(newValue?.CityId || 0)
-                    //     );
-                    // }}
                     onChange={(e, newValue) => {
                       if (!isEditable) return;
                       formik.setFieldValue("CityId", newValue?.CityId || "");
                     }}
-                    // disabled={!isEditable && !isMobileOrTablet}
                     disabled={!isEditable}
                     renderInput={(params) => (
                       <TextField
@@ -486,7 +455,6 @@ export default function Profile() {
                 </Button>
 
                 {/* Save and Cancel visible only in edit mode */}
-                {/* {!isMobileOrTablet && isEditable && ( */}
                 {isEditable && (
                   <Box display="flex" gap={2}>
                     <Button

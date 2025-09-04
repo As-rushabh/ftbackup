@@ -99,18 +99,7 @@ export default function Layout() {
   const hideLayout = ["/booking-flow", "/payment-success"].some((path) =>
     location.pathname.includes(path)
   );
-  // const hideLayout = ["/booking-flow", "/payment-success"].includes(
-  //   location.pathname
-  // );
-
   const [debouncedValue, setDebouncedValue] = useState("");
-  // const user = (() => {
-  //   try {
-  //     return JSON.parse(localStorage.getItem("user"));
-  //   } catch {
-  //     return null;
-  //   }
-  // })();
   const user = useSelector((state) => state.auth.user);
   const handleLogin = () => {
     dispatch(openLoginModal());
@@ -255,12 +244,7 @@ export default function Layout() {
                   >
                     {user?.Profile_Image || user?.Profile_Image_Base64 ? (
                       <Avatar
-                        alt={
-                          user?.FullName ||
-                          user?.FirstName ||
-                          user?.MobileNo ||
-                          "User"
-                        }
+                        alt={user?.FullName || user?.FirstName || "User"}
                         src={
                           user?.Profile_Image_Base64
                             ? `data:image/jpeg;base64,${user.Profile_Image_Base64}`
@@ -278,7 +262,7 @@ export default function Layout() {
                         ) : user?.FirstName ? (
                           user.FirstName.charAt(0).toUpperCase()
                         ) : user?.MobileNo ? (
-                          user.MobileNo.charAt(0)
+                          user.MobileNo.charAt(0).toUpperCase()
                         ) : (
                           <AccountCircle />
                         )}
@@ -286,23 +270,21 @@ export default function Layout() {
                     )}
                   </IconButton>
 
-                  {user?.FullName && (
-                    <Tooltip title={user.FullName} arrow>
-                      <Typography
-                        variant="body2"
-                        noWrap
-                        sx={{
-                          maxWidth: 70,
-                          display: { xs: "none", sm: "block" },
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {user.FullName}
-                      </Typography>
-                    </Tooltip>
-                  )}
+                  <Tooltip title={user?.FullName || "Hi Guest"} arrow>
+                    <Typography
+                      variant="body2"
+                      noWrap
+                      sx={{
+                        maxWidth: 70,
+                        display: { xs: "none", sm: "block" },
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {user?.FullName || "Hi Guest"}
+                    </Typography>
+                  </Tooltip>
                 </Box>
 
                 <Menu
@@ -382,7 +364,7 @@ export default function Layout() {
             </Grid>
           </Container>
         </Box>
-        // Mobile Header Component
+   
       )}
       {/* NAVBAR */}
       {!hideLayout && (

@@ -15,7 +15,7 @@ import {
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import { HiOutlineTicket } from "react-icons/hi";
-// import { HiTicket } from "react-icons/hi2";
+
 import { TbTicket } from "react-icons/tb";
 import { theme } from "../../utils/Fonts";
 import { generateSlug } from "../../utils/generateSlug";
@@ -91,7 +91,7 @@ function TicketCard({ ticket }) {
               xs: "45%",
               md: "25%",
             },
-            // minWidth: { xs: "40%", md: "25%" },
+
           }}
         >
           <CardMedia
@@ -145,7 +145,7 @@ function TicketCard({ ticket }) {
                   variant="body2"
                   noWrap
                   color="text.secondary"
-                  // sx={{ fontSize: { xs: "12px", sm: "14px" } }}
+
                 >
                   {EventAddress}
                 </Typography>
@@ -153,7 +153,7 @@ function TicketCard({ ticket }) {
                   variant="body2"
                   noWrap
                   sx={{
-                    // fontSize: { xs: "12px", sm: "14px" },
+                  
                     display: { xs: "block", md: "block" },
                   }}
                 >
@@ -167,7 +167,7 @@ function TicketCard({ ticket }) {
                 <Typography
                   variant="body2"
                   noWrap
-                  // sx={{ fontSize: { xs: "12px", sm: "14px" } }}
+          
                 >
                   M-Ticket
                 </Typography>
@@ -226,7 +226,7 @@ function TicketCard({ ticket }) {
                         textAlign="right"
                         sx={{
                           color: "#555",
-                          // fontSize: { xs: "12px", sm: "14px" },
+            
                         }}
                       >
                         <strong>{item.BookingTicketQty} Tickets</strong>
@@ -261,7 +261,7 @@ function TicketCard({ ticket }) {
                 display="flex"
                 alignItems="center"
                 noWrap
-                // sx={{ fontSize: { xs: "14px", sm: "16px" } }}
+  
               >
                 <CurrencyRupeeIcon sx={{ fontSize: 16 }} />
                 {FinalAmount.toFixed(2)}
@@ -281,7 +281,7 @@ function TicketCard({ ticket }) {
                   backgroundColor: theme.palette.primary.light,
                   color: theme.palette.primary.main,
                   fontWeight: 500,
-                  // fontSize: "12px",
+              
                 }}
               />
             </Box>
@@ -363,14 +363,14 @@ function TicketCard({ ticket }) {
                   fontSize: "15px",
                   gap: 1,
                   borderRadius: "8px",
-                  // border: "1px solid rgb(235, 78, 98)",
+                  
                   border: "1px solid #007aff",
                   color: "#007aff",
                 }}
                 onClick={handleViewBooking}
               >
                 <TbTicket size={20} color="#007aff" />
-                {/* <HiTicket sx={{ fontSize: 20, fill: "#007aff !important" }} /> */}
+             
                 View Booking Info
               </Button>
             </Box>

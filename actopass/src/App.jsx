@@ -32,25 +32,12 @@ export default function App() {
     if (window.fbq) {
       console.log("📊 FB Pixel PageView:", location.pathname);
       window.fbq("track", "PageView", {
-        test_event_code: "TEST83135",
+        test_event_code: "TEST93276",
       });
     } else {
       console.warn("⚠️ FB Pixel not loaded yet");
     }
   }, [location]);
-
-  // useEffect(() => {
-  //   if (!isAuthenticated) {
-  //     const storedUser = localStorage.getItem("user");
-  //     if (storedUser) {
-  //       try {
-  //         dispatch(setUser(JSON.parse(storedUser)));
-  //       } catch (e) {
-  //         console.error("Invalid user data in localStorage", e);
-  //       }
-  //     }
-  //   }
-  // }, [dispatch, isAuthenticated]);
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");

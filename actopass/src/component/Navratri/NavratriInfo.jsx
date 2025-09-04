@@ -97,7 +97,7 @@ export default function EventInfoCard({
               size="large"
               onClick={() => onBookNowClick(BookingOptions)}
               sx={{
-                // borderRadius: "40px",
+           
                 border: "3px solid #d48900",
                 borderRadius: 2,
                 py: 1,

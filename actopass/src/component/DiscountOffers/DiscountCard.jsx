@@ -53,7 +53,7 @@ const DiscountCard = ({ offer }) => {
   } = offer;
 
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm")); // detect mobile
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm")); 
 
   return (
     <Card
@@ -137,8 +137,7 @@ const DiscountCard = ({ offer }) => {
               <Box
                 sx={{
                   display: "flex",
-                  // flexWrap: "wrap",
-                  // flexDirection: { xs: "column", sm: "row", md: "row" },
+              
                   gap: { xs: 0.5, sm: 1, md: 1 },
                 }}
               >
@@ -184,40 +183,7 @@ const DiscountCard = ({ offer }) => {
             </Typography>
           </Stack>
 
-          {/* View Terms & Conditions */}
-          {/* <Stack
-            direction="row"
-            spacing={1}
-            alignItems="center"
-            sx={{
-              mt: 0.5,
-              cursor: "pointer",
-              "&:hover": { textDecoration: "underline" },
-            }}
-            onClick={(e) => e.stopPropagation()} // prevent card click navigation
-          >
-            <InfoIcon
-              sx={{
-                fontSize: { xs: 16, sm: 18, md: 18 },
-                color: "action.active",
-              }}
-            />
-            <Typography
-              variant="body2"
-              color="text.darker"
-              noWrap={isMobile} // ellipsis only on mobile
-              sx={{
-                ...(isMobile && {
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  maxWidth: "100%",
-                }),
-                fontSize: { xs: "12px" },
-              }}
-            >
-              View Terms & Conditions
-            </Typography>
-          </Stack> */}
+         
           <Stack
             direction="row"
             spacing={1}
@@ -225,9 +191,9 @@ const DiscountCard = ({ offer }) => {
             sx={{
               mt: 0.5,
               cursor: "pointer",
-              // "&:hover": { textDecoration: "underline" },
+          
             }}
-            onClick={(e) => e.stopPropagation()} // prevent card click navigation
+            onClick={(e) => e.stopPropagation()} 
           >
             <TermsAndConditions
               variant="body2"

@@ -12,7 +12,6 @@ export default function SponsorGrid({ eventId }) {
 
   const sponsors = data?.Sponsors || [];
 
-  // Skeleton Loader
   if (isLoading) {
     return (
       <Box mt={4} px={2}>
@@ -59,24 +58,7 @@ export default function SponsorGrid({ eventId }) {
 
   return (
     <Box mt={6} mb={4} px={2}>
-      {/* Title */}
-      {/* <Box textAlign="center" mb={4}>
-        <Typography
-          variant="h4"
-          fontWeight="bold"
-          sx={{
-            background: "linear-gradient(90deg, #FF7B7B, #942FFA)",
-            backgroundClip: "text",
-            textFillColor: "transparent",
-          }}
-        >
-          Our Trusted Sponsors
-        </Typography>
-        <Typography variant="subtitle1" sx={{ color: "text.secondary", mt: 1 }}>
-          Powering innovation & success together
-        </Typography>
-      </Box> */}
-
+    
       {/* Grid */}
       <Grid container spacing={3}>
         {sponsors.map((sponsor) => (

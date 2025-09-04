@@ -7,9 +7,6 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
-
-// import { images } from '../../image';
-
 export default function TestimonialLeft({
   title,
   description,
@@ -38,7 +35,7 @@ export default function TestimonialLeft({
           sx={{
             width: { xs: "100%", md: "45%" },
             textAlign: "left",
-            mb: isMobile ? 0 : 0, // no margin on mobile
+            mb: isMobile ? 0 : 0, 
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
@@ -47,13 +44,6 @@ export default function TestimonialLeft({
           <Typography variant="body1" sx={{ mb: 2, color: "#555" }}>
             {description}
           </Typography>
-          {/* <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
-                <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem' }}>
-                    {(listItems || []).map((item, index) => (
-                        <li key={index}>{item}</li>
-                    ))}
-                </ul>
-            </Typography> */}
           <Box
             component="ul"
             sx={{ listStyleType: "disc", pl: "1.5rem", mb: 2, color: "#555" }}
@@ -66,7 +56,7 @@ export default function TestimonialLeft({
           </Box>
           <Button
             variant="outlined"
-            href="https://wa.me/919898953581" // replace with your number (country code + number, no spaces or + sign)
+            href="https://wa.me/919898953581" 
             target="_blank"
           >
             {buttonText}
@@ -78,7 +68,7 @@ export default function TestimonialLeft({
           sx={{
             width: { xs: "100%", md: "45%" },
             textAlign: isMobile ? "center" : "right",
-            mt: isMobile ? 2 : 0, // optional spacing below text only for mobile
+            mt: isMobile ? 2 : 0, 
           }}
         >
           <Box

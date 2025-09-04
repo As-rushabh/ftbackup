@@ -11,14 +11,8 @@ import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
-
-/**
- * Props:
- * - imageList: Array of objects with { Event_FilePath }
- */
 const MapSection = ({ imageList = [] }) => {
   const [isOpen, setIsOpen] = useState(false);
   const theme = useTheme();

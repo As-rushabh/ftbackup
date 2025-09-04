@@ -7,7 +7,7 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
-// import { images } from '../../image';
+
 
 export default function PrintingLeft({
   title,

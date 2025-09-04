@@ -19,7 +19,7 @@ const AppBreadcrumbs = () => {
   const pathnames = location.pathname.split("/").filter((x) => x);
   const currentPath = location.pathname.toLowerCase();
 
-  // Map clean breadcrumb labels
+
   const breadcrumbNameMap = {
     home: "Home",
     explore: "Explore",
@@ -58,7 +58,7 @@ const AppBreadcrumbs = () => {
   const formatSegment = (segment) =>
     segment.replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 
-  // Completely hide breadcrumbs for these exact paths
+
   const hiddenExactPaths = [
     "/",
     "/about",
@@ -72,7 +72,6 @@ const AppBreadcrumbs = () => {
     "/payment-success",
   ];
 
-  // Hide for these pattern paths
   const hiddenPatternPaths = [
     "/event/:eventMasterId/booking-flow",
     "/event/:eventMasterId",
@@ -131,7 +130,7 @@ const AppBreadcrumbs = () => {
             </Link>
 
             {pathnames.map((value, index) => {
-              // Special handling for artist & organizer detail pages: /artist/:id/:slug or /organizer/:id/:slug
+           
               if (
                 pathnames[0] === "artist" ||
                 pathnames[0] === "organizer" ||
@@ -153,14 +152,14 @@ const AppBreadcrumbs = () => {
                 return null;
               }
 
-              // Special handling for booking summary pages
+           
               if (
                 pathnames[0] === "event" &&
                 pathnames[1] === "bookingsummary"
               ) {
                 const eventMasterId = pathnames[2];
 
-                // Make "Event" clickable → /event/:eventMasterId
+           
                 if (index === 0) {
                   return (
                     <Link
@@ -179,7 +178,7 @@ const AppBreadcrumbs = () => {
                   );
                 }
 
-                // "Booking Summary" → non-clickable
+             
                 if (index === 1) {
                   return (
                     <Typography
@@ -192,13 +191,10 @@ const AppBreadcrumbs = () => {
                       Booking Summary
                     </Typography>
                   );
-                }
-
-                // Hide eventMasterId in breadcrumbs
+                }         
                 return null;
               }
-
-              // Skip ID segments for these patterns
+        
               if (
                 (pathnames[0] === "sponsor" && index === 1) ||
                 (pathnames[0] === "your-orders" &&
@@ -211,9 +207,7 @@ const AppBreadcrumbs = () => {
               const to = `/${pathnames.slice(0, index + 1).join("/")}`;
               const isLast = index === pathnames.length - 1;
               const label =
-                breadcrumbNameMap[value.toLowerCase()] || formatSegment(value);
-
-              // Non-clickable pages
+                breadcrumbNameMap[value.toLowerCase()] || formatSegment(value);             
               const isSpecialPage =
                 pathnames[0] === "services" ||
                 pathnames[0] === "sponsor" ||

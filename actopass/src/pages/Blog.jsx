@@ -31,13 +31,13 @@ export default function Blog() {
 
   const observerRef = useRef();
 
-  // Append new blogs to allBlogs
+
   useEffect(() => {
     if (blogs.length < limit) setIsEnd(true);
     setAllBlogs((prev) => [...prev, ...blogs]);
   }, [blogs]);
 
-  // Intersection Observer to load next page
+
   const lastBlogRef = useCallback(
     (node) => {
       if (isFetching || isEnd) return;

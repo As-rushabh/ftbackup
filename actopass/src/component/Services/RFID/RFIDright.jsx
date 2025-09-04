@@ -65,7 +65,7 @@ export default function RFIDright({
           </Typography>
           <Button
             variant="outlined"
-            href="https://wa.me/919898953581" // replace with your number (country code + number, no spaces or + sign)
+            href="https://wa.me/919898953581" 
             target="_blank"
           >
             {buttonText}

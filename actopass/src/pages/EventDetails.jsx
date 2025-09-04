@@ -74,7 +74,7 @@ function EventChip({ icon, label }) {
       icon={icon}
       label={label}
       sx={{
-        // backgroundColor: "#fff",
+       
         backgroundColor: "#e9e9e9",
         fontWeight: 500,
       }}
@@ -124,7 +124,7 @@ export default function EventDetails() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // scroll effect start
+
   const theme = useTheme();
   const isMdOrLg = useMediaQuery(theme.breakpoints.up("md"));
   const [top, setTop] = useState(0);
@@ -140,11 +140,10 @@ export default function EventDetails() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, [isMdOrLg]);
-  // Scroll effect end
+
 
   const { eventMasterId } = useParams();
-  // const location = useLocation();
-  // const { eventMasterId } = location.state || {};
+
   const navigate = useNavigate();
   const [isExpanded, setIsExpanded] = useState(false);
   const [open, setOpen] = useState(false);
@@ -241,11 +240,6 @@ export default function EventDetails() {
       ...buildEventData(),
       selectedPass: option,
     };
-
-    // localStorage.setItem(
-    //   "bookingSession",
-    //   JSON.stringify({ selectedPass: option, eventData })
-    // );
     dispatch(setBookingFlowData({ eventData, selectedPass: option }));
     navigate(`/event/${Eventmaster?.EventMasterid}/booking-flow`, {
       state: { selectedPass: option, eventData },
@@ -331,7 +325,6 @@ export default function EventDetails() {
           width: "100%",
           backgroundColor: "white",
           py: 1.5,
-          // px: 2,
           position: "sticky",
           top: 0,
           zIndex: 11,

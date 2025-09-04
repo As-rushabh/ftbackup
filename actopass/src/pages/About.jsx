@@ -5,7 +5,7 @@ import { images } from "../component/image";
 import FounderSection from "../component/ListOurEvents/FounderSection";
 import MarqueeBanner from "../component/ListOurEvents/MarqueeBanner";
 import FAQSection from "../component/ListOurEvents/FAQSection";
-// import Form from "../component/FormAbout/Form";
+
 
 export default function About() {
   const questions = [
@@ -98,7 +98,7 @@ export default function About() {
                 height: "30px",
                 width: "40px",
                 top: "-15px",
-                // width: "4%",
+            
                 left: "0px",
               }}
             />
@@ -112,7 +112,7 @@ export default function About() {
                 variant="h6"
                 fontWeight="bold"
                 color="#8000ff"
-                // sx={{ fontSize: "18px" }}
+            
               >
                 At FastTicket,
                 <br />
@@ -132,7 +132,7 @@ export default function About() {
               sx={{
                 position: "absolute",
                 bottom: "-15px",
-                // width: "4%",
+            
                 height: "30px",
                 width: "40px",
                 right: "0px",
@@ -234,28 +234,12 @@ export default function About() {
           </Box>
 
           <Container maxWidth="lg" sx={{ px: "0 !important" }}>
-            {/* <Grid container spacing={4} justifyContent="center">
-              {services.map((service, index) => (
-                <Grid
-                  size={{ xs: 12, sm: 6, md: 6, lg: 6, xl: 6 }}
-                  key={index}
-                  textAlign="center"
-                >
-                  <Box
-                    component="img"
-                    src={service.icon}
-                    alt={service.title}
-                    sx={{ height: 40, mb: 1 }}
-                  />
-                  <Typography variant="subtitle1">{service.title}</Typography>
-                </Grid>
-              ))}
-            </Grid> */}
+ 
             <Grid container spacing={{ xs: 2, md: 4 }} justifyContent="center">
               {services.map((service, index) => (
                 <Grid
                   size={{ xs: 12, md: 6 }}
-                  // sx={{ xs: 12, sm: 12, md: 12, lg: 6, xl: 6 }}
+             
                   key={index}
                   textAlign="center"
                   sx={{
@@ -263,7 +247,7 @@ export default function About() {
                     borderRadius: "12px",
                     py: 2,
                   }}
-                  // sx={{ display: "flex", alignItems: "center", gap: 2 }}
+                
                 >
                   {service.icon.endsWith(".mp4") ? (
                     <Box
@@ -276,7 +260,7 @@ export default function About() {
                       sx={{
                         height: 80,
                         width: 80,
-                        // mb: 1,
+                    
                         m: "0 auto 8px auto",
                         borderRadius: 2,
                         objectFit: "contain",

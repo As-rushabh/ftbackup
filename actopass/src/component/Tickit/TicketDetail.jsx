@@ -44,7 +44,6 @@ export default function TicketDetail() {
       eventMasterId: BookTicketid,
     }));
   } else {
-    // call single/combo ticket API
     ({ data, isLoading } = useGetTicketByIdQuery(BookTicketid));
   }
 
@@ -167,7 +166,7 @@ export default function TicketDetail() {
               justifyContent: "space-between",
               borderLeft: { xs: "none", sm: "2px dashed rgb(229, 229, 229)" },
               pl: { xs: 0, sm: 3 },
-              pt: { xs: 2, sm: 0 }, // space between image and details on xs
+              pt: { xs: 2, sm: 0 }, 
               width: "100%",
             }}
           >

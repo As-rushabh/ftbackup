@@ -71,14 +71,14 @@ const PremiumServices = ({ services = [] }) => {
                 component="img"
                 src={item.Icon}
                 alt={item.ServicesName}
-                // sx={{ width: 40, height: 40, mb: 1 }}
+              
                 sx={{ mb: 1 }}
               />
               <Typography
                 variant="subtitle1"
                 color="white"
                 align="center"
-                // sx={{ width: 40, height: 40, mb: 1 }}
+              
                 sx={{ mb: 1 }}
               >
                 {item.ServicesName}

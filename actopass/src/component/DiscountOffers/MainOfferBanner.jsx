@@ -14,12 +14,12 @@ const MainOfferBanner = () => {
           minHeight: "auto",
           backgroundImage: `url(${
             isMobile ? images.mainbannervendormobile : images.mainbannervendor
-          })`, // You can change this
+          })`, 
           backgroundSize: "cover",
           backgroundPosition: "center",
           overflow: "hidden",
           backgroundRepeat: "no-repeat",
-          // boxShadow: 3,
+        
           pt: 3,
           pb: 0,
           mb: 3,
@@ -34,7 +34,7 @@ const MainOfferBanner = () => {
             pb: 12,
             textAlign: "center",
             position: "relative",
-            // bottom: -40,
+         
           }}
         >
           <Typography

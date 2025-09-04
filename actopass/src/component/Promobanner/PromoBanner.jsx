@@ -15,7 +15,7 @@ const PromoBanner = () => {
   const desktopImage =
     "https://berglundcenter.live/application/files/7816/8623/0730/events.png";
   const mobileImage =
-    "https://berglundcenter.live/application/files/7816/8623/0730/events.png"; // Replace with your mobile image URL
+    "https://berglundcenter.live/application/files/7816/8623/0730/events.png"; 
 
   return (
     <Container disableGutters maxWidth={false}>
@@ -41,7 +41,7 @@ const PromoBanner = () => {
             position: "absolute",
             width: "100%",
             height: "100%",
-            // backgroundColor: "rgba(0,0,0,0.4)",
+         
             top: 0,
             left: 0,
             zIndex: 1,
@@ -56,33 +56,7 @@ const PromoBanner = () => {
             px: 2,
           }}
         >
-          {/* <Typography
-            variant="subtitle2"
-            sx={{
-              background: "linear-gradient(to right, #E91E63, #9C27B0)",
-              display: "inline-block",
-              px: 2,
-              py: 0.5,
-              borderRadius: 1,
-              fontWeight: 600,
-              color: "#fff",
-              fontSize: { xs: "0.8rem", sm: "1rem" },
-              mb: 1,
-            }}
-          >
-            BOOK, ENTER, ENJOY
-          </Typography>
-          <Typography
-            variant="h5"
-            sx={{
-              fontWeight: "bold",
-              color: "#FFA726",
-              textShadow: "0 0 10px rgba(0,0,0,0.5)",
-              fontSize: { xs: "1.2rem", sm: "1.5rem", md: "2rem" },
-            }}
-          >
-            Entertainment Made Easy!
-          </Typography> */}
+          
         </Box>
       </Box>
     </Container>

@@ -12,8 +12,6 @@ export const theme = createTheme({
     h6: { fontFamily: '"Lexend Deca", sans-serif' },
 
     fastheading: { fontFamily: '"Lexend Deca", sans-serif', fontWeight: 500, fontSize: "16px" },
-    // 
-
     subtitle1: { fontFamily: '"DM Sans", sans-serif' },
     subtitle2: { fontFamily: '"DM Sans", sans-serif' },
     body1: { fontFamily: '"DM Sans", sans-serif' },
@@ -23,15 +21,6 @@ export const theme = createTheme({
     overline: { fontFamily: '"DM Sans", sans-serif' },
     span: { fontFamily: '"DM Sans", sans-serif' },
   },
-  // palette: {
-  //   primary: {
-  //     main: "#0056d2",
-  //     light: "#e6f0ff",
-  //   },
-  //   warning: {
-  //     main: "#ff6f00",
-  //   },
-  // },
   palette: {
     primary: {
       main: "#942FFA",

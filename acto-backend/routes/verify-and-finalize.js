@@ -44,18 +44,6 @@ router.post("/verify-and-finalize", async (req, res) => {
       process.env.SALT_INDEX
     );
 
-    // const verifyRes = await fetch(verifyUrl, {
-    //   method: "GET",
-    //   headers: {
-    //     "Content-Type": "application/json",
-    //     "X-VERIFY": xVerify,
-    //     "X-MERCHANT-ID": process.env.MERCHANT_ID,
-    //   },
-    // });
-
-    // const verifyResult = await verifyRes.json();
-    // const status = verifyResult?.data?.state;
-    // const paymentAmount = Number(verifyResult?.data?.amount) / 100;
     const verifyRes = await fetch(verifyUrl, {
       method: "GET",
       headers: {
@@ -152,7 +140,6 @@ router.post("/verify-and-finalize", async (req, res) => {
       });
 
       const finalizeResult = await finalizeRes.json();
-      //  Track Visitor Data Here (BEFORE res.json)
       const ticketDetails = bookingData?.ticketDetails || [];
 
       const Details = ticketDetails.map((ticket) => ({

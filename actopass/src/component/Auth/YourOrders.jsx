@@ -36,7 +36,7 @@ export default function YourOrders() {
     }
   }, [dispatch]);
 
-  // Query API
+
   const {
     data: tickets,
     isLoading,
@@ -46,13 +46,12 @@ export default function YourOrders() {
       ? {
           mobile,
           type: tabValue === 0 ? "Upcoming" : "History",
-          // pageIndex,
-          // pageCount,
+
         }
       : skipToken,
     { refetchOnMountOrArgChange: true }
   );
-  // Append new data to allTickets
+
   useEffect(() => {
     if (tickets) {
       if (pageIndex === 1) {
@@ -64,7 +63,7 @@ export default function YourOrders() {
     }
   }, [tickets]);
 
-  // Handle tab change
+
   const handleChange = (event, newValue) => {
     setTabValue(newValue);
     setPageIndex(1);

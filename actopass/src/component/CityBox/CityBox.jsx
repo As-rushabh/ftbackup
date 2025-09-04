@@ -61,14 +61,14 @@ export default function CitySelector({ isExplorePage }) {
     []
   );
 
-  // ✅ Always open "View All Cities" by default on mobile
+
   useEffect(() => {
     if (open && isMobile) {
       setShowAllCities(true);
     }
   }, [open, isMobile]);
 
-  // Filter cities when search changes
+
   useEffect(() => {
     if (!otherCities) return;
     const timeout = setTimeout(() => {
@@ -89,11 +89,11 @@ export default function CitySelector({ isExplorePage }) {
     setShowAllCities(false);
   };
 
-  // Get location only on button click
+
   const handleGetLocation = () => {
     if (navigator.geolocation) {
       setIsLocating(true);
-      setGeoError(null); // Clear previous errors
+      setGeoError(null);  
       navigator.geolocation.getCurrentPosition(
         async (position) => {
           try {
@@ -112,7 +112,7 @@ export default function CitySelector({ isExplorePage }) {
               dispatch(setCity(formattedCity));
               setLocation(formatCityName(detectedCity));
 
-              //  Auto-close modal after selecting city
+       
               setOpen(false);
               setSearch("");
               setShowAllCities(false);
@@ -186,11 +186,7 @@ export default function CitySelector({ isExplorePage }) {
             position: "absolute",
             top: isMobile ? 15 : 15,
             right: isMobile ? 10 : 15,
-            // backgroundColor: "#f5f5f5",
-            // boxShadow: 1,
-            // "&:hover": {
-            //   // backgroundColor: "#e0e0e0",
-            // },
+    
           }}
         >
           <CloseIcon />

@@ -45,7 +45,6 @@ import {
 import { useCreatePaymentMutation } from "../../Redux/Apislice/paymentSlice";
 import CouponDrawer from "./CouponDrawer";
 import { useApplyDiscountMutation } from "../../Redux/Apislice/Discount";
-// import { initiatePhonePePayment } from "./PhonePePayment";
 import { useSubmitEventAnswersMutation } from "../../Redux/Apislice/QuestionForm";
 import { images } from "../image";
 import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
@@ -89,12 +88,12 @@ const BookingSummary = () => {
   const { enqueueSnackbar } = useSnackbar();
   const { eventMasterId } = useParams();
 
-  // const reduxBookingData = useSelector((state) => state.booking.bookingData);
 
-  // const bookingData = location.state || reduxBookingData;
+
+
   const reduxBookingData = useSelector((state) => state.booking.bookingData);
 
-  // ek state banaviye je redux ya location.state ma fallback thay
+
   const [bookingData, setBookingData] = useState(() => {
     return reduxBookingData || location?.state?.bookingData || null;
   });
@@ -120,7 +119,7 @@ const BookingSummary = () => {
   }, []);
   if (!bookingData) return null;
 
-  // const [submitEventAnswers] = useSubmitEventAnswersMutation();
+
 
   const [checkAvailability, { isLoading, isSuccess, isError, data, error }] =
     useCheckAvailabilityMutation();
@@ -252,7 +251,6 @@ const BookingSummary = () => {
     [bookingData.ticketDetails]
   );
 
-  // Calculate discount amount based on coupon
   const basePrice = bookingData.total || bookingData.ticketPrice || 0;
   const discountAmount = selectedCoupon
     ? selectedCoupon.DiscountValueType === "Percentage"
@@ -529,7 +527,7 @@ const BookingSummary = () => {
             //       : "single",
             // });
             if (finalTotal === 0) {
-              // Direct success page redirect (skip Razorpay)
+         
               try {
                 const trackingPayload = {
                   BookTicket_Tempid:
@@ -641,12 +639,7 @@ const BookingSummary = () => {
     enqueueSnackbar("Coupon removed.", { variant: "info" });
   };
 
-  // const handleApplyCouponCode = (code) => {
-  //   setSelectedCoupon((prev) => ({
-  //     id: Date.now(),
-  //     name: code.toUpperCase(),
-  //   }));
-  // };
+
   const handleApplyCouponCode = (code) => {
     const couponCodeStr =
       typeof code === "string"
@@ -669,44 +662,6 @@ const BookingSummary = () => {
       enqueueSnackbar("Invalid coupon code", { variant: "error" });
     }
   };
-
-  // const submitFormAnswers = async () => {
-  //   const payload = bookingData.additionalFormData.map((userData, index) => {
-  //     const answerList = [];
-
-  //     Object.entries(userData).forEach(([key, value]) => {
-  //       const questionId = parseInt(key);
-  //       if (!isNaN(questionId)) {
-  //         let answer = "";
-
-  //         if (Array.isArray(value)) {
-  //           answer = value.join(",");
-  //         } else if (typeof value === "object" && value?.ImageName) {
-  //           answer = value.ImageName;
-  //         } else {
-  //           answer = value;
-  //         }
-
-  //         answerList.push({
-  //           EventMaster_Questionid: questionId,
-  //           Answer: answer,
-  //         });
-  //       }
-  //     });
-
-  //     return {
-  //       BookTicketid: index + 1,
-  //       User: `user_${index + 1}`,
-  //       AnswerDetailsList: answerList,
-  //     };
-  //   });
-
-  //   try {
-  //     const response = await submitEventAnswers(payload).unwrap();
-  //   } catch (err) {
-  //     console.error(" Failed to submit form answers", err);
-  //   }
-  // };
 
   useEffect(() => {
     const favicon = document.querySelector("link[rel='icon']");
@@ -1183,7 +1138,7 @@ const BookingSummary = () => {
                       display="flex"
                       justifyContent="space-between"
                       alignItems="center"
-                      // sx={{ border: "1px solid #d0a4ff" }}
+       
                     >
                       <Typography variant="body2" fontWeight={600}>
                         Total

@@ -26,7 +26,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
 
-  // ✅ Different visible slides for artist & organizer
+
   const visibleSlides =
     type === "organizer" ? (isMobile ? 3 : 6) : isMobile ? 3 : 5;
 
@@ -89,7 +89,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                 borderRadius: 12,
                 overflow: "hidden",
                 gap: "10px"
-                // paddingBottom: 20,
+         
               }}
             >
               {items
@@ -101,7 +101,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                 .map((item, i) => (
                   <SwiperSlide key={i} >
                     {type === "artist" ? (
-                      // 🎨 Artist Card
+           
                       <Box
                         onClick={() => handleClick(item)}
                         sx={{
@@ -146,7 +146,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                         </Tooltip>
                       </Box>
                     ) : (
-                      // 🧩 Organizer Card
+             
                       <Box
                         onClick={() => handleClick(item)}
                         sx={{
@@ -164,7 +164,7 @@ const CardSlider = ({ title, items = [], type = "artist" }) => {
                           "&:hover": {
                             borderColor: "#d1b3ff",
                           },
-                          width: 100, // ✅ Smaller organizer card width
+                          width: 100,
                           mx: "auto",
                            mb:"0px"
                         }}

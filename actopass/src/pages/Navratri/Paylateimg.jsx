@@ -14,7 +14,7 @@ const Paylateimg = () => {
         justifyContent: "center",
         alignItems: "center",
         width: "100%",
-        minHeight: "max-content", // fill screen vertically
+        minHeight: "max-content", 
       }}
     >
       <Box
@@ -24,7 +24,7 @@ const Paylateimg = () => {
         sx={{
           width: "500px",
           maxWidth: "90%",
-          // maxHeight: "200px",
+        
           objectFit: "cover",
         }}
       />

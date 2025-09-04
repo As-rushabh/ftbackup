@@ -214,7 +214,7 @@ export default function ListYourShowLogin() {
         alignItems="center"
         size={{ xs: 12, md: 6 }}
         sx={{
-          position: "relative", // Needed for overlay positioning
+          position: "relative", 
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -223,7 +223,7 @@ export default function ListYourShowLogin() {
           backgroundPosition: "center",
           px: { xs: 4, md: 2 },
           py: { xs: 8, md: 4 },
-          overflow: "hidden", // Prevents overlay from spilling
+          overflow: "hidden", 
           "&::before": {
             content: '""',
             position: "absolute",
@@ -242,11 +242,8 @@ export default function ListYourShowLogin() {
             p: { xs: 3, sm: 5 },
             width: { xs: "100%", sm: 400 },
             borderRadius: 4,
-            textAlign: "center",
-            // backgroundColor: "#fff",
-            zIndex: 2,
-            // border: `3px solid ${theme.palette.primary.light}`,
-            // border: "3px solid #942FFA",
+            textAlign: "center",           
+            zIndex: 2,        
             boxShadow: `0px 8px 24px ${theme.palette.primary.light}50`,
           }}
         >

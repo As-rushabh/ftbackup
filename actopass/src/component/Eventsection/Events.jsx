@@ -10,7 +10,6 @@ import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
 import Skeleton from "@mui/material/Skeleton";
 import { FiArrowRight } from "react-icons/fi";
 import { images } from "../image";
-// import TopEventSlider from "../Slider/TopEventSlider";
 export default function Events({
   text1,
   text2,
@@ -67,7 +66,6 @@ export default function Events({
   }
 
   const renderErrorState = () => {
-    // Only show if it's NOT a "city not found" scenario
     const isCityNotFound = error?.data?.title === "City Not Found in database";
     if (isCityNotFound) return null;
 

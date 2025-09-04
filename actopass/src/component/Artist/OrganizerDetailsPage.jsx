@@ -14,7 +14,6 @@ function OrganizerDetailsPage() {
   const { state } = useLocation();
   const organizer = state;
 
-  //  Normalize data so both APIs map to the same structure
   const displayName =
     organizer?.OrganizerName ||
     organizer?.Name ||

@@ -56,7 +56,7 @@ export default function ArtistInquiry() {
               isMobile
                 ? images.mainbannerartistinquiry
                 : images.mainbannerartistinquiry
-            })`, // You can change this
+            })`, 
             backgroundSize: "cover",
             backgroundPosition: "center",
             overflow: "hidden",
@@ -67,24 +67,7 @@ export default function ArtistInquiry() {
             py: 19,
           }}
         >
-          {/* <Box
-            sx={{
-              flex: 1,
-              // bgcolor: 'rgba(0, 0, 0, 0.7)',
-            //   display: 'flex',
-            //   justifyContent: 'flexStart',
-            //   alignItems: 'center',
-              px: 4,
-              py: isMobile ? 4 : 0,
-            }}
-          >
-            <Typography variant="h5" sx={{ color: '#fff', maxWidth: 500 }}>
-                Serve the Flavour of Navratri!
-            </Typography>
-            <Typography variant="body1" sx={{ color: '#fff', maxWidth: 500 }}>
-              Want to set up a food stall at Suvarn Navratri 2025?
-            </Typography>
-          </Box> */}
+          
         </Box>
       </Container>
 
@@ -92,7 +75,7 @@ export default function ArtistInquiry() {
       <Container maxWidth="lg" sx={{ py: 3 }}>
         <Box>
           <FancyHeading
-            // subtitle="Lorem ipsum dolor sit amet, consectetur"
+          
             title="Our Artist Management Services"
           />
         </Box>

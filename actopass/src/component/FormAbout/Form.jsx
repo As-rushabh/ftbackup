@@ -19,7 +19,6 @@ const countryCodes = [
   { code: "+91", label: "India" },
   { code: "+1", label: "USA" },
   { code: "+44", label: "UK" },
-  // Add more countries as needed
 ];
 
 export default function Form() {
@@ -112,16 +111,9 @@ export default function Form() {
           <Button
             variant="contained"
             sx={{
-              // backgroundColor: "#000",
-              // color: "#fff",
-              // fontWeight: "bold",
               width: "100%",
               px: 4,
-              // py: 1.5,
               boxShadow: 2,
-              // "&:hover": {
-              //   backgroundColor: "#222",
-              // },
               borderRadius: 2,
               py: 1.4,
               fontWeight: 600,

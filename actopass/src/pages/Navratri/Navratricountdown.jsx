@@ -38,7 +38,7 @@ const CountdownTimer = ({ targetDate }) => {
       setTimeLeft(calculateTimeLeft());
     }, 1000);
 
-    return () => clearInterval(timer); // Cleanup
+    return () => clearInterval(timer); 
   }, []);
 
   const timeUnits = ["days", "hours", "minutes", "seconds"];
@@ -58,9 +58,9 @@ const CountdownTimer = ({ targetDate }) => {
           sx={{
             display: "flex",
             alignItems: "center",
-            flexWrap: "wrap", // allow wrapping
+            flexWrap: "wrap", 
             "@media (max-width:420px)": {
-              gap: "4px", // small gap between items
+              gap: "4px", 
             },
           }}
         >
@@ -75,17 +75,17 @@ const CountdownTimer = ({ targetDate }) => {
               border: "3px solid transparent !important",
               borderRadius: "10px !important",
               "@media (max-width:420px)": {
-                minWidth: 70, // smaller box
-                p: 0.5, // less padding
+                minWidth: 70, 
+                p: 0.5,
               },
             }}
           >
             <Typography
               variant="h5"
-              // fontWeight="bold"
+            
               sx={{
                 "@media (max-width:420px)": {
-                  // fontSize: "1.1rem", // smaller number font
+                
                 },
               }}
             >
@@ -96,7 +96,7 @@ const CountdownTimer = ({ targetDate }) => {
               sx={{
                 textTransform: "capitalize",
                 "@media (max-width:420px)": {
-                  // fontSize: "0.75rem", // smaller label font
+               
                 },
               }}
             >
@@ -113,7 +113,7 @@ const CountdownTimer = ({ targetDate }) => {
                 mx: { xs: 0.5, md: 1 },
                 fontWeight: "bold",
                 "@media (max-width:420px)": {
-                  // fontSize: "2rem", // smaller colon
+               
                   mx: 0.2,
                 },
               }}

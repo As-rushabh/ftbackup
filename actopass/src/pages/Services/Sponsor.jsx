@@ -55,7 +55,7 @@ export default function Sponsor() {
               isMobile
                 ? images.mainbannersponsormobile
                 : images.mainbannersponsor
-            })`, // You can change this
+            })`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             overflow: "hidden",
@@ -69,11 +69,7 @@ export default function Sponsor() {
         >
           <Box
             sx={{
-              flex: 1,
-              //   bgcolor: 'rgba(0, 0, 0, 0.7)',
-              //   display: 'flex',
-              //   justifyContent: 'flexStart',
-              //   alignItems: 'center',
+              flex: 1,            
               px: 4,
               py: isMobile ? 4 : 6,
             }}
@@ -94,7 +90,7 @@ export default function Sponsor() {
       <Container sx={{ pt: 2, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          // subtitle="Lorem ipsum dolor sit amet, consectetur"
+        
           title="How To Choose The Right Sponsors For Your Event"
           textAlign="center"
         />
@@ -130,9 +126,9 @@ export default function Sponsor() {
         listItems={[
           "Review costs & revenue goals",
           "Match sponsors with your audience",
-          "Study competitors & trends",
+          "Analyse competitors & trends",
           "Decide on local vs. global brands",
-          // "Include Contingency Funds",
+         
         ]}
         buttonText="Chat with Us"
         image={images.getsponsors}

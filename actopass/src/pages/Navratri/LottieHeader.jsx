@@ -1,9 +1,8 @@
-// src/components/FullWidthLottie.jsx
 import React from "react";
 import { Box, useMediaQuery, useTheme } from "@mui/material";
 import Lottie from "lottie-react";
-import desktopAnimation from "../../images/NavratriLottie/light_new.json"; // Desktop animation
-import mobileAnimation from "../../images/NavratriLottie/light_mobile.json"; // Mobile animation
+import desktopAnimation from "../../images/NavratriLottie/light_new.json"; 
+import mobileAnimation from "../../images/NavratriLottie/light_mobile.json"; 
 
 const FullWidthLottie = () => {
   const theme = useTheme();

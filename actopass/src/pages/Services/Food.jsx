@@ -8,16 +8,6 @@ import FoodLeft from '../../component/Services/Food/FoodLeft';
 import InquiryForm from '../../component/Services/InquiryForm';
 import EventsForm from '../../component/FormAbout/EventsForm';
 import FancyHeading from '../../component/Services/FancyHeading';
-
-// const formFields = [
-//   { label: "Name", name: "name" },
-//   { label: "Mobile Number", name: "mobile" },
-//   { label: "Email", name: "email", type: "email" },
-//   { label: "Password", name: "password", type: "password" },
-//   { label: "Message", name: "message", multiline: true, rows: 4, fullWidth: true },
-// ];
-
-
 export default function Venue() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -81,10 +71,7 @@ export default function Venue() {
           <Box
             sx={{
               flex: 1,
-              // bgcolor: 'rgba(0, 0, 0, 0.7)',
-              //   display: 'flex',
-              //   justifyContent: 'flexStart',
-              //   alignItems: 'center',
+          
               px: 4,
               py: isMobile ? 4 : 0,
             }}
@@ -103,7 +90,7 @@ export default function Venue() {
       <Container sx={{ pt: 2, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          // subtitle="Lorem ipsum dolor sit amet, consectetur"
+         
           title="How to Choose the Right Event Venue"
           textAlign="center"
         />

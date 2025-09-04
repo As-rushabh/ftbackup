@@ -25,12 +25,11 @@ import "swiper/css/pagination";
 import PropTypes from "prop-types";
 import { images } from "../image";
 
-// Constants
 const FALLBACK_IMAGE =
   "https://via.placeholder.com/800x400?text=Media+Not+Found";
 const FALLBACK_VIDEO = "fallback-video-url.mp4";
 
-// Styles
+
 const styles = {
   accordion: {
     border: "none",
@@ -48,7 +47,6 @@ const styles = {
     width: "100%",
     borderRadius: 2,
     overflow: "hidden",
-    // boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
   },
   media: {
     width: "100%",
@@ -121,7 +119,7 @@ const MediaItem = ({ item, isMobile, onClickMedia }) => {
         e.target.play();
         onClickMedia({ type: "Video", src: item.Event_FilePath });
       }}
-      // onClick={() => onClickMedia({ type: "Video", src: item.Event_FilePath })}
+
       onError={(e) => {
         e.target.onerror = null;
         e.target.src = images.nofound;
@@ -160,12 +158,12 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
           expandIcon={<ExpandMoreIcon />}
           sx={{
             ...styles.accordionSummary,
-            minHeight: "auto !important", // Remove default min-height
+            minHeight: "auto !important",
             "&.Mui-expanded": {
-              minHeight: "auto !important", // Even when expanded
+              minHeight: "auto !important", 
             },
             "& .MuiAccordionSummary-content": {
-              margin: 0, // Remove extra content margin
+              margin: 0,
             },
           }}
         >
@@ -187,7 +185,7 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
               </Typography>
               <Swiper
                 modules={[Navigation, Pagination, Autoplay]}
-                // navigation
+             
                 pagination={{ clickable: true }}
                 autoplay={{ delay: 8000, disableOnInteraction: false }}
                 loop

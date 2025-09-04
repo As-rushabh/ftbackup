@@ -171,7 +171,7 @@ import acto04 from "../images/Sliderimages/TopEvents/4.png";
 import acto05 from "../images/Sliderimages/TopEvents/5.png";
 import acto06 from "../images/Sliderimages/TopEvents/6.png";
 import acto07 from "../images/Sliderimages/TopEvents/7.png";
-// import acto08 from "../images/Sliderimages/TopEvents/8.png";
+
 import acto09 from "../images/Sliderimages/TopEvents/9.png";
 import acto10 from "../images/Sliderimages/TopEvents/10.png";
 import acto11 from "../images/Sliderimages/TopEvents/11.png";
@@ -222,7 +222,6 @@ import Ahemdabad from "../images/Sliderimages/Home-venue-slider/01_AHEMDABAD_198
 import Varanasi from "../images/Sliderimages/Home-venue-slider/VARANASI_198x.png";
 import Prayagraj from "../images/Sliderimages/Home-venue-slider/PRAYAGRAJ_198x.png";
 
-// Promo Banner Home Page images
 import promomobimg from "../images/Promobanner/promomobimg1.png";
 import promodeskimg from "../images/Promobanner/promodeskimg1.png";
 

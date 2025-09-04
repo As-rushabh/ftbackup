@@ -8,7 +8,6 @@ export const Artistslice = api.injectEndpoints({
         return response?.data || { Artists: [] };
       },
     }),
-    // Add the new endpoint for single artist
   }),
   overrideExisting: true,
 });

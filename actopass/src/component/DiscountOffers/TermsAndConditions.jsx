@@ -17,11 +17,8 @@ const TermsAndConditions = ({ termsHtml = "", description = "" }) => {
   const [open, setOpen] = useState(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
-
-  // Ensure strings
   const safeTerms = String(termsHtml || "");
   const safeDescription = String(description || "");
 

@@ -92,7 +92,6 @@ router.post("/start-payment", async (req, res) => {
     const {
       instrumentResponse: { redirectInfo },
       merchantTransactionId: txnId,
-      // merchantOrderId,
       transactionDate,
     } = result.data;
 

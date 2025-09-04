@@ -52,7 +52,7 @@ export default function RFID() {
               isMobile
                 ? images.mainbannerparkingmobile
                 : images.mainbannerparking
-            })`, // You can change this
+            })`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             overflow: "hidden",
@@ -66,10 +66,6 @@ export default function RFID() {
           <Box
             sx={{
               flex: 1,
-              // bgcolor: 'rgba(0, 0, 0, 0.7)',
-              //   display: 'flex',
-              //   justifyContent: 'flexStart',
-              //   alignItems: 'center',
               px: 4,
               py: isMobile ? 4 : 6,
             }}

@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Container, useTheme, useMediaQuery } from "@mui/material";
-import { images } from "../image"; // Assuming this contains bannerMobile & bannerDesktop
+import { images } from "../image"; 
 
 const Navratrithinbanner = () => {
   const theme = useTheme();

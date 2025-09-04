@@ -32,7 +32,7 @@ export default function OffersBannerV2() {
         position: "relative",
         overflow: "hidden",
 
-        // Pseudo-element for opacity overlay
+    
         "&::before": {
           content: '""',
           position: "absolute",
@@ -40,12 +40,12 @@ export default function OffersBannerV2() {
           left: 0,
           width: "100%",
           height: "100%",
-          backgroundColor: "rgba(0, 0, 0, 0.6)", // <-- Adjust opacity here
+          backgroundColor: "rgba(0, 0, 0, 0.6)",
           zIndex: 1,
         },
         "& > *": {
           position: "relative",
-          zIndex: 2, // keep children above overlay
+          zIndex: 2, 
         },
       }}
     >
@@ -90,58 +90,10 @@ export default function OffersBannerV2() {
               Enjoy limited-time deals on passes, credit cards, and wallets.
             </Typography>
 
-            {/* <Button
-              variant="contained"
-              size="large"
-              sx={{
-                mt: 3,
-                backgroundColor: "#fff",
-                color: "#e91e63",
-                fontWeight: 700,
-                borderRadius: "30px",
-                textTransform: "capitalize",
-                px: 4,
-                py: 1.2,
-                boxShadow: 3,
-                "&:hover": {
-                  backgroundColor: "#fce4ec",
-                },
-              }}
-              startIcon={<LocalOfferIcon />}
-              onClick={() => navigate("/offers")}
-            >
-              View Active Offers
-            </Button> */}
+           
           </Box>
 
-          {/* Right Event Illustration */}
-          {/* <Box
-            flexShrink={0}
-            sx={{
-              width: 180,
-              height: 180,
-              backgroundColor: "#fff",
-              padding: "20px",
-              borderRadius: "50%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              overflow: "hidden",
-              boxShadow: 6,
-              animation: "floatUpDown 3s ease-in-out infinite", // Add this line
-              transition: "transform 0.3s ease",
-            }}
-          >
-            <img
-              src={images.ticket3d || images.logo}
-              alt="Offers"
-              style={{
-                width: "100%",
-                height: "auto",
-                objectFit: "cover",
-              }}
-            />
-          </Box> */}
+          
         </Box>
       </Container>
     </Box>

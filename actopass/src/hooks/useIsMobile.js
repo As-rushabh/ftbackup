@@ -1,6 +1,4 @@
-// 📁 src/hooks/useIsMobile.js
 import { useState, useEffect } from 'react';
-
 export default function useIsMobile(breakpoint = 768) {
   const [isMobile, setIsMobile] = useState(false);
 
@@ -9,10 +7,10 @@ export default function useIsMobile(breakpoint = 768) {
       setIsMobile(window.innerWidth <= breakpoint);
     };
 
-    checkMobile(); // Run on mount
+    checkMobile(); 
 
-    window.addEventListener('resize', checkMobile); // Update on resize
-    return () => window.removeEventListener('resize', checkMobile); // Cleanup
+    window.addEventListener('resize', checkMobile); 
+    return () => window.removeEventListener('resize', checkMobile); 
   }, [breakpoint]);
 
   return isMobile;

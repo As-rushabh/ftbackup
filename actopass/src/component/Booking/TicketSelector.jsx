@@ -84,46 +84,18 @@ const TicketSelector = ({
     });
   };
 
-  // useEffect(() => {
-  //   const formattedDates =
-  //     Array.isArray(selectedDates) && selectedDates.length > 1
-  //       ? [...selectedDates]
-  //           .map((d) => dayIndexByDate.get(d))
-  //           .sort((a, b) => (a ?? 999) - (b ?? 999))
-  //           .map((n) => `Day ${n}`)
-  //           .join(", ")
-  //       : selectedDate
-  //       ? new Date(selectedDate).toLocaleDateString("en-GB", {
-  //           day: "2-digit",
-  //           month: "short",
-  //           year: "numeric",
-  //         })
-  //       : null;
-
-  //   setSelectedTimeSlot((prev) => ({
-  //     ...prev,
-  //     date: formattedDates,
-  //     time: selectedTime,
-  //   }));
-  // }, [
-  //   selectedDates,
-  //   selectedDate,
-  //   selectedTime,
-  //   dayIndexByDate,
-  //   setSelectedTimeSlot,
-  // ]);
   useEffect(() => {
     let formattedDates = null;
 
     if (Array.isArray(selectedDates) && selectedDates.length > 0) {
-      //  Multiple days mode (bhale ekaj day hoy to pan Day format j)
+
       formattedDates = [...selectedDates]
         .map((d) => dayIndexByDate.get(d))
         .sort((a, b) => (a ?? 999) - (b ?? 999))
         .map((n) => `Day ${n}`)
         .join(", ");
     } else if (selectedDate) {
-      //  Single date fallback (jo selectedDates empty hoy)
+
       formattedDates = new Date(selectedDate).toLocaleDateString("en-GB", {
         day: "2-digit",
         month: "short",
@@ -312,7 +284,7 @@ const TicketSelector = ({
               {isSeasonPass !== "Season Pass" && (
                 <Box mt={0.5} display="flex" flexDirection="column" gap={0.8}>
                   {Array.isArray(selectedDates) && selectedDates.length > 0 ? (
-                    // ✅ Always show Day format if selectedDates has at least 1 date
+
                     <Box display="flex" alignItems="center" gap={0.8}>
                       <Typography
                         variant="caption"
@@ -327,7 +299,7 @@ const TicketSelector = ({
                       </Typography>
                     </Box>
                   ) : selectedDate ? (
-                    // ✅ Fallback to normal date format (only when no selectedDates array given)
+
                     <Box display="flex" alignItems="center" gap={0.8}>
                       <CalendarMonthIcon
                         sx={{

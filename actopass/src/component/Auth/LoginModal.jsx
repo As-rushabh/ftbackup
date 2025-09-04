@@ -97,7 +97,7 @@ export default function LoginModal() {
       const res = await checkMobileExists(mobile).unwrap();
 
       if (res?.otp) {
-        // 🔹 Save OTP data in Redux
+
         dispatch(
           setOtpData({
             otp: res.otp?.toString(),
@@ -107,7 +107,7 @@ export default function LoginModal() {
           })
         );
 
-        // 🔹 Save loginData locally → Resend ma use thase
+    
         setLoginData({ MobileNo: mobile });
 
         if (res?.AuthorizationKey) {
@@ -239,8 +239,6 @@ export default function LoginModal() {
       });
       return;
     }
-
-    // Optional size check (if required later)
     const maxSizeInMB = 2;
     if (file.size > maxSizeInMB * 1024 * 1024) {
       enqueueSnackbar("Image is too large. Max size is 2MB.", {
@@ -646,8 +644,6 @@ export default function LoginModal() {
                         const otp = formik.values.otp.split("");
                         otp[index] = val;
                         formik.setFieldValue("otp", otp.join(""));
-
-                        // ✅ validation sirf 4 chars pachi trigger
                         if (otp.join("").length === 4) {
                           formik.validateField("otp");
                         }

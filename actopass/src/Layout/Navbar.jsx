@@ -71,7 +71,6 @@ export default function Navbar() {
   const location = useLocation();
   const handleClose = () => setAnchorEl(null);
   const isOfferPage = location.pathname === "/discounts-offers";
-  // const isMobile = useMediaQuery("(max-width:899px)");
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -394,9 +393,7 @@ export default function Navbar() {
                 alignItems: "center",
                 p: 2,
                 backgroundColor: "#481277",
-                // bgcolor: "#9c27b0",
-                // backgroundImage:
-                //   "radial-gradient(circle, #5c0067 0%, #00d4ff 100%)",
+             
                 color: "#fff",
               }}
             >
@@ -642,7 +639,7 @@ export default function Navbar() {
     );
   }
 
-  // DESKTOP / TABLET VERSION
+ 
   return (
     <Box
       sx={{

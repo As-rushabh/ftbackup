@@ -22,7 +22,7 @@ const SearchBar = ({
     "Standup Comedy...",
   ];
 
-  // Typing animation effect
+
   useEffect(() => {
     const currentText = placeholderTexts[textIndex];
     const updatedText = isDeleting
@@ -59,7 +59,7 @@ const SearchBar = ({
     return () => clearTimeout(timer);
   }, [charIndex, isDeleting, textIndex]);
 
-  // Debounce search input
+
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedValue(inputValue);

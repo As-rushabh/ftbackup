@@ -7,7 +7,6 @@ const SeoHandler = () => {
   const { pathname } = useLocation();
   const { data: metaTags = [] } = useGetMetaTagsQuery();
 
-  // Map path to PageName from API
   const getPageName = (path) => {
     switch (path) {
       case "/":

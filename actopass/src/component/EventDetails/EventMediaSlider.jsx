@@ -11,7 +11,7 @@ const EventMediaSlider = ({ media }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
 
-  const isSingleSlide = media?.length <= 1; // ✅ Check if only one slide
+  const isSingleSlide = media?.length <= 1; 
 
   return (
     <div style={{ position: "relative" }}>
@@ -22,7 +22,7 @@ const EventMediaSlider = ({ media }) => {
           delay: 3000,
           disableOnInteraction: false,
         }}
-        loop={!isSingleSlide} // ✅ Disable loop if single slide
+        loop={!isSingleSlide} 
         spaceBetween={10}
         slidesPerView={1}
         style={{ borderRadius: "16px", overflow: "hidden" }}
@@ -42,7 +42,7 @@ const EventMediaSlider = ({ media }) => {
                 nextEl: nextRef.current,
               }
             : false
-        } // ✅ Disable navigation if single slide
+        } 
       >
         {media?.map((item, idx) => (
           <SwiperSlide key={idx}>

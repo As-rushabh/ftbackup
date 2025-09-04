@@ -19,8 +19,6 @@ const FooterBanner = () => {
   return (
     <Box
       sx={{
-        // backgroundImage: `url(${images.backwave})`,
-        // backgroundColor: "rgb(230, 230, 230)",
         backgroundColor: "#e9e9e9",
         backgroundSize: "cover",
         backgroundPosition: "center",
@@ -40,7 +38,7 @@ const FooterBanner = () => {
         >
           {/* Left Side - Logo */}
           <Grid
-            size={{ xs: 12, md: 4 }} // 33.33%
+            size={{ xs: 12, md: 4 }} 
             sx={{
               width: { xs: "100%", md: "33.33%" },
               display: "flex",
@@ -106,7 +104,7 @@ const FooterBanner = () => {
 
           {/* Right Side - Hotline */}
           <Grid
-            size={{ xs: 12, md: 4 }} // 33.33%
+            size={{ xs: 12, md: 4 }} 
             sx={{
               width: { xs: "100%", md: "33.33%" },
               display: "flex",

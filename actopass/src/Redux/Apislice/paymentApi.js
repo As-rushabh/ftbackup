@@ -24,7 +24,7 @@ export const paymentApi = api.injectEndpoints({
       }),
     }),
 
-    // Booking Success Tracking
+    // Bookings Tracking Success
     bookingSuccessTracking: builder.mutation({
       query: (payload) => ({
         url: "gateway/booking-success-tracking",

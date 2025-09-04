@@ -55,7 +55,7 @@ export default function PrintingService() {
               isMobile
                 ? images.mainbannerprintservicemobile
                 : images.mainbannerprintservice
-            })`, // You can change this
+            })`, 
             backgroundSize: "cover",
             backgroundPosition: "center",
             overflow: "hidden",
@@ -69,7 +69,7 @@ export default function PrintingService() {
           <Box
             sx={{
               flex: 1,
-              // bgcolor: 'rgba(0, 0, 0, 0.7)',
+            
               display: "flex",
               justifyContent: "flexStart",
               alignItems: "center",
@@ -92,7 +92,7 @@ export default function PrintingService() {
       <Container sx={{ pt: 0, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          // subtitle="Lorem ipsum dolor sit amet, consectetur"
+          
           title="Event ticket printing services"
           textAlign="center"
         />

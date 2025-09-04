@@ -37,9 +37,7 @@ const ArtistDetailsPage = () => {
   };
 
   const artistList = data?.Artists || [];
-  // const artist = artistList.find(
-  //   (a) => a.ArtistMasterid?.toString() === artistId
-  // );
+
   const artist =
     artistFromState ||
     artistList.find((a) => a.ArtistMasterid?.toString() === artistId);
@@ -50,27 +48,28 @@ const ArtistDetailsPage = () => {
     }
   }, [artist, artistList, data]);
 
-  useEffect(() => {
-    const loadLottie = async () => {
-      if (isJsonFile(artist?.ArtistImage)) {
-        try {
-          const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
-            artist.ArtistImage
-          )}`;
-          const res = await fetch(apiUrl);
-          if (!res.ok) throw new Error("Failed to fetch JSON");
-          const json = await res.json();
+  async function loadLottie() {
+     if (isJsonFile(artist?.ArtistImage)) {
+       try {
+         const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
+           artist.ArtistImage
+         )}`;
+         const res = await fetch(apiUrl);
+         if (!res.ok) throw new Error("Failed to fetch JSON");
+         const json = await res.json();
 
-          setLottieData(json);
-          setIsImageLoading(false);
-        } catch (err) {
-          console.error("Error loading Lottie:", err);
-          setIsImageLoading(false);
-        }
-      } else {
-        setIsImageLoading(false);
-      }
-    };
+         setLottieData(json);
+         setIsImageLoading(false);
+       } catch (err) {
+         console.error("Error loading Lottie:", err);
+         setIsImageLoading(false);
+       }
+     } else {
+       setIsImageLoading(false);
+     }
+   };
+  useEffect(() => {
+   
 
     if (artist?.ArtistImage) {
       loadLottie();
@@ -117,7 +116,7 @@ const ArtistDetailsPage = () => {
             height: "100%",
             backgroundImage: !isJsonFile(artist.ArtistImage)
               ? `url(${artist.ArtistImage})`
-              : "none", // JSON hoy to bg remove
+              : "none", 
             backgroundSize: "cover",
             backgroundPosition: "center",
             filter: "blur(10px) brightness(0.6)",
@@ -162,7 +161,7 @@ const ArtistDetailsPage = () => {
                 width: "100%",
                 height: "100%",
                 zIndex: 2,
-                mixBlendMode: "screen", // makes lottie blend with background
+                mixBlendMode: "screen", 
                 opacity: 0.85,
               }}
             />

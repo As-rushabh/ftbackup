@@ -75,29 +75,28 @@ export default function Artistslider() {
   const isJsonFile = (url) =>
     typeof url === "string" && url.toLowerCase().endsWith(".json");
 
+  async function fetchLotties() {
+    try {
+      const updated = await Promise.all(
+        artistList.map(async (a) => {
+          if (isJsonFile(a.ArtistImage)) {
+            const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
+              a.ArtistImage
+            )}`;
+            const res = await fetch(apiUrl);
+            if (!res.ok) return a;
+            const json = await res.json();
+            return { ...a, lottieData: json };
+          }
+          return a;
+        })
+      );
+      setProcessedList(updated);
+    } catch (err) {
+      console.error("Error fetching Lottie files", err);
+    }
+  }
   useEffect(() => {
-    const fetchLotties = async () => {
-      try {
-        const updated = await Promise.all(
-          artistList.map(async (a) => {
-            if (isJsonFile(a.ArtistImage)) {
-              const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
-                a.ArtistImage
-              )}`;
-              const res = await fetch(apiUrl);
-              if (!res.ok) return a;
-              const json = await res.json();
-              return { ...a, lottieData: json };
-            }
-            return a;
-          })
-        );
-        setProcessedList(updated);
-      } catch (err) {
-        console.error("Error fetching Lottie files", err);
-      }
-    };
-
     if (artistList.length) {
       fetchLotties();
     }

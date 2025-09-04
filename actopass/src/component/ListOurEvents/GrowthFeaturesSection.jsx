@@ -49,7 +49,7 @@ const features = [
   },
 ];
 
-// Styled card box
+
 const FeatureCard = styled(Paper)(({ theme }) => ({
   padding: theme.spacing(3),
   textAlign: "center",
@@ -110,7 +110,6 @@ export default function GrowthFeaturesSection() {
               <FeatureCard
                 sx={{
                   borderRadius: "25px",
-                  //   padding: "60px 40px 30px",
                   backgroundColor: "#f4f4f4",
                   boxShadow: "0px 0px 4px 0px rgba(0, 0, 0, 0.478)",
                   textAlign: "center",

@@ -45,13 +45,7 @@ export default function VendorRight({
           <Typography variant="body1" sx={{ mb: 2, color: "#555" }}>
             {description}
           </Typography>
-          {/* <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
-                                    <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem' }}>
-                                        {(listItems || []).map((item, index) => (
-                                            <li key={index}>{item}</li>
-                                        ))}
-                                    </ul>
-                                </Typography> */}
+      
           <Box
             component="ul"
             sx={{ listStyleType: "disc", pl: "1.5rem", mb: 2, color: "#555" }}
@@ -65,7 +59,7 @@ export default function VendorRight({
           <Button
             variant="outlined"
             // onClick={onButtonClick}
-            href="https://wa.me/919898953581" // replace with your number (country code + number, no spaces or + sign)
+            href="https://wa.me/919898953581" 
             target="_blank"
           >
             {buttonText}

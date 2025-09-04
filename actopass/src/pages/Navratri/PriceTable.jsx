@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 
 const PriceTable = ({ ticketsData = [] }) => {
-  // Get all unique dates for header
+
   const allDates = [
     ...new Set(
       ticketsData.flatMap((ticket) => ticket.Dates.map((d) => d.Date))

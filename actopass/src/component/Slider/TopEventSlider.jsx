@@ -8,7 +8,7 @@ import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
 import KeyboardArrowRightRoundedIcon from "@mui/icons-material/KeyboardArrowRightRounded";
 import KeyboardArrowLeftRoundedIcon from "@mui/icons-material/KeyboardArrowLeftRounded";
 import { Box } from "@mui/material";
-import { Link } from "react-router-dom"; // ✅ For internal navigation
+import { Link } from "react-router-dom";
 
 import mycss from "./TopEventSlider.module.css";
 import { images } from "../image";
@@ -106,7 +106,7 @@ export default function ActopassProducts() {
             onSwiper={(swiper) => (swiperRef.current = swiper)}
             modules={[Navigation, Autoplay]}
             autoplay={{ delay: 2000, disableOnInteraction: false }}
-            loop={true} // ✅ fixed typo: changed looploop → loop
+            loop={true} 
             spaceBetween={16}
             grabCursor={true}
             breakpoints={{
@@ -120,7 +120,7 @@ export default function ActopassProducts() {
           >
             {products.map((product, index) => (
               <SwiperSlide key={index} className={mycss.asSliderSlide}>
-                {/* ✅ Added Link */}
+                {/* Added Link */}
                 <Link
                   to={product.link}
                   style={{ textDecoration: "none", color: "inherit" }}

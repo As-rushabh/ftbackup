@@ -41,9 +41,6 @@ const TicketFeatureSection = () => {
         fontWeight="bold"
         textAlign="center"
         mb={{xs: 2, md: 4 }}
-        sx={{
-          // fontSize: { xs: "24px", md: "32px" },
-        }}
       >
         FastTicket – Your Reliable Ticket Partner
       </Typography>
@@ -80,11 +77,7 @@ const TicketFeatureSection = () => {
             <Typography
               variant="body2"
               color="text.darker"
-              sx={
-                {
-                  // mt: 0.5,
-                }
-              }
+          
             >
               {feature.subtitle}
             </Typography>

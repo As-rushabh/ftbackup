@@ -12,11 +12,11 @@ const GifSection = () => {
       sx={{
         width: "100%",
         overflow: "hidden",
-        // display: "flex",
+      
         justifyContent: "center",
         alignItems: "center",
         display: { xs: "flex", md: "none" },
-        // bgcolor: "#000", // Optional: background color to match GIF
+      
         py: { xs: 2, md: 4 },
       }}
     >
@@ -27,8 +27,7 @@ const GifSection = () => {
         sx={{
           width: "100%",
           height: "auto",
-        //   maxHeight: "100vh", // Keeps max height to visible screen
-        //   objectFit: "cover",
+       
         }}
       />
     </Box>

@@ -1,5 +1,3 @@
-// NOTE: These FAQs are specifically for the FAQ page.
-
 import React, { useState } from "react";
 import {
   Accordion,
@@ -13,7 +11,7 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import { Padding } from "@mui/icons-material";
 
-// Split FAQs into two categories
+
 const faqData = {
   general: [
     {
@@ -169,9 +167,7 @@ const FAQpageSection = () => {
     <Container
       sx={{
         maxWidth: "lg",
-        // mx: "auto",
-        // py: 2,
-        // px: 0,
+       
         py: "0 !important"
       }}
     >
@@ -179,7 +175,7 @@ const FAQpageSection = () => {
         variant="h5"
         fontWeight="bold"
         textAlign="left"
-        // mb={3}
+     
         sx={{
           textDecoration: "underline",
           py: 2,

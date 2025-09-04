@@ -97,7 +97,7 @@ export default function Mainslider() {
       <Box sx={{ width: "100%", margin: "0 auto" }}>
         <Box className={styles.sliderWrapper}>
           <Swiper
-            modules={[Navigation, Keyboard, Pagination, Autoplay]} // ✅ Added Autoplay
+            modules={[Navigation, Keyboard, Pagination, Autoplay]}  
             keyboard={{ enabled: true }}
             autoplay={{
               delay: 2000,
@@ -105,7 +105,7 @@ export default function Mainslider() {
             }}
             spaceBetween={20}
             centeredSlides={true}
-            // loop={true}
+         
             pagination={{
               clickable: true,
               dynamicBullets: true,

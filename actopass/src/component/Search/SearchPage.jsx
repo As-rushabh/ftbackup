@@ -135,49 +135,12 @@ const SearchPage = () => {
                         </Typography>
                       </Tooltip>
 
-                      {/* <Tooltip title={location}>
-                        <Typography sx={styles.address}>
-                          <MdLocationOn size={16} style={{ marginRight: 4 }} />
-                          {location}
-                        </Typography>
-                      </Tooltip> */}
-
-                      {/* Commented location */}
-                      {/* <Typography
-                        component="div"
-                        variant="body2"
-                        sx={{
-                          ...styles.address,
-                          display: "flex",
-                          alignItems: "center",
-                          maxWidth: 220,
-                        }}
-                      >
-                        <Box sx={{ flexShrink: 0, mr: 0.5 }}>
-                          <MdLocationOn />
-                        </Box>
-                        <Box
-                          // component="span"
-                          variant="body1"
-                          sx={{
-                            overflow: "hidden",
-                            whiteSpace: "nowrap",
-                            textOverflow: "ellipsis",
-                            display: "block",
-                            flexGrow: 1,
-                            mb: "3px",
-                          }}
-                        >
-                          {location}
-                        </Box>
-                      </Typography> */}
+                  
 
                       
 
                       <Stack
-                        // direction="row"
-                        // alignItems="center"
-                        // justifyContent="space-between"
+                     
                         mt={{ xs: 0, md: 1 }}
                         sx={{
                           display: "flex",
@@ -192,10 +155,7 @@ const SearchPage = () => {
                           alignItems="center"
                           spacing={0.5}
                         >
-                          {/* <MdCurrencyRupee
-                                      fontSize="1rem"
-                                      color={theme.palette.primary.main}
-                                    /> */}
+                       
                           <Typography variant="body1" sx={styles.price}>
                             <b>Rs. {price}</b>
                           </Typography>
@@ -219,11 +179,8 @@ export default SearchPage;
 
 const styles = {
   gridItem: {
-    // border: "1px solid #eee",
-    borderRadius: "12px",
-    
+    borderRadius: "12px",    
     overflow: "hidden",
-    // marginTop: "16px",
     boxShadow: "0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)",
     transition: "transform 0.25s ease, box-shadow 0.25s ease",
     "&:hover": {
@@ -242,7 +199,6 @@ const styles = {
   cardMedia: {
     width: "100%",
     height: "auto",
-    // aspectRatio: "4 / 5",
     objectFit: "cover",
     borderBottom: "1px solid #eee",
   },
@@ -250,9 +206,7 @@ const styles = {
     padding: "12px 16px",
   },
   eventName: {
-    // fontSize: "1rem",
     fontWeight: 500,
-    // color: theme.palette.primary.main,
     display: "-webkit-box",
     WebkitLineClamp: 1,
     WebkitBoxOrient: "vertical",
@@ -260,7 +214,6 @@ const styles = {
     textOverflow: "ellipsis",
     cursor: "default",
     lineHeight: 1.4,
-    // mb: 1,
   },
   address: {
     display: "flex",
@@ -274,12 +227,10 @@ const styles = {
   },
   price: {
     fontWeight: 500,
-    // fontSize: "0.95rem",
     color: theme.palette.text.primary,
   },
   dateTime: {
     fontWeight: 500,
-    // fontSize: "0.85rem",
     color: theme.palette.text.primary,
   },
 };

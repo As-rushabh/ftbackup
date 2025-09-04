@@ -8,10 +8,9 @@ import {
   useTheme,
   Grid,
 } from "@mui/material";
-
 import React from "react";
 import { images } from "../../image";
-// import { green } from '@mui/material/colors';
+
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 
 export default function MarketingSection() {
@@ -68,59 +67,7 @@ export default function MarketingSection() {
           }}
         />
 
-        {/* <Box sx={{ my: 4, display: 'flex' }}>
-            <Box sx={{ backgroundColor: 'black', p: 2, width: '100%', borderRadius: '10px', display: 'flex' }}>
-                <Box sx={{ width: '50%', color: 'white', px: 2 }}>   
-                    <Typography variant='h5' sx={{ my: 2 }}>
-                        What Makes the Services Industry Different?
-                    </Typography>
-                    <Typography variant='body1'  sx={{ my: 2 }}>
-                        The services industry sets itself apart by delivering value
-                        through expertise, experiences, and customized solutions
-                        instead of tangible products. Its success hinges on
-                        customer satisfaction, trust, and seamless interactions.
-                        In today's world, performance marketing plays a crucial
-                        role in amplifying visibility and driving results, making
-                        service delivery more efficient and measurable.
-                    </Typography>
-                </Box>
 
-                <Box sx={{ width: '50%', backgroundColor: 'white', px: 4, borderRadius: '5px' }}>
-                    <Typography variant='h5' sx={{ my: 2 }}>
-                        What Makes the Services Industry Different?
-                    </Typography>
-                    <Typography variant='body1' sx={{ my: 2, pl: 2 }}>
-                        <ul sx={{ listStyleType: 'none' }}>
-                            <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-                                                        <li>
-                                Integrated document management
-                            </li>
-
-                        </ul>
-                    </Typography>
-                </Box>
-            </Box>
-        </Box> */}
 
         <Box sx={{ display: "flex", mt: 0, mb: 4 }}>
           <Box
@@ -130,7 +77,7 @@ export default function MarketingSection() {
               width: "100%",
               borderRadius: "10px",
               display: "flex",
-              flexDirection: { xs: "column", md: "row" }, // Column on mobile/tablet, row on desktop
+              flexDirection: { xs: "column", md: "row" },
             }}
           >
             <Box
@@ -138,7 +85,7 @@ export default function MarketingSection() {
                 width: { xs: "100%", md: "50%" },
                 color: "white",
                 px: 4,
-                mb: { xs: 3, md: 0 }, // Margin bottom on small screens
+                mb: { xs: 3, md: 0 }, 
               }}
             >
               <Typography variant="h6" sx={{ my: 2 }}>
@@ -291,12 +238,7 @@ export default function MarketingSection() {
               color: "#f5f5f5",
               textAlign: "center",
               fontWeight: 700,
-              // fontSize: {
-              //   xs: "40px",
-              //   sm: "60px",
-              //   md: "100px",
-              //   lg: "120px",
-              // },
+             
               lineHeight: 1.2,
               wordBreak: "break-word",
             }}

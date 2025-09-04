@@ -30,7 +30,7 @@ export function getCurrencySymbol(currencyCode) {
       currency: currencyCode,
     });
 
-    // Extracting the currency symbol from the formatted result
+
     const parts = formatter.formatToParts(1);
     const currencySymbol =
       parts.find((part) => part.type === "currency")?.value || currencyCode;
@@ -131,15 +131,15 @@ export function convertT12to24(time) {
  * @returns
  */
 export function convertT24to12(time) {
-  // Check correct time format and split into components
+
   time = time.toString().match(/^([01]\d|2[0-3])(:)([0-5]\d)(:[0-5]\d)?$/) || [
     time,
   ];
   if (time.length > 1) {
-    // If time format correct
-    time = time.slice(1); // Remove full string match value
-    time[5] = +Number(time[0]) < 12 ? ":AM" : ":PM"; // Set AM/PM
-    time[0] = +Number(time[0]) % 12 || 12; // Adjust hours
+
+    time = time.slice(1); 
+    time[5] = +Number(time[0]) < 12 ? ":AM" : ":PM"; 
+    time[0] = +Number(time[0]) % 12 || 12; 
   }
   let temp = time.join("");
   let [twlHour, twlMinute, twlAmPm] = temp.split(":");
@@ -587,7 +587,7 @@ export const countries = [
   { code: "ZM", label: "Zambia", phone: "260" },
   { code: "ZW", label: "Zimbabwe", phone: "263" },
 ];
-/////////////////////
+
 // Generates a unique transaction ID for the merchant
 export const generateUniqueKey = (mobileNumber, name, amount) => {
   const prefix = "MT";
@@ -621,7 +621,6 @@ export const generateCustomerUniqueId = (firstName, phoneNumber, eventName) => {
   return rawKey.substring(0, 30);
 };
 
-//
 // utils/cropImage.js
 export const createImage = (url) =>
   new Promise((resolve, reject) => {
@@ -656,7 +655,7 @@ const getCroppedImg = async (imageSrc, crop) => {
     canvas.toBlob((blob) => {
       const reader = new FileReader();
       reader.onloadend = () => {
-        resolve(reader.result); // base64
+        resolve(reader.result); 
       };
       reader.readAsDataURL(blob);
     }, "image/jpeg");

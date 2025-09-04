@@ -12,20 +12,19 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import styles from "../Navratri/PopupButton.module.css";
-import { images } from "../image"; // 👈 Add your playstore & appstore images here
+import { images } from "../image";
 
 export default function PopupButton({ heading, subheading }) {
   const [open, setOpen] = useState(false);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm")); // ✅ Detect Mobile
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm")); 
 
-  // Links
+
   const playStoreLink =
     "https://play.google.com/store/apps/details?id=com.actopass&pcampaignid=web_share";
   const appStoreLink =
     "https://apps.apple.com/in/app/fast-tickets/id6504971466";
 
-  // Detect platform for mobile button
   const getStoreLink = () => {
     const ua = navigator.userAgent || navigator.vendor || window.opera;
     if (/android/i.test(ua)) {
@@ -34,7 +33,6 @@ export default function PopupButton({ heading, subheading }) {
     if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
       return appStoreLink;
     }
-    // fallback → Play Store
     return playStoreLink;
   };
 
@@ -95,7 +93,7 @@ export default function PopupButton({ heading, subheading }) {
 
         <DialogContent dividers sx={{ textAlign: "center" }}>
           {isMobile ? (
-            // ✅ Mobile view → Single button
+     
             <Button
               variant="contained"
               color="primary"
@@ -112,7 +110,7 @@ export default function PopupButton({ heading, subheading }) {
               Get the App
             </Button>
           ) : (
-            // ✅ Desktop view → Two images side by side
+          
             <Box
               sx={{
                 display: "flex",

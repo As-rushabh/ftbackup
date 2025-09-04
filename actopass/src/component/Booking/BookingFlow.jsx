@@ -106,7 +106,6 @@ export default function BookingFlow() {
     eventMasterId,
   ]);
 
-  // Priority: location → redux
   const finalEventData = eventData || reduxEventData;
   const finalSelectedPass = selectedPass || reduxSelectedPass;
 
@@ -114,28 +113,22 @@ export default function BookingFlow() {
     return null;
   }
 
-  // const eventMasterId = eventData?.EventMasterid;
-
   const isSinglePass = selectedPass === "Single Day Pass";
   const isComboPass = selectedPass === "Combo Pass";
   const isSeasonPass = selectedPass === "Session Pass";
 
-  //  Get Venues - common to all passes
   const { data: venueData = [], isLoading: isVenuesLoading } =
     useGetListofVenuesQuery({
       eventMasterId: eventData?.EventMasterid,
       OrganizerLoginid: eventData?.OrganizerLoginid,
     });
 
-  //  Get Date & Time - only needed for Single Day & Combo
   const { data: dateTimeData = [], isLoading: isDateTimeLoading } =
     useGetEventsDateTimeQuery(
       selectedVenue && (isSinglePass || isComboPass)
         ? { eventMasterId: selectedVenue || eventData?.EventMasterid }
         : skipToken
     );
-
-  //  Ticket Types - only for Single Day Pass
 
   const { data: ticketTypeData = [], isLoading: isTicketTypeLoading } =
     useGetTicketTypeQuery(
@@ -155,14 +148,7 @@ export default function BookingFlow() {
     Mobile_LoginId,
     VisitorsTrackingId,
   } = useSelector((state) => state.tracking);
-  // ✅ Combo Qty - only for Combo Pass
-  // const {
-  //   data: ComboQtyData = [],
-  //   isLoading: isComboQtyLoading,
-  //   error,
-  // } = useGetComboQtyDetailsQuery(
-  //   isComboPass && eventData?.EventMasterid ? selectedVenue : skipToken
-  // );
+
   const {
     data: ComboQtyData = [],
     isLoading: isComboQtyLoading,
@@ -172,7 +158,7 @@ export default function BookingFlow() {
       ? selectedVenue || eventData?.EventMasterid
       : skipToken
   );
-  // ✅ Combo Type Details - only if Combo Pass and selection made
+
   const { data: comboTypeDetails, isLoading: isComboTypeLoading } =
     useGetComboTypeDetailsQuery(
       isComboPass && selectedVenue && selectedCombo?.TicketQty
@@ -183,7 +169,6 @@ export default function BookingFlow() {
         : skipToken
     );
 
-  // ✅ Session Type - only for Season Pass
   const { data: sessionTypeDetails, isLoading: isSessionTypeLoading } =
     useGetSessionTypeDetailsQuery(
       isSeasonPass && selectedVenue ? selectedVenue : skipToken
@@ -194,16 +179,6 @@ export default function BookingFlow() {
       (selectedVenue || eventData?.EventMasterid) ?? skipToken
     );
 
-  // useEffect(() => {
-  //   if (!selectedPass) return;
-  //   if (selectedPass === "Single Day Pass" && ticketTypeData) {
-  //     setSingleDayTicketData(ticketTypeData);
-  //   } else if (selectedPass === "Combo Pass" && comboTypeDetails) {
-  //     setComboPassTicketData(comboTypeDetails);
-  //   } else if (selectedPass === "Session Pass" && sessionTypeDetails) {
-  //     setSeasonPassTicketData(sessionTypeDetails);
-  //   }
-  // }, [selectedPass, ticketTypeData, comboTypeDetails, sessionTypeDetails]);
   useEffect(() => {
     if (!selectedPass) return;
 
@@ -261,28 +236,6 @@ export default function BookingFlow() {
       }))
     : [];
 
-  // const comboTicketData = comboPassTicketData.map((combo) => ({
-  //   name: combo.ComboName || combo.TicketType,
-  //   price: combo.Price,
-  //   available: combo.AvailableQty,
-  //   isSoldOut: combo.AvailableQty === 0,
-  //   TicketTypeid: combo.EventMaster_TicketTypeid,
-  //   comboTypeid: combo.EventMaster_ComoboTypeid,
-  //   quantity: combo.TicketQty,
-  // }));
-  // const sessionTicketData = rawTicketData.map((ticket) => ({
-  //   name: ticket.TypeName,
-  //   price: ticket.Price,
-  //   available: ticket.AvailableQty,
-  //   fastFilling: ticket.AvailableQty > 0 && ticket.AvailableQty <= 10,
-  //   isSoldOut: ticket.AvailableQty === 0,
-  //   TicketTypeid: ticket.EventMaster_TicketTypeid,
-  //   comboTypeid: 0,
-  //   quantity: 1,
-  // }));
-
-  // const allTickets = [...sessionTicketData, ...comboTicketData, ...ticketData];
-
   const totalTickets = useMemo(
     () => Object.values(selectedTickets).reduce((sum, qty) => sum + qty, 0),
     [selectedTickets]
@@ -297,28 +250,6 @@ export default function BookingFlow() {
     [selectedTickets, ticketData]
   );
 
-  // useEffect(() => {
-  //   if (
-  //     venueData.length > 0 &&
-  //     venueData[0].SubDetails?.length > 0 &&
-  //     !selectedVenue
-  //   ) {
-  //     setSelectedVenue(venueData[0].SubDetails[0].EventMasterid);
-  //   }
-  // }, [venueData, selectedVenue]);
-  // useEffect(() => {
-  //   if (!isVenuesLoading && venueData?.length > 0 && !selectedVenue) {
-  //     const cityWithVenues = venueData.find(
-  //       (city) => city.SubDetails?.length > 0
-  //     );
-  //     if (cityWithVenues) {
-  //       const firstVenue = cityWithVenues.SubDetails[0];
-  //       setSelectedVenue(firstVenue.EventMasterid);
-  //       setSelectedDate("");
-  //       setSelectedTime("");
-  //     }
-  //   }
-  // }, [isVenuesLoading, venueData]);
   useEffect(() => {
     if (!isVenuesLoading && venueData?.length > 0 && !selectedVenue) {
       const cityWithVenues = venueData.find(
@@ -389,10 +320,10 @@ export default function BookingFlow() {
 
   const isStepValid = () => {
     switch (activeStep) {
-      case 0: // Step 1: Venue or Pass Selection
+      case 0:
         return !!selectedPass && !!selectedVenue;
 
-      case 1: // Step 2: Date & Time Selection
+      case 1: 
         if (selectedPass === "Single Day Pass") {
           return selectedDates.length === 1 && !!selectedTime;
         } else if (selectedPass === "Combo Pass") {
@@ -403,7 +334,7 @@ export default function BookingFlow() {
           return selectedDates.length > 0;
         }
         return false;
-      case 2: // Step 3: Ticket Selection
+      case 2:
         return totalTickets > 0;
       default:
         return false;
@@ -449,7 +380,7 @@ export default function BookingFlow() {
       passType: selectedPass,
       OrganizerLoginId: eventData?.OrganizerLoginid || 0,
       TotalTicketQty: totalTickets,
-      // BookingDate: formatToISO(selectedDate || selectedDates[0], selectedTime),
+   
       BookingDate:
         selectedPass === "Combo Pass"
           ? selectedDates
@@ -479,8 +410,7 @@ export default function BookingFlow() {
         .filter(Boolean),
 
       ticketPrice: totalAmount,
-      // bookingFee: 41.22,
-      // total: totalAmount + 41.22,
+
       total: totalAmount,
       ticketType: Object.keys(selectedTickets).join(", "),
       ticketQty: totalTickets,
@@ -491,9 +421,7 @@ export default function BookingFlow() {
           ?.find((v) => v.EventMasterid === selectedVenue)?.EventAddress ||
         "N/A",
 
-      // date: selectedDates.length > 1 ? selectedDates.join(", ") : selectedDate,
-      // time: selectedTime,
-      //  aa line replace karo
+    
       date:
         selectedTimeSlot.date ??
         (selectedDates.length > 1 ? selectedDates.join(", ") : selectedDate),
@@ -523,7 +451,6 @@ export default function BookingFlow() {
       RozarPayDetails: eventData?.RozarPayDetails,
     };
     const eventMasterId = selectedVenue;
-    // dispatch(setBookingData(bookingData));
 
     if (eventMasterId) {
       dispatch(setBookingData(bookingData));
@@ -531,7 +458,6 @@ export default function BookingFlow() {
         state: { eventMasterId, bookingData },
       });
 
-      // Reset states after navigation
       setTimeout(() => {
         setSelectedVenue("");
         setSelectedDate("");
@@ -565,54 +491,7 @@ export default function BookingFlow() {
     setOpen(false);
   };
 
-  // const toggleDateSelection = (date) => {
-  //   const isSelected = selectedDates.includes(date);
 
-  //   if (selectedPass === "Single Day Pass") {
-  //     setSelectedDates([date]);
-  //     setSelectedDate(date);
-  //     return;
-  //   }
-
-  //   // Combo Pass logic
-  //   const limit = selectedCombo?.TicketQty || 1;
-
-  //   if (isSelected) {
-  //     setSelectedDates((prev) => prev.filter((d) => d !== date));
-  //   } else if (selectedDates.length < limit) {
-  //     setSelectedDates((prev) => [...prev, date]);
-  //   }
-  // };
-  // const toggleDateSelection = (date) => {
-  //   const isSelected = selectedDates.includes(date);
-
-  //   // Handle Single Day Pass
-  //   if (selectedPass === "Single Day Pass") {
-  //     setSelectedDates([date]);
-  //     setSelectedDate(date);
-  //     return;
-  //   }
-
-  //   // Handle Combo Pass
-  //   if (selectedPass === "Combo Pass" && selectedCombo) {
-  //     const limit = selectedCombo?.TicketQty || 1;
-
-  //     if (isSelected) {
-  //       setSelectedDates((prev) => prev.filter((d) => d !== date));
-  //     } else if (selectedDates.length < limit) {
-  //       setSelectedDates((prev) => [...prev, date]);
-  //     }
-  //     return;
-  //   }
-
-  //   // Handle Season Pass
-  //   if (!selectedPass || selectedPass === "Season Pass") {
-  //     if (eventData?.EventStartDate) {
-  //       setSelectedDates([eventData.EventStartDate]);
-  //       setSelectedDate(eventData.EventStartDate);
-  //     }
-  //   }
-  // };
   useEffect(() => {
     if (selectedPass === "Combo Pass" && selectedCombo?.TicketQty) {
       const limit = selectedCombo.TicketQty;
@@ -627,14 +506,14 @@ export default function BookingFlow() {
 
     const limit = selectedCombo?.TicketQty || 1;
 
-    //  Single Day Pass
+
     if (selectedPass === "Single Day Pass") {
       setSelectedDates([date]);
       setSelectedDate(date);
       return;
     }
 
-    //  Combo Pass logic
+
     if (selectedPass === "Combo Pass" && selectedCombo) {
       if (isSelected) {
         setSelectedDates((prev) => prev.filter((d) => d !== date));
@@ -651,7 +530,7 @@ export default function BookingFlow() {
       return;
     }
 
-    //  Season Pass fallback
+
     if (!selectedPass || selectedPass === "Season Pass") {
       if (eventData?.EventStartDate) {
         setSelectedDates([eventData.EventStartDate]);
@@ -675,58 +554,6 @@ export default function BookingFlow() {
       // validation failed, do not close dialog
     }
   };
-
-  // useEffect(() => {
-  //   if (
-  //     !(selectedVenue || eventData?.EventMasterid) ||
-  //     !eventData?.OrganizerLoginid
-  //   )
-  //     return;
-
-  //   const commonPayload = {
-  //     EventMasterId: selectedVenue || eventData?.EventMasterid || 0,
-  //     DeviceUniqueId,
-  //     DeviceType,
-  //     IpAddress,
-  //     Mobile_LoginId,
-  //     OrganizerLoginId: eventData?.OrganizerLoginid || 0,
-  //     IsFinalBooking: false,
-  //     IsClickOnEvent: false,
-  //     IsClickOnVenues: false,
-  //     IsClickOnDateTime: false,
-  //     IsClickOnTicketType: false,
-  //     UpdateTrackingIds: "",
-  //   };
-
-  //   let stepSpecificPayload = { ...commonPayload };
-
-  //   if (activeStep === 0) {
-  //     stepSpecificPayload.IsClickOnVenues = true;
-  //   } else if (activeStep === 1) {
-  //     stepSpecificPayload.IsClickOnDateTime = true;
-  //     stepSpecificPayload.UpdateTrackingIds =
-  //       eventData.EventMasterId == selectedVenue
-  //         ? ""
-  //         : `${eventData?.EventMasterid},${selectedVenue}`;
-  //   } else if (activeStep === 2) {
-  //     stepSpecificPayload.IsClickOnTicketType = true;
-  //     stepSpecificPayload.IsClickOnDateTime = true;
-  //     stepSpecificPayload.UpdateTrackingIds =
-  //       eventData.EventMasterId == selectedVenue
-  //         ? ""
-  //         : `${eventData?.EventMasterid},${selectedVenue}`;
-  //   }
-
-  //   trackVisitor(stepSpecificPayload);
-  // }, [
-  //   activeStep,
-  //   selectedVenue,
-  //   eventData,
-  //   DeviceUniqueId,
-  //   DeviceType,
-  //   IpAddress,
-  //   Mobile_LoginId,
-  // ]);
 
   useEffect(() => {
     if (
@@ -757,7 +584,6 @@ export default function BookingFlow() {
       Details: [],
     };
 
-    // Step-based tracking flags
     const stepSpecificPayload = { ...commonPayload };
 
     if (activeStep === 0) {
@@ -791,9 +617,6 @@ export default function BookingFlow() {
     VisitorsTrackingId,
   ]);
 
-  // const selectedVenueData = venueData
-  //   ?.flatMap((city) => city.SubDetails || [])
-  //   ?.find((event) => event.EventMasterid === selectedVenue);
 
   const selectedVenueData = useMemo(() => {
     return venueData
@@ -1045,7 +868,7 @@ export default function BookingFlow() {
                 justifyContent: "center",
               },
               ".MuiStepConnector-root": {
-                top: 20, // align connector with center of icon (adjust as needed)
+                top: 20,
               },
               ".MuiStepLabel-label": {
                 fontWeight: 600,
@@ -1138,7 +961,7 @@ export default function BookingFlow() {
           {/*  */}
           <Box
             sx={{
-              position: { xs: "fixed", sm: "static" }, // Fixed only on mobile
+              position: { xs: "fixed", sm: "static" }, 
               bottom: { xs: 0, sm: "auto" },
               left: { xs: 0, sm: "auto" },
               width: { xs: "100%", sm: "auto" },
@@ -1245,7 +1068,7 @@ export default function BookingFlow() {
                     m={{
                       xs: "16px auto 16px auto",
                       sm: 0,
-                      // md: "16px auto 16px auto",
+                
                     }}
                     sx={{
                       textAlign: { xs: "center", md: "center" },

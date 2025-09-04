@@ -8,7 +8,6 @@ import {
   useMediaQuery,
 } from "@mui/material";
 
-import { images } from "../../image";
 
 export default function VenueLeft({
   title,
@@ -47,13 +46,7 @@ export default function VenueLeft({
           <Typography variant="body1" sx={{ mb: 2, color: "#555" }}>
             {description}
           </Typography>
-          {/* <Typography variant="body1" sx={{ mb: 2, color: '#555' }}>
-                <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem' }}>
-                    {(listItems || []).map((item, index) => (
-                        <li key={index}>{item}</li>
-                    ))}
-                </ul>
-            </Typography> */}
+ 
           <Box
                       component="ul"
                       sx={{
@@ -77,7 +70,7 @@ export default function VenueLeft({
                     </Box>
           <Button
             variant="outlined"
-            href="https://wa.me/919898953581" // replace with your number (country code + number, no spaces or + sign)
+            href="https://wa.me/919898953581" 
             target="_blank"
           >
             {buttonText}
@@ -89,7 +82,7 @@ export default function VenueLeft({
           sx={{
             width: { xs: "100%", md: "45%" },
             textAlign: isMobile ? "center" : "right",
-            mt: isMobile ? 2 : 0, // optional spacing below text only for mobile
+            mt: isMobile ? 2 : 0, 
           }}
         >
           <Box

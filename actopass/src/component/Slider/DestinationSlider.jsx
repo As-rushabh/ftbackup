@@ -10,7 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { images } from "../image";
 import { setCity } from "../../Redux/Slice/citySlice";
-// const place1 = "Experience the Joy of Festivals No Matter Where You Are";
+
 const place1 = "Feel the Joy of Festivals Wherever You Are";
 const place2 = "Festive Vibes, Anytime,";
 const place3 = "Anywhere";
@@ -118,7 +118,7 @@ const DestinationSlider = () => {
                 nextEl: nextRef.current,
               }}
               onBeforeInit={(swiper) => {
-                // Assign refs to swiper navigation
+          
                 swiper.params.navigation.prevEl = prevRef.current;
                 swiper.params.navigation.nextEl = nextRef.current;
               }}
@@ -128,7 +128,7 @@ const DestinationSlider = () => {
               }}
               loop={true}
               spaceBetween={20}
-              // slidesPerView={3}
+           
               breakpoints={{
                 0: { slidesPerView: 2 },
                 600: { slidesPerView: 3 },

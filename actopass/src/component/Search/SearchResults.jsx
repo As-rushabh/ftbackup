@@ -27,7 +27,7 @@ import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useSearchEventsAndCitiesQuery } from "../../Redux/Apislice/Search";
 
-// Mobile-optimized SearchBox component
+
 export default function SearchBox({ navigate, onClose }) {
   const [keyword, setKeyword] = useState("");
   const [showResults, setShowResults] = useState(false);
@@ -39,12 +39,12 @@ export default function SearchBox({ navigate, onClose }) {
   const inputRef = useRef(null);
 
   useEffect(() => {
-    // Focus input when component mounts
+
     setTimeout(() => {
       if (inputRef.current) {
         inputRef.current.focus();
 
-        // For mobile devices, ensure virtual keyboard appears
+
         if (isMobile) {
           inputRef.current.scrollIntoView({
             behavior: "smooth",
@@ -55,7 +55,7 @@ export default function SearchBox({ navigate, onClose }) {
     }, 100);
   }, []);
 
-  // API Call
+
   const { data, isLoading } = useSearchEventsAndCitiesQuery(
     {
       pageIndex: 1,
@@ -112,14 +112,12 @@ export default function SearchBox({ navigate, onClose }) {
     if (onClose) onClose();
   };
 
-  // Calculate appropriate number of columns based on screen size
   const getGridColumns = () => {
     if (isMobile) return 2;
     if (isTablet) return 3;
     return 4;
   };
 
-  // Calculate items to show based on screen size
   const itemsToShow = () => {
     if (isMobile) return 4;
     if (isTablet) return 6;
@@ -393,7 +391,6 @@ export default function SearchBox({ navigate, onClose }) {
   );
 }
 
-// Updated Drawer implementation for better mobile experience
 export function SearchDrawer({ searchOpen, setSearchOpen, navigate }) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
@@ -407,7 +404,7 @@ export function SearchDrawer({ searchOpen, setSearchOpen, navigate }) {
       disableSwipeToOpen={false}
       swipeAreaWidth={0}
       ModalProps={{
-        keepMounted: true, // Better mobile performance
+        keepMounted: true, 
       }}
       PaperProps={{
         sx: {
@@ -422,7 +419,6 @@ export function SearchDrawer({ searchOpen, setSearchOpen, navigate }) {
   );
 }
 
-// Updated IconButton implementation
 export function SearchButton({ setSearchOpen }) {
   return (
     <IconButton

@@ -16,7 +16,7 @@ export default function LogoCenter() {
               variant={isXs ? "h6" : "h5"}
               fontWeight="bold"
               gutterBottom
-              // sx={{ fontSize: { xs: "24px", md: "32px" } }}
+           
             >
               Welcome!!
             </Typography>

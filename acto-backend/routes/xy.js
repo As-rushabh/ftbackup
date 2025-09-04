@@ -13,15 +13,13 @@ router.post("/verify-and-finalize", async (req, res) => {
     let status = "FAILED";
     let paymentAmount = 0;
 
-    // Check if it's Razorpay by checking if it exists in local orders file
     const orders = readOrders();
     const order = orders.find((o) => o.payment_id === transactionId);
 
     if (order) {
       status = order.status === "paid" ? "COMPLETED" : "FAILED";
-      paymentAmount = order.amount / 100; // Convert from paise to ₹
+      paymentAmount = order.amount / 100; 
     } else {
-      // Fallback to PhonePe verification
       const verifyUrl = `${process.env.PHONE_PE_VERIFY_URL}/${process.env.MERCHANT_ID}/${transactionId}`;
       const urlPath = `/pg/v1/status/${process.env.MERCHANT_ID}/${transactionId}`;
 
@@ -47,7 +45,7 @@ router.post("/verify-and-finalize", async (req, res) => {
     }
 
     if (status === "COMPLETED") {
-      // Use existing ticket generation logic
+     
       const {
         bookingData,
         discountPayload,
@@ -60,14 +58,12 @@ router.post("/verify-and-finalize", async (req, res) => {
         Mobile_LoginId,
       } = savedData;
 
-      // ... (rest of your existing logic for generating ticket)
-      // Just reuse what you've already written for PhonePe – it's working
-
+    
       delete global.tempStore[transactionId];
       return res.json({
         success: true,
         message: "Payment and booking verified successfully.",
-        // include result, tracking etc.
+   
       });
     } else {
       return res

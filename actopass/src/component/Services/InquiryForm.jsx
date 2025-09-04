@@ -167,7 +167,7 @@ export default function InquiryForm() {
               color: "#fff",
               px: 2,
               py: 0.5,
-              // fontWeight: 600,
+        
               fontSize: "1rem",
             }}
           >

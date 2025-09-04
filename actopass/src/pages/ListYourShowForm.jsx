@@ -126,14 +126,10 @@ export default function ListYourShowForm() {
           ),
           sx: {
             borderRadius: "8px",
-            // backgroundColor: "rgba(0,0,0,0.1)",
+           
           },
         }}
-        InputLabelProps={
-          {
-            // sx: { color: theme.palette.text.primary },
-          }
-        }
+      
       />
     </Grid>
   );
@@ -155,8 +151,7 @@ export default function ListYourShowForm() {
             </InputAdornment>
           }
           sx={{
-            borderRadius: "8px",
-            // backgroundColor: "rgba(0,0,0,0.1)",
+            borderRadius: "8px",      
           }}
         >
           {options.map((option) => (

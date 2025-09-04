@@ -77,49 +77,7 @@ export default function EventCard({ data }) {
             </Typography>
           </Tooltip>
 
-          {/* <Tooltip title={location}>
-            <Typography variant="body2" sx={styles.address}>
-              <MdLocationOn style={{ marginRight: 4 }} />
-              {location}
-            </Typography>
-          </Tooltip> */}
-
-          {/* Commented location */}
-          {/* <Tooltip title={location}>
-            <Typography
-              variant="body2"
-              component="div"
-              sx={{
-                ...styles.address,
-                display: "flex",
-                alignItems: "center",
-                // maxWidth: 220,
-                gap: 1,
-              }}
-            >
-              <Box sx={{ flexShrink: 0 }}>
-                <MdLocationOn />
-              </Box>
-              <Box
-
-                sx={{
-                  overflow: "hidden",
-                  whiteSpace: "nowrap",
-                  textOverflow: "ellipsis",
-                  display: "block",
-                  flexGrow: 1,
-                  mb: "3px",
-                }}
-              >
-                {location}
-              </Box>
-            </Typography>
-          </Tooltip> */}
-
           <Stack
-            // direction="row"
-            // alignItems="center"
-            // justifyContent="space-between"
             mt={{ xs: 0, md: 1 }}
             sx={{
               display: "flex",
@@ -130,10 +88,7 @@ export default function EventCard({ data }) {
             }}
           >
             <Stack direction="row" alignItems="center" spacing={0.5}>
-              {/* <MdCurrencyRupee
-                fontSize="1rem"
-                color={theme.palette.primary.main}
-              /> */}
+           
               <Typography variant="body1" sx={styles.price}>
                 <b>Rs. {formattedPrice}</b>
               </Typography>
@@ -151,10 +106,7 @@ export default function EventCard({ data }) {
 
 const styles = {
   gridItem: {
-    // border: "1px solid #eee",
     borderRadius: "12px",
-    // overflow: "hidden",
-    // marginTop: "16px",
     boxShadow: "0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)",
     transition: "transform 0.25s ease, box-shadow 0.25s ease",
     "&:hover": {
@@ -174,17 +126,11 @@ const styles = {
   cardMedia: {
     width: "100%",
     height: "auto",
-    // aspectRatio: "4 / 5",
     objectFit: "cover",
     borderBottom: "1px solid #eee",
   },
-  // cardContent: {
-  //   padding: "12px 16px",
-  // },
   eventName: {
-    // fontSize: "1rem",
     fontWeight: 500,
-    // color: theme.palette.primary.main,
     display: "-webkit-box",
     WebkitLineClamp: 1,
     WebkitBoxOrient: "vertical",
@@ -198,7 +144,6 @@ const styles = {
     display: "flex",
     alignItems: "center",
     color: theme.palette.text.secondary,
-    // fontSize: "0.85rem",
     mb: 1,
     "@media (max-width:899px)": {
       display: "none",
@@ -206,12 +151,10 @@ const styles = {
   },
   price: {
     fontWeight: 500,
-    // fontSize: "0.95rem",
     color: theme.palette.text.primary,
   },
   dateTime: {
     fontWeight: 500,
-    // fontSize: "0.85rem",
     color: theme.palette.text.primary,
   },
 };

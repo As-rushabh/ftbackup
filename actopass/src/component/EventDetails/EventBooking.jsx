@@ -24,17 +24,15 @@ export default function EventBooking({
     <Paper
       elevation={1}
       sx={{
-        borderRadius: "16px",
-        // p: 2,
-        // maxWidth: 600,
+        borderRadius: "16px",   
         mx: "auto",
         boxShadow: "none"
-        // border: "1px solid  #ddd",
+       
       }}
     >
       <Stack spacing={1}>
         <Stack direction="row" spacing={1} alignItems="center">
-          {/* <CalendarMonth fontSize="small" sx={{ color: "#942FFA" }} /> */}
+        
           <Typography>
             {EventDaysType === "single" || !EventEndDate
               ? EventStartDate
@@ -104,45 +102,6 @@ export default function EventBooking({
           <Typography>{EventAddress}</Typography>
         </Stack>
       </Stack>
-
-      {/* <Box
-        mt={2}
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <Box>
-          <Typography mb={0} color="#999999">
-            Starting From
-          </Typography>
-
-          <Typography mb={0} variant="h6" sx={{ lineHeight: 1 }}>
-            ₹{Eventmaster?.MinumPrice || 0}
-          </Typography>
-          <Typography
-            fontWeight={600}
-            color="#3bb83b"
-            sx={{ fontSize: "14px" }}
-          >
-            Per person
-          </Typography>
-        </Box>
-        <Button
-          variant="contained"
-          size="large"
-          onClick={() => onBookNowClick(BookingOptions)}
-          sx={{
-            backgroundColor: "#942FFA",
-            "&:hover": {
-              backgroundColor: "#7c27d3",
-            },
-          }}
-        >
-          Book Now
-        </Button>
-      </Box> */}
     </Paper>
   );
 }

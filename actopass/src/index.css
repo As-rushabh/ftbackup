@@ -5,30 +5,16 @@
   padding: 0;
   box-sizing: border-box;
 }
-
-/* .MuiChip-icon{
-  margin-left: 0px !important;
-} */
-
-/*  */
-
-/* Event Booking page CSS */
-
 .asSvgIcons svg {
   fill: #942ffa;
 }
-
-/*  */
 .custom-card-content:last-child {
   padding-bottom: 15px !important; 
 }
-/*  */
-
 .asContainreFluid {
   margin-top: 48px;
 }
 
-/*  */
 
 .assection {
   padding-bottom: 50px;

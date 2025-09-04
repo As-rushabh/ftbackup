@@ -41,13 +41,7 @@ export default function CouponDrawer({
   const [expandedCoupons, setExpandedCoupons] = useState({});
   const [triggerSingleDiscount] = useLazyGetSingleDiscountQuery();
 
-  // const handleCodeApply = () => {
-  //   const trimmedCode = codeInput.trim();
-  //   if (!trimmedCode) return;
-  //   onApplyCouponCode(trimmedCode);
-  //   setCodeInput("");
-  // };
-  // Manual input apply
+
   const handleCodeApply = async () => {
     const trimmedCode = codeInput.trim();
     if (!trimmedCode) return;
@@ -57,13 +51,13 @@ export default function CouponDrawer({
     );
 
     if (matchedCoupon) {
-      // Local coupon
+ 
       onSelectCoupon(matchedCoupon);
       setAppliedCoupon(matchedCoupon);
       enqueueSnackbar("Coupon applied successfully", { variant: "success" });
       onClose();
     } else {
-      // Hidden / backend coupon
+    
       try {
         const result = await triggerSingleDiscount({
           eventMasterId,
@@ -96,7 +90,7 @@ export default function CouponDrawer({
     setCodeInput("");
   };
 
-  // Select from list (no API call)
+
   const handleCouponSelect = (coupon) => {
     if (coupon.Applicable === "Yes") {
       onSelectCoupon(coupon);
@@ -347,10 +341,7 @@ export default function CouponDrawer({
                                 : theme.palette.action.disabledBackground,
                           },
                         }}
-                        // onClick={() => {
-                        //   if (coupon.Applicable === "Yes")
-                        //     onSelectCoupon(coupon);
-                        // }}
+                
                         onClick={() => handleCouponSelect(coupon)}
                       >
                         {appliedCoupon?.DisCountCode === coupon.DisCountCode
