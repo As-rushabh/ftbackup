@@ -270,7 +270,7 @@ export default function Layout() {
                     )}
                   </IconButton>
 
-                  <Tooltip title={user?.FullName || "Hi Guest"} arrow>
+                  <Tooltip title={user?.FullName} arrow>
                     <Typography
                       variant="body2"
                       noWrap
@@ -282,7 +282,7 @@ export default function Layout() {
                         whiteSpace: "nowrap",
                       }}
                     >
-                      {user?.FullName || "Hi Guest"}
+                      {user?.FullName}
                     </Typography>
                   </Tooltip>
                 </Box>
