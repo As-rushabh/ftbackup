@@ -67,8 +67,6 @@ export default function MarketingSection() {
           }}
         />
 
-
-
         <Box sx={{ display: "flex", mt: 0, mb: 4 }}>
           <Box
             sx={{
@@ -85,7 +83,7 @@ export default function MarketingSection() {
                 width: { xs: "100%", md: "50%" },
                 color: "white",
                 px: 4,
-                mb: { xs: 3, md: 0 }, 
+                mb: { xs: 3, md: 0 },
               }}
             >
               <Typography variant="h6" sx={{ my: 2 }}>
@@ -163,10 +161,12 @@ export default function MarketingSection() {
           >
             <img
               src={images.pageview}
-              width={90}
-              height={90}
+              width="90"
+              height="90"
               alt="Page Views"
+              loading="lazy"
             />
+
             <Typography variant="body1" sx={{ color: "#c1c1c1", mt: 1 }}>
               Page views per month
             </Typography>
@@ -193,6 +193,7 @@ export default function MarketingSection() {
               width={90}
               height={90}
               alt="Visits"
+              loading="lazy"
             />
             <Typography variant="body1" sx={{ color: "#c1c1c1", mt: 1 }}>
               Visits per month
@@ -220,6 +221,7 @@ export default function MarketingSection() {
               width={90}
               height={90}
               alt="Registered Users"
+              loading="lazy"
             />
             <Typography variant="body1" sx={{ color: "#c1c1c1", mt: 1 }}>
               Registered users
@@ -238,7 +240,7 @@ export default function MarketingSection() {
               color: "#f5f5f5",
               textAlign: "center",
               fontWeight: 700,
-             
+
               lineHeight: 1.2,
               wordBreak: "break-word",
             }}

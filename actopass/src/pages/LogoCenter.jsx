@@ -16,7 +16,6 @@ export default function LogoCenter() {
               variant={isXs ? "h6" : "h5"}
               fontWeight="bold"
               gutterBottom
-           
             >
               Welcome!!
             </Typography>
@@ -67,7 +66,12 @@ export default function LogoCenter() {
                   py: { xs: 2, md: 3 },
                 }}
               >
-                <img src={images.logocenter} alt="Google Play" width={"100%"} />
+                <img
+                  src={images.logocenter}
+                  alt="Google Play"
+                  width={"100%"}
+                  loading="lazy"
+                />
               </Box>
             </Grid>
 
@@ -83,7 +87,12 @@ export default function LogoCenter() {
                   py: { xs: 2, md: 3 },
                 }}
               >
-                <img src={images.logocenter1} alt="App Store" width={"100%"} />
+                <img
+                  src={images.logocenter1}
+                  alt="App Store"
+                  width={"100%"}
+                  loading="lazy"
+                />
               </Box>
             </Grid>
           </Grid>
@@ -154,7 +163,12 @@ export default function LogoCenter() {
                   py: { xs: 2, md: 3 },
                 }}
               >
-                <img src={images.logocenter3} alt="App Store" width={"100%"} />
+                <img
+                  src={images.logocenter3}
+                  alt="App Store"
+                  width={"100%"}
+                  loading="lazy"
+                />
               </Box>
             </Grid>
             <Grid size={{ xs: 12, sm: 4, md: 4 }}>
@@ -169,7 +183,12 @@ export default function LogoCenter() {
                   py: { xs: 2, md: 3 },
                 }}
               >
-                <img src={images.logocenter4} alt="App Store" width={"100%"} />
+                <img
+                  src={images.logocenter4}
+                  alt="App Store"
+                  width={"100%"}
+                  loading="lazy"
+                />
               </Box>
             </Grid>
           </Grid>
@@ -251,6 +270,7 @@ export default function LogoCenter() {
                   src={images.logocenter5}
                   alt="Google Play"
                   width={"100%"}
+                  loading="lazy"
                 />
               </Box>
             </Grid>
@@ -266,7 +286,12 @@ export default function LogoCenter() {
                   py: { xs: 2, md: 3 },
                 }}
               >
-                <img src={images.logocenter6} alt="App Store" width={"100%"} />
+                <img
+                  src={images.logocenter6}
+                  alt="App Store"
+                  width={"100%"}
+                  loading="lazy"
+                />
               </Box>
             </Grid>
           </Grid>
@@ -338,7 +363,12 @@ export default function LogoCenter() {
                   py: { xs: 2, md: 3 },
                 }}
               >
-                <img src={images.logocenter8} alt="App Store" width={"100%"} />
+                <img
+                  src={images.logocenter8}
+                  alt="App Store"
+                  width={"100%"}
+                  loading="lazy"
+                />
               </Box>
             </Grid>
             <Grid size={{ xs: 12, sm: 4, md: 4 }}>
@@ -353,7 +383,12 @@ export default function LogoCenter() {
                   py: { xs: 2, md: 3 },
                 }}
               >
-                <img src={images.logocenter9} alt="App Store" width={"100%"} />
+                <img
+                  src={images.logocenter9}
+                  alt="App Store"
+                  width={"100%"}
+                  loading="lazy"
+                />
               </Box>
             </Grid>
           </Grid>
@@ -399,6 +434,7 @@ export default function LogoCenter() {
                   src={images.logocenter10}
                   alt="Google Play"
                   width={"100%"}
+                  loading="lazy"
                 />
               </Box>
             </Grid>
@@ -414,7 +450,12 @@ export default function LogoCenter() {
                   py: { xs: 2, md: 3 },
                 }}
               >
-                <img src={images.logocenter11} alt="App Store" width={"100%"} />
+                <img
+                  src={images.logocenter11}
+                  alt="App Store"
+                  width={"100%"}
+                  loading="lazy"
+                />
               </Box>
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
@@ -429,7 +470,12 @@ export default function LogoCenter() {
                   py: { xs: 3, md: 3 },
                 }}
               >
-                <img src={images.logocenter12} alt="App Store" width={"100%"} />
+                <img
+                  src={images.logocenter12}
+                  alt="App Store"
+                  width={"100%"}
+                  loading="lazy"
+                />
               </Box>
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
@@ -445,7 +491,12 @@ export default function LogoCenter() {
                   pb: 3,
                 }}
               >
-                <img src={images.logocenter13} alt="App Store" width={"100%"} />
+                <img
+                  src={images.logocenter13}
+                  alt="App Store"
+                  width={"100%"}
+                  loading="lazy"
+                />
               </Box>
             </Grid>
           </Grid>
@@ -464,8 +515,7 @@ export default function LogoCenter() {
               fontWeight="bold"
               gutterBottom
             >
-              FastTicket Main logo: Wrong
-              Placement on banners and flyers
+              FastTicket Main logo: Wrong Placement on banners and flyers
             </Typography>
             <Typography variant="body1" gutterBottom>
               avoid over crowding the space beside our logo and make sure it
@@ -496,6 +546,7 @@ export default function LogoCenter() {
                   src={images.logocenter14}
                   alt="Google Play"
                   width={"100%"}
+                  loading="lazy"
                 />
               </Box>
             </Grid>

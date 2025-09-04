@@ -1,4 +1,12 @@
-import { Box, Typography, Grid, Divider, Container, useTheme, useMediaQuery } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Grid,
+  Divider,
+  Container,
+  useTheme,
+  useMediaQuery,
+} from "@mui/material";
 import { images } from "../image";
 
 const FounderSection = () => {
@@ -51,6 +59,9 @@ const FounderSection = () => {
                   objectFit: "cover",
                   borderRadius: "16px",
                 }}
+                width="100%"
+                height="auto"
+                loading="lazy"
               />
             </Box>
           </Grid>
@@ -90,6 +101,9 @@ const FounderSection = () => {
                   maxWidth: "100%",
                   height: "auto",
                 }}
+                width="300"
+                height="150"
+                loading="lazy"
               />
             </Box>
           </Grid>

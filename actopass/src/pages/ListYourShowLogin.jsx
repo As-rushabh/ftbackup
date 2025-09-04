@@ -214,7 +214,7 @@ export default function ListYourShowLogin() {
         alignItems="center"
         size={{ xs: 12, md: 6 }}
         sx={{
-          position: "relative", 
+          position: "relative",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -223,7 +223,7 @@ export default function ListYourShowLogin() {
           backgroundPosition: "center",
           px: { xs: 4, md: 2 },
           py: { xs: 8, md: 4 },
-          overflow: "hidden", 
+          overflow: "hidden",
           "&::before": {
             content: '""',
             position: "absolute",
@@ -242,13 +242,18 @@ export default function ListYourShowLogin() {
             p: { xs: 3, sm: 5 },
             width: { xs: "100%", sm: 400 },
             borderRadius: 4,
-            textAlign: "center",           
-            zIndex: 2,        
+            textAlign: "center",
+            zIndex: 2,
             boxShadow: `0px 8px 24px ${theme.palette.primary.light}50`,
           }}
         >
           <Box mb={2}>
-            <img src={images.logo} alt="FastTicket" style={{ maxWidth: 120 }} />
+            <img
+              src={images.logo}
+              alt="FastTicket"
+              style={{ maxWidth: 120 }}
+              loading="lazy"
+            />
           </Box>
 
           <Typography variant="h6" fontWeight="bold" mb={3}>

@@ -191,10 +191,7 @@ const EventDynamicForm = ({
 
             <Grid container spacing={3}>
               {questions.map((q) => (
-                <Grid                 
-                  size={{ xs: 12, md: 6 }}
-                  key={q.EventMaster_Questionid}
-                >
+                <Grid size={{ xs: 12, md: 6 }} key={q.EventMaster_Questionid}>
                   <FormControl
                     fullWidth
                     required={q.RequiredOrNot}
@@ -427,31 +424,6 @@ const EventDynamicForm = ({
                           </Box>
                         )}
 
-                        {/* Show uploaded image */}
-                        {/* {formData[index][q.EventMaster_Questionid] &&
-                        typeof formData[index][q.EventMaster_Questionid] ===
-                          "string" && (
-                          <Box mt={2}>
-                            <img
-                              src={
-                                formData[index][
-                                  q.EventMaster_Questionid
-                                ].startsWith("http")
-                                  ? formData[index][q.EventMaster_Questionid]
-                                  : `data:image/png;base64,${
-                                      formData[index][q.EventMaster_Questionid]
-                                    }`
-                              }
-                              alt="Uploaded preview"
-                              style={{
-                                maxWidth: "100%",
-                                maxHeight: 200,
-                                borderRadius: 8,
-                              }}
-                            />
-                          </Box>
-                        )} */}
-
                         {/* Cropper Dialog */}
                         <CropperDialog
                           image={cropImage}
@@ -467,24 +439,6 @@ const EventDynamicForm = ({
             </Grid>
           </Box>
         ))}
-
-        {/* <Box textAlign="center" mt={4}>
-        <Button
-          variant="contained"
-          size="large"
-          onClick={handleSubmit}
-          sx={{
-            px: 5,
-            py: 1.8,
-            fontWeight: "bold",
-            bgcolor: "#1565c0",
-            "&:hover": { bgcolor: "#0d47a1" },
-            borderRadius: "8px",
-          }}
-        >
-          Submit All
-        </Button>
-      </Box> */}
       </Box>
       <Snackbar
         open={snackbarOpen}

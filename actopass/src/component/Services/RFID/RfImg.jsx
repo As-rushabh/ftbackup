@@ -27,7 +27,15 @@ export default function RfImg() {
       <Container maxWidth="lg">
         {/* Header Section */}
         <Box textAlign="center" mb={{ xs: 1, sm: 1, md: 5 }}>
-          <img src={images.rfidpass} alt="Logo" style={{ width: 60 }} />
+          <img
+            src={images.rfidpass}
+            alt="Logo"
+            width="60"
+            height="60"
+            style={{ width: 60, height: "auto" }}
+            loading="lazy"
+          />
+
           <Typography variant="h6" fontWeight="bold" mt={2}>
             RFID PASS System
           </Typography>
@@ -58,7 +66,15 @@ export default function RfImg() {
             <img
               src={images.rfidmachine}
               alt="RFID Scan"
-              style={{ width: "100%", maxWidth: 500, textAlign: "center" }}
+              width="500"
+              height="300"
+              style={{
+                width: "100%",
+                maxWidth: 500,
+                textAlign: "center",
+                height: "auto",
+              }}
+              loading="lazy"
             />
           </Grid>
           <Grid size={{ xs: 12, md: 6 }} style={{ textAlign: "center" }}>
@@ -98,7 +114,10 @@ export default function RfImg() {
             <img
               src={images.rfidone}
               alt="Step 1"
+              width="150"
+              height="150"
               style={{ width: "150px", height: "150px" }}
+              loading="lazy"
             />
           </Grid>
 
@@ -114,7 +133,10 @@ export default function RfImg() {
             <img
               src={images.rfidarrow}
               alt="Arrow 1"
+              width="40"
+              height="20"
               style={{ width: "40px", height: "20px" }}
+              loading="lazy"
             />
           </Grid>
 
@@ -129,7 +151,10 @@ export default function RfImg() {
             <img
               src={images.rfidtwo}
               alt="Step 2"
+              width="150"
+              height="150"
               style={{ width: "150px", height: "150px" }}
+              loading="lazy"
             />
           </Grid>
 
@@ -145,7 +170,10 @@ export default function RfImg() {
             <img
               src={images.rfidarrow}
               alt="Arrow 2"
+              width="40"
+              height="20"
               style={{ width: "40px", height: "20px" }}
+              loading="lazy"
             />
           </Grid>
 
@@ -160,7 +188,10 @@ export default function RfImg() {
             <img
               src={images.rfidthree}
               alt="Step 3"
+              width="150"
+              height="150"
               style={{ width: "150px", height: "150px" }}
+              loading="lazy"
             />
           </Grid>
         </Grid>

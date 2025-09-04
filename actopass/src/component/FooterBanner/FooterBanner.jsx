@@ -49,10 +49,13 @@ const FooterBanner = () => {
               <img
                 src={images.logo}
                 alt="FastTicket Logo"
+                width="100%"
+                height="auto"
                 style={{
                   maxWidth: isMobile ? "180px" : "200px",
                   height: "auto",
                 }}
+                loading="lazy"
               />
               <Typography
                 variant="body2"
@@ -97,7 +100,7 @@ const FooterBanner = () => {
                 sx={{ cursor: "pointer", textDecoration: "none" }}
               >
                 <BsWhatsapp size={30} color="#25D366" />
-                <img src={images.chatonline} alt="chatonline" />
+                <img src={images.chatonline} alt="chatonline" width="100%" height="auto" loading="lazy" />
               </Stack>
             </Stack>
           </Grid>

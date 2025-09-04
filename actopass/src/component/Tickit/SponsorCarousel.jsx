@@ -58,7 +58,6 @@ export default function SponsorGrid({ eventId }) {
 
   return (
     <Box mt={6} mb={4} px={2}>
-    
       {/* Grid */}
       <Grid container spacing={3}>
         {sponsors.map((sponsor) => (
@@ -112,6 +111,8 @@ export default function SponsorGrid({ eventId }) {
                 <img
                   src={sponsor.SponsorLogo}
                   alt={sponsor.SponsorName}
+                  width="200"
+                  height="100"
                   style={{
                     maxWidth: "100%",
                     maxHeight: "100%",
@@ -124,6 +125,7 @@ export default function SponsorGrid({ eventId }) {
                   onMouseOut={(e) =>
                     (e.currentTarget.style.transform = "scale(1)")
                   }
+                  loading="lazy"
                 />
               </Box>
 

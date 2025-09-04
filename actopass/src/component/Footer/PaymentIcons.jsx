@@ -17,7 +17,10 @@ const PaymentIcons = () => {
       <img
         src={images.paymentsfooter}
         alt="Payment Methods"
-        style={{ height: "32px", objectFit: "contain" }}
+        width="120"
+        height="32"
+        style={{ height: "32px", width: "auto", objectFit: "contain" }}
+        loading="lazy"
       />
     </Box>
   );

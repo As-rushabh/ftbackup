@@ -96,6 +96,8 @@ export default function Slider() {
               <img
                 src={image}
                 alt={`Announcement Banner ${index + 1}`}
+                width="1200"
+                height="400"
                 style={{
                   width: "100%",
                   height: "100%",
@@ -103,6 +105,7 @@ export default function Slider() {
                   opacity: 1,
                   filter: "none",
                 }}
+                loading="lazy"
               />
             </Box>
           </SwiperSlide>

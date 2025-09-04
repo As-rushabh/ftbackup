@@ -125,7 +125,9 @@ export default function EventPlanner() {
                     <Box
                       onClick={() =>
                         navigate(
-                          `/organizer/${organizer.EmpId}/${generateSlug(organizer.CompanyName)}`,
+                          `/organizer/${organizer.EmpId}/${generateSlug(
+                            organizer.CompanyName
+                          )}`,
                           { state: organizer }
                         )
                       }
@@ -150,12 +152,15 @@ export default function EventPlanner() {
                       <img
                         src={organizer.PHOTOPATH}
                         alt={organizer.CompanyName}
+                        width="300"
+                        height="200"
                         style={{
                           maxWidth: "80%",
                           maxHeight: "80%",
                           objectFit: "contain",
                           display: "block",
                         }}
+                        loading="lazy"
                       />
                     </Box>
 

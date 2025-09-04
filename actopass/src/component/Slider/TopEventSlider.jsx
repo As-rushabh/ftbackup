@@ -130,6 +130,7 @@ export default function ActopassProducts() {
                       src={product.image}
                       alt={product.name}
                       className={mycss.asProductImage}
+                      loading="lazy"
                     />
                     <div className={mycss.asOverlay}>
                       <div className={mycss.asTextInfo}>

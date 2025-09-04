@@ -11,7 +11,7 @@ const EventMediaSlider = ({ media }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
 
-  const isSingleSlide = media?.length <= 1; 
+  const isSingleSlide = media?.length <= 1;
 
   return (
     <div style={{ position: "relative" }}>
@@ -22,7 +22,7 @@ const EventMediaSlider = ({ media }) => {
           delay: 3000,
           disableOnInteraction: false,
         }}
-        loop={!isSingleSlide} 
+        loop={!isSingleSlide}
         spaceBetween={10}
         slidesPerView={1}
         style={{ borderRadius: "16px", overflow: "hidden" }}
@@ -42,7 +42,7 @@ const EventMediaSlider = ({ media }) => {
                 nextEl: nextRef.current,
               }
             : false
-        } 
+        }
       >
         {media?.map((item, idx) => (
           <SwiperSlide key={idx}>
@@ -61,15 +61,23 @@ const EventMediaSlider = ({ media }) => {
                 }}
               />
             ) : (
+              //
               <img
                 src={item.Event_FilePath}
                 alt={`Slide-${idx}`}
+                width="300" 
+                height="400"
                 style={{
                   width: "100%",
-                  aspectRatio: "3/4",
+                  height: "auto",
                   objectFit: "cover",
                   borderRadius: "16px",
                 }}
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = images.nofound; 
+                  }}
+                loading="lazy"
               />
             )}
           </SwiperSlide>

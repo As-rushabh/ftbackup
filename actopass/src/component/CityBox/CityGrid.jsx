@@ -33,6 +33,7 @@ const CityGrid = ({ allCities, onSelect }) => {
                 e.target.onerror = null;
                 e.target.src = images.nofound;
               }}
+              loading="lazy"
             />
             <Typography
               variant="body2"

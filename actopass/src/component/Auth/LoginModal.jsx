@@ -97,7 +97,6 @@ export default function LoginModal() {
       const res = await checkMobileExists(mobile).unwrap();
 
       if (res?.otp) {
-
         dispatch(
           setOtpData({
             otp: res.otp?.toString(),
@@ -107,7 +106,6 @@ export default function LoginModal() {
           })
         );
 
-    
         setLoginData({ MobileNo: mobile });
 
         if (res?.AuthorizationKey) {
@@ -439,12 +437,16 @@ export default function LoginModal() {
               <img
                 src={profilePreview}
                 alt="Profile"
+                width="300"
+                height="300"
                 style={{
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
                 }}
+                loading="lazy"
               />
+
               <IconButton
                 component="label"
                 sx={{

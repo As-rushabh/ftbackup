@@ -105,6 +105,7 @@ const MediaItem = ({ item, isMobile, onClickMedia }) => {
         e.target.onerror = null;
         e.target.src = images.nofound;
       }}
+      loading="lazy"
     />
   ) : (
     <video
@@ -333,7 +334,8 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
                 onError={(e) => {
                   e.target.onerror = null;
                   e.target.src = images.nofound;
-                }}
+              }}
+              loading="lazy"
               />
             ) : (
               <video

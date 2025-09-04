@@ -76,6 +76,8 @@ const MapSection = ({ imageList = [] }) => {
                 src={img.src}
                 alt={`venue-slide-${index}`}
                 onClick={() => setIsOpen(true)}
+                width="100%"
+                height={600}
                 style={{
                   width: "100%",
                   height: "auto",
@@ -86,6 +88,7 @@ const MapSection = ({ imageList = [] }) => {
                   display: "block",
                   margin: "0 auto",
                 }}
+                loading="lazy"
               />
             </SwiperSlide>
           ))}

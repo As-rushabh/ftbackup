@@ -166,7 +166,7 @@ export default function TicketDetail() {
               justifyContent: "space-between",
               borderLeft: { xs: "none", sm: "2px dashed rgb(229, 229, 229)" },
               pl: { xs: 0, sm: 3 },
-              pt: { xs: 2, sm: 0 }, 
+              pt: { xs: 2, sm: 0 },
               width: "100%",
             }}
           >
@@ -435,6 +435,7 @@ export default function TicketDetail() {
                         ? "grayscale(100%)"
                         : "none",
                   }}
+                  loading="lazy"
                 />
 
                 {/* Black overlay if expired */}

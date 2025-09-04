@@ -73,6 +73,7 @@ const ImageCropUploader = () => {
             src={finalImageUrl}
             alt="Uploaded"
             style={{ width: 200, borderRadius: "8px" }}
+            loading="lazy"
           />
         </Box>
       )}

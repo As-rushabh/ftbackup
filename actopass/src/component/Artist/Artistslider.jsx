@@ -232,6 +232,9 @@ export default function Artistslider() {
                             <img
                               src={artist.ArtistImage || images.nofound}
                               alt={artist.ArtistName}
+                              width="300"
+                              height="300"
+                              loading="lazy"
                               style={{
                                 width: "100%",
                                 height: "100%",

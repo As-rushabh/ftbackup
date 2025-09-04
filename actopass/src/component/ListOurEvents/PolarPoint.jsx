@@ -63,12 +63,15 @@ export default function PolarPoint() {
               <img
                 src={images.logoicon}
                 alt="Center Logo"
+                width="120" 
+                height="70" 
                 style={{
                   maxWidth: "120px",
                   maxHeight: "70px",
                   height: "auto",
                   width: "auto",
                 }}
+                loading="lazy"
               />
             </div>
           </div>
