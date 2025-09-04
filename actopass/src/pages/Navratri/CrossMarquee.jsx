@@ -1,8 +1,10 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import styles from "../../pages/Navratri/CrossMarquee.module.css";
-import Dancer1 from "../../images/Navratriimages/boyicon.png"; 
-import Dancer2 from "../../images/Navratriimages/girlicon.png"; 
+
+// import styles from "./MarqueeBanner.module.css";
+import Dancer1 from "../../images/Navratriimages/boyicon.webp"; 
+import Dancer2 from "../../images/Navratriimages/girlicon.webp";
 
 const CrossMarquee = () => {
   // Marquee texts
@@ -40,7 +42,8 @@ const CrossMarquee = () => {
                 {item.value}
               </Typography>
             ) : (
-              <img
+                <img
+                  loading="lazy"
                 key={index}
                 src={item.value}
                 alt="icon"
@@ -64,7 +67,8 @@ const CrossMarquee = () => {
                 {item.value}
               </Typography>
             ) : (
-              <img
+                <img
+                  loading="lazy"
                 key={index}
                 src={item.value}
                 alt="icon"

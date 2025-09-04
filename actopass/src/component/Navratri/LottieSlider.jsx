@@ -11,8 +11,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 
-import bgImage from "../../images/Navratriimages/BG_Dot.png";
-import bgImageMob from "../../images/Navratriimages/Suv_BG.png";
+import bgImage from "../../images/Navratriimages/BG_Dot.webp";
+import bgImageMob from "../../images/Navratriimages/Suv_BG.webp";
 import styles from "../Navratri/LottieSlider.module.css";
 
 const LottieSlider = ({ artists = [] }) => {

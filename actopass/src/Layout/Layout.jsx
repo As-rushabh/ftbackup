@@ -36,8 +36,8 @@ import { useSelector, useDispatch } from "react-redux";
 
 import { styled } from "@mui/material/styles";
 
-import Logoimg from "../images/Logo/Logo.png";
-import whitelog from "../images/Logo/logowhite.png";
+import Logoimg from "../images/Logo/Logo.webp";
+import whitelog from "../images/Logo/logowhite.webp";
 import AppBreadcrumbs from "./AppBreadcrumbs";
 import Stack from "@mui/material/Stack";
 

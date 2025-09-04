@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Box, Typography } from "@mui/material";
 import { motion } from "framer-motion";
-import logoSrc from "../../images/Logo/logoicon.png";
+import logoSrc from "../../images/Logo/logoicon.webp";
 import loadervid from "../../images/Loader/FT_Ani_web.mp4";
 
 const Loader = ({ children }) => {

@@ -11,6 +11,7 @@ import {
 import { BsWhatsapp } from "react-icons/bs";
 import { images } from "../image";
 import { Link } from "react-router-dom";
+import LottieSlider from "../Navratri/LottieSlider";
 
 const FooterBanner = () => {
   const theme = useTheme();

@@ -8,7 +8,7 @@ import YouTubeIcon from "@mui/icons-material/YouTube";
 import XIcon from "@mui/icons-material/X";
 import appstore from "../images/Footer/image_14_420x.webp";
 import gpayimg from "../images/Footer/image_15_200x.webp";
-import footlogo from "../images/Logo/Logo.png";
+import footlogo from "../images/Logo/Logo.webp";
 import payments from "../images/Footer/00PAYMENT.avif";
 import { Link } from "react-router-dom";
 import PaymentIcons from "../component/Footer/PaymentIcons";
@@ -193,6 +193,7 @@ export default function Footer() {
         <img
           src={isNavratri ? images.logowhite : images.logo}
           alt="FastTicket Logo"
+          loading="lazy"
           height={30}
         />
         <Typography
