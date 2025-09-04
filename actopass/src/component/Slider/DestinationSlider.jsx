@@ -149,6 +149,7 @@ const DestinationSlider = () => {
                     <Avatar
                       src={city.image}
                       alt={city.title}
+                      loading="lazy"
                       sx={{
                         width: { xs: "160px", sm: "180px", md: "200px" },
                         height: { xs: "160px", sm: "180px", md: "200px" },

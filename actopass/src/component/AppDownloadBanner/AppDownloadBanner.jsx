@@ -26,6 +26,7 @@ const DownloadApp = () => {
         component="img"
         src={isMobile ? images.mobapplication : images.deskapplication}
         alt="Download App"
+        loading="lazy"
         sx={{
           width: "100%",
           height: "auto",
@@ -78,6 +79,7 @@ const DownloadApp = () => {
                     component="img"
                     src={images.playstoreimg}
                     alt="Google Play Store"
+                    loading="lazy"
                     sx={{ height: { xs: 40, sm: 30, md: 35 } }}
                   />
                 </a>
@@ -90,6 +92,7 @@ const DownloadApp = () => {
                     component="img"
                     src={images.appstoreimg}
                     alt="Apple App Store"
+                    loading="lazy"
                     sx={{ height: { xs: 40, sm: 30, md: 35 } }}
                   />
                 </a>

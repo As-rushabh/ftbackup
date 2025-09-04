@@ -43,7 +43,6 @@ export default function Vendor() {
     },
   ];
 
-  // const vendortext1 = "Decorators";
 
   return (
     <>
@@ -55,26 +54,19 @@ export default function Vendor() {
             minHeight: "auto",
             backgroundImage: `url(${
               isMobile ? images.mainbannervendormobile : images.mainbannervendor
-            })`, // You can change this
+            })`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             overflow: "hidden",
             backgroundRepeat: "no-repeat",
-            // boxShadow: 3,
             pt: 6,
             pb: 0,
             mb: 3,
-            // mt: 3,
             borderRadius: "15px",
           }}
         >
           <Box
             sx={{
-              // flex: 1,
-              // bgcolor: 'rgba(0, 0, 0, 0.7)',
-              //   display: 'flex',
-              //   justifyContent: 'flexStart',
-              //   alignItems: 'center',
               width: "100% !important",
               pt: 20,
               pb: 12,
@@ -115,13 +107,11 @@ export default function Vendor() {
       <Container sx={{ pt: 2, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          // subtitle="Lorem ipsum dolor sit amet, consectetur"
           title="How to Choose the Right Event Venue"
           textAlign="center"
         />
       </Container>
 
-      {/* Props Section Start */}
       <VendorRight
         title="Decorators"
         description="Convert common areas into remarkable gathering places. Expert decorators bring ideas to life with imaginative setups, lighting, and designs that complement the concept of your event."
@@ -141,28 +131,16 @@ export default function Vendor() {
         image={images.photographersandvideographers}
       />
       <VendorLeft
-        title="Florists"
-        description="Florists enhance the colour, scent, and brightness of your event decor with everything from luxurious bouquets to huge floral arrangements."
-        buttonText="Chat with Us"
-        image={images.florists}
-      />
-      <VendorRight
-        title="Sound and A/V"
-        description="The overall feeling is formed by excellent sound and images. For a seamless experience, professional A/V teams supply top-notch lighting, projection, and audio."
-        buttonText="Chat with Us"
-        image={images.soundandav}
-      />
-      <VendorLeft
         title="Bartenders and sommeliers"
         description="Expert drink service, high-end drinks, and unique cocktails will add to the visitor pleasure."
         buttonText="Chat with Us"
         image={images.bartenders}
       />
       <VendorRight
-        title="Sanitation service"
-        description="There is no negotiating cleanliness. Expert sanitation members maintain the space clean, guaranteeing everyone's comfort and safety."
+        title="Sound and A/V"
+        description="The overall feeling is formed by excellent sound and images. For a seamless experience, professional A/V teams supply top-notch lighting, projection, and audio."
         buttonText="Chat with Us"
-        image={images.sanitationservice}
+        image={images.soundandav}
       />
       <VendorLeft
         title="Security agencies"
@@ -176,15 +154,6 @@ export default function Vendor() {
         buttonText="Chat with Us"
         image={images.marketingagencies}
       />
-      {/* Props Section End */}
-
-      {/* <Container> */}
-      {/* <Box sx={{ backgroundColor: "#fff", maxWidth: "100%" }}>
-        <InquiryForm />
-      </Box> */}
-      {/* </Container> */}
-
-      {/* <FAQsection faqs={VendorRegistrationfaqs} /> */}
 
       <FooterBanner />
     </>

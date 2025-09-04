@@ -20,9 +20,11 @@ const PromoBanner = () => {
   return (
     <Container disableGutters maxWidth={false}>
       <Box
-       
+        loading="lazy"
         sx={{
-          backgroundImage: `url(${isMobile ? images.promomobimg : images.promodeskimg })`,
+          backgroundImage: `url(${
+            isMobile ? images.promomobimg : images.promodeskimg
+          })`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           height: { xs: "220px", sm: "250px", md: "320px" },
@@ -31,8 +33,8 @@ const PromoBanner = () => {
           justifyContent: "center",
           color: "#fff",
           position: "relative",
-          mt:{ xs: 4, md: 8 },
-          mb:{ xs: 4, md: 8 },
+          mt: { xs: 4, md: 8 },
+          mb: { xs: 4, md: 8 },
         }}
       >
         {/* Overlay */}
