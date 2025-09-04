@@ -2,22 +2,22 @@ import slide1 from "../images/Events/slide1.webp";
 import slide2 from "../images/Events/slide2.webp";
 import slide3 from "../images/Events/slide3.webp";
 import slide4 from "../images/Events/slide4.webp";
-import logo from "../images/Logo/Logo.png";
-import logowhite from "../images/Logo/logowhite.png";
-import logoabt from "../images/Logo/Logo.png";
-import logoicon from "../images/Logo/logoicon.png";
+import logo from "../images/Logo/Logo.webp";
+import logowhite from "../images/Logo/logowhite.webp";
+import logoabt from "../images/Logo/Logo.webp";
+import logoicon from "../images/Logo/logoicon.webp";
 import backwave from "../images/wavebootom.webp";
-import chatonline from "../images/chatonline.png";
-import backwav1 from "../images/Mask_group_1920x.png";
+import chatonline from "../images/chatonline.webp";
+import backwav1 from "../images/Mask_group_1920x.webp";
 
-import vactor2 from "../images/Vector_2_small.png";
-import vactor1 from "../images/Vector_60_small.png";
+import vactor2 from "../images/Vector_2_small.webp";
+import vactor1 from "../images/Vector_60_small.webp";
 import vactor3 from "../images/vector1.avif";
 
-import service1 from "../images/About/1.png";
-import service2 from "../images/About/2.png";
-import service3 from "../images/About/3.png";
-import service4 from "../images/About/4.png";
+import service1 from "../images/About/1.webp";
+import service2 from "../images/About/2.webp";
+import service3 from "../images/About/3.webp";
+import service4 from "../images/About/4.webp";
 
 import service1mp4 from "../images/About/mp4_1.mp4";
 import service2mp4 from "../images/About/mp4_2.mp4";
@@ -35,21 +35,21 @@ import Companys from "../images/ListOurEvents/ACTO_ACTOPASSLOGO.webp";
 
 import faviconct from "../images/ListOurEvents/03_bf34356f-04ae-4d10-92f8-093ba873b12d.webp";
 
-import logocenter from "../images/Logocenter/0101.png";
-import logocenter1 from "../images/Logocenter/0102.png";
-import logocenter2 from "../images/Logocenter/0201.png";
-import logocenter3 from "../images/Logocenter/0202.png";
-import logocenter4 from "../images/Logocenter/0203.png";
-import logocenter5 from "../images/Logocenter/0301.png";
-import logocenter6 from "../images/Logocenter/0302.png";
-import logocenter7 from "../images/Logocenter/0401.png";
-import logocenter8 from "../images/Logocenter/0402.png";
-import logocenter9 from "../images/Logocenter/0403.png";
-import logocenter10 from "../images/Logocenter/0501.png";
-import logocenter11 from "../images/Logocenter/0502.png";
-import logocenter12 from "../images/Logocenter/0503.png";
-import logocenter13 from "../images/Logocenter/0504.png";
-import logocenter14 from "../images/Logocenter/0601.png";
+import logocenter from "../images/Logocenter/0101.webp";
+import logocenter1 from "../images/Logocenter/0102.webp";
+import logocenter2 from "../images/Logocenter/0201.webp";
+import logocenter3 from "../images/Logocenter/0202.webp";
+import logocenter4 from "../images/Logocenter/0203.webp";
+import logocenter5 from "../images/Logocenter/0301.webp";
+import logocenter6 from "../images/Logocenter/0302.webp";
+import logocenter7 from "../images/Logocenter/0401.webp";
+import logocenter8 from "../images/Logocenter/0402.webp";
+import logocenter9 from "../images/Logocenter/0403.webp";
+import logocenter10 from "../images/Logocenter/0501.webp";
+import logocenter11 from "../images/Logocenter/0502.webp";
+import logocenter12 from "../images/Logocenter/0503.webp";
+import logocenter13 from "../images/Logocenter/0504.webp";
+import logocenter14 from "../images/Logocenter/0601.webp";
 
 import surat from "../images/City/surat.webp";
 import Ahmedabad from "../images/City/ahmedabad.webp";
@@ -99,8 +99,8 @@ import massivefooddaily from "../images/Services/food/massivefooddaily.webp";
 import premiumacdomesetup from "../images/Services/food/premiumacdomesetup.webp";
 import cleanmanagedfoodzone from "../images/Services/food/cleanmanagedfoodzone.webp";
 
-import mainbannerparking from "../images/Services/parking/mainbannerparking.png";
-import mainbannerparkingmobile from "../images/Services/parking/mainbannerparking.png";
+import mainbannerparking from "../images/Services/parking/mainbannerparking.webp";
+import mainbannerparkingmobile from "../images/Services/parking/mainbannerparking.webp";
 
 import mainbannersponsor from "../images/Services/sponsor/mainbannersponsor.webp";
 import mainbannersponsormobile from "../images/Services/sponsor/mainbannersponsor.webp";
@@ -149,51 +149,6 @@ import pageview from "../images/Services/testimonial/pageview.webp";
 import visitpermonth from "../images/Services/testimonial/visitpermonth.webp";
 import registeredusers from "../images/Services/testimonial/registeredusers.webp";
 
-import slider001 from "../images/Sliderimages/MainhomeSlider/banner001.png";
-import slider002 from "../images/Sliderimages/MainhomeSlider/banner002.png";
-import slider003 from "../images/Sliderimages/MainhomeSlider/banner003.png";
-import slider004 from "../images/Sliderimages/MainhomeSlider/banner004.png";
-import slider005 from "../images/Sliderimages/MainhomeSlider/banner005.png";
-import slider006 from "../images/Sliderimages/MainhomeSlider/banner0001.png";
-import slider007 from "../images/Sliderimages/MainhomeSlider/bannerMobile0001.png";
-import slider008 from "../images/Sliderimages/MainhomeSlider/banner0002.png";
-import slider009 from "../images/Sliderimages/MainhomeSlider/bannerMobile0002.png";
-import a01 from "../images/Sliderimages/ArtistImages/a01.png";
-import a02 from "../images/Sliderimages/ArtistImages/a02.png";
-import a03 from "../images/Sliderimages/ArtistImages/a03.png";
-import a04 from "../images/Sliderimages/ArtistImages/a04.png";
-import a05 from "../images/Sliderimages/ArtistImages/a05.png";
-import actoprd001 from "../images/Sliderimages/ArtistImages/1.png";
-
-import acto01 from "../images/Sliderimages/TopEvents/1.png";
-import acto02 from "../images/Sliderimages/TopEvents/2.png";
-import acto03 from "../images/Sliderimages/TopEvents/3.png";
-import acto04 from "../images/Sliderimages/TopEvents/4.png";
-import acto05 from "../images/Sliderimages/TopEvents/5.png";
-import acto06 from "../images/Sliderimages/TopEvents/6.png";
-import acto07 from "../images/Sliderimages/TopEvents/7.png";
-// import acto08 from "../images/Sliderimages/TopEvents/8.png";
-import acto09 from "../images/Sliderimages/TopEvents/9.png";
-import acto10 from "../images/Sliderimages/TopEvents/10.png";
-import acto11 from "../images/Sliderimages/TopEvents/11.png";
-import acto12 from "../images/Sliderimages/TopEvents/12.png";
-import acto13 from "../images/Sliderimages/TopEvents/13.png";
-import acto14 from "../images/Sliderimages/TopEvents/14.png";
-import acto15 from "../images/Sliderimages/TopEvents/new1.png";
-import acto16 from "../images/Sliderimages/TopEvents/new2.png";
-import acto17 from "../images/Sliderimages/TopEvents/new3.png";
-import acto18 from "../images/Sliderimages/TopEvents/new4.png";
-import acto19 from "../images/Sliderimages/TopEvents/new5.png";
-import newsizeimg from "../images/Sliderimages/TopEvents/newsize.png";
-import newimagetwo from "../images/Sliderimages/TopEvents/newimagetwo.png";
-
-import bannerDesk1 from "../images/Sliderimages/TopEvents/bannerDesk1.png";
-import bannerMob1 from "../images/Sliderimages/TopEvents/bannerMob1.png";
-import bannerDesk2 from "../images/Sliderimages/TopEvents/bannerDesk2.png";
-import bannerMob2 from "../images/Sliderimages/TopEvents/bannerMob2.png";
-import bannerDesk3 from "../images/Sliderimages/TopEvents/bannerDesk3.png";
-import bannerMob3 from "../images/Sliderimages/TopEvents/bannerMob3.png";
-
 import nofound from "../images/Noimage/Woops.webp";
 import nofoundEvents from "../images/Noimage/No_Event Found.webp";
 
@@ -202,9 +157,9 @@ import deskapplication from "../images/ApplicationBanner/deskapplication.webp";
 import playstoreimg from "../images/ApplicationBanner/playstoregoogle.webp";
 import appstoreimg from "../images/ApplicationBanner/appstore.webp";
 
-import flowericon from "../images/About/flowericon.png";
-import growicon from "../images/About/growicon.png";
-import girlicon from "../images/About/girlicon.png";
+import flowericon from "../images/About/flowericon.webp";
+import growicon from "../images/About/growicon.webp";
+import girlicon from "../images/About/girlicon.webp";
 
 // import offerbannerdesk from "../images/OfferImages/DISCOUNTIMAGE.jpg";
 import offerbannerdesknew from "../images/OfferImages/bannerdiscountsoffer.webp";
@@ -215,13 +170,13 @@ import offerpgimgtab from "../images/OfferImages/offerpgimgtab.webp";
 
 import Ticketoffer from "../images/ticket/Ticket.jpeg";
 
-import Vadodara from "../images/Sliderimages/Home-venue-slider/VADODARA_198x.avif";
-import Agra from "../images/Sliderimages/Home-venue-slider/AGRA_198x.png";
-import goGoa from "../images/Sliderimages/Home-venue-slider/Goa.png";
-import Kanpur from "../images/Sliderimages/Home-venue-slider/KANPUR_198x.avif";
-import Ahemdabad from "../images/Sliderimages/Home-venue-slider/01_AHEMDABAD_198x.png";
-import Varanasi from "../images/Sliderimages/Home-venue-slider/VARANASI_198x.png";
-import Prayagraj from "../images/Sliderimages/Home-venue-slider/PRAYAGRAJ_198x.png";
+import Vadodara from "../images/Sliderimages/Home-venue-slider/VADODARA_198x.webp";
+import Agra from "../images/Sliderimages/Home-venue-slider/AGRA_198x.webp";
+import goGoa from "../images/Sliderimages/Home-venue-slider/Goa.webp";
+import Kanpur from "../images/Sliderimages/Home-venue-slider/KANPUR_198x.webp";
+import Ahemdabad from "../images/Sliderimages/Home-venue-slider/01_AHEMDABAD_198x.webp";
+import Varanasi from "../images/Sliderimages/Home-venue-slider/VARANASI_198x.webp";
+import Prayagraj from "../images/Sliderimages/Home-venue-slider/PRAYAGRAJ_198x.webp";
 
 // Promo Banner Home Page images
 import promomobimg from "../images/Promobanner/promomobimg1.webp";
@@ -265,56 +220,12 @@ export const images = {
 
   nofound,
   nofoundEvents,
-  newimagetwo,
+  // newimagetwo,
 
   mobapplication,
   deskapplication,
   playstoreimg,
   appstoreimg,
-
-  bannerDesk1,
-  bannerMob1,
-  bannerDesk2,
-  bannerMob2,
-  bannerDesk3,
-  bannerMob3,
-  acto15,
-  acto16,
-  acto17,
-  acto18,
-  acto19,
-
-  acto01,
-  acto02,
-  acto03,
-  acto04,
-  acto05,
-  acto06,
-  acto07,
-  // acto08,
-  acto09,
-  acto10,
-  acto11,
-  acto12,
-  acto13,
-  acto14,
-  newsizeimg,
-
-  actoprd001,
-  a01,
-  a02,
-  a03,
-  a04,
-  a05,
-  slider001,
-  slider002,
-  slider003,
-  slider004,
-  slider005,
-  slider006,
-  slider007,
-  slider008,
-  slider009,
 
   pageview,
   visitpermonth,
