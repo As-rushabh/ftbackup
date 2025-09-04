@@ -18,7 +18,7 @@ export default function SponsorGrid({ eventId }) {
       <Box mt={4} px={2}>
         <Grid container spacing={2}>
           {Array.from({ length: 4 }).map((_, i) => (
-            <Grid item xs={6} sm={4} md={3} key={i}>
+            <Grid size={{ xs: 6, sm: 4, md: 3 }} key={i}>
               <Box
                 sx={{
                   borderRadius: "20px",

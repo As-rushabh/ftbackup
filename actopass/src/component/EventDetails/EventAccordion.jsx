@@ -251,7 +251,7 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
           </Paper>
 
           {/* Google Map */}
-          {MapUrl && MapUrl.includes("https://www.google.com/maps/embed") ? (
+          {/* {MapUrl && MapUrl.includes("https://www.google.com/maps/embed") ? (
             <Box mt={4}>
               <iframe
                 title={EventAddress || "Event Location"}
@@ -277,7 +277,7 @@ const EventAccordion = ({ EventAddress, MapUrl, media = [] }) => {
             >
               Map not available or URL invalid
             </Typography>
-          )}
+          )} */}
         </AccordionDetails>
       </Accordion>
 

@@ -89,7 +89,15 @@ const DateTimeStep = ({
     <>
       {/* Combo Quantity */}
       {selectedPass === "Combo Pass" && (
-        <Box display="flex" flexWrap="wrap" gap={2}>
+        <Box
+          display="flex"
+          sx={{
+            overflowX: { xs: "scroll" },
+            scrollbarWidth: { xs: "block", md: "none" },
+            flexWrap: { xs: "nowrap", sm: "wrap", md: "wrap" },
+          }}
+          gap={2}
+        >
           {/* 🔄 Loading skeletons */}
           {isComboQtyLoading ? (
             Array.from({ length: 2 }).map((_, i) => (
@@ -111,7 +119,7 @@ const DateTimeStep = ({
                   variant={isSelected ? "contained" : "outlined"}
                   onClick={() => setSelectedCombo(combo)}
                   sx={{
-                    width: { xs: "45%", sm: "32%", md: "auto" },
+                    width: { xs: "30%", sm: "32%", md: "auto" },
                     px: 3,
                     py: 1.2,
                     borderRadius: "10px",
@@ -135,7 +143,7 @@ const DateTimeStep = ({
                         ? theme.palette.primary.dark
                         : theme.palette.grey[100],
                       borderColor: theme.palette.primary.main,
-                      transform: "scale(1.05)",
+                      // transform: "scale(1.05)",
                     },
                   }}
                 >
@@ -215,7 +223,16 @@ const DateTimeStep = ({
                 Select Date
               </Typography>
 
-              <Box display="flex" gap={{ xs: 2, md: 3 }} flexWrap="wrap" mb={3}>
+              <Box
+                display="flex"
+                gap={{ xs: 2, md: 3 }}
+                sx={{
+                  overflowX: { xs: "scroll" },
+                  scrollbarWidth: { xs: "block", md: "none" },
+                  flexWrap: { xs: "nowrap", sm: "wrap", md: "wrap" },
+                }}
+                mb={3}
+              >
                 {dateTimeData
                   .filter((event) => event.EventMasterid === selectedVenue)
                   .map((event, idx, arr) => {
@@ -255,7 +272,7 @@ const DateTimeStep = ({
                           onClick={() => toggleDateSelection(date, dayLabel)}
                           disabled={isDisabled}
                           sx={{
-                            width: { xs: "45%", sm: "32%", md: "auto" },
+                            width: { xs: "90px", sm: "150px", md: "auto" },
                             px: { xs: 2, sm: 3, md: 3 },
                             py: 1,
                             borderRadius: 2,
@@ -270,7 +287,10 @@ const DateTimeStep = ({
                               ? theme.palette.primary.contrastText
                               : theme.palette.primary.main,
                             boxShadow: isSelected
-                              ? "0 4px 12px rgba(148, 47, 250, 0.35)"
+                              ? {
+                                  xs: "none",
+                                  sm: "0 4px 12px rgba(148, 47, 250, 0.35)",
+                                }
                               : "none",
                             "&:hover": {
                               backgroundColor: isSelected
@@ -304,7 +324,15 @@ const DateTimeStep = ({
                   >
                     Select Time
                   </Typography>
-                  <Box display="flex" gap={2} flexWrap="wrap">
+                  <Box
+                    display="flex"
+                    gap={2}
+                    sx={{
+                      overflowX: { xs: "scroll" },
+                      scrollbarWidth: { xs: "block", md: "none" },
+                      flexWrap: { xs: "nowrap", sm: "wrap", md: "wrap" },
+                    }}
+                  >
                     {dateTimeData
                       .find((event) => event.EventMasterid === selectedVenue)
                       ?.EventTime.map((timeObj) => {
@@ -316,7 +344,7 @@ const DateTimeStep = ({
                             variant={isSelected ? "contained" : "outlined"}
                             onClick={() => setSelectedTime(timeObj.DisplayTime)}
                             sx={{
-                              width: { xs: "45%", sm: "32%", md: "auto" },
+                              width: { xs: "130px", sm: "150px", md: "auto" },
                               px: 3,
                               py: 1,
                               borderRadius: 2,

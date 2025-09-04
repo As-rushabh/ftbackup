@@ -1,6 +1,7 @@
 @font-face {
     font-family: 'baltster';
-    src: url('../src/component/Navratri/BaltsterRegular.ttf') format('truetype');
+    /* src: url('../src/component/Navratri/BaltsterRegular.ttf') format('truetype'); */
+    src: url('../../../public/BaltsterRegular.ttf') format('truetype');
     font-weight: unset;
 }
 

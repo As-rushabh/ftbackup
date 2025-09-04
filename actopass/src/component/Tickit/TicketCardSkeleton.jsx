@@ -94,11 +94,11 @@ const TicketCardSkeleton = () => {
 
       {/* Footer */}
       <Grid container spacing={2} sx={{ py: 0.5, mt: 1 }}>
-        <Grid item xs={3} sm={4} md={6}>
+        <Grid size={{ xs: 3, sm: 4, md: 6 }}>
           <Skeleton variant="text" width="80%" height={20} />
           <Skeleton variant="text" width="60%" height={20} />
         </Grid>
-        <Grid item xs={8} sm={8} md={6}>
+        <Grid size={{ xs: 8, sm: 8, md: 6 }}>
           <Skeleton
             variant="rounded"
             width={160}
