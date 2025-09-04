@@ -27,7 +27,7 @@ const TicketSelector = ({
   selectedDates,
   selectedTime,
   isSeasonPass,
-  /* 🔽 new */
+  /*  new */
   dateTimeData,
   selectedVenue,
   setSelectedTimeSlot,
@@ -41,16 +41,15 @@ const TicketSelector = ({
   );
 
   const dayIndexByDate = React.useMemo(() => {
-    // Sort by SRNO if present, fallback to Time/date order
     const sorted = [...venueEvents].sort((a, b) => {
       if (a.SRNO != null && b.SRNO != null) return a.SRNO - b.SRNO;
       return new Date(a.Time) - new Date(b.Time);
     });
     const map = new Map();
-    sorted.forEach((e, idx) => map.set(e.EventDate, idx + 1)); // Day 1..N
+    sorted.forEach((e, idx) => map.set(e.EventDate, idx + 1));
     return map;
   }, [venueEvents]);
-  // Create a unique key for each ticket
+
   const getTicketKey = (ticket) => {
     return `${ticket.Ticket_ID}`;
   };
@@ -85,21 +84,52 @@ const TicketSelector = ({
     });
   };
 
+  // useEffect(() => {
+  //   const formattedDates =
+  //     Array.isArray(selectedDates) && selectedDates.length > 1
+  //       ? [...selectedDates]
+  //           .map((d) => dayIndexByDate.get(d))
+  //           .sort((a, b) => (a ?? 999) - (b ?? 999))
+  //           .map((n) => `Day ${n}`)
+  //           .join(", ")
+  //       : selectedDate
+  //       ? new Date(selectedDate).toLocaleDateString("en-GB", {
+  //           day: "2-digit",
+  //           month: "short",
+  //           year: "numeric",
+  //         })
+  //       : null;
+
+  //   setSelectedTimeSlot((prev) => ({
+  //     ...prev,
+  //     date: formattedDates,
+  //     time: selectedTime,
+  //   }));
+  // }, [
+  //   selectedDates,
+  //   selectedDate,
+  //   selectedTime,
+  //   dayIndexByDate,
+  //   setSelectedTimeSlot,
+  // ]);
   useEffect(() => {
-    const formattedDates =
-      Array.isArray(selectedDates) && selectedDates.length > 1
-        ? [...selectedDates]
-            .map((d) => dayIndexByDate.get(d))
-            .sort((a, b) => (a ?? 999) - (b ?? 999))
-            .map((n) => `Day ${n}`)
-            .join(", ")
-        : selectedDate
-        ? new Date(selectedDate).toLocaleDateString("en-GB", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-          })
-        : null;
+    let formattedDates = null;
+
+    if (Array.isArray(selectedDates) && selectedDates.length > 0) {
+      //  Multiple days mode (bhale ekaj day hoy to pan Day format j)
+      formattedDates = [...selectedDates]
+        .map((d) => dayIndexByDate.get(d))
+        .sort((a, b) => (a ?? 999) - (b ?? 999))
+        .map((n) => `Day ${n}`)
+        .join(", ");
+    } else if (selectedDate) {
+      //  Single date fallback (jo selectedDates empty hoy)
+      formattedDates = new Date(selectedDate).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+    }
 
     setSelectedTimeSlot((prev) => ({
       ...prev,
@@ -254,13 +284,16 @@ const TicketSelector = ({
                   </Typography>
                 )}
 
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  fontSize={{ xs: "0.75rem", sm: "0.85rem" }}
-                >
-                  / person
-                </Typography>
+                {/*  show only if no old price */}
+                {!ticket.showOldPrice && (
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    fontSize={{ xs: "0.75rem", sm: "0.85rem" }}
+                  >
+                    / person
+                  </Typography>
+                )}
 
                 {ticket.fastFilling && (
                   <Typography
@@ -276,10 +309,10 @@ const TicketSelector = ({
               </Box>
 
               {/* Date & Time */}
-              {/* Date & Time */}
               {isSeasonPass !== "Season Pass" && (
                 <Box mt={0.5} display="flex" flexDirection="column" gap={0.8}>
-                  {Array.isArray(selectedDates) && selectedDates.length > 1 ? (
+                  {Array.isArray(selectedDates) && selectedDates.length > 0 ? (
+                    // ✅ Always show Day format if selectedDates has at least 1 date
                     <Box display="flex" alignItems="center" gap={0.8}>
                       <Typography
                         variant="caption"
@@ -294,7 +327,7 @@ const TicketSelector = ({
                       </Typography>
                     </Box>
                   ) : selectedDate ? (
-                    // Single date fallback
+                    // ✅ Fallback to normal date format (only when no selectedDates array given)
                     <Box display="flex" alignItems="center" gap={0.8}>
                       <CalendarMonthIcon
                         sx={{

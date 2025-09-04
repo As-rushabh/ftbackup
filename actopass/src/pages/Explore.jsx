@@ -407,26 +407,24 @@ const Explore = () => {
   //   }
   // }, [data, events, isError, page]);
   useEffect(() => {
-    if (data && !isError) {
+    if (!data || isError) {
       if (page === INITIAL_PAGE) {
-        setAllEvents(events);
-      } else {
-        setAllEvents((prev) => {
-          const newEvents = events.filter(
-            (ev) => !prev.some((p) => p.EventMasterid === ev.EventMasterid)
-          );
-          return [...prev, ...newEvents];
-        });
+        setAllEvents([]);
       }
-    } else if (isError && page === INITIAL_PAGE) {
-      setAllEvents([]);
+      return;
     }
-  }, [data, events, isError, page]);
 
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
+    if (page === INITIAL_PAGE) {
+      setAllEvents(events);
+    } else {
+      setAllEvents((prev) => {
+        const newEvents = events.filter(
+          (ev) => !prev.some((p) => p.EventMasterid === ev.EventMasterid)
+        );
+        return [...prev, ...newEvents];
+      });
+    }
+  }, [data, events, isError, page, selectedCity]);
 
   // Render helpers
   // const renderErrorState = () => (

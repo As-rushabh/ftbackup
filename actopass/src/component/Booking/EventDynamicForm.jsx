@@ -191,8 +191,7 @@ const EventDynamicForm = ({
 
             <Grid container spacing={3}>
               {questions.map((q) => (
-                <Grid
-                  item
+                <Grid                 
                   size={{ xs: 12, md: 6 }}
                   key={q.EventMaster_Questionid}
                 >

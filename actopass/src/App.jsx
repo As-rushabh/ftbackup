@@ -6,6 +6,7 @@ import { setTrackingData } from "./Redux/Slice/trackingSlice";
 import { v4 as uuidv4 } from "uuid";
 import { getIpAddress } from "./utils/UseIp";
 import { HelmetProvider } from "react-helmet-async";
+import { trackEvent } from "./utils/facebook";
 export default function App() {
   const dispatch = useDispatch();
   const { isAuthenticated, user } = useSelector((state) => state.auth);
@@ -27,6 +28,15 @@ export default function App() {
     };
     updateTracking();
   }, []);
+
+  // useEffect(() => {
+  //   trackEvent("PageView"); // normal event
+  //   console.log("📊 FB Pixel PageView:", location.pathname);
+
+  //   trackEvent("PageView", {
+  //     test_event_code: "TEST83135",
+  //   });
+  // }, [location]);
 
   // useEffect(() => {
   //   if (!isAuthenticated) {
