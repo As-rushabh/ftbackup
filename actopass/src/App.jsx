@@ -28,15 +28,16 @@ export default function App() {
     };
     updateTracking();
   }, []);
-
-  // useEffect(() => {
-  //   trackEvent("PageView"); // normal event
-  //   console.log("📊 FB Pixel PageView:", location.pathname);
-
-  //   trackEvent("PageView", {
-  //     test_event_code: "TEST83135",
-  //   });
-  // }, [location]);
+  useEffect(() => {
+    if (window.fbq) {
+      console.log("📊 FB Pixel PageView:", location.pathname);
+      window.fbq("track", "PageView", {
+        test_event_code: "TEST83135",
+      });
+    } else {
+      console.warn("⚠️ FB Pixel not loaded yet");
+    }
+  }, [location]);
 
   // useEffect(() => {
   //   if (!isAuthenticated) {
