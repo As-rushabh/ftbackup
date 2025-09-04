@@ -27,11 +27,11 @@ import service4mp4 from "../images/About/mp4_4.mp4";
 
 
 import arrowround from "../images/ListOurEvents/ARROW.webp";
-import ASSETS from "../images/ListOurEvents/ASSETS.png";
-import GROW from "../images/ListOurEvents/GROW.png";
-import girl from "../images/ListOurEvents/girl.png";
+import ASSETS from "../images/ListOurEvents/ASSETS.webp";
+import GROW from "../images/ListOurEvents/GROW.webp";
+import girl from "../images/ListOurEvents/girl.webp";
 import founder from "../images/ListOurEvents/00KISHAN_VAGHASIYA.webp";
-import Companys from "../images/ListOurEvents/ACTO_ACTOPASSLOGO.png";
+import Companys from "../images/ListOurEvents/ACTO_ACTOPASSLOGO.webp";
 
 import faviconct from "../images/ListOurEvents/03_bf34356f-04ae-4d10-92f8-093ba873b12d.webp";
 
@@ -51,102 +51,103 @@ import logocenter12 from "../images/Logocenter/0503.png";
 import logocenter13 from "../images/Logocenter/0504.png";
 import logocenter14 from "../images/Logocenter/0601.png";
 
-import surat from "../images/City/surat.png";
-import Ahmedabad from "../images/City/ahmedabad.png";
-import Pune from "../images/City/pune.png";
-import Delhi from "../images/City/delhi.png";
-import Mumbai from "../images/City/mumbai.png";
-import Bangalore from "../images/City/bangalore.png";
-import Hyderabad from "../images/City/hyderabad.png";
-import Chandigarh from "../images/City/chandigarh.png";
-import Chennai from "../images/City/chennai.png";
-import Kochin from "../images/City/kochi.png";
-import kolkata from "../images/City/kolkata.png";
-import Goa from "../images/City/goa.png";
-import mainbannerprintservice from "../images/Services/printingservice/mainbannerprintservice.png";
-import mainbannerprintservicemobile from "../images/Services/printingservice/mainbannerprintservice.png";
-import belt from "../images/Services/printingservice/belt.png";
-import cap from "../images/Services/printingservice/cap.png";
-import invitationboxprinting from "../images/Services/printingservice/invitationboxprinting.png";
-import printoftickets from "../images/Services/printingservice/printoftickets.png";
-import marketing from "../images/Services/printingservice/marketing.png";
-import hoardings from "../images/Services/printingservice/holdings.png";
-import magazineandnewspaper from "../images/Services/printingservice/magazineandnewspaper.png";
-import stationary from "../images/Services/printingservice/stationary.png";
-import brouchre from "../images/Services/printingservice/brouchre.png";
+import surat from "../images/City/surat.webp";
+import Ahmedabad from "../images/City/ahmedabad.webp";
+import Pune from "../images/City/pune.webp";
+import Delhi from "../images/City/delhi.webp";
+import Mumbai from "../images/City/mumbai.webp";
+import Bangalore from "../images/City/bangalore.webp";
+import Hyderabad from "../images/City/hyderabad.webp";
+import Chandigarh from "../images/City/chandigarh.webp";
+import Chennai from "../images/City/chennai.webp";
+import Kochin from "../images/City/kochi.webp";
+import kolkata from "../images/City/kolkata.webp";
+import Goa from "../images/City/goa.webp";
 
-import mainbannerrfid from "../images/Services/rfid/mainbannerrfid.png";
-import mainbannerrfidmobile from "../images/Services/rfid/mainbannerrfid.png";
-import rfidcashlesssolutions from "../images/Services/rfid/rfidcashlesssolutions.png";
-import powerfuleventmarketingservices from "../images/Services/rfid/powerfuleventmarketingservices.png";
-import comprehensiverfidscansolutions from "../images/Services/rfid/comprehensiverfidscansolutions.png";
+import mainbannerprintservice from "../images/Services/printingservice/mainbannerprintservice.webp";
+import mainbannerprintservicemobile from "../images/Services/printingservice/mainbannerprintservice.webp";
+import belt from "../images/Services/printingservice/belt.webp";
+import cap from "../images/Services/printingservice/cap.webp";
+import invitationboxprinting from "../images/Services/printingservice/invitationboxprinting.webp";
+import printoftickets from "../images/Services/printingservice/printoftickets.webp";
+import marketing from "../images/Services/printingservice/marketing.webp";
+import hoardings from "../images/Services/printingservice/holdings.webp";
+import magazineandnewspaper from "../images/Services/printingservice/magazineandnewspaper.webp";
+import stationary from "../images/Services/printingservice/stationary.webp";
+import brouchre from "../images/Services/printingservice/brouchre.webp";
 
-import mainbannervenue from "../images/Services/venue/mainbannervenue.png";
-import mainbannermobilevenue from "../images/Services/venue/mainbannervenue.png";
-import eventvenue from "../images/Services/venue/eventvenue.png";
-import rightvenue from "../images/Services/venue/rightvenue.png";
-import venuelayout from "../images/Services/venue/venuelayout.png";
-import venuelocation from "../images/Services/venue/venuelocation.png";
-import venuecapacity from "../images/Services/venue/venuecapacity.png";
-import venuebudget from "../images/Services/venue/venuebudget.png";
-import venuetechnicalamenities from "../images/Services/venue/venuetechnicalamenities.png";
-import venueambianceandstyle from "../images/Services/venue/venueambianceandstyle.png";
+import mainbannerrfid from "../images/Services/rfid/mainbannerrfid.webp";
+import mainbannerrfidmobile from "../images/Services/rfid/mainbannerrfid.webp";
+import rfidcashlesssolutions from "../images/Services/rfid/rfidcashlesssolutions.webp";
+import powerfuleventmarketingservices from "../images/Services/rfid/powerfuleventmarketingservices.webp";
+import comprehensiverfidscansolutions from "../images/Services/rfid/comprehensiverfidscansolutions.webp";
 
-import mainbannerfood from "../images/Services/food/mainbannerfood.png";
-import mainbannerfoodmobile from "../images/Services/food/mainbannerfood.png";
-import massivefooddaily from "../images/Services/food/massivefooddaily.png";
-import premiumacdomesetup from "../images/Services/food/premiumacdomesetup.png";
-import cleanmanagedfoodzone from "../images/Services/food/cleanmanagedfoodzone.png";
+import mainbannervenue from "../images/Services/venue/mainbannervenue.webp";
+import mainbannermobilevenue from "../images/Services/venue/mainbannervenue.webp";
+import eventvenue from "../images/Services/venue/eventvenue.webp";
+import rightvenue from "../images/Services/venue/rightvenue.webp";
+import venuelayout from "../images/Services/venue/venuelayout.webp";
+import venuelocation from "../images/Services/venue/venuelocation.webp";
+import venuecapacity from "../images/Services/venue/venuecapacity.webp";
+import venuebudget from "../images/Services/venue/venuebudget.webp";
+import venuetechnicalamenities from "../images/Services/venue/venuetechnicalamenities.webp";
+import venueambianceandstyle from "../images/Services/venue/venueambianceandstyle.webp";
+
+import mainbannerfood from "../images/Services/food/mainbannerfood.webp";
+import mainbannerfoodmobile from "../images/Services/food/mainbannerfood.webp";
+import massivefooddaily from "../images/Services/food/massivefooddaily.webp";
+import premiumacdomesetup from "../images/Services/food/premiumacdomesetup.webp";
+import cleanmanagedfoodzone from "../images/Services/food/cleanmanagedfoodzone.webp";
 
 import mainbannerparking from "../images/Services/parking/mainbannerparking.png";
 import mainbannerparkingmobile from "../images/Services/parking/mainbannerparking.png";
 
-import mainbannersponsor from "../images/Services/sponsor/mainbannersponsor.png";
-import mainbannersponsormobile from "../images/Services/sponsor/mainbannersponsor.png";
-import eventsponsors from "../images/Services/sponsor/eventsponsors.png";
-import getsponsors from "../images/Services/sponsor/getsponsors.png";
-import needsponsorships from "../images/Services/sponsor/needsponsorships.png";
-import targetsponsors from "../images/Services/sponsor/targetsponsors.png";
+import mainbannersponsor from "../images/Services/sponsor/mainbannersponsor.webp";
+import mainbannersponsormobile from "../images/Services/sponsor/mainbannersponsor.webp";
+import eventsponsors from "../images/Services/sponsor/eventsponsors.webp";
+import getsponsors from "../images/Services/sponsor/getsponsors.webp";
+import needsponsorships from "../images/Services/sponsor/needsponsorships.webp";
+import targetsponsors from "../images/Services/sponsor/targetsponsors.webp";
 
-import mainbannervendor from "../images/Services/Vendor/mainbannervendor.png";
-import mainbannervendormobile from "../images/Services/Vendor/mainbannervendor.png";
-import decorators from "../images/Services/Vendor/decorators.png";
-import cateringcompanies from "../images/Services/Vendor/cateringcompanies.png";
-import photographersandvideographers from "../images/Services/Vendor/photographer.png";
-import florists from "../images/Services/Vendor/florists.png";
-import soundandav from "../images/Services/Vendor/sound.png";
-import bartenders from "../images/Services/Vendor/bartendors.png";
-import sanitationservice from "../images/Services/Vendor/sonitation.png";
-import securityagencies from "../images/Services/Vendor/security.png";
-import marketingagencies from "../images/Services/Vendor/marketing.png";
+import mainbannervendor from "../images/Services/Vendor/mainbannervendor.webp";
+import mainbannervendormobile from "../images/Services/Vendor/mainbannervendor.webp";
+import decorators from "../images/Services/Vendor/decorators.webp";
+import cateringcompanies from "../images/Services/Vendor/cateringcompanies.webp";
+import photographersandvideographers from "../images/Services/Vendor/photographer.webp";
+import florists from "../images/Services/Vendor/florists.webp";
+import soundandav from "../images/Services/Vendor/sound.webp";
+import bartenders from "../images/Services/Vendor/bartendors.webp";
+import sanitationservice from "../images/Services/Vendor/sonitation.webp";
+import securityagencies from "../images/Services/Vendor/security.webp";
+import marketingagencies from "../images/Services/Vendor/marketing.webp";
 
-import exhibitions from "../images/Services/testimonial/exhibitions.png";
-import banneradvertising from "../images/Services/testimonial/banneradvertising.png";
-import concerts from "../images/Services/testimonial/concerts.png";
-import digitalmarketingsmm from "../images/Services/testimonial/digitalmarketingsmm.png";
-import emailmarketing from "../images/Services/testimonial/emailmarketing.png";
-import instoermarketing from "../images/Services/testimonial/instoermarketing.png";
-import smsmarketing from "../images/Services/testimonial/smsmarketing.png";
+import exhibitions from "../images/Services/testimonial/exhibitions.webp";
+import banneradvertising from "../images/Services/testimonial/banneradvertising.webp";
+import concerts from "../images/Services/testimonial/concerts.webp";
+import digitalmarketingsmm from "../images/Services/testimonial/digitalmarketingsmm.webp";
+import emailmarketing from "../images/Services/testimonial/emailmarketing.webp";
+import instoermarketing from "../images/Services/testimonial/instoermarketing.webp";
+import smsmarketing from "../images/Services/testimonial/smsmarketing.webp";
 
-import rfidpass from "../images/Services/rfid/rfidpass.png";
-import rfidbg from "../images/Services/rfid/rfidbackground.png";
-import rfidmachine from "../images/Services/rfid/rfidmachine.png";
-import rfidone from "../images/Services/rfid/rfidonenew.png";
-import rfidtwo from "../images/Services/rfid/rfidtwonew.png";
-import rfidthree from "../images/Services/rfid/rfidthreenew.png";
-import rfidarrow from "../images/Services/rfid/rfidarrow.png";
+import rfidpass from "../images/Services/rfid/rfidpass.webp";
+import rfidbg from "../images/Services/rfid/rfidbackground.webp";
+import rfidmachine from "../images/Services/rfid/rfidmachine.webp";
+import rfidone from "../images/Services/rfid/rfidonenew.webp";
+import rfidtwo from "../images/Services/rfid/rfidtwonew.webp";
+import rfidthree from "../images/Services/rfid/rfidthreenew.webp";
+import rfidarrow from "../images/Services/rfid/rfidarrow.webp";
 
-import mainbannerartistinquiry from "../images/Services/artistinquiry/mainbannerartistinquiry.png";
+import mainbannerartistinquiry from "../images/Services/artistinquiry/mainbannerartistinquiry.webp";
 
-import sparkleicon from "../images/Services/artistinquiry/Vector.png";
-import roundsparkleicon from "../images/Services/artistinquiry/RoundVector.png";
-import linevectoricon from "../images/Services/artistinquiry/LineVector.png";
-import hireartist from "../images/Services/artistinquiry/hireartist.png";
+import sparkleicon from "../images/Services/artistinquiry/Vector.webp";
+import roundsparkleicon from "../images/Services/artistinquiry/RoundVector.webp";
+import linevectoricon from "../images/Services/artistinquiry/LineVector.webp";
+import hireartist from "../images/Services/artistinquiry/hireartist.webp";
 
-import herosectionimage from "../images/Services/testimonial/herosectionimage.png";
-import pageview from "../images/Services/testimonial/pageview.png";
-import visitpermonth from "../images/Services/testimonial/visitpermonth.png";
-import registeredusers from "../images/Services/testimonial/registeredusers.png";
+import herosectionimage from "../images/Services/testimonial/herosectionimage.webp";
+import pageview from "../images/Services/testimonial/pageview.webp";
+import visitpermonth from "../images/Services/testimonial/visitpermonth.webp";
+import registeredusers from "../images/Services/testimonial/registeredusers.webp";
 
 import slider001 from "../images/Sliderimages/MainhomeSlider/banner001.png";
 import slider002 from "../images/Sliderimages/MainhomeSlider/banner002.png";
@@ -193,24 +194,24 @@ import bannerMob2 from "../images/Sliderimages/TopEvents/bannerMob2.png";
 import bannerDesk3 from "../images/Sliderimages/TopEvents/bannerDesk3.png";
 import bannerMob3 from "../images/Sliderimages/TopEvents/bannerMob3.png";
 
-import nofound from "../images/Noimage/Woops.png";
-import nofoundEvents from "../images/Noimage/No_Event Found.png";
+import nofound from "../images/Noimage/Woops.webp";
+import nofoundEvents from "../images/Noimage/No_Event Found.webp";
 
-import mobapplication from "../images/ApplicationBanner/mobapplication.png";
-import deskapplication from "../images/ApplicationBanner/deskapplication.png";
-import playstoreimg from "../images/ApplicationBanner/playstoregoogle.png";
-import appstoreimg from "../images/ApplicationBanner/appstore.png";
+import mobapplication from "../images/ApplicationBanner/mobapplication.webp";
+import deskapplication from "../images/ApplicationBanner/deskapplication.webp";
+import playstoreimg from "../images/ApplicationBanner/playstoregoogle.webp";
+import appstoreimg from "../images/ApplicationBanner/appstore.webp";
 
 import flowericon from "../images/About/flowericon.png";
 import growicon from "../images/About/growicon.png";
 import girlicon from "../images/About/girlicon.png";
 
-import offerbannerdesk from "../images/OfferImages/DISCOUNTIMAGE.jpg";
-import offerbannerdesknew from "../images/OfferImages/bannerdiscountsoffer.png";
+// import offerbannerdesk from "../images/OfferImages/DISCOUNTIMAGE.jpg";
+import offerbannerdesknew from "../images/OfferImages/bannerdiscountsoffer.webp";
 
-import offerpgimgdesk from "../images/OfferImages/offerpagebanner.png";
-import offerpgimgmob from "../images/OfferImages/offerpgimgmob.png";
-import offerpgimgtab from "../images/OfferImages/offerpgimgtab.png";
+import offerpgimgdesk from "../images/OfferImages/offerpagebanner.webp";
+import offerpgimgmob from "../images/OfferImages/offerpgimgmob.webp";
+import offerpgimgtab from "../images/OfferImages/offerpgimgtab.webp";
 
 import Ticketoffer from "../images/ticket/Ticket.jpeg";
 
@@ -222,29 +223,30 @@ import Ahemdabad from "../images/Sliderimages/Home-venue-slider/01_AHEMDABAD_198
 import Varanasi from "../images/Sliderimages/Home-venue-slider/VARANASI_198x.png";
 import Prayagraj from "../images/Sliderimages/Home-venue-slider/PRAYAGRAJ_198x.png";
 
-import promomobimg from "../images/Promobanner/promomobimg1.png";
-import promodeskimg from "../images/Promobanner/promodeskimg1.png";
+// Promo Banner Home Page images
+import promomobimg from "../images/Promobanner/promomobimg1.webp";
+import promodeskimg from "../images/Promobanner/promodeskimg1.webp";
 
 // NAVRATRI IMAGES
-import navratridecordesk from "../images/Navratriimages/navratridesignbannerdesk.png";
-import navratridecormob from "../images/Navratriimages/navratridesignbannerdesk.png";
+import navratridecordesk from "../images/Navratriimages/navratridesignbannerdesk.webp";
+import navratridecormob from "../images/Navratriimages/navratridesignbannerdesk.webp";
  
-import garbaemojimen from "../images/Navratriimages/garbaemojimen.png";
-import garbaemojiwoman from "../images/Navratriimages/garbaemojiwoman.png";
+import garbaemojimen from "../images/Navratriimages/garbaemojimen.webp";
+import garbaemojiwoman from "../images/Navratriimages/garbaemojiwoman.webp";
  
-import paylate from "../images/Navratriimages/paylateimg.png";
-import acdome from "../images/Navratriimages/acdome.png";
-import support from "../images/Navratriimages/support.png";
-import parking from "../images/Navratriimages/parking.png";
-import womensafety from "../images/Navratriimages/womensafety.png";
+import paylate from "../images/Navratriimages/paylateimg.webp";
+import acdome from "../images/Navratriimages/acdome.webp";
+import support from "../images/Navratriimages/support.webp";
+import parking from "../images/Navratriimages/parking.webp";
+import womensafety from "../images/Navratriimages/womensafety.webp";
 
-import listyourshowimage from "../images/ListOurEvents/listyourshowimage.png";
+import listyourshowimage from "../images/ListOurEvents/listyourshowimage.webp";
  
-import navratrimap from "../images/Navratriimages/mapimagesuvarn.png";
+import navratrimap from "../images/Navratriimages/mapimagesuvarn.webp";
  
-import suvarnfaqbg from "../images/Navratriimages/BG_Dot.png";
+import suvarnfaqbg from "../images/Navratriimages/BG_Dot.webp";
 
-import paymentsfooter from "../images/Footer/payments.png";
+import paymentsfooter from "../images/Footer/payments.webp";
 export const images = {
   Vadodara,
   Agra,
@@ -258,7 +260,7 @@ export const images = {
   growicon,
   girlicon,
   Ticketoffer,
-  offerbannerdesk,
+  // offerbannerdesk,
   offerbannerdesknew,
 
   nofound,
