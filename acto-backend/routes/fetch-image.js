@@ -1,12 +1,14 @@
 const express = require("express");
-const fetch = require("node-fetch"); // or native fetch in Node 18+
+const fetch = (...args) =>
+  import("node-fetch").then(({ default: fetch }) => fetch(...args));
+
 
 const router = express.Router();
 
 router.use("/UploadFiles", async (req, res) => {
   try {
     const remoteUrl = `https://admin.actopass.co.in/UploadFiles${req.path}`;
-    const response = await fetch.default(remoteUrl);
+    const response = await fetch(remoteUrl);
     if (!response.ok) {
       return res.status(response.status).send("Failed to fetch image");
     }
