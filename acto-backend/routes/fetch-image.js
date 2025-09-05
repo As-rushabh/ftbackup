@@ -1,4 +1,3 @@
-const express = require("express");
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
 const fs = require("fs");
@@ -13,9 +12,7 @@ if (!fs.existsSync(CACHE_DIR)) {
 }
 
 
-const router = express.Router();
-
-router.use("/UploadFiles", async (req, res) => {
+async function fetchImage(req, res) {
   try {
     const filePath = !["","/"].includes(req.path) ? req.path : "/NOTFOUND";
     const localPath = getLocalPath(filePath);
@@ -64,7 +61,7 @@ router.use("/UploadFiles", async (req, res) => {
     console.error(err);
     res.status(500).send("Error fetching file");
   }
-});
+};
 
 
 function getLocalPath(filePath) {
@@ -72,4 +69,4 @@ function getLocalPath(filePath) {
 }
 
 
-module.exports = router;
+module.exports = fetchImage;
