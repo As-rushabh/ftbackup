@@ -67,7 +67,7 @@ export default function BookingFlow() {
     daysLine: "",
     time: "",
   });
-  console.log("selectedTimeSlot", selectedTimeSlot);
+
 
   const [selectedTickets, setSelectedTickets] = useState({});
   const [selectedCombo, setSelectedCombo] = useState(null);
@@ -131,7 +131,7 @@ export default function BookingFlow() {
         ? { eventMasterId: selectedVenue || eventData?.EventMasterid }
         : skipToken
     );
-  console.log("dateTimeData", dateTimeData);
+
 
   const { data: ticketTypeData = [], isLoading: isTicketTypeLoading } =
     useGetTicketTypeQuery(

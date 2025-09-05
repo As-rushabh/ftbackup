@@ -104,7 +104,6 @@ const BookingSummary = () => {
       navigate(`/event/${eventMasterId}/booking-flow`, { replace: true });
     }
   }, [bookingData, navigate, eventMasterId]);
-  console.log("bookingData", bookingData);
 
   useEffect(() => {
     const updateTracking = async () => {

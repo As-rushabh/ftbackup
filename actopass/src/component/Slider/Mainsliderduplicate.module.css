@@ -165,14 +165,14 @@ video,
   }
 }
 
-@media screen and (max-width: 599px) {
+/* @media screen and (max-width: 599px) {
       .commonMedia,
         .youtubeContainer,
         video,
         .youtubeIframe {
           border-radius: 0px !important;
         }
-}
+} */
 
 /* Custom pagination bullets
 .swiper-pagination-bullet {
