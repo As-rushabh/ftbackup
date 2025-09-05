@@ -318,7 +318,7 @@ function TicketCard({ ticket }) {
           size={{ xs: 12, sm: 12, md: 12 }}
           display="flex"
           gap={2}
-          justifyContent="space-between"
+          justifyContent="flex-end"
         >
           {/* <Grid size={{ xs: 12, sm: 4 }}>
             <Typography variant="caption" color="text.secondary">
@@ -336,14 +336,14 @@ function TicketCard({ ticket }) {
               Credit/Debit Card
             </Typography>
           </Grid> */}
-          <Grid size={{ xs: 3, sm: 4, md: 6 }}>
+          {/* <Grid size={{ xs: 3, sm: 4, md: 6 }}>
             <Typography variant="body2" color="text.secondary">
               Booking ID
             </Typography>
             <Typography variant="body2" color="text.secondary">
               {BookTicketid}
             </Typography>
-          </Grid>
+          </Grid> */}
           <Grid size={{ xs: 8, sm: 8, md: 6 }}>
             <Box
               sx={{

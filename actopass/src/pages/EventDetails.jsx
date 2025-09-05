@@ -81,9 +81,37 @@ function EventChip({ icon, label }) {
     />
   );
 }
-function AboutEvent({ text }) {
-  const plainText = convert(text || "", { wordwrap: false });
+// Old AboutEvent component
 
+// function AboutEvent({ text }) {
+//   const plainText = convert(text || "", { wordwrap: false });
+
+//   return (
+//     <Box>
+//       <Typography variant="h6" fontWeight={600} gutterBottom>
+//         Description
+//       </Typography>
+
+//       <Typography
+//         component="div"
+//         variant="body2"
+//         sx={{
+//           whiteSpace: "pre-wrap",
+//           fontSize: "1rem",
+//           letterSpacing: "normal",
+//           lineHeight: 1.5,
+//           backgroundRepeat: "no-repeat",
+//           boxSizing: "inherit",
+//         }}
+//       >
+//         {plainText || "Description not available"}
+//       </Typography>
+//     </Box>
+//   );
+// }
+
+// New AboutEvent component with HTML parsing
+function AboutEvent({ text }) {
   return (
     <Box>
       <Typography variant="h6" fontWeight={600} gutterBottom>
@@ -94,16 +122,17 @@ function AboutEvent({ text }) {
         component="div"
         variant="body2"
         sx={{
-          whiteSpace: "pre-wrap",
+          whiteSpace: "normal", // Allow HTML content to wrap properly
           fontSize: "1rem",
           letterSpacing: "normal",
           lineHeight: 1.5,
           backgroundRepeat: "no-repeat",
           boxSizing: "inherit",
         }}
-      >
-        {plainText || "Description not available"}
-      </Typography>
+        dangerouslySetInnerHTML={{
+          __html: text || "Description not available",
+        }}
+      />
     </Box>
   );
 }

@@ -1,4 +1,4 @@
-import { Box, Typography, Card, CardMedia, IconButton } from "@mui/material";
+import { Box, Typography, Card, CardMedia, IconButton, useTheme, useMediaQuery } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -13,12 +13,15 @@ export default function SponsorSlider({
 }) {
   const swiperRef = useRef(null);
 
+  const theme = useTheme();
+  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+
   return (
     <Box mb={6} mt={6} px={2}>
       {/* Heading */}
       <Box textAlign="center" mb={4}>
         <Typography
-          variant="h4"
+          variant={isXs ? "h5" : "h4"}
           fontWeight="bold"
           sx={{
             background: "linear-gradient(90deg, #FF7B7B, #942FFA)",
@@ -38,10 +41,12 @@ export default function SponsorSlider({
         <Swiper
           modules={[Navigation, Autoplay]}
           spaceBetween={24}
-          slidesPerView={2}
+          slidesPerView={1} // Default for very small screens
           autoplay={{ delay: 2500, disableOnInteraction: false }}
           loop={true}
           breakpoints={{
+            0: { slidesPerView: 1 }, // For all small screens by default
+            500: { slidesPerView: 1 }, // Force 1 slide for ≤ 500px
             640: { slidesPerView: 2 },
             768: { slidesPerView: 3 },
             1024: { slidesPerView: 4 },

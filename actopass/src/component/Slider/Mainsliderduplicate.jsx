@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from "react";
-import { Box, Container, Skeleton } from "@mui/material";
+import { Box, Container, Skeleton, useMediaQuery } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
@@ -71,6 +71,8 @@ export default function Mainslider() {
     }
   };
 
+  const isDesktop = useMediaQuery("(min-width:600px)");
+
   if (isLoading) {
     return (
       <Box
@@ -93,11 +95,16 @@ export default function Mainslider() {
   if (!slides.length) return null;
 
   return (
-    <Container maxWidth="lg">
+    <Container
+      maxWidth="lg"
+      sx={{
+        px: { xs: 0, sm: 2 },
+      }}
+    >
       <Box sx={{ width: "100%", margin: "0 auto" }}>
         <Box className={styles.sliderWrapper}>
           <Swiper
-            modules={[Navigation, Keyboard, Pagination, Autoplay]} // ✅ Added Autoplay
+            modules={[Navigation, Keyboard, Pagination, Autoplay]}
             keyboard={{ enabled: true }}
             autoplay={{
               delay: 2000,
@@ -105,13 +112,16 @@ export default function Mainslider() {
             }}
             spaceBetween={20}
             centeredSlides={true}
-            // loop={true}
-            pagination={{
-              clickable: true,
-              dynamicBullets: true,
-            }}
             slidesPerView={1}
             speed={1000}
+            pagination={
+              isDesktop
+                ? {
+                    clickable: true,
+                    dynamicBullets: true,
+                  }
+                : false
+            }
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
               setIsSwiperReady(true);
@@ -199,26 +209,29 @@ export default function Mainslider() {
               );
             })}
           </Swiper>
-          {isSwiperReady && (
-            <>
-              <button
-                className={`${styles.navBtn} ${styles.navBtnLeft}`}
-                ref={prevRef}
-                onClick={handlePrev}
-                aria-label="Previous slide"
-              >
-                <KeyboardArrowLeftRoundedIcon fontSize="large" />
-              </button>
-              <button
-                className={`${styles.navBtn} ${styles.navBtnRight}`}
-                ref={nextRef}
-                onClick={handleNext}
-                aria-label="Next slide"
-              >
-                <KeyboardArrowRightRoundedIcon fontSize="large" />
-              </button>
-            </>
-          )}
+
+          {/* Arrows only on desktop */}
+          {isDesktop &&
+            isSwiperReady && swiperRef.current?.slides?.length > 1 && (
+              <>
+                <button
+                  className={`${styles.navBtn} ${styles.navBtnLeft}`}
+                  ref={prevRef}
+                  onClick={() => swiperRef.current?.slidePrev()}
+                  aria-label="Previous slide"
+                >
+                  <KeyboardArrowLeftRoundedIcon fontSize="large" />
+                </button>
+                <button
+                  className={`${styles.navBtn} ${styles.navBtnRight}`}
+                  ref={nextRef}
+                  onClick={() => swiperRef.current?.slideNext()}
+                  aria-label="Next slide"
+                >
+                  <KeyboardArrowRightRoundedIcon fontSize="large" />
+                </button>
+              </>
+            )}
         </Box>
       </Box>
     </Container>
