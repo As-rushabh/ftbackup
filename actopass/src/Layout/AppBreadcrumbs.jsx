@@ -162,19 +162,15 @@ const AppBreadcrumbs = () => {
            
                 if (index === 0) {
                   return (
-                    <Link
+                    <Typography
                       key="event"
-                      component={RouterLink}
-                      to={`/event/${eventMasterId}`}
-                      underline="hover"
                       sx={{
                         fontWeight: 400,
                         color: theme.palette.text.secondary,
-                        "&:hover": { color: theme.palette.primary.dark },
                       }}
                     >
                       Event Detail
-                    </Link>
+                    </Typography>
                   );
                 }
 

@@ -133,7 +133,7 @@ export default function Venue() {
             "Where to Stay: Look for hotels in the area and places for out-of-town visitors to stay.",
           ]}
           buttonText="Chat with Us"
-          image={images.hoardings}
+          image={images.venuelocation}
         />
         <PrintingLeft
           title="2. Capacity"
@@ -142,7 +142,7 @@ export default function Venue() {
             "Additional Areas: If necessary, look for additional areas like VIP lounges or workshops.",
           ]}
           buttonText="Chat with Us"
-          image={images.magazineandnewspaper}
+          image={images.venuecapacity}
         />
         <PrintingRight
           title="3. Technical Amenities"
@@ -151,7 +151,7 @@ export default function Venue() {
             "Lighting & Staging: A well-designed setup improves atmosphere and participation.",
           ]}
           buttonText="Chat with Us"
-          image={images.hoardings}
+          image={images.venuetechnicalamenities}
         />
         <PrintingLeft
           title="4. Ambiance and Style"
@@ -159,7 +159,7 @@ export default function Venue() {
             "Make sure the design, arrangement, and atmosphere complement the concept and brand of your event.",
           ]}
           buttonText="Chat with Us"
-          image={images.magazineandnewspaper}
+          image={images.venueambianceandstyle}
         />
         <PrintingRight
           title="5. Budget"
@@ -168,7 +168,7 @@ export default function Venue() {
             "Flexibility: Negotiate where possible for the best deal.",
           ]}
           buttonText="Chat with Us"
-          image={images.hoardings}
+          image={images.venuebudget}
         />
       </Box>
 
