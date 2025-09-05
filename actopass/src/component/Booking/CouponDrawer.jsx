@@ -20,6 +20,9 @@ import {
   useGetSingleDiscountQuery,
   useLazyGetSingleDiscountQuery,
 } from "../../Redux/Apislice/Discount";
+import { useDispatch, useSelector } from "react-redux";
+
+import { openLoginModal } from "../../Redux/Slice/Authslice";
 
 export default function CouponDrawer({
   open,
@@ -34,13 +37,14 @@ export default function CouponDrawer({
   enqueueSnackbar,
 }) {
   const theme = useTheme();
+  const dispatch = useDispatch();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const isTablet = useMediaQuery(theme.breakpoints.between("sm", "md"));
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [codeInput, setCodeInput] = useState("");
   const [expandedCoupons, setExpandedCoupons] = useState({});
   const [triggerSingleDiscount] = useLazyGetSingleDiscountQuery();
-
+  const { user, isAuthenticated } = useSelector((state) => state.list);
 
   const handleCodeApply = async () => {
     const trimmedCode = codeInput.trim();
@@ -51,13 +55,11 @@ export default function CouponDrawer({
     );
 
     if (matchedCoupon) {
- 
       onSelectCoupon(matchedCoupon);
       setAppliedCoupon(matchedCoupon);
       enqueueSnackbar("Coupon applied successfully", { variant: "success" });
       onClose();
     } else {
-    
       try {
         const result = await triggerSingleDiscount({
           eventMasterId,
@@ -81,15 +83,14 @@ export default function CouponDrawer({
         }
       } catch (err) {
         console.error("Error applying coupon", err);
-        enqueueSnackbar("Something went wrong. Please try again.", {
-          variant: "error",
+        enqueueSnackbar("Please login to apply a coupon", {
+          variant: "info",
         });
       }
     }
 
     setCodeInput("");
   };
-
 
   const handleCouponSelect = (coupon) => {
     if (coupon.Applicable === "Yes") {
@@ -341,7 +342,6 @@ export default function CouponDrawer({
                                 : theme.palette.action.disabledBackground,
                           },
                         }}
-                
                         onClick={() => handleCouponSelect(coupon)}
                       >
                         {appliedCoupon?.DisCountCode === coupon.DisCountCode

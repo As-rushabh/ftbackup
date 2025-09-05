@@ -252,6 +252,7 @@ const BookingSummary = () => {
     : 0;
 
   const finalTotal = Math.max(0, basePrice - discountAmount);
+  console.log("finalTotal:", finalTotal);
 
   const Rupee = ({ amount, fontSize = 12 }) => (
     <Box component="span" sx={{ display: "inline-flex", alignItems: "center" }}>
@@ -466,6 +467,8 @@ const BookingSummary = () => {
         PaymentGatWayType,
         BookTicket_Tempids,
       } = availabilityRes;
+      console.log("availabilityRes", availabilityRes);
+
       const paymentData = {
         mobileNumber: storedPhone || phone,
         name: user?.FullName || "",
@@ -487,6 +490,8 @@ const BookingSummary = () => {
       try {
         if (PaymentGatWayType === "Phonepes") {
           const res = await createPayment(paymentData).unwrap();
+          console.log("Phonepe payment response:", res);
+
           if (res?.redirectUrl) {
             window.location.replace(res.redirectUrl);
           } else {
@@ -521,10 +526,11 @@ const BookingSummary = () => {
             // });
             if (finalTotal === 0) {
               try {
+                debugger;
                 const trackingPayload = {
-                  BookTicket_Tempid:
-                    BookTicket_Tempid.toString() ||
-                    BookTicket_Tempids.toString(),
+                  BookTicket_Tempid: (
+                    BookTicket_Tempid || BookTicket_Tempids
+                  ).toString(),
                   TransactionId: Transcation_OrderId,
                   TranscationDate: new Date().toISOString(),
                   BookTicket_Type:
@@ -534,8 +540,10 @@ const BookingSummary = () => {
                       ? "Season"
                       : "single",
                 };
-                const Finaltrack = await trackBooking(trackingPayload).unwrap();
+                console.log("trackingPayload", trackingPayload);
 
+                const Finaltrack = await trackBooking(trackingPayload).unwrap();
+                console.log("Finaltrack", Finaltrack);
                 if (Finaltrack?.StatusCode === "1") {
                   window.location.href = `/payment-success?status=success&BookTicket_Tempid=${
                     BookTicket_Tempid || BookTicket_Tempids
@@ -632,6 +640,11 @@ const BookingSummary = () => {
   };
 
   const handleApplyCouponCode = (code) => {
+    // if (!user) {
+    //   enqueueSnackbar("Please login to apply a coupon", { variant: "info" });
+    //   dispatch(openLoginModal());
+    //   return;
+    // }
     const couponCodeStr =
       typeof code === "string"
         ? code

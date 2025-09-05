@@ -1,38 +1,62 @@
-// MobileImageSlider.jsx
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Box, useMediaQuery, useTheme } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
+import { useSelector } from "react-redux";
+import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
 
-// Import Swiper styles
 import "swiper/css";
 import "swiper/css/pagination";
 
-const images = [
-  "https://picsum.photos/id/1015/600/400",
-  "https://picsum.photos/id/1016/600/400",
-  "https://picsum.photos/id/1021/600/400",
-  "https://picsum.photos/id/1025/600/400",
-  "https://picsum.photos/id/1035/600/400",
-];
-
 export default function MobileImageSlider() {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm")); // sm = 600px
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const cityName = useSelector((state) => state.city?.selectedCity);
 
-  if (!isMobile) return null; // only mobile
+  const { data, isLoading } = useGetAlldataQuery({ cityName });
+  const [slides, setSlides] = useState([]);
+
+  // 🔹 filter StorySection only
+  useEffect(() => {
+    if (data) {
+      const storySection = data.find(
+        (section) => section.SectionName === "StorySection"
+      );
+
+      if (storySection?.SubDetails?.length > 0) {
+        const parsedSlides = storySection.SubDetails.map((item) => {
+          let type = "image";
+          if (item.FileType?.toLowerCase() === "video") {
+            type = "video";
+          }
+
+          return {
+            id: item.DetailsId,
+            url: item.StoryVideo,
+            type,
+            eventId: item.EventMasterid,
+            timing: item.StoryTiming || 3,
+          };
+        });
+        setSlides(parsedSlides);
+      } else {
+        setSlides([]);
+      }
+    }
+  }, [data]);
+
+  if (!isMobile || isLoading || !slides.length) return null;
 
   return (
-    <Box sx={{ width: "100%", maxWidth: 420, mx: "auto", mt: 0 }}>
+    <Box sx={{ width: "100%", maxWidth: 1000, mx: "auto", mt: 0 }}>
       <Swiper
         rewind={true}
-        // pagination={{ clickable: true }}
         modules={[Pagination, Autoplay]}
-              watchSlidesProgress={true}
-              loop={true}
+        watchSlidesProgress={true}
+        loop={true}
         autoplay={{
-          delay: 2500, 
-          disableOnInteraction: false, 
+          delay: 2500,
+          disableOnInteraction: false,
         }}
         style={{ width: "100%", height: "100%" }}
         onProgress={(swiper) => {
@@ -54,57 +78,77 @@ export default function MobileImageSlider() {
           });
         }}
       >
-        {images.map((src, i) => (
-          <SwiperSlide key={i}>
+        {slides.map((slide, i) => (
+          <SwiperSlide key={slide.id}>
             <Box
               sx={{
                 position: "relative",
                 width: "100%",
                 height: "450px",
-                // borderRadius: 2,
                 overflow: "hidden",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                px: 4,
-                    py: 4,
-                
+                py: 2,
+                px: 2,
               }}
             >
-              {/* Background blur */}
-              <Box
-                component="img"
-                src={src}
-                alt={`bg-${i}`}
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  filter: "blur(20px) brightness(0.7)",
-                  transform: "scale(1.2)",
-                  zIndex: 0,
-                }}
-              />
+              {/* Background blur (only for images) */}
+              {slide.type === "image" && (
+                <Box
+                  component="img"
+                  src={slide.url}
+                  alt={`bg-${i}`}
+                  sx={{
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                    filter: "blur(20px) brightness(0.7)",
+                    transform: "scale(1.2)",
+                    zIndex: 0,
+                  }}
+                />
+              )}
 
-              {/* Foreground image */}
-              <Box
-                component="img"
-                src={src}
-                alt={`slide-${i}`}
-                className="foreground-img"
-                sx={{
-                  position: "relative",
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                //   borderRadius: 2,
-                  transformOrigin: "center center",
-                  transition: "transform 0.6s ease",
-                  zIndex: 1,
-                }}
-              />
+              {/* Foreground */}
+              {slide.type === "image" ? (
+                <Box
+                  component="img"
+                  src={slide.url}
+                  alt={`slide-${i}`}
+                  className="foreground-img"
+                  sx={{
+                    position: "relative",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    transformOrigin: "center center",
+                    transition: "transform 0.6s ease",
+                    zIndex: 1,
+                  }}
+                />
+              ) : (
+                <Box
+                  component="video"
+                  src={slide.url}
+                  className="foreground-img"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  sx={{
+                    position: "relative",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    transformOrigin: "center center",
+                    transition: "transform 0.6s ease",
+                    zIndex: 1,
+                  }}
+                />
+              )}
             </Box>
           </SwiperSlide>
         ))}

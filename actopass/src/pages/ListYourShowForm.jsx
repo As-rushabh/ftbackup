@@ -238,7 +238,7 @@ export default function ListYourShowForm() {
             {renderTextField("MobileNo", "Mobile No *", Phone)}
 
             {renderSelectField("SendMessageType", "Send Message Type *", Send, [
-              { value: "EMAIL", label: "Email" },
+              { value: "Whatsapp", label: "Whatsapp" },
               { value: "SMS", label: "SMS" },
               { value: "BOTH", label: "Both" },
             ])}

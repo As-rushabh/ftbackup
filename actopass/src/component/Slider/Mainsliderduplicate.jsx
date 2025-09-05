@@ -71,7 +71,7 @@ export default function Mainslider() {
     }
   };
 
-  // const isDesktop = useMediaQuery("(min-width:600px)");
+  const isDesktop = useMediaQuery("(min-width:600px)");
 
   if (isLoading) {
     return (
@@ -97,9 +97,9 @@ export default function Mainslider() {
   return (
     <Container
       maxWidth="lg"
-      // sx={{
-      //   px: { xs: 0, sm: 2 },
-      // }}
+      sx={{
+        px: { xs: 0, sm: 2 },
+      }}
     >
       <Box sx={{ width: "100%", margin: "0 auto" }}>
         <Box className={styles.sliderWrapper}>
@@ -112,20 +112,20 @@ export default function Mainslider() {
             }}
             spaceBetween={20}
             centeredSlides={true}
-            pagination={{
-              clickable: true,
-              dynamicBullets: true,
-            }}
+            // pagination={{
+            //   clickable: true,
+            //   dynamicBullets: true,
+            // }}
             slidesPerView={1}
             speed={1000}
-            // pagination={
-            //   isDesktop
-            //     ? {
-            //         clickable: true,
-            //         dynamicBullets: true,
-            //       }
-            //     : false
-            //   }
+            pagination={
+              isDesktop
+                ? {
+                    clickable: true,
+                    dynamicBullets: true,
+                  }
+                : false
+              }
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
               setIsSwiperReady(true);
@@ -215,7 +215,7 @@ export default function Mainslider() {
           </Swiper>
 
           {/* Arrows only on desktop */}
-          {
+          {isDesktop &&
             isSwiperReady && swiperRef.current?.slides?.length > 1 && (
               <>
                 <button
