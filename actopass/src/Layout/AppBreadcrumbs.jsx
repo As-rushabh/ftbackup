@@ -158,24 +158,18 @@ const AppBreadcrumbs = () => {
                 pathnames[0] === "event" &&
                 pathnames[1] === "bookingsummary"
               ) {
-                const eventMasterId = pathnames[2];
-
-                // Make "Event" clickable → /event/:eventMasterId
+                // "Event Detail" → non-clickable
                 if (index === 0) {
                   return (
-                    <Link
+                    <Typography
                       key="event"
-                      component={RouterLink}
-                      to={`/event/${eventMasterId}`}
-                      underline="hover"
                       sx={{
                         fontWeight: 400,
                         color: theme.palette.text.secondary,
-                        "&:hover": { color: theme.palette.primary.dark },
                       }}
                     >
                       Event Detail
-                    </Link>
+                    </Typography>
                   );
                 }
 
@@ -195,16 +189,6 @@ const AppBreadcrumbs = () => {
                 }
 
                 // Hide eventMasterId in breadcrumbs
-                return null;
-              }
-
-              // Skip ID segments for these patterns
-              if (
-                (pathnames[0] === "sponsor" && index === 1) ||
-                (pathnames[0] === "your-orders" &&
-                  pathnames[1] === "ticket-details" &&
-                  (index === 1 || index === 2))
-              ) {
                 return null;
               }
 

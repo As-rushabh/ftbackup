@@ -1,4 +1,4 @@
-import { Box, Typography, Skeleton, Grid } from "@mui/material";
+import { Box, Typography, Skeleton, Grid, useTheme, useMediaQuery } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useGetSponsorListQuery } from "../../Redux/Apislice/Sponser";
 import { generateSlug } from "../../utils/generateSlug";
@@ -11,6 +11,9 @@ export default function SponsorGrid({ eventId }) {
   );
 
   const sponsors = data?.Sponsors || [];
+
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   // Skeleton Loader
   if (isLoading) {
@@ -56,6 +59,8 @@ export default function SponsorGrid({ eventId }) {
       </Box>
     );
   }
+
+
 
   return (
     <Box mt={6} mb={4} px={2}>
@@ -137,6 +142,11 @@ export default function SponsorGrid({ eventId }) {
                 sx={{
                   color: "text.primary",
                   transition: "color 0.3s ease",
+                  maxWidth: "100%", // ✅ limit width
+                  display: "block", // ✅ needed for ellipsis
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
                 }}
               >
                 {sponsor.SponsorName}
@@ -147,7 +157,14 @@ export default function SponsorGrid({ eventId }) {
                 variant="body2"
                 color="text.secondary"
                 textAlign="center"
-                sx={{ fontStyle: "italic" }}
+                sx={{
+                  fontStyle: "italic",
+                  maxWidth: "100%", // ✅ limit width
+                  display: "block", // ✅ needed for ellipsis
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
               >
                 {sponsor.SponsorTitle}
               </Typography>
