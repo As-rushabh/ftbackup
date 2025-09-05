@@ -56,7 +56,7 @@ router.use("/UploadFiles", async (req, res) => {
         if (err) console.error("Error saving file:", err);
       });
     });
-    fileStream.on("error", () => {})
+    fileStream.on("error", (err) => {console.log("Error writing file: ", err)})
 
   } catch (err) {
     console.error(err);
