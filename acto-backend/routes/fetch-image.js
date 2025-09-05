@@ -1,13 +1,37 @@
 const express = require("express");
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
+const fs = require("fs");
+const path = require("path");
+
+
+const CACHE_DIR = path.join(process.cwd(), "UploadFiles");
+
+// Ensure cache folder exists
+if (!fs.existsSync(CACHE_DIR)) {
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+}
 
 
 const router = express.Router();
 
 router.use("/UploadFiles", async (req, res) => {
   try {
-    const remoteUrl = `https://admin.actopass.co.in/UploadFiles${req.path}`;
+    const filePath = req.path;
+    const localPath = getLocalPath(filePath)
+    const remoteUrl = `https://admin.actopass.co.in/UploadFiles${filePath}`;
+
+    // Ensure folder exists for nested paths
+    fs.mkdirSync(path.dirname(localPath), { recursive: true });
+
+    // Check if cached file exists
+    if (fs.existsSync(localPath)) {
+      // Serve from local cache
+      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.setHeader("Cache-HIT", "1");
+      return fs.createReadStream(localPath).pipe(res);
+    }
+
     const response = await fetch(remoteUrl);
     if (!response.ok) {
       return res.status(response.status).send("Failed to fetch image");
@@ -21,9 +45,29 @@ router.use("/UploadFiles", async (req, res) => {
 
     // Stream remote body directly to client
     response.body.pipe(res);
+
+    // Pipe to temp file and write in background
+    const tempPath = localPath + ".tmp";
+    const fileStream = fs.createWriteStream(tempPath);
+    response.body.pipe(fileStream);
+
+    fileStream.on("finish", () => {
+      fs.rename(tempPath, localPath, (err) => {
+        if (err) console.error("Error saving file:", err);
+      });
+    });
+    fileStream.on("error", () => {})
+
   } catch (err) {
     console.error(err);
     res.status(500).send("Error fetching file");
-  }});
+  }
+});
+
+
+function getLocalPath(filePath) {
+  return path.join(CACHE_DIR, filePath);
+}
+
 
 module.exports = router;
