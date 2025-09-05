@@ -88,11 +88,7 @@ const BookingSummary = () => {
   const { enqueueSnackbar } = useSnackbar();
   const { eventMasterId } = useParams();
 
-
-
-
   const reduxBookingData = useSelector((state) => state.booking.bookingData);
-
 
   const [bookingData, setBookingData] = useState(() => {
     return reduxBookingData || location?.state?.bookingData || null;
@@ -118,8 +114,6 @@ const BookingSummary = () => {
     updateTracking();
   }, []);
   if (!bookingData) return null;
-
-
 
   const [checkAvailability, { isLoading, isSuccess, isError, data, error }] =
     useCheckAvailabilityMutation();
@@ -527,7 +521,6 @@ const BookingSummary = () => {
             //       : "single",
             // });
             if (finalTotal === 0) {
-         
               try {
                 const trackingPayload = {
                   BookTicket_Tempid:
@@ -639,7 +632,6 @@ const BookingSummary = () => {
     enqueueSnackbar("Coupon removed.", { variant: "info" });
   };
 
-
   const handleApplyCouponCode = (code) => {
     const couponCodeStr =
       typeof code === "string"
@@ -666,7 +658,7 @@ const BookingSummary = () => {
   useEffect(() => {
     const favicon = document.querySelector("link[rel='icon']");
     if (favicon) {
-      favicon.href = "./src/images/Logo/favicon.png";
+      favicon.href = "./src/images/Logo/favicon.webp";
     }
   }, []);
 
@@ -752,11 +744,30 @@ const BookingSummary = () => {
                     variant="body2"
                     color="text.primary"
                     gutterBottom
-                    sx={{ textAlign: { xs: "center", sm: "", md: "left" } }}
+                    sx={{ textAlign: { xs: "center", md: "left" } }}
                   >
-                    {bookingData.date}
-                    {bookingData.time ? `, ${bookingData.time}` : ""}
+                    {bookingData.datesLine}
                   </Typography>
+
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    gutterBottom
+                    sx={{ textAlign: { xs: "center", md: "left" } }}
+                  >
+                    {bookingData.daysLine}
+                  </Typography>
+
+                  {bookingData.time && (
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      gutterBottom
+                      sx={{ textAlign: { xs: "center", md: "left" } }}
+                    >
+                      {bookingData.time}
+                    </Typography>
+                  )}
                 </Box>
 
                 {isAuthenticated && (
@@ -872,12 +883,13 @@ const BookingSummary = () => {
                   </Typography>
                   <Box
                     display="flex"
-                    justifyContent="space-between"
+                    justifyContent="left"
                     alignItems="center"
                     mb={2}
+                    gap={1}
                   >
                     <Typography
-                      variant="subtitle1"
+                      variant="caption"
                       fontWeight="bold"
                       color={theme.palette.primary.main}
                     >
@@ -928,7 +940,7 @@ const BookingSummary = () => {
                   ) : (
                     <>
                       {/* Coupon section only for single ticket */}
-                      {bookingData?.passType === "Single Day Pass" && (
+                      {bookingData?.passType !== "Session Pass" && (
                         <>
                           <Box
                             sx={{
@@ -1069,7 +1081,7 @@ const BookingSummary = () => {
                       )}
                     </>
                   )}
-                  <Typography
+                  {/* <Typography
                     variant="body2"
                     color="text.primary"
                     gutterBottom
@@ -1077,8 +1089,35 @@ const BookingSummary = () => {
                   >
                     {bookingData.date}
                     {bookingData.time ? `, ${bookingData.time}` : ""}
+                  </Typography> */}
+                  <Typography
+                    variant="body2"
+                    color="text.primary"
+                    gutterBottom
+                    sx={{ textAlign: { xs: "center", md: "left" } }}
+                  >
+                    {bookingData.datesLine}
                   </Typography>
 
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    gutterBottom
+                    sx={{ textAlign: { xs: "center", md: "left" } }}
+                  >
+                    {bookingData.daysLine}
+                  </Typography>
+
+                  {bookingData.time && (
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      gutterBottom
+                      sx={{ textAlign: { xs: "center", md: "left" } }}
+                    >
+                      {bookingData.time}
+                    </Typography>
+                  )}
                   <Divider sx={{ my: 2 }} />
                   {/* Ticket list */}
                   {bookingData.ticketDetails?.some((t) => t.quantity > 0) && (
@@ -1138,7 +1177,6 @@ const BookingSummary = () => {
                       display="flex"
                       justifyContent="space-between"
                       alignItems="center"
-       
                     >
                       <Typography variant="body2" fontWeight={600}>
                         Total
@@ -1226,7 +1264,7 @@ const BookingSummary = () => {
                       <Rupee fontSize={15} amount={finalTotal.toFixed(2)} />
                     </Typography>
                   </Box>
-                  <Typography
+                  {/* <Typography
                     variant="caption"
                     display="block"
                     textAlign="center"
@@ -1234,63 +1272,8 @@ const BookingSummary = () => {
                     mt={2}
                   >
                     Your IP Address: {ip || "Loading..."}
-                  </Typography>
-                  {/* <Button
-                  fullWidth
-                  variant="contained"
-                  color="primary"
-                  sx={{ mt: 2 }}
-                  onClick={() => {
-                    const storedPhone = localStorage.getItem("MobileNo");
-                    const validPhone = /^\d{10}$/.test(phone);
+                  </Typography> */}
 
-                    if (storedPhone || validPhone) {
-                      if (!storedPhone && validPhone) {
-                        localStorage.setItem("userPhone", phone);
-                      }
-                      navigate("/payment", { state: bookingData });
-                    } else {
-                      dispatch(openLoginModal());
-                    }
-                  }}
-                >
-                  Proceed to Pay
-                </Button> */}
-                  {/* <Button
-                  variant="contained"
-                  color="primary"
-                  fullWidth
-                  size="large"
-                  onClick={onProceedClick}
-                  disabled={clicked || isLoading || !totalTickets}
-                  sx={{ mt: 2 }}
-                >
-                  {isLoading || clicked
-                    ? "Checking Availability..."
-                    : "Proceed to Pay"}
-                </Button> */}
-                  {/* <Button
-                    variant="contained"
-                    fullWidth
-                    onClick={onProceedClick}
-                    disabled={clicked}
-                    sx={{
-                      mt: 2,
-                      height: 48,
-                      fontWeight: 600,
-                      bgcolor: "primary.main",
-                      "&:hover": {
-                        bgcolor: "primary.dark",
-                      },
-                      boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.08)",
-                    }}
-                  >
-                    {clicked ? (
-                      <CircularProgress size={24} />
-                    ) : (
-                      "Proceed to Pay"
-                    )}
-                  </Button> */}
                   {isMobile ? (
                     ""
                   ) : (
@@ -1303,19 +1286,6 @@ const BookingSummary = () => {
               </Box>
             </Grid>
             {/* Login Modal */}
-            {/* <Dialog
-            open={showLoginModal}
-            onClose={() => dispatch(closeLoginModal())}
-          >
-            <DialogTitle>Login Required</DialogTitle>
-            <DialogContent>
-              <LoginModal />
-            </DialogContent>
-            <DialogActions>
-              <Button onClick={() => dispatch(closeLoginModal())}>Cancel</Button>
-            </DialogActions>
-          </Dialog> */}
-            {/* {showLoginModal && <LoginModal phone={phone} setPhone={setPhone} />} */}
             <LoginModal
               open={showLoginModal}
               onClose={() => dispatch(closeLoginModal())}

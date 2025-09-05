@@ -17,6 +17,7 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 import { useSearchEventsAndCitiesQuery } from "../../Redux/Apislice/Search";
 import { MdCurrencyRupee, MdLocationOn } from "react-icons/md";
 import { theme } from "../../utils/Fonts";
+import { images } from "../image";
 const SearchPage = () => {
   const [searchParams] = useSearchParams();
   const query = searchParams.get("query") || "";
@@ -29,8 +30,8 @@ const SearchPage = () => {
 
   const results = data?.data?.UpcomingEventsView || [];
 
-                const theme = useTheme();
-                const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const renderSkeletons = () => {
     return Array.from({ length: 8 }).map((_, index) => (
@@ -56,7 +57,6 @@ const SearchPage = () => {
     ));
   };
 
-
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
       <Typography variant="h5" fontWeight={600} mb={3}>
@@ -79,7 +79,7 @@ const SearchPage = () => {
         {isLoading
           ? renderSkeletons()
           : results.map((event) => {
-              const image = event?.EventMainImage || "/placeholder.png";
+              const image = event?.EventMainImage;
               const title = event?.EventName || "Untitled Event";
               const location =
                 event?.AddressLandMark || event?.CityName || "India";
@@ -94,8 +94,7 @@ const SearchPage = () => {
                     month: "short",
                     year: "numeric",
                   })
-              : "Coming Soon"; 
-                  
+                : "Coming Soon";
 
               return (
                 <Grid
@@ -119,7 +118,8 @@ const SearchPage = () => {
                       image={image}
                       alt={title}
                       sx={styles.cardMedia}
-                      onError={(e) => (e.target.src = "/placeholder.png")}
+                      onError={(e) => (e.target.src = images.nofound)}
+                      loading="lazy"
                     />
                     <CardContent
                       sx={{
@@ -135,12 +135,7 @@ const SearchPage = () => {
                         </Typography>
                       </Tooltip>
 
-                  
-
-                      
-
                       <Stack
-                     
                         mt={{ xs: 0, md: 1 }}
                         sx={{
                           display: "flex",
@@ -155,7 +150,6 @@ const SearchPage = () => {
                           alignItems="center"
                           spacing={0.5}
                         >
-                       
                           <Typography variant="body1" sx={styles.price}>
                             <b>Rs. {price}</b>
                           </Typography>
@@ -179,7 +173,7 @@ export default SearchPage;
 
 const styles = {
   gridItem: {
-    borderRadius: "12px",    
+    borderRadius: "12px",
     overflow: "hidden",
     boxShadow: "0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)",
     transition: "transform 0.25s ease, box-shadow 0.25s ease",

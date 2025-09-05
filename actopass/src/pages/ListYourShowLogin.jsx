@@ -8,8 +8,6 @@ import {
   Link,
   Paper,
   CircularProgress,
-  useMediaQuery,
-  useTheme,
 } from "@mui/material";
 import LaptopMacIcon from "@mui/icons-material/LaptopMac";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
@@ -17,85 +15,77 @@ import InsightsIcon from "@mui/icons-material/Insights";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { images } from "../component/image";
-import { useDispatch } from "react-redux";
 import { useSnackbar } from "notistack";
 import {
   useCheckMobileExistsMutation,
   useVerifyOtpMutation,
 } from "../Redux/Apislice/Auth";
-import { setUser } from "../Redux/Slice/listyourshowSlice";
-
 import { theme } from "../utils/Fonts";
 
-const validationSchema = Yup.object({
-  mobile: Yup.string()
-    .matches(/^[6-9]\d{9}$/, "Please enter a valid 10-digit mobile number")
-    .required("Mobile number is required"),
-  otp: Yup.string().when("step", {
-    is: "otp",
-    then: (schema) =>
-      schema
-        .matches(/^\d{4}$/, "Please enter a 4-digit OTP")
-        .required("OTP is required"),
-  }),
-});
+import {
+  setUser,
+  setOtpData,
+  clearOtpData,
+} from "../Redux/Slice/listyourshowSlice";
 
+// ---------------- Benefits Section ----------------
 const BenefitsSection = () => (
-  <>
-    <Box m="0 auto" sx={{ maxWidth: { xs: "100%", md: "70%"} }}>
-      <Typography
-        variant="h5"
-        fontWeight="bold"
-        gutterBottom
-        sx={{
-          background: `linear-gradient(90deg, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-        }}
-      >
-        Take Control of Your Events – Discover the Power of 'Do It Yourself'
-      </Typography>
-      <Box mb={4} mt={4} display="flex" alignItems="center" gap={2}>
-        <LaptopMacIcon fontSize="large" sx={{ color: "#e53935" }} />
-        <Box>
-          <Typography variant="h6" fontWeight={600}>
-            Quick & easy registration
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            Complete your registration with just your PAN card and bank details.
-          </Typography>
-        </Box>
-      </Box>
+  <Box m="0 auto" sx={{ maxWidth: { xs: "100%", md: "70%" } }}>
+    <Typography
+      variant="h5"
+      fontWeight="bold"
+      gutterBottom
+      sx={{
+        background: `linear-gradient(90deg, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+      }}
+    >
+      Take Control of Your Events – Discover the Power of 'Do It Yourself'
+    </Typography>
 
-      <Box mb={4} display="flex" alignItems="center" gap={2}>
-        <AccessTimeIcon fontSize="large" sx={{ color: "#1e88e5" }} />
-        <Box>
-          <Typography variant="h6" fontWeight={600}>
-            Take your events live superfast!
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            Publish your event within 15 minutes! Add event details, dates and
-            ticket.
-          </Typography>
-        </Box>
-      </Box>
-
-      <Box display="flex" alignItems="center" gap={2}>
-        <InsightsIcon fontSize="large" sx={{ color: "#43a047" }} />
-        <Box>
-          <Typography variant="h6" fontWeight={600}>
-            Monitor analytics & insights
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            Track event sales, ticketing, get insights and more in real-time.
-          </Typography>
-        </Box>
+    <Box mb={4} mt={4} display="flex" alignItems="center" gap={2}>
+      <LaptopMacIcon fontSize="large" sx={{ color: "#e53935" }} />
+      <Box>
+        <Typography variant="h6" fontWeight={600}>
+          Quick & easy registration
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          Complete your registration with just your PAN card and bank details.
+        </Typography>
       </Box>
     </Box>
-  </>
+
+    <Box mb={4} display="flex" alignItems="center" gap={2}>
+      <AccessTimeIcon fontSize="large" sx={{ color: "#1e88e5" }} />
+      <Box>
+        <Typography variant="h6" fontWeight={600}>
+          Take your events live superfast!
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          Publish your event within 15 minutes! Add event details, dates and
+          ticket.
+        </Typography>
+      </Box>
+    </Box>
+
+    <Box display="flex" alignItems="center" gap={2}>
+      <InsightsIcon fontSize="large" sx={{ color: "#43a047" }} />
+      <Box>
+        <Typography variant="h6" fontWeight={600}>
+          Monitor analytics & insights
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          Track event sales, ticketing, get insights and more in real-time.
+        </Typography>
+      </Box>
+    </Box>
+  </Box>
 );
 
+// ---------------- Main Component ----------------
 export default function ListYourShowLogin() {
   const { enqueueSnackbar } = useSnackbar();
   const navigate = useNavigate();
@@ -104,83 +94,102 @@ export default function ListYourShowLogin() {
   const [resending, setResending] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [checkMobile, { isLoading }] = useCheckMobileExistsMutation();
-  const [verifyOtp] = useVerifyOtpMutation();
+
+  // Redux store ma save OTP access
+
+  const otpData = useSelector((state) => state.list.otpData);
+
+  const validationSchema = Yup.object({
+    mobile: Yup.string()
+      .matches(/^[6-9]\d{9}$/, "Please enter a valid 10-digit mobile number")
+      .required("Mobile number is required"),
+    otp: Yup.string().when("step", {
+      is: "otp",
+      then: (schema) =>
+        schema
+          .matches(/^\d{4}$/, "Please enter a 4-digit OTP")
+          .required("OTP is required"),
+    }),
+  });
+
   const formik = useFormik({
-    initialValues: {
-      mobile: "",
-      otp: "",
-      step: "mobile",
-    },
+    initialValues: { mobile: "", otp: "" },
     validationSchema,
     onSubmit: async (values) => {
       try {
         if (step === "mobile") {
-          const mobilePayload = values.mobile;
-          const res = await checkMobile(mobilePayload).unwrap();
+          const res = await checkMobile(values.mobile).unwrap();
 
-          if (res?.response === "0") {
-            setStep("otp");
-          } else {
-            enqueueSnackbar(
-              "This mobile number is not registered. Please sign up first.",
-              { variant: "warning" }
+          if (res?.otp) {
+            dispatch(
+              setOtpData({
+                otp: res.otp?.toString(),
+                mobile: values.mobile.toString(),
+                user: res,
+                isExistingUser: !res.IsNewCustomer,
+              })
             );
+
+            if (res?.AuthorizationKey) {
+              localStorage.setItem("AuthorizationKey", res.AuthorizationKey);
+            }
+
+            setStep("otp");
+            enqueueSnackbar(`OTP sent to your mobile `, {
+              variant: "success",
+            });
+          } else {
+            enqueueSnackbar("OTP not sent. Try again.", { variant: "warning" });
           }
         } else if (step === "otp") {
-          setVerifying(true);
-          if (values.otp.length !== 4) {
-            enqueueSnackbar("Please enter a valid 4-digit OTP", {
+          if (!otpData) {
+            enqueueSnackbar("OTP expired. Please try again.", {
               variant: "error",
             });
+            setStep("mobile");
             return;
           }
 
-          const otpRes = await verifyOtp({
-            mobile: values.mobile,
-            otp: values.otp,
-          }).unwrap();
-
-          if (otpRes?.success === true) {
-            dispatch(setUser({ user: otpRes.user, source: "listYourShow" }));
-
-            navigate("/list-your-show/registerform");
-          } else {
-            enqueueSnackbar(
-              otpRes?.message ||
-                "The OTP you entered is incorrect. Please try again.",
-              { variant: "error" }
-            );
+          if (formik.values.otp !== otpData.otp?.toString()) {
+            enqueueSnackbar("Invalid OTP", { variant: "error" });
+            return;
           }
+
+          // ✅ Success
+          dispatch(setUser({ user: otpData.user, source: "listYourShow" }));
+          enqueueSnackbar("Login successful!", { variant: "success" });
+          dispatch(clearOtpData());
+          navigate("/list-your-show/registerform");
         }
       } catch (err) {
-        console.error("Error:", err);
-        enqueueSnackbar(
-          step === "mobile"
-            ? "Failed to verify mobile number. Please try again."
-            : "OTP verification failed. Please try again.",
-          { variant: "error" }
-        );
-      } finally {
-        setVerifying(false);
+        console.error("Login error:", err);
+        enqueueSnackbar("Login failed. Please try again.", {
+          variant: "error",
+        });
       }
     },
   });
 
+  // Resend OTP
   const handleResendOtp = async () => {
     if (resending) return;
     setResending(true);
     try {
-      const payload = formik.values.mobile;
-      const res = await checkMobile(payload).unwrap();
-      if (res?.response === "0") {
+      const res = await checkMobile(formik.values.mobile).unwrap();
+      if (res?.otp) {
+        dispatch(
+          setOtpData({
+            otp: res.otp?.toString(),
+            mobile: formik.values.mobile.toString(),
+            user: res,
+            isExistingUser: !res.IsNewCustomer,
+          })
+        );
+
         formik.setFieldValue("otp", "");
-        formik.setFieldTouched("otp", false);
-        enqueueSnackbar("New OTP has been sent to your mobile number", {
-          variant: "success",
-        });
+        enqueueSnackbar(`Resent OTP`, { variant: "success" });
       }
     } catch (err) {
-      console.error("Resend OTP failed", err);
       enqueueSnackbar("Failed to resend OTP. Please try again.", {
         variant: "error",
       });
@@ -209,15 +218,12 @@ export default function ListYourShowLogin() {
 
       {/* RIGHT SIDE */}
       <Grid
+        size={{ xs: 12, md: 6 }}
         container
         justifyContent="center"
         alignItems="center"
-        size={{ xs: 12, md: 6 }}
         sx={{
           position: "relative",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
           backgroundImage: `url(${images.listyourshowimage})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
@@ -336,28 +342,27 @@ export default function ListYourShowLogin() {
                 "VERIFY OTP"
               )}
             </Button>
+
             {step === "otp" && (
-              <>
-                <Box mt={0.1}>
-                  <Button
-                    variant="text"
-                    size="small"
-                    disabled={resending}
-                    onClick={handleResendOtp}
-                    sx={{
-                      mt: 1,
-                      fontSize: 13,
-                      fontWeight: 500,
-                      color: theme.palette.primary.main,
-                      "&:hover": {
-                        color: theme.palette.primary.dark,
-                      },
-                    }}
-                  >
-                    {resending ? "Resending..." : "Resend OTP"}
-                  </Button>
-                </Box>
-              </>
+              <Box mt={0.1}>
+                <Button
+                  variant="text"
+                  size="small"
+                  disabled={resending}
+                  onClick={handleResendOtp}
+                  sx={{
+                    mt: 1,
+                    fontSize: 13,
+                    fontWeight: 500,
+                    color: theme.palette.primary.main,
+                    "&:hover": {
+                      color: theme.palette.primary.dark,
+                    },
+                  }}
+                >
+                  {resending ? "Resending..." : "Resend OTP"}
+                </Button>
+              </Box>
             )}
           </form>
 
