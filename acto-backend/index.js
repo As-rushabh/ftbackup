@@ -51,12 +51,16 @@ app.use((req, res, next) => {
 
   next();
 });
+app.use((req,res,next) => {
+  console.log("req.path", req.path);
+  next();
+})
 // Routes
 app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
 app.use("/gateway", visitorsTrackingRoutes);
 app.use("/gateway/razorpay", razorpayRoutes);
-app.use("/gateway", fetchImages);
+app.use("/gateway/UploadFiles", fetchImages);
 
 // Test route
 app.get("/", (req, res) => {
