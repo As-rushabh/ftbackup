@@ -9,6 +9,7 @@ const bookingRoutes = require("./routes/booking");
 const finalizeRoutes = require("./routes/verify-and-finalize");
 const visitorsTrackingRoutes = require("./routes/visitorsTracking");
 const razorpayRoutes = require("./routes/rozorpayment");
+const fetchImages = require("./routes/fetch-image")
 // const __filename = fileURLToPath(import.meta.url);
 // const __dirname = path.dirname(__filename);
 const app = express();
@@ -55,6 +56,7 @@ app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
 app.use("/gateway", visitorsTrackingRoutes);
 app.use("/gateway/razorpay", razorpayRoutes);
+app.use("/gateway", fetchImages);
 
 // Test route
 app.get("/", (req, res) => {
