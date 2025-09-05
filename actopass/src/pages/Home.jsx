@@ -12,6 +12,7 @@ import FooterBanner from "../component/FooterBanner/FooterBanner";
 import DestinationSlider from "../component/Slider/DestinationSlider";
 import Mainslider from "../component/Slider/Mainsliderduplicate";
 import { useTrackVisitorMutation } from "../Redux/Apislice/visitorsTracking";
+import MobileImageSlider from "../component/Slider/MobileCitySlider";
 // import ActopassProducts from "../component/Slider/TopEventSlider";
 
 export default function Home() {
@@ -50,6 +51,7 @@ export default function Home() {
   }, []);
   return (
     <>
+      <MobileImageSlider />
       <Mainslider />
 
       <Container>        

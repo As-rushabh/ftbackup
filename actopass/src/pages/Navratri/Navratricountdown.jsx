@@ -7,8 +7,8 @@ const CountdownTimer = ({ targetDate }) => {
     let timeLeft = {
       days: "00",
       hours: "00",
-      minutes: "00",
-      seconds: "00",
+      min: "00",
+      sec: "00",
     };
 
     if (difference > 0) {
@@ -20,11 +20,11 @@ const CountdownTimer = ({ targetDate }) => {
         hours: String(
           Math.floor((difference / (1000 * 60 * 60)) % 24)
         ).padStart(2, "0"),
-        minutes: String(Math.floor((difference / 1000 / 60) % 60)).padStart(
+        min: String(Math.floor((difference / 1000 / 60) % 60)).padStart(
           2,
           "0"
         ),
-        seconds: String(Math.floor((difference / 1000) % 60)).padStart(2, "0"),
+        sec: String(Math.floor((difference / 1000) % 60)).padStart(2, "0"),
       };
     }
 
@@ -41,7 +41,7 @@ const CountdownTimer = ({ targetDate }) => {
     return () => clearInterval(timer); 
   }, []);
 
-  const timeUnits = ["days", "hours", "minutes", "seconds"];
+  const timeUnits = ["days", "hours", "min", "sec"];
 
   return (
     <Grid
