@@ -498,7 +498,7 @@ export default function TicketDetail() {
                     alignItems="center"
                     color="#212121"
                   >
-                    - <CurrencyRupeeIcon sx={{ fontSize: 16, mr: 0.3 }} />
+                    <CurrencyRupeeIcon sx={{ fontSize: 16, mr: 0.3 }} />
                     {DiscountAmount}
                   </Typography>
                 </Box>
@@ -522,7 +522,7 @@ export default function TicketDetail() {
                     color="#212121"
                   >
                     <CurrencyRupeeIcon sx={{ fontSize: 16, mr: 0.3 }} />
-                    {DiscountAmount - ticketDetail.TotalAmount}
+                    {ticketDetail.TotalAmount - DiscountAmount}
                   </Typography>
                 </Box>
               </>
