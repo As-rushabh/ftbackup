@@ -13,7 +13,6 @@ import {
   AccordionDetails,
   Link,
   Skeleton,
-  Grid,
 } from "@mui/material";
 
 import { useParams, useLocation, useNavigate } from "react-router-dom";
@@ -31,6 +30,7 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { generateSlug } from "../../utils/generateSlug";
 import SponsorGrid from "./SponsorCarousel";
 import SponsorSlider from "./SponsorSlider";
+import { sub } from "date-fns";
 
 export default function TicketDetail() {
   const navigate = useNavigate();
@@ -39,6 +39,7 @@ export default function TicketDetail() {
   const EventMasterid = location.state?.EventMasterid;
   const TicketType = location.state?.ticketType || "defaultType";
   let data, isLoading;
+
   if (TicketType === "Session Pass") {
     ({ data, isLoading } = useGetTicketSessionTypeQuery({
       eventMasterId: BookTicketid,
@@ -92,6 +93,7 @@ export default function TicketDetail() {
       </Container>
     );
   }
+
   const ticketDetail = data[0];
   const {
     EventMainImage,
@@ -103,8 +105,10 @@ export default function TicketDetail() {
     CityName,
     SubDetails,
     BookingTicketQty,
-
+    DiscountAmount,
     SubBannerDeatils,
+    DisCountCode,
+    TotalAmount,
     ICON,
   } = ticketDetail;
 
@@ -125,7 +129,7 @@ export default function TicketDetail() {
           maxWidth: "500px",
           m: "0 auto",
           borderRadius: 3,
-          boxShadow: "0 6px 24px rgba(0, 0, 0, 0.38)",
+          boxShadow: "0px 6px 20px rgba(0,0,0,0.08)",
           gap: { xs: 2, sm: 2, md: 3 },
           p: 3,
           backgroundColor: "#ffffff",
@@ -171,27 +175,16 @@ export default function TicketDetail() {
             }}
           >
             <CardContent sx={{ flex: 1, px: 0, py: 0 }}>
-              {/* TicketID */}
               <Typography
                 variant="body2"
-                sx={{
-                  fontWeight: 500,
-                  color: "#333",
-                }}
+                sx={{ fontWeight: 500, color: "#333" }}
               >
                 {DisplayBookTicketId}
               </Typography>
-              <Typography
-                variant="h6"
-                sx={{
-                  fontWeight: 700,
-                  color: "#333",
-                }}
-              >
+              <Typography variant="h6" sx={{ fontWeight: 700, color: "#333" }}>
                 {EventName}
               </Typography>
 
-              {/* Ticket Quantity */}
               <Typography
                 variant="body2"
                 mt={1}
@@ -222,14 +215,11 @@ export default function TicketDetail() {
                       component="span"
                       sx={{ color: "#333" }}
                     >
-                      {new Date(EventDate)
-                        .toLocaleDateString("en-GB", {
-                          day: "2-digit",
-                          month: "long",
-                          year: "numeric",
-                        })
-                        .replace(" ", " ")
-                        .replace(" ", ", ")}
+                      {new Date(EventDate).toLocaleDateString("en-GB", {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric",
+                      })}
                     </Typography>
                   </>
                 )}
@@ -303,7 +293,7 @@ export default function TicketDetail() {
           </Box>
         </Box>
 
-        {/* Dynamic Ticket Details */}
+        {/* Ticket Accordions */}
         {SubDetails.map((ticket, index) => (
           <Accordion
             key={ticket.BookTicketDeatilsid || index}
@@ -314,6 +304,7 @@ export default function TicketDetail() {
               borderRadius: 2,
               backgroundColor: "#fafafa",
               overflow: "hidden",
+              mt: 2,
             }}
           >
             <AccordionSummary
@@ -359,39 +350,8 @@ export default function TicketDetail() {
                 </Box>
               </Box>
             </AccordionSummary>
+
             <AccordionDetails>
-              {/* Dashed Divider */}
-              <Divider
-                sx={{
-                  my: 1,
-                  borderStyle: "dashed",
-                  borderColor: "rgba(0, 0, 0, 0.2)",
-                }}
-              />
-
-              {/* Ticket Price Row */}
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
-                mb={1}
-              >
-                <Typography variant="subtitle2" color="text.secondary">
-                  Ticket Price
-                </Typography>
-                <Typography
-                  variant="subtitle2"
-                  fontWeight="bold"
-                  display="flex"
-                  alignItems="center"
-                  color="#212121"
-                >
-                  <CurrencyRupeeIcon sx={{ fontSize: 16, mr: 0.3 }} />
-                  {ticket.BookingAmount *
-                    ticket.BookingTicketQty?.toLocaleString("en-IN")}
-                </Typography>
-              </Box>
-
               {/* QR Code Section */}
               <Box
                 mt={2}
@@ -438,7 +398,6 @@ export default function TicketDetail() {
                   loading="lazy"
                 />
 
-                {/* Black overlay if expired */}
                 {ticket.Expired === "Yes" && (
                   <Box
                     sx={{
@@ -475,8 +434,102 @@ export default function TicketDetail() {
             </AccordionDetails>
           </Accordion>
         ))}
+
+        {/* Separate Accordion for Ticket Price, Discount, Total */}
+        <Accordion
+          defaultExpanded
+          sx={{
+            border: "1px solid #e0e0e0",
+            boxShadow: "0 2px 6px rgba(0, 0, 0, 0.04)",
+            borderRadius: 2,
+            backgroundColor: "#fafafa",
+            mt: 3,
+          }}
+        >
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            aria-controls="price-panel-content"
+            id="price-panel-header"
+          >
+            <Typography variant="h6" fontWeight="bold">
+              Price Details
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            {/* Ticket Price */}
+            <Box
+              display="flex"
+              justifyContent="space-between"
+              alignItems="center"
+              mb={1}
+            >
+              <Typography variant="subtitle2" color="text.secondary">
+                Ticket Price
+              </Typography>
+              <Typography
+                variant="subtitle2"
+                fontWeight="bold"
+                display="flex"
+                alignItems="center"
+                color="#212121"
+              >
+                <CurrencyRupeeIcon sx={{ fontSize: 16, mr: 0.3 }} />
+                {ticketDetail.TotalAmount ||
+                  SubDetails.map((item) => item.BookingAmount)}
+              </Typography>
+            </Box>
+
+            {/* Discount Amount */}
+            {DiscountAmount > 0 && (
+              <>
+                <Box
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  mb={1}
+                >
+                  <Typography variant="subtitle2" color="text.secondary">
+                    Discount Amount ({DisCountCode})
+                  </Typography>
+                  <Typography
+                    variant="subtitle2"
+                    fontWeight="bold"
+                    display="flex"
+                    alignItems="center"
+                    color="#212121"
+                  >
+                    - <CurrencyRupeeIcon sx={{ fontSize: 16, mr: 0.3 }} />
+                    {DiscountAmount}
+                  </Typography>
+                </Box>
+
+                {/* Total After Discount */}
+
+                <Box
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  mb={1}
+                >
+                  <Typography variant="subtitle2" color="text.secondary">
+                    Total Amount
+                  </Typography>
+                  <Typography
+                    variant="subtitle2"
+                    fontWeight="bold"
+                    display="flex"
+                    alignItems="center"
+                    color="#212121"
+                  >
+                    <CurrencyRupeeIcon sx={{ fontSize: 16, mr: 0.3 }} />
+                    {DiscountAmount - ticketDetail.TotalAmount}
+                  </Typography>
+                </Box>
+              </>
+            )}
+          </AccordionDetails>
+        </Accordion>
       </Card>
-      {/* sponser */}
 
       {/* Sponsor Static Banner Section */}
       <SponsorSlider

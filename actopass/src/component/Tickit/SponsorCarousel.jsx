@@ -31,10 +31,10 @@ export default function SponsorGrid({ eventId }) {
                 }}
               >
                 <Skeleton
-                  variant="rectangular"
-                  width="100%"
-                  height={150}
-                  sx={{ borderRadius: "14px" }}
+                  variant="circular"
+                  width={140}
+                  height={140}
+                  sx={{ borderRadius: "50%" }}
                 />
                 <Skeleton variant="text" width="70%" sx={{ mt: 2 }} />
                 <Skeleton variant="text" width="50%" />
@@ -97,13 +97,13 @@ export default function SponsorGrid({ eventId }) {
               {/* Logo */}
               <Box
                 sx={{
-                  width: "100%",
-                  height: "150px",
+                  width: { xs: "100px", sm: "120px", md: "140px" },
+                  height: { xs: "100px", sm: "120px", md: "140px" },
+                  borderRadius: "50%",
+                  overflow: "hidden",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  borderRadius: "16px",
-                  overflow: "hidden",
                   background:
                     "linear-gradient(145deg, rgba(148,47,250,0.05), rgba(148,47,250,0.15))",
                 }}
@@ -114,9 +114,10 @@ export default function SponsorGrid({ eventId }) {
                   width="200"
                   height="100"
                   style={{
-                    maxWidth: "100%",
-                    maxHeight: "100%",
-                    objectFit: "contain",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    borderRadius: "50%",
                     transition: "transform 0.4s ease",
                   }}
                   onMouseOver={(e) =>

@@ -488,12 +488,14 @@ export default function Navratridetails() {
                 {EventName || "No Event Title Found"}
               </Typography>
             </Box>
+
+
             <Box
               sx={{
                 display: {
                   xs: "none !important",
-                  sm: "block !important",
-                  md: "block !important",
+                  sm: "none !important",
+                  md: "none !important",
                 },
               }}
             >
@@ -514,7 +516,9 @@ export default function Navratridetails() {
                 ]}
               />
             </Box>
-            <Box sx={{ display: { xs: "block", sm: "none", md: "none" } }}>
+
+
+            <Box sx={{ display: { xs: "block", sm: "block", md: "block" } }}>
               <Navratrisharemenu />
             </Box>
           </Container>
@@ -581,7 +585,7 @@ export default function Navratridetails() {
                           {Organizer?.OrganizerCompanyName ||
                             "Weone's Presenting"}
                         </Typography>
-                        <Navratrisharemenu />
+                        {/* <Navratrisharemenu /> */}
                       </Box>
 
                       {/* Event Title */}
@@ -770,7 +774,7 @@ export default function Navratridetails() {
                         mt: 2,
                         width: "100% !important",
                         display: {
-                          xs: "block !important",
+                          xs: "none !important",
                           sm: "none !important",
                           md: "none !important",
                         },
