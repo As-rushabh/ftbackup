@@ -17,8 +17,9 @@ const router = express.Router();
 
 router.use("/UploadFiles", async (req, res) => {
   try {
-    const filePath = req.path;
-    const localPath = getLocalPath(filePath)
+    const filePath = !["","/"].includes(req.path) ? req.path : "/NOTFOUND";
+    const localPath = getLocalPath(filePath);
+    console.log({localPath});
     const remoteUrl = `https://admin.actopass.co.in/UploadFiles${filePath}`;
 
     // Ensure folder exists for nested paths
@@ -33,6 +34,7 @@ router.use("/UploadFiles", async (req, res) => {
     }
 
     const response = await fetch(remoteUrl);
+    console.log("Image Server Response: ", response.status)
     if (!response.ok) {
       return res.status(response.status).send("Failed to fetch image");
     }
