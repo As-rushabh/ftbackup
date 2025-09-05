@@ -51,6 +51,10 @@ app.use((req, res, next) => {
 
   next();
 });
+app.use((req,res,next) => {
+  console.log("req.path", req.path);
+  next();
+})
 // Routes
 app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
