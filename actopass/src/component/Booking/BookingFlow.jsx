@@ -63,9 +63,11 @@ export default function BookingFlow() {
   const [selectedDates, setSelectedDates] = useState([]);
   const [selectedEventDate, setSelectedEventDate] = useState(null);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState({
-    date: null,
-    time: null,
+    datesLine: "",
+    daysLine: "",
+    time: "",
   });
+  console.log("selectedTimeSlot", selectedTimeSlot);
 
   const [selectedTickets, setSelectedTickets] = useState({});
   const [selectedCombo, setSelectedCombo] = useState(null);
@@ -129,6 +131,7 @@ export default function BookingFlow() {
         ? { eventMasterId: selectedVenue || eventData?.EventMasterid }
         : skipToken
     );
+  console.log("dateTimeData", dateTimeData);
 
   const { data: ticketTypeData = [], isLoading: isTicketTypeLoading } =
     useGetTicketTypeQuery(
@@ -323,7 +326,7 @@ export default function BookingFlow() {
       case 0:
         return !!selectedPass && !!selectedVenue;
 
-      case 1: 
+      case 1:
         if (selectedPass === "Single Day Pass") {
           return selectedDates.length === 1 && !!selectedTime;
         } else if (selectedPass === "Combo Pass") {
@@ -380,7 +383,7 @@ export default function BookingFlow() {
       passType: selectedPass,
       OrganizerLoginId: eventData?.OrganizerLoginid || 0,
       TotalTicketQty: totalTickets,
-   
+
       BookingDate:
         selectedPass === "Combo Pass"
           ? selectedDates
@@ -420,13 +423,15 @@ export default function BookingFlow() {
           ?.flatMap?.((city) => city.SubDetails)
           ?.find((v) => v.EventMasterid === selectedVenue)?.EventAddress ||
         "N/A",
+      datesLine:
+        selectedTimeSlot.datesLine ||
+        (Array.isArray(selectedDates) && selectedDates.length > 1
+          ? selectedDates.join(", ")
+          : selectedDate),
 
-    
-      date:
-        selectedTimeSlot.date ??
-        (selectedDates.length > 1 ? selectedDates.join(", ") : selectedDate),
+      daysLine: dateTimeData.length > 1 ? selectedTimeSlot.daysLine : "",
 
-      time: selectedTimeSlot.time ?? selectedTime,
+      time: selectedTimeSlot.time || selectedTime,
 
       eventStartDate: eventData?.EventStartDate,
       ticketDetails: Object.entries(selectedTickets)
@@ -491,7 +496,6 @@ export default function BookingFlow() {
     setOpen(false);
   };
 
-
   useEffect(() => {
     if (selectedPass === "Combo Pass" && selectedCombo?.TicketQty) {
       const limit = selectedCombo.TicketQty;
@@ -506,13 +510,11 @@ export default function BookingFlow() {
 
     const limit = selectedCombo?.TicketQty || 1;
 
-
     if (selectedPass === "Single Day Pass") {
       setSelectedDates([date]);
       setSelectedDate(date);
       return;
     }
-
 
     if (selectedPass === "Combo Pass" && selectedCombo) {
       if (isSelected) {
@@ -529,7 +531,6 @@ export default function BookingFlow() {
       }
       return;
     }
-
 
     if (!selectedPass || selectedPass === "Season Pass") {
       if (eventData?.EventStartDate) {
@@ -616,7 +617,6 @@ export default function BookingFlow() {
     Mobile_LoginId,
     VisitorsTrackingId,
   ]);
-
 
   const selectedVenueData = useMemo(() => {
     return venueData
@@ -961,7 +961,7 @@ export default function BookingFlow() {
           {/*  */}
           <Box
             sx={{
-              position: { xs: "fixed", sm: "static" }, 
+              position: { xs: "fixed", sm: "static" },
               bottom: { xs: 0, sm: "auto" },
               left: { xs: 0, sm: "auto" },
               width: { xs: "100%", sm: "auto" },
@@ -1068,7 +1068,6 @@ export default function BookingFlow() {
                     m={{
                       xs: "16px auto 16px auto",
                       sm: 0,
-                
                     }}
                     sx={{
                       textAlign: { xs: "center", md: "center" },

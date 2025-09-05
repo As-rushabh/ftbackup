@@ -79,7 +79,7 @@ export const checkAvailabilitySlice = api.injectEndpoints({
             OrganizerLoginId: organizerId,
             BookingQty: ticket.quantity,
             TicketTypeid: ticket.ticketTypeid,
-            EventMaster_SessionTypeid: ticket.sessionTypeid,
+            EventMaster_SeasonTypeid: ticket.sessionTypeid,
             EventPriceSchedularId: ticket.EventPriceSchedularId,
             BookingAmount: ticket.BookingAmount ?? 0,
             GSTPercentage: ticket.GSTPercentage || 0,

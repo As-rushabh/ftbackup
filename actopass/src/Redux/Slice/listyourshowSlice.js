@@ -1,10 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
+
 const listYourSlice = createSlice({
   name: "list",
   initialState: {
     isAuthenticated: false,
     user: null,
     loginSource: null,
+    otpData: null,
   },
   reducers: {
     setUser: (state, action) => {
@@ -17,10 +19,18 @@ const listYourSlice = createSlice({
       state.user = null;
       state.isAuthenticated = false;
       state.loginSource = null;
+      state.otpData = null;
       localStorage.clear();
+    },
+    setOtpData: (state, action) => {
+      state.otpData = action.payload;
+    },
+    clearOtpData: (state) => {
+      state.otpData = null;
     },
   },
 });
 
-export const { logout, setUser } = listYourSlice.actions;
+export const { logout, setUser, setOtpData, clearOtpData } =
+  listYourSlice.actions;
 export default listYourSlice.reducer;

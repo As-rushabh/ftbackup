@@ -6,10 +6,10 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-import listbg from "/src/images/ListOurEvents/back.png";
-import listbgMobile from "/src/images/ListOurEvents/back_mobile.png";
-import leftimage from "/src/images/ListOurEvents/left_asset.png";
-import rightimage from "/src/images/ListOurEvents/right_asset.png";
+import listbg from "/src/images/ListOurEvents/back.webp";
+import listbgMobile from "/src/images/ListOurEvents/back_mobile.webp";
+import leftimage from "/src/images/ListOurEvents/left_asset.webp";
+import rightimage from "/src/images/ListOurEvents/right_asset.webp";
 import { Link } from "react-router-dom";
 import ArrowAnimation from "/src/component/ListOurEvents/ArrowAnimation.jsx";
 

@@ -12,10 +12,6 @@ const PromoBanner = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const desktopImage =
-    "https://berglundcenter.live/application/files/7816/8623/0730/events.png";
-  const mobileImage =
-    "https://berglundcenter.live/application/files/7816/8623/0730/events.png"; 
 
   return (
     <Container disableGutters maxWidth={false}>

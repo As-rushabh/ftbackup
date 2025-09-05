@@ -85,27 +85,38 @@ const TicketSelector = ({
   };
 
   useEffect(() => {
-    let formattedDates = null;
+    let formattedDates = "";
+    let formattedDays = "";
 
     if (Array.isArray(selectedDates) && selectedDates.length > 0) {
+      const sortedDates = [...selectedDates].sort(
+        (a, b) => new Date(a) - new Date(b)
+      );
 
-      formattedDates = [...selectedDates]
-        .map((d) => dayIndexByDate.get(d))
-        .sort((a, b) => (a ?? 999) - (b ?? 999))
-        .map((n) => `Day ${n}`)
+      formattedDates = sortedDates
+        .map((d) =>
+          new Date(d).toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+          })
+        )
+        .join(", ");
+
+      formattedDays = sortedDates
+        .map((d) => `Day ${dayIndexByDate.get(d)}`)
         .join(", ");
     } else if (selectedDate) {
-
       formattedDates = new Date(selectedDate).toLocaleDateString("en-GB", {
         day: "2-digit",
         month: "short",
         year: "numeric",
       });
+      formattedDays = `Day ${dayIndexByDate.get(selectedDate)}`;
     }
-
     setSelectedTimeSlot((prev) => ({
       ...prev,
-      date: formattedDates,
+      datesLine: formattedDates,
+      daysLine: formattedDays,
       time: selectedTime,
     }));
   }, [
@@ -284,22 +295,42 @@ const TicketSelector = ({
               {isSeasonPass !== "Season Pass" && (
                 <Box mt={0.5} display="flex" flexDirection="column" gap={0.8}>
                   {Array.isArray(selectedDates) && selectedDates.length > 0 ? (
-
-                    <Box display="flex" alignItems="center" gap={0.8}>
-                      <Typography
-                        variant="caption"
-                        color="text.secondary"
-                        sx={{ display: "flex", alignItems: "center" }}
-                      >
-                        {[...selectedDates]
-                          .map((d) => dayIndexByDate.get(d))
-                          .sort((a, b) => (a ?? 999) - (b ?? 999))
-                          .map((n) => `Day ${n}`)
-                          .join(", ")}
-                      </Typography>
+                    <Box display="flex" flexDirection="column" gap={0.5}>
+                      {[...selectedDates]
+                        .sort((a, b) => new Date(a) - new Date(b))
+                        .map((d) => {
+                          const dayIndex = dayIndexByDate.get(d);
+                          const formattedDate = new Date(d).toLocaleDateString(
+                            "en-GB",
+                            {
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                            }
+                          );
+                          return (
+                            <Typography
+                              key={d}
+                              variant="caption"
+                              color="text.secondary"
+                              sx={{ display: "flex", alignItems: "center" }}
+                            >
+                              <CalendarMonthIcon
+                                sx={{
+                                  fontSize: 16,
+                                  color: "text.secondary",
+                                  verticalAlign: "middle",
+                                  mr: 0.5,
+                                }}
+                              />
+                              {dateTimeData.length > 1
+                                ? ` Day ${dayIndex} – ${formattedDate}`
+                                : `${formattedDate}`}
+                            </Typography>
+                          );
+                        })}
                     </Box>
                   ) : selectedDate ? (
-
                     <Box display="flex" alignItems="center" gap={0.8}>
                       <CalendarMonthIcon
                         sx={{
