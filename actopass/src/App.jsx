@@ -30,7 +30,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     if (window.fbq) {
-      console.log("📊 FB Pixel PageView:", location.pathname);
+      // console.log("📊 FB Pixel PageView:", location.pathname);
       window.fbq("track", "PageView", {
         test_event_code: "TEST93276",
       });
