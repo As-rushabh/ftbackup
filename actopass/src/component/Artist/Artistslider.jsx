@@ -19,7 +19,7 @@ export default function Artistslider() {
   const swiperRef = useRef(null);
   const isFetchingRef = useRef(false);
   const [pageIndex, setPageIndex] = useState(1);
-  const [limit] = useState(50);
+  const [limit] = useState(10);
   const [artistList, setArtistList] = useState([]);
   const [hasFetchedAll, setHasFetchedAll] = useState(false);
   const [processedList, setProcessedList] = useState([]);
@@ -38,9 +38,14 @@ export default function Artistslider() {
   useEffect(() => {
     if (!fetchedArtists || fetchedArtists.length === 0) return;
 
-    setArtistList((prev) =>
-      pageIndex === 1 ? fetchedArtists : [...prev, ...fetchedArtists]
-    );
+    setArtistList((prev) => {
+      const merged =
+        pageIndex === 1 ? fetchedArtists : [...prev, ...fetchedArtists];
+      const unique = Array.from(
+        new Map(merged.map((a) => [a.ArtistMasterid, a])).values()
+      );
+      return unique;
+    });
 
     if (fetchedArtists.length < limit) {
       setHasFetchedAll(true);
@@ -75,32 +80,41 @@ export default function Artistslider() {
   const isJsonFile = (url) =>
     typeof url === "string" && url.toLowerCase().endsWith(".json");
 
-  async function fetchLotties() {
-    try {
-      const updated = await Promise.all(
-        artistList.map(async (a) => {
-          if (isJsonFile(a.ArtistImage)) {
-            const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
-              a.ArtistImage
-            )}`;
-            const res = await fetch(apiUrl);
+  async function fetchLotties(newArtists) {
+    const updated = await Promise.all(
+      newArtists.map(async (a) => {
+        if (isJsonFile(a.ArtistImage)) {
+          try {
+            const res = await fetch(
+              `/gateway/artist-json?filePath=${encodeURIComponent(
+                a.ArtistImage
+              )}`
+            );
             if (!res.ok) return a;
-            const json = await res.json();
-            return { ...a, lottieData: json };
+            return { ...a, lottieData: await res.json() };
+          } catch {
+            return a;
           }
-          return a;
-        })
-      );
-      setProcessedList(updated);
-    } catch (err) {
-      console.error("Error fetching Lottie files", err);
-    }
+        }
+        return a;
+      })
+    );
+    setProcessedList((prev) => [...prev, ...updated]);
   }
+
   useEffect(() => {
-    if (artistList.length) {
-      fetchLotties();
+    if (fetchedArtists.length) {
+      fetchLotties(fetchedArtists);
     }
-  }, [artistList]);
+  }, [fetchedArtists]);
+  useEffect(() => {
+    if (isFetchingRef.current) {
+      swiperRef.current?.swiper?.autoplay.stop();
+    } else {
+      swiperRef.current?.swiper?.autoplay.start();
+    }
+  }, [isFetchingRef.current]);
+
   return (
     <>
       <Box sx={{ mt: { xs: 4, md: 8 }, mb: { xs: 4, md: 8 } }}>
@@ -200,6 +214,8 @@ export default function Artistslider() {
                         to={`/artist/${artist.ArtistMasterid}/${generateSlug(
                           artist.ArtistName
                         )}`}
+                        aria-label={`View artist ${artist.ArtistName}`}
+                        style={{ textDecoration: "none", color: "inherit" }}
                       >
                         <Box
                           sx={{

@@ -81,6 +81,7 @@ import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import { setTrackingId } from "../../Redux/Slice/trackingSlice";
 import PopupButton from "../../component/Navratri/PopupButton";
 import EventMediaSlider from "../../component/EventDetails/EventMediaSlider";
+import { fbTrack } from "../../utils/facebook";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -169,10 +170,24 @@ export default function Navratridetails() {
     EventMaster_multipleImage,
   } = Eventmaster;
 
+  // //  ViewContent (product detail page)
+  // const handleViewContent = () => {
+  //   // facebook init pixel
+  //   fbTrack("ViewContent", {
+  //     content_ids: [eventMasterId],
+  //     content_name: EventName,
+  //     content_type: "Event",
+  //   });
+  // };
+  // // Call on data load
+  // useEffect(() => {
+  //   handleViewContent();
+  // }, []);
+
   const ticketSection = data?.data?.find(
     (section) => section?.SectionName === "TicketDateTime"
   );
-  ////
+
   const venueSection = data?.data?.find(
     (section) => section.SectionName === "VenuDetailes"
   );
@@ -489,7 +504,6 @@ export default function Navratridetails() {
               </Typography>
             </Box>
 
-
             <Box
               sx={{
                 display: {
@@ -516,7 +530,6 @@ export default function Navratridetails() {
                 ]}
               />
             </Box>
-
 
             <Box sx={{ display: { xs: "block", sm: "block", md: "block" } }}>
               <Navratrisharemenu />

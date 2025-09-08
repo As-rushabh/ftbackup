@@ -68,13 +68,13 @@ import { useDispatch } from "react-redux";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { setBookingFlowData } from "../Redux/Slice/bookingSlice";
 import EventMediaSlider from "../component/EventDetails/EventMediaSlider";
+import { fbTrack } from "../utils/facebook";
 function EventChip({ icon, label }) {
   return (
     <Chip
       icon={icon}
       label={label}
       sx={{
-       
         backgroundColor: "#e9e9e9",
         fontWeight: 500,
       }}
@@ -136,8 +136,15 @@ function AboutEvent({ text }) {
     </Box>
   );
 }
+
+// const bookNowEvent = () => {
+//   // facebook init pixel
+//   // fbTrack("AddToCart", {
+//   //   content_category: "Event Initiate Checkout",
+//   // });
+// };
+
 export default function EventDetails() {
-  const navigates = useNavigate();
   const themes = useTheme();
   const isMobile = useMediaQuery(themes.breakpoints.down("sm"));
 
@@ -152,7 +159,6 @@ export default function EventDetails() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
 
   const theme = useTheme();
   const isMdOrLg = useMediaQuery(theme.breakpoints.up("md"));
@@ -169,7 +175,6 @@ export default function EventDetails() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, [isMdOrLg]);
-
 
   const { eventMasterId } = useParams();
 
@@ -192,6 +197,8 @@ export default function EventDetails() {
       IsComoboBook && "Combo Pass",
       IsSessionPass && "Session Pass",
     ].filter(Boolean);
+
+    // bookNowEvent();
     if (enabledOptions.length === 1) {
       handleSelect(enabledOptions[0]);
     } else {

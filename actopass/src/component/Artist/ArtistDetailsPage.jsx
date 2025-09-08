@@ -25,7 +25,7 @@ const ArtistDetailsPage = () => {
   const [lottieData, setLottieData] = useState(null);
   const { data, isLoading, error } = useGetartistQuery({
     page: pageIndex,
-    limit: 50,
+    limit: 100,
   });
   const handleImageLoad = () => {
     setIsImageLoading(false);
@@ -49,28 +49,26 @@ const ArtistDetailsPage = () => {
   }, [artist, artistList, data]);
 
   async function loadLottie() {
-     if (isJsonFile(artist?.ArtistImage)) {
-       try {
-         const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
-           artist.ArtistImage
-         )}`;
-         const res = await fetch(apiUrl);
-         if (!res.ok) throw new Error("Failed to fetch JSON");
-         const json = await res.json();
+    if (isJsonFile(artist?.ArtistImage)) {
+      try {
+        const apiUrl = `/gateway/artist-json?filePath=${encodeURIComponent(
+          artist.ArtistImage
+        )}`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error("Failed to fetch JSON");
+        const json = await res.json();
 
-         setLottieData(json);
-         setIsImageLoading(false);
-       } catch (err) {
-         console.error("Error loading Lottie:", err);
-         setIsImageLoading(false);
-       }
-     } else {
-       setIsImageLoading(false);
-     }
-   };
+        setLottieData(json);
+        setIsImageLoading(false);
+      } catch (err) {
+        console.error("Error loading Lottie:", err);
+        setIsImageLoading(false);
+      }
+    } else {
+      setIsImageLoading(false);
+    }
+  }
   useEffect(() => {
-   
-
     if (artist?.ArtistImage) {
       loadLottie();
     }
@@ -116,7 +114,7 @@ const ArtistDetailsPage = () => {
             height: "100%",
             backgroundImage: !isJsonFile(artist.ArtistImage)
               ? `url(${artist.ArtistImage})`
-              : "none", 
+              : "none",
             backgroundSize: "cover",
             backgroundPosition: "center",
             filter: "blur(10px) brightness(0.6)",
@@ -161,7 +159,7 @@ const ArtistDetailsPage = () => {
                 width: "100%",
                 height: "100%",
                 zIndex: 2,
-                mixBlendMode: "screen", 
+                mixBlendMode: "screen",
                 opacity: 0.85,
               }}
             />

@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 import { useSelector } from "react-redux";
 import { useGetAlldataQuery } from "../../Redux/Apislice/AllDataHomescreen";
+import { useNavigate } from "react-router-dom";
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -12,11 +13,12 @@ export default function MobileImageSlider() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const cityName = useSelector((state) => state.city?.selectedCity);
+  const navigate = useNavigate();
 
   const { data, isLoading } = useGetAlldataQuery({ cityName });
   const [slides, setSlides] = useState([]);
 
-  // 🔹 filter StorySection only
+
   useEffect(() => {
     if (data) {
       const storySection = data.find(
@@ -36,6 +38,7 @@ export default function MobileImageSlider() {
             type,
             eventId: item.EventMasterid,
             timing: item.StoryTiming || 3,
+            isPremium: item.IsPremium || false,
           };
         });
         setSlides(parsedSlides);
@@ -47,6 +50,14 @@ export default function MobileImageSlider() {
 
   if (!isMobile || isLoading || !slides.length) return null;
 
+  const handleClick = (slide) => {
+    if (slide?.eventId) {
+      slide.isPremium
+        ? navigate(`/navratri/${slide.eventId}`)
+        : navigate(`/event/${slide.eventId}`);
+    }
+  };
+
   return (
     <Box sx={{ width: "100%", maxWidth: 1000, mx: "auto", mt: 0 }}>
       <Swiper
@@ -55,7 +66,7 @@ export default function MobileImageSlider() {
         watchSlidesProgress={true}
         loop={true}
         autoplay={{
-          delay: 2500,
+          delay: 3000,
           disableOnInteraction: false,
         }}
         style={{ width: "100%", height: "100%" }}
@@ -79,7 +90,7 @@ export default function MobileImageSlider() {
         }}
       >
         {slides.map((slide, i) => (
-          <SwiperSlide key={slide.id}>
+          <SwiperSlide key={slide.id} onClick={() => handleClick(slide)}>
             <Box
               sx={{
                 position: "relative",
@@ -123,7 +134,7 @@ export default function MobileImageSlider() {
                     position: "relative",
                     width: "100%",
                     height: "100%",
-                    objectFit: "cover",
+                    objectFit: "contain",
                     transformOrigin: "center center",
                     transition: "transform 0.6s ease",
                     zIndex: 1,

@@ -53,6 +53,7 @@ import { getIpAddress } from "../../utils/UseIp";
 import { useHandleRazorpayPayment } from "./useHandleRazorpayPayment";
 import { useBookingSuccessTrackingMutation } from "../../Redux/Apislice/paymentApi";
 import ProceedButton from "./ProceedButton";
+import { fbTrack } from "../../utils/facebook";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -525,6 +526,11 @@ const BookingSummary = () => {
             //       : "single",
             // });
             if (finalTotal === 0) {
+              // facebook init pixel
+              // fbTrack("Purchase", {
+              //   content_category: "Event Purchase Done",
+              // });
+
               try {
                 debugger;
                 const trackingPayload = {
@@ -580,6 +586,13 @@ const BookingSummary = () => {
                     ? "Season"
                     : "single",
               });
+              
+              // facebook init pixel
+              // fbTrack("Purchase", {
+              //   content_category: "Event Purchase Done",
+              //   payment_id: response.razorpay_payment_id,
+              //   order_id: response.razorpay_order_id,
+              // });
             }
           } catch (error) {
             enqueueSnackbar(error.message || "Payment failed", {
@@ -622,6 +635,12 @@ const BookingSummary = () => {
     }
   }, [isAuthenticated, shouldProceed]);
   const onProceedClick = () => {
+    // facebook init pixel
+    // fbTrack("AddPaymentInfo", {
+    //   // search_string: keyword,
+    //   content_category: "Event add payment info",
+    // });
+
     if (isAuthenticated) {
       handleProceedToPay();
     } else {

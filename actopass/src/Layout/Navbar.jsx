@@ -355,19 +355,20 @@ export default function Navbar() {
                 flexShrink: 1,
               }}
             />
-
             <IconButton
+              aria-label="Open search"
               onClick={() => setSearchOpen(true)}
               sx={{ color: "primary.contrastText", p: 1 }}
             >
-              <SearchIcon />
+              <SearchIcon aria-hidden="true" focusable="false" />
             </IconButton>
 
             <IconButton
+              aria-label="Open menu"
               onClick={() => setDrawerOpen(true)}
               sx={{ color: "primary.contrastText", p: 1 }}
             >
-              <MenuIcon />
+              <MenuIcon aria-hidden="true" focusable="false" />
             </IconButton>
           </Box>
         </Box>
@@ -393,7 +394,7 @@ export default function Navbar() {
                 alignItems: "center",
                 p: 2,
                 backgroundColor: "#481277",
-             
+
                 color: "#fff",
               }}
             >

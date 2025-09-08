@@ -6,7 +6,7 @@ import { setTrackingData } from "./Redux/Slice/trackingSlice";
 import { v4 as uuidv4 } from "uuid";
 import { getIpAddress } from "./utils/UseIp";
 import { HelmetProvider } from "react-helmet-async";
-import { trackEvent } from "./utils/facebook";
+import { fbTrack } from "./utils/facebook";
 export default function App() {
   const dispatch = useDispatch();
   const { isAuthenticated, user } = useSelector((state) => state.auth);
@@ -28,17 +28,10 @@ export default function App() {
     };
     updateTracking();
   }, []);
-  useEffect(() => {
-    if (window.fbq) {
-      // console.log("📊 FB Pixel PageView:", location.pathname);
-      window.fbq("track", "PageView", {
-        test_event_code: "TEST93276",
-      });
-    } else {
-      console.warn("⚠️ FB Pixel not loaded yet");
-    }
-  }, [location]);
-
+  // useEffect(() => {
+  // facebook init pixel
+  //   fbTrack("PageView");
+  // }, [location]);
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const storedAuth = localStorage.getItem("isAuthenticated");

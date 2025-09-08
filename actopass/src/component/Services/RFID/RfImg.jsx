@@ -87,7 +87,7 @@ export default function RfImg() {
               printed or digital passes with RFID security built in. Your event
               will be smarter, faster, and more secure with Fastticket RFID
               technology, providing organisers total control and guests with a
-              flawless experience. Our cutting-edge ticketing system is made to
+              flawless experience.<br /> Our cutting-edge ticketing system is made to
               streamline event setup and increase visibility. Fastticket
               provides the resources you need to be successful, from building
               personalised event pages to monitoring purchases in real time.

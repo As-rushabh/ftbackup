@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   Box,
   TextField,
@@ -24,6 +24,7 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import { useSearchEventsAndCitiesQuery } from "../../Redux/Apislice/Search";
 import { useThemeColors } from "../../utils/ThemeContext";
+import { fbTrack } from "../../utils/facebook";
 
 export default function DesktopSearch({ navigate }) {
   const [keyword, setKeyword] = useState("");
@@ -75,6 +76,16 @@ export default function DesktopSearch({ navigate }) {
     setShowResults(false);
   };
 
+  // const handleSearchmeta = (keyword) => {
+  //   // facebook init pixel
+  //   fbTrack("Search", {
+  //     content_keyword: keyword,
+  //     content_category: "Event search",
+  //   });
+  // };
+  // useEffect(() => {
+  //   handleSearchmeta(keyword);
+  // }, [keyword]);
   return (
     <ClickAwayListener onClickAway={handleClickAway}>
       <Box

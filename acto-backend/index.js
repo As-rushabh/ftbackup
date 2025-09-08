@@ -99,7 +99,7 @@ app.get("/gateway/events/:city/:page", async (req, res) => {
 
   try {
     const url = `${process.env.API_BASE_URL}/api/HomeScreen/AllData_Location_Datewise/${city}/${page}/12`;
-
+    
     const response = await fetch(url, {
       headers: {
         "Content-Type": "application/json",

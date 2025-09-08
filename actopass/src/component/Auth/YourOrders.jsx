@@ -36,7 +36,6 @@ export default function YourOrders() {
     }
   }, [dispatch]);
 
-
   const {
     data: tickets,
     isLoading,
@@ -46,7 +45,8 @@ export default function YourOrders() {
       ? {
           mobile,
           type: tabValue === 0 ? "Upcoming" : "History",
-
+          pageIndex,
+          pageCount,
         }
       : skipToken,
     { refetchOnMountOrArgChange: true }
@@ -61,8 +61,7 @@ export default function YourOrders() {
       }
       setHasMore(tickets.length === pageCount);
     }
-  }, [tickets]);
-
+  }, [tickets, pageIndex]);
 
   const handleChange = (event, newValue) => {
     setTabValue(newValue);

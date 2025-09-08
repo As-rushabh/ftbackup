@@ -77,7 +77,7 @@ export default function RFID() {
           <Box
             sx={{
               flex: 1,
-             
+
               display: "flex",
               justifyContent: "flexStart",
               alignItems: "center",
@@ -98,13 +98,11 @@ export default function RFID() {
       <Container sx={{ pt: 0, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          
           title="Powerful ticketing technology that works hard as much as you do"
           textAlign="center"
         />
       </Container>
 
-     
       <SponsorLeft
         title="RFID Cashless Solutions"
         listItems={[
@@ -123,9 +121,21 @@ export default function RFID() {
         buttonText="Chat with Us"
         image={images.powerfuleventmarketingservices}
       />
-      <RFIDleft
+      {/* <RFIDleft
         title="Comprehensive RFID Scan Solutions"
         description="Enable cashless transactions during your event using RFID Technology. Event goers will be provided RFID wristbands that are scannable by our Access Control App. This can be used for purchases, redeeming vouchers and access control accreditation."
+        buttonText="Chat with Us"
+        image={images.comprehensiverfidscansolutions}
+      /> */}
+      <SponsorLeft
+        title="Comprehensive RFID Scan Solutions"
+        listItems={[
+          "Our RFID systems power your entire event, not just the payments:",
+          "Audience is being tracked in real time.",
+          "Secure access and prevent fraud.",
+          "Data-driven insights for preparing the future.",
+          "Each ticket contains built-in RFID data. If verification fails, the tag is immediately withdrawn to ensure that only valid entries are allowed to get through.",
+        ]}
         buttonText="Chat with Us"
         image={images.comprehensiverfidscansolutions}
       />

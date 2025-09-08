@@ -52,6 +52,7 @@ import {
   setBookingData,
   setBookingFlowData,
 } from "../../Redux/Slice/bookingSlice";
+import { fbTrack } from "../../utils/facebook";
 const steps = ["Venue", "Date & Time", "Tickets"];
 
 export default function BookingFlow() {
@@ -67,7 +68,6 @@ export default function BookingFlow() {
     daysLine: "",
     time: "",
   });
-
 
   const [selectedTickets, setSelectedTickets] = useState({});
   const [selectedCombo, setSelectedCombo] = useState(null);
@@ -131,7 +131,6 @@ export default function BookingFlow() {
         ? { eventMasterId: selectedVenue || eventData?.EventMasterid }
         : skipToken
     );
-
 
   const { data: ticketTypeData = [], isLoading: isTicketTypeLoading } =
     useGetTicketTypeQuery(
@@ -477,6 +476,10 @@ export default function BookingFlow() {
   };
 
   const handleInitialProceed = () => {
+    // facebook init pixel
+    // fbTrack("InitiateCheckout", {
+    //   content_category: "Event Initiate Checkout",
+    // });
     if (eventData?.EventMasterQuestionShow?.toString() === "true") {
       setShowQuestionForm(true);
     } else {

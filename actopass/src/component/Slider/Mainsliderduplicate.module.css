@@ -9,6 +9,11 @@
   max-width: 100%;
   margin-top: 25px;
 }
+@media screen and (max-width: 500px) {
+.asSliderSlide {
+    margin-top: 5px !important;
+}
+}
 
 /* .commonMedia {
   width: 100%;
@@ -33,8 +38,8 @@ video {
 video,
 .youtubeIframe {
   width: 100%;
-  aspect-ratio: 26/10;   
-  height: auto;         
+  /* aspect-ratio: 26/10;    */
+  height: max-content;         
   object-fit: cover;
   border-radius: 12px;
   background: #000;

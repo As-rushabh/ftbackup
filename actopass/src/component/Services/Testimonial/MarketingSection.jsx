@@ -113,13 +113,13 @@ export default function MarketingSection() {
               </Typography>
               <Box component="ul" sx={{ listStyle: "none", p: 0, mb: "20px" }}>
                 {[
-                  "Organisers of Functionalities Get all tickets, attendee information, and reporting in one location with FastTicket Centralised Records.",
-                  "Reach your audience over WhatsApp, SMS, and email with omnichannel communication.",
-                  "Access for Vendors and Staff: Control vendor and worker passes to prevent gate turmoil.",
-                  "Real-time ticket sales and clear payments are made possible by smart sales tracking.",
-                  "Secure Payments: Instant billing reports and several gateways.",
-                  "Automated marketing: discounts, referral vouchers, and early-bird deals.",
-                  " You can manage your event more efficiently and intelligently with FastTicket than just selling tickets.",
+                  "Get all tickets, attendee data, and reporting in one place.",
+                  "Reach your audience over WhatsApp, SMS, and email with communication.",
+                  "Control over vendors and workers passes to avoid gate chaos.",
+                  "Real-time ticket sales and clear payments are possible by smart sales tracking.",
+                  "Instant billing reports and several gateways.",
+                  "Discounts, referral vouchers, and early-bird deals through automated marketing. ",
+                  // " You can manage your event more efficiently and intelligently with FastTicket than just selling tickets.",
                 ].map((text, index) => (
                   <Box
                     component="li"
