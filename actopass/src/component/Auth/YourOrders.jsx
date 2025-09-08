@@ -18,7 +18,7 @@ import TicketCardSkeleton from "../Tickit/TicketCardSkeleton";
 
 export default function YourOrders() {
   const [tabValue, setTabValue] = useState(0);
-  const [pageIndex, setPageIndex] = useState(1);
+  const [pageIndex, setPageIndex] = useState(2);
   const pageCount = 100;
 
   const [allTickets, setAllTickets] = useState([]);
@@ -36,6 +36,37 @@ export default function YourOrders() {
     }
   }, [dispatch]);
 
+  // const {
+  //   data: tickets,
+  //   isLoading,
+  //   isFetching,
+  // } = useGetUserTicketsQuery(
+  //   mobile
+  //     ? {
+  //         mobile,
+  //         type: tabValue === 0 ? "Upcoming" : "History",
+  //       }
+  //     : skipToken,
+  //   { refetchOnMountOrArgChange: true }
+  // );
+
+  // useEffect(() => {
+  //   if (tickets) {
+  //     if () {
+  //       setAllTickets(tickets);
+  //     } else {
+  //       setAllTickets((prev) => [...prev, ...tickets]);
+  //     }
+  //     setHasMore(tickets.length === pageCount);
+  //   }
+  // }, [tickets]);
+
+  // const handleChange = (event, newValue) => {
+  //   setTabValue(newValue);
+  //   // setPageIndex(2);
+  //   setAllTickets([]);
+  // };
+
   const {
     data: tickets,
     isLoading,
@@ -45,8 +76,6 @@ export default function YourOrders() {
       ? {
           mobile,
           type: tabValue === 0 ? "Upcoming" : "History",
-          pageIndex,
-          pageCount,
         }
       : skipToken,
     { refetchOnMountOrArgChange: true }
@@ -54,18 +83,18 @@ export default function YourOrders() {
 
   useEffect(() => {
     if (tickets) {
-      if (pageIndex === 1) {
-        setAllTickets(tickets);
-      } else {
-        setAllTickets((prev) => [...prev, ...tickets]);
-      }
-      setHasMore(tickets.length === pageCount);
+      // Simply set all tickets directly since we're getting all data at once
+      setAllTickets(tickets);
+      // Remove pagination logic since we're getting all data
+      // setHasMore(tickets.length === pageCount);
     }
-  }, [tickets, pageIndex]);
+  }, [tickets]);
 
   const handleChange = (event, newValue) => {
     setTabValue(newValue);
-    setPageIndex(1);
+    // Remove pagination reset since we're not using pagination anymore
+    // setPageIndex(2);
+    // Clear tickets when switching tabs (they will be refetched automatically)
     setAllTickets([]);
   };
 
