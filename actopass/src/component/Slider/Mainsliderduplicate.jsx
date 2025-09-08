@@ -96,10 +96,10 @@ export default function Mainslider() {
           <Swiper
             modules={[Navigation, Keyboard, Pagination, Autoplay]}
             keyboard={{ enabled: true }}
-            autoplay={{
-              delay: 2000,
-              disableOnInteraction: false,
-            }}
+            // autoplay={{
+            //   delay: 2000,
+            //   disableOnInteraction: false,
+            // }}
             spaceBetween={20}
             centeredSlides={true}
             slidesPerView={1}
@@ -219,7 +219,7 @@ export default function Mainslider() {
                   disabled={isBeginning}
                   style={{
                     opacity: isBeginning ? 0.4 : 1,
-                    cursor: isBeginning ? "not-allowed" : "pointer",
+                    cursor: isBeginning ? "default" : "pointer",
                   }}
                 >
                   <KeyboardArrowLeftRoundedIcon fontSize="large" />
@@ -232,7 +232,7 @@ export default function Mainslider() {
                   disabled={isEnd}
                   style={{
                     opacity: isEnd ? 0.4 : 1,
-                    cursor: isEnd ? "not-allowed" : "pointer",
+                    cursor: isEnd ? "default" : "pointer",
                   }}
                 >
                   <KeyboardArrowRightRoundedIcon fontSize="large" />
