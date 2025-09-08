@@ -10,6 +10,7 @@ const finalizeRoutes = require("./routes/verify-and-finalize");
 const visitorsTrackingRoutes = require("./routes/visitorsTracking");
 const razorpayRoutes = require("./routes/rozorpayment");
 const fetchImages = require("./routes/fetch-image")
+const redisCall = require("./routes/redisCall");
 // const __filename = fileURLToPath(import.meta.url);
 // const __dirname = path.dirname(__filename);
 const app = express();
@@ -23,7 +24,7 @@ const allowedOrigins = process.env.ALLOWED_ORIGINS.split(",").map((o) =>
   o.trim()
 );
 
-const https = require("https")
+const { get, set } = require("./utils/redisFunction");
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -32,7 +33,7 @@ app.use(express.json());
 
 app.use(
   cors({
-    origin: function (origin, callback) {
+    origin: function(origin, callback) {
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
@@ -54,16 +55,13 @@ app.use((req, res, next) => {
 
   next();
 });
-app.use((req,res,next) => {
-  console.log("req.path", req.path);
-  next();
-})
 // Routes
 app.use("/gateway/booking", bookingRoutes);
 app.use("/gateway/finalize", finalizeRoutes);
 app.use("/gateway", visitorsTrackingRoutes);
 app.use("/gateway/razorpay", razorpayRoutes);
 app.use("/gateway/UploadFiles", fetchImages);
+app.use("/gateway/redis-call", redisCall);
 
 // Test route
 app.get("/", (req, res) => {
@@ -73,6 +71,10 @@ app.get("/", (req, res) => {
 // Proxy route for city list
 app.get("/gateway/citylist", async (req, res) => {
   try {
+    const cachedList = await get("citylist");
+    if (cachedList) {
+      return res.json(cachedList)
+    }
     const result = await fetch(`${process.env.API_BASE_URL}/api/City`, {
       headers: {
         "Content-Type": "application/json",
@@ -81,24 +83,7 @@ app.get("/gateway/citylist", async (req, res) => {
 
     const data = await result.json();
     res.json(data);
-  } catch (err) {
-    console.error("API Proxy Error:", err);
-    res.status(500).json({ message: "Server Error" });
-  }
-});
-
-const agent = new https.Agent({ keepAlive: true });
-
-app.get("/gateway/citylist-test", async (req, res) => {
-  try {
-    const result = await fetch(`${process.env.API_BASE_URL}/api/City`, {
-      agent,
-      headers: { "Content-Type": "application/json" },
-    });
-
-    // Stream response instead of buffering
-    res.setHeader("Content-Type", "application/json");
-    result.body.pipe(res);
+    set("citylist", data);
   } catch (err) {
     console.error("API Proxy Error:", err);
     res.status(500).json({ message: "Server Error" });
@@ -107,6 +92,10 @@ app.get("/gateway/citylist-test", async (req, res) => {
 
 app.get("/gateway/events/:city/:page", async (req, res) => {
   const { city, page } = req.params;
+  const cachedList = await get(`city-${city}-${page}`);
+  if (cachedList) {
+    return res.json(cachedList)
+  }
 
   try {
     const url = `${process.env.API_BASE_URL}/api/HomeScreen/AllData_Location_Datewise/${city}/${page}/12`;
@@ -119,6 +108,7 @@ app.get("/gateway/events/:city/:page", async (req, res) => {
 
     const data = await response.json();
     res.json(data);
+    set(`city-${city}-${page}`, data);
   } catch (err) {
     console.error("Proxy error:", err);
     res.status(500).json({ message: "Server error" });
@@ -129,17 +119,22 @@ app.get("/gateway/events/:city/:page", async (req, res) => {
 app.get("/gateway/artists/:page/:limit", async (req, res) => {
   try {
     const { page, limit } = req.params;
+    const cachedList = await get(`artists-${page}-${limit}`);
+    if (cachedList) {
+      return res.json(cachedList)
+    }
+
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Search/GetAllAsync-Artist/${page}/${limit}`,
       {
         headers: {
           "Content-Type": "application/json",
-          // Add auth headers if needed
         },
       }
     );
     const data = await response.json();
     res.json(data);
+    set(`artists-${page}-${limit}`, data);
   } catch (error) {
     console.error("❌ Proxy error for /gateway/artists:", error);
     res.status(500).json({ message: "Server Error" });
@@ -149,12 +144,20 @@ app.get("/gateway/artists/:page/:limit", async (req, res) => {
 // organizer
 app.get("/gateway/organizer/list", async (req, res) => {
   try {
+    const cachedList = await get("organizer");
+    if (cachedList) {
+      return res.json(cachedList)
+    }
+
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Search/GetAllAsync-Organizer/1/10`
     );
 
     const data = await response.json();
     res.status(response.status).json(data);
+    if (response.status === 200) {
+      set("organizer", data);
+    }
   } catch (err) {
     console.error("Error fetching organizer list:", err);
     res.status(500).json({ message: "Server error" });
@@ -701,11 +704,10 @@ app.get("/gateway/discount/blog/:pageIndex/:pageSize", async (req, res) => {
 app.get("/gateway/search/event-city", async (req, res) => {
   const { pageIndex = 1, pageSize = 10, searchBy = "" } = req.query;
 
-  const url = `${
-    process.env.API_BASE_URL
-  }/api/Search/SearchData-EventAndCityWise/${pageIndex}/${pageSize}?searchBy=${encodeURIComponent(
-    searchBy
-  )}`;
+  const url = `${process.env.API_BASE_URL
+    }/api/Search/SearchData-EventAndCityWise/${pageIndex}/${pageSize}?searchBy=${encodeURIComponent(
+      searchBy
+    )}`;
 
   try {
     const response = await fetch(url);
@@ -720,11 +722,10 @@ app.get("/gateway/search/event-city", async (req, res) => {
 app.get("/gateway/search/city", async (req, res) => {
   const { pageIndex = 1, pageSize = 10, searchBy = "" } = req.query;
 
-  const url = `${
-    process.env.API_BASE_URL
-  }/api/Search/SearchData-CityWise/${pageIndex}/${pageSize}?searchBy=${encodeURIComponent(
-    searchBy
-  )}`;
+  const url = `${process.env.API_BASE_URL
+    }/api/Search/SearchData-CityWise/${pageIndex}/${pageSize}?searchBy=${encodeURIComponent(
+      searchBy
+    )}`;
 
   try {
     const response = await fetch(url);
@@ -806,11 +807,10 @@ app.get("/gateway/search/city-wise/:page/:size", async (req, res) => {
   const { page, size } = req.params;
   const searchBy = req.query.searchBy || "";
 
-  const url = `${
-    process.env.API_BASE_URL
-  }/api/Search/SearchData-CityWise/${page}/${size}?searchBy=${encodeURIComponent(
-    searchBy
-  )}`;
+  const url = `${process.env.API_BASE_URL
+    }/api/Search/SearchData-CityWise/${page}/${size}?searchBy=${encodeURIComponent(
+      searchBy
+    )}`;
 
   try {
     const controller = new AbortController();
