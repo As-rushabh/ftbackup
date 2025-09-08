@@ -107,7 +107,7 @@ export default function Vendor() {
       <Container sx={{ pt: 2, pb: 2 }}>
         <FancyHeading
           sx={{ textAlign: "left" }}
-          title="How to Choose the Right Event Venue"
+          title="Examples of event vendors include"
           textAlign="center"
         />
       </Container>

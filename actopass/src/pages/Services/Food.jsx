@@ -91,7 +91,7 @@ export default function Venue() {
         <FancyHeading
           sx={{ textAlign: "left" }}
          
-          title="How to Choose the Right Event Venue"
+          title="How to Choose the Right Food Counter"
           textAlign="center"
         />
       </Container>

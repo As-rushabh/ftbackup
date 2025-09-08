@@ -18,6 +18,8 @@ export default function Mainslider() {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const [isSwiperReady, setIsSwiperReady] = useState(false);
+  const [isBeginning, setIsBeginning] = useState(true); // 👈 NEW STATE
+  const [isEnd, setIsEnd] = useState(false); // 👈 NEW STATE
   const cityName = useSelector((state) => state.city?.selectedCity);
   const { data, isLoading } = useGetAlldataQuery({ cityName });
 
@@ -59,18 +61,6 @@ export default function Mainslider() {
     }
   }, [data, cityName]);
 
-  const handlePrev = () => {
-    if (swiperRef.current) {
-      swiperRef.current.slidePrev();
-    }
-  };
-
-  const handleNext = () => {
-    if (swiperRef.current) {
-      swiperRef.current.slideNext();
-    }
-  };
-
   const isDesktop = useMediaQuery("(min-width:600px)");
 
   if (isLoading) {
@@ -104,7 +94,7 @@ export default function Mainslider() {
       <Box sx={{ width: "100%", margin: "0 auto" }}>
         <Box className={styles.sliderWrapper}>
           <Swiper
-            modules={[Navigation, Keyboard, Pagination, Autoplay]}  
+            modules={[Navigation, Keyboard, Pagination, Autoplay]}
             keyboard={{ enabled: true }}
             autoplay={{
               delay: 2000,
@@ -112,12 +102,12 @@ export default function Mainslider() {
             }}
             spaceBetween={20}
             centeredSlides={true}
-            // pagination={{
-            //   clickable: true,
-            //   dynamicBullets: true,
-            // }}
             slidesPerView={1}
             speed={1000}
+            onSlideChange={(swiper) => {
+              setIsBeginning(swiper.isBeginning);
+              setIsEnd(swiper.isEnd);
+            }}
             pagination={
               isDesktop
                 ? {
@@ -125,10 +115,12 @@ export default function Mainslider() {
                     dynamicBullets: true,
                   }
                 : false
-              }
+            }
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
               setIsSwiperReady(true);
+              setIsBeginning(swiper.isBeginning);
+              setIsEnd(swiper.isEnd);
             }}
             onInit={(swiper) => {
               swiper.navigation.init();
@@ -214,15 +206,21 @@ export default function Mainslider() {
             })}
           </Swiper>
 
-          {/* Arrows only on desktop */}
+          {/* Show arrows only if desktop & multiple slides */}
           {isDesktop &&
-            isSwiperReady && swiperRef.current?.slides?.length > 1 && (
+            isSwiperReady &&
+            swiperRef.current?.slides?.length > 1 && (
               <>
                 <button
                   className={`${styles.navBtn} ${styles.navBtnLeft}`}
                   ref={prevRef}
                   onClick={() => swiperRef.current?.slidePrev()}
                   aria-label="Previous slide"
+                  disabled={isBeginning}
+                  style={{
+                    opacity: isBeginning ? 0.4 : 1,
+                    cursor: isBeginning ? "not-allowed" : "pointer",
+                  }}
                 >
                   <KeyboardArrowLeftRoundedIcon fontSize="large" />
                 </button>
@@ -231,6 +229,11 @@ export default function Mainslider() {
                   ref={nextRef}
                   onClick={() => swiperRef.current?.slideNext()}
                   aria-label="Next slide"
+                  disabled={isEnd}
+                  style={{
+                    opacity: isEnd ? 0.4 : 1,
+                    cursor: isEnd ? "not-allowed" : "pointer",
+                  }}
                 >
                   <KeyboardArrowRightRoundedIcon fontSize="large" />
                 </button>
