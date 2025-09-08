@@ -13,6 +13,7 @@ const fetchImages = require("./routes/fetch-image")
 const redisCall = require("./routes/redisCall");
 // const __filename = fileURLToPath(import.meta.url);
 // const __dirname = path.dirname(__filename);
+const serverTiming = require('server-timing');
 const app = express();
 // app.use(cors());
 // Optional fetch support
@@ -25,7 +26,7 @@ const allowedOrigins = process.env.ALLOWED_ORIGINS.split(",").map((o) =>
 );
 
 const { get, set } = require("./utils/redisFunction");
-
+app.use(serverTiming());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname)));
@@ -76,12 +77,14 @@ app.get("/gateway/citylist", async (req, res) => {
       res.setHeader("Cache-HIT", "1");
       return res.json(cachedList)
     }
+    res.startTime('fetch', 'Fetch DATA from Admin');
     const result = await fetch(`${process.env.API_BASE_URL}/api/City`, {
       headers: {
         "Content-Type": "application/json",
       },
     });
 
+    res.endTime('fetch');
     const data = await result.json();
     res.json(data);
     set("citylist", data);
@@ -102,12 +105,13 @@ app.get("/gateway/events/:city/:page", async (req, res) => {
   try {
     const url = `${process.env.API_BASE_URL}/api/HomeScreen/AllData_Location_Datewise/${city}/${page}/12`;
     
+    res.startTime('fetch', 'Fetch DATA from Admin');
     const response = await fetch(url, {
       headers: {
         "Content-Type": "application/json",
       },
     });
-
+    res.endTime('fetch')
     const data = await response.json();
     res.json(data);
     set(`city-${city}-${page}`, data);
@@ -127,6 +131,7 @@ app.get("/gateway/artists/:page/:limit", async (req, res) => {
       return res.json(cachedList)
     }
 
+    res.startTime('fetch', 'Fetch DATA from Admin');
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Search/GetAllAsync-Artist/${page}/${limit}`,
       {
@@ -135,6 +140,7 @@ app.get("/gateway/artists/:page/:limit", async (req, res) => {
         },
       }
     );
+    res.endTime("fetch");
     const data = await response.json();
     res.json(data);
     set(`artists-${page}-${limit}`, data);
@@ -153,10 +159,11 @@ app.get("/gateway/organizer/list", async (req, res) => {
       return res.json(cachedList)
     }
 
+    res.startTime('fetch', 'Fetch DATA from Admin');
     const response = await fetch(
       `${process.env.API_BASE_URL}/api/Search/GetAllAsync-Organizer/1/10`
     );
-
+    res.endTime("fetch");
     const data = await response.json();
     res.status(response.status).json(data);
     if (response.status === 200) {
