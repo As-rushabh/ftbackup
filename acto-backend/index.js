@@ -22,6 +22,9 @@ const fetch = (...args) =>
 const allowedOrigins = process.env.ALLOWED_ORIGINS.split(",").map((o) =>
   o.trim()
 );
+
+const https = require("https")
+
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname)));
@@ -78,6 +81,24 @@ app.get("/gateway/citylist", async (req, res) => {
 
     const data = await result.json();
     res.json(data);
+  } catch (err) {
+    console.error("API Proxy Error:", err);
+    res.status(500).json({ message: "Server Error" });
+  }
+});
+
+const agent = new https.Agent({ keepAlive: true });
+
+app.get("/gateway/citylist-test", async (req, res) => {
+  try {
+    const result = await fetch(`${process.env.API_BASE_URL}/api/City`, {
+      agent,
+      headers: { "Content-Type": "application/json" },
+    });
+
+    // Stream response instead of buffering
+    res.setHeader("Content-Type", "application/json");
+    result.body.pipe(res);
   } catch (err) {
     console.error("API Proxy Error:", err);
     res.status(500).json({ message: "Server Error" });
