@@ -73,6 +73,7 @@ app.get("/gateway/citylist", async (req, res) => {
   try {
     const cachedList = await get("citylist");
     if (cachedList) {
+      res.setHeader("Cache-HIT", "1");
       return res.json(cachedList)
     }
     const result = await fetch(`${process.env.API_BASE_URL}/api/City`, {
@@ -94,6 +95,7 @@ app.get("/gateway/events/:city/:page", async (req, res) => {
   const { city, page } = req.params;
   const cachedList = await get(`city-${city}-${page}`);
   if (cachedList) {
+      res.setHeader("Cache-HIT", "1");
     return res.json(cachedList)
   }
 
@@ -121,6 +123,7 @@ app.get("/gateway/artists/:page/:limit", async (req, res) => {
     const { page, limit } = req.params;
     const cachedList = await get(`artists-${page}-${limit}`);
     if (cachedList) {
+      res.setHeader("Cache-HIT", "1");
       return res.json(cachedList)
     }
 
@@ -146,6 +149,7 @@ app.get("/gateway/organizer/list", async (req, res) => {
   try {
     const cachedList = await get("organizer");
     if (cachedList) {
+      res.setHeader("Cache-HIT", "1");
       return res.json(cachedList)
     }
 
