@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "dev": "node index.js",
+    "dev": "nodemon index.js",
     "Fastticket_Back": "pm2 start index.js -i max --no-autorestart --kill-timeout 120000 --name Fast-backend"
   },
   "dependencies": {
