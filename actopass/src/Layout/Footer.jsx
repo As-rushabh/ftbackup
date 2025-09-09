@@ -16,19 +16,19 @@ import { images } from "../component/image";
 import { useThemeColors } from "../utils/ThemeContext";
 export default function Footer() {
   const resourceLinks = [
-    { label: "Logo Center", path: "/logo-center" },
-    { label: "About Us", path: "/about" },
-    { label: "Contact Us", path: "/contact_us" },
-    { label: "FAQs", path: "/faQs" },
+    { label: "Logo Center", path: "/pages/logo-center" },
+    { label: "About Us", path: "/pages/about-us" },
+    { label: "Contact Us", path: "/pages/contact-us" },
+    { label: "FAQs", path: "/pages/faq" },
     { label: "Blog", path: "/blog" },
   ];
 
   const legalLinks = [
-    { label: "Terms & Conditions", path: "/terms" },
-    { label: "Return Policy", path: "/return-policy" },
-    { label: "Privacy Policy", path: "/privacy-policy" },
-    { label: "Organisers Terms", path: "/organisers-terms" },
-    { label: "List Your Show", path: "/list-your-show" },
+    { label: "Terms & Conditions", path: "/pages/terms-of-service" },
+    { label: "Return Policy", path: "/pages/return-policy" },
+    { label: "Privacy Policy", path: "/pages/privacy-policy" },
+    { label: "Organisers Terms", path: "/pages/organisers-terms" },
+    { label: "List Your Show", path: "/pages/list-your-show" },
   ];
   const { footerBg, headerText, isNavratri, linkHover } = useThemeColors();
   return (

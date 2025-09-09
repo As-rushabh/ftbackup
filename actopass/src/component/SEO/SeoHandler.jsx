@@ -13,11 +13,11 @@ const SeoHandler = () => {
         return "Home";
       case "/explore":
         return "Explore";
-      case "/about":
+      case "/pages/about-us":
         return "About Us";
       case "/blog":
         return "Blog";
-      case "/list-event":
+      case "/pages/list-your-show":
         return "List Event";
       default:
         if (path.includes("/event/")) return "Event Details";

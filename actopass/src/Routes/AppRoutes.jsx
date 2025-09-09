@@ -102,16 +102,16 @@ export default function AppRoutes() {
       children: [
         { index: true, element: <Home /> },
         { path: "explore", element: <Explore /> },
-        { path: "about", element: <About /> },
+        { path: "pages/about-us", element: <About /> },
         { path: "blog", element: <Blog /> },
         // { path: "list-your-events", element: <ListYourEvents /> },
-        { path: "contact_us", element: <ContactUs /> },
-        { path: "faQs", element: <FaQs /> },
-        { path: "logo-center", element: <LogoCenter /> },
-        { path: "terms", element: <TermsAndCondition /> },
-        { path: "privacy-policy", element: <PrivacyPolicy /> },
-        { path: "return-policy", element: <ReturnPolicy /> },
-        { path: "organisers-terms", element: <OrganisersTerms /> },
+        { path: "pages/contact-us", element: <ContactUs /> },
+        { path: "pages/faq", element: <FaQs /> },
+        { path: "pages/logo-center", element: <LogoCenter /> },
+        { path: "pages/terms-of-service", element: <TermsAndCondition /> },
+        { path: "pages/privacy-policy", element: <PrivacyPolicy /> },
+        { path: "pages/return-policy", element: <ReturnPolicy /> },
+        { path: "pages/organisers-terms", element: <OrganisersTerms /> },
         { path: "blog/:slug", element: <BlogDetails /> },
         { path: "event/:eventMasterId", element: <EventDetails /> },
         //or
@@ -126,11 +126,11 @@ export default function AppRoutes() {
           element: <BookingSummary />,
         },
         {
-          path: "/list-your-show",
+          path: "pages/list-your-show",
           element: <ListYourShowLogin />,
         },
         {
-          path: "/list-your-show/registerform",
+          path: "pages/list-your-show/registerform",
           element: <ListYourShowForm />,
         },
         {
