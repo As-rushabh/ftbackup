@@ -46,7 +46,7 @@ const BenefitsSection = () => (
       Take Control of Your Events – Discover the Power of 'Do It Yourself'
     </Typography>
 
-    <Box mb={4} mt={4} display="flex" alignItems="center" gap={2}>
+    <Box mt={4} display="flex" alignItems="flex-start" gap={2}>
       <LaptopMacIcon fontSize="large" sx={{ color: "#e53935" }} />
       <Box>
         <Typography variant="h6" fontWeight={600}>
@@ -58,7 +58,7 @@ const BenefitsSection = () => (
       </Box>
     </Box>
 
-    <Box mb={4} display="flex" alignItems="center" gap={2}>
+    <Box mt={4} display="flex" alignItems="flex-start" gap={2}>
       <AccessTimeIcon fontSize="large" sx={{ color: "#1e88e5" }} />
       <Box>
         <Typography variant="h6" fontWeight={600}>
@@ -71,7 +71,7 @@ const BenefitsSection = () => (
       </Box>
     </Box>
 
-    <Box display="flex" alignItems="center" gap={2}>
+    <Box mt={4} display="flex" alignItems="flex-start" gap={2}>
       <InsightsIcon fontSize="large" sx={{ color: "#43a047" }} />
       <Box>
         <Typography variant="h6" fontWeight={600}>
@@ -95,8 +95,6 @@ export default function ListYourShowLogin() {
   const [verifying, setVerifying] = useState(false);
   const [checkMobile, { isLoading }] = useCheckMobileExistsMutation();
 
-  // Redux store ma save OTP access
-
   const otpData = useSelector((state) => state.list.otpData);
 
   const validationSchema = Yup.object({
@@ -119,7 +117,6 @@ export default function ListYourShowLogin() {
       try {
         if (step === "mobile") {
           const res = await checkMobile(values.mobile).unwrap();
-
           if (res?.otp) {
             dispatch(
               setOtpData({
@@ -135,7 +132,7 @@ export default function ListYourShowLogin() {
             }
 
             setStep("otp");
-            enqueueSnackbar(`OTP sent to your mobile `, {
+            enqueueSnackbar(`OTP sent to your mobile`, {
               variant: "success",
             });
           } else {
@@ -155,11 +152,10 @@ export default function ListYourShowLogin() {
             return;
           }
 
-          // ✅ Success
           dispatch(setUser({ user: otpData.user, source: "listYourShow" }));
           enqueueSnackbar("Login successful!", { variant: "success" });
           dispatch(clearOtpData());
-          navigate("/list-your-show/registerform");
+          navigate("/pages/list-your-show/registerform");
         }
       } catch (err) {
         console.error("Login error:", err);
@@ -170,7 +166,6 @@ export default function ListYourShowLogin() {
     },
   });
 
-  // Resend OTP
   const handleResendOtp = async () => {
     if (resending) return;
     setResending(true);
@@ -199,18 +194,16 @@ export default function ListYourShowLogin() {
   };
 
   return (
-    <Grid container spacing={0} wrap="wrap-reverse" sx={{ minHeight: "85vh" }}>
+    <Grid container sx={{ minHeight: "90vh" }}>
       {/* LEFT SIDE */}
       <Grid
         size={{ xs: 12, md: 6 }}
         sx={{
-          bgcolor: "primary.contrastText",
+          bgcolor: "background.paper",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          flexDirection: "column",
-          px: { xs: 3, sm: 6 },
-          py: { xs: 4, sm: 0 },
+          p: { xs: 3, sm: 6 },
         }}
       >
         <BenefitsSection />
@@ -219,38 +212,35 @@ export default function ListYourShowLogin() {
       {/* RIGHT SIDE */}
       <Grid
         size={{ xs: 12, md: 6 }}
-        container
-        justifyContent="center"
-        alignItems="center"
         sx={{
           position: "relative",
           backgroundImage: `url(${images.listyourshowimage})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          px: { xs: 4, md: 2 },
-          py: { xs: 8, md: 4 },
-          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          p: { xs: 4, md: 6 },
           "&::before": {
             content: '""',
             position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            inset: 0,
+            backgroundColor: "rgba(0,0,0,0.55)",
+            backdropFilter: "blur(3px)",
             zIndex: 1,
           },
         }}
       >
         <Paper
-          elevation={3}
+          elevation={6}
           sx={{
             p: { xs: 3, sm: 5 },
-            width: { xs: "100%", sm: 400 },
+            width: "100%",
+            maxWidth: 400,
             borderRadius: 4,
             textAlign: "center",
             zIndex: 2,
-            boxShadow: `0px 8px 24px ${theme.palette.primary.light}50`,
+            boxShadow: `0px 8px 24px ${theme.palette.primary.light}80`,
           }}
         >
           <Box mb={2}>
@@ -266,14 +256,14 @@ export default function ListYourShowLogin() {
             Do It Yourself
           </Typography>
 
+          {/* FORM */}
           <form onSubmit={formik.handleSubmit}>
             {step === "mobile" ? (
               <>
                 <Typography
                   variant="subtitle1"
                   fontWeight={600}
-                  color="black"
-                  sx={{ textAlign: "left" }}
+                  sx={{ textAlign: "left", mb: 1 }}
                 >
                   Enter your number
                 </Typography>
@@ -296,8 +286,7 @@ export default function ListYourShowLogin() {
                 <Typography
                   variant="subtitle1"
                   fontWeight={600}
-                  color="black"
-                  sx={{ textAlign: "left" }}
+                  sx={{ textAlign: "left", mb: 1 }}
                 >
                   Enter OTP sent to +91 {formik.values.mobile}
                 </Typography>
@@ -322,13 +311,12 @@ export default function ListYourShowLogin() {
               fullWidth
               variant="contained"
               sx={{
-                mt: 2,
+                mt: 3,
+                py: 1.2,
                 fontWeight: 600,
+                fontSize: 15,
                 backgroundColor: theme.palette.primary.main,
-                color: theme.palette.primary.contrastText,
-                "&:hover": {
-                  backgroundColor: theme.palette.primary.dark,
-                },
+                "&:hover": { backgroundColor: theme.palette.primary.dark },
               }}
               disabled={
                 isLoading || verifying || (step === "otp" && !formik.values.otp)
@@ -344,20 +332,17 @@ export default function ListYourShowLogin() {
             </Button>
 
             {step === "otp" && (
-              <Box mt={0.1}>
+              <Box mt={1}>
                 <Button
                   variant="text"
                   size="small"
                   disabled={resending}
                   onClick={handleResendOtp}
                   sx={{
-                    mt: 1,
                     fontSize: 13,
                     fontWeight: 500,
                     color: theme.palette.primary.main,
-                    "&:hover": {
-                      color: theme.palette.primary.dark,
-                    },
+                    "&:hover": { color: theme.palette.primary.dark },
                   }}
                 >
                   {resending ? "Resending..." : "Resend OTP"}
@@ -366,10 +351,10 @@ export default function ListYourShowLogin() {
             )}
           </form>
 
-          <Box mt={2}>
+          <Box mt={3}>
             <Typography variant="body2" color="text.secondary">
               In case of any query, please write to <br />
-              <Link href="mailto:info@fastticket.live">
+              <Link href="mailto:info@fastticket.live" underline="hover">
                 info@fastticket.live
               </Link>
             </Typography>

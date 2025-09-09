@@ -63,7 +63,7 @@ export default function ListYourShowForm() {
 
   useEffect(() => {
     if (!isAuthenticated) {
-      navigate("/list-your-show");
+      navigate("/pages/list-your-show");
     }
   }, [isAuthenticated, navigate]);
 

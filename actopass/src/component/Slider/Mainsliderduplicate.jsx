@@ -18,12 +18,21 @@ export default function Mainslider() {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const [isSwiperReady, setIsSwiperReady] = useState(false);
-  const [isBeginning, setIsBeginning] = useState(true); // 👈 NEW STATE
-  const [isEnd, setIsEnd] = useState(false); // 👈 NEW STATE
+  const [isBeginning, setIsBeginning] = useState(true);
+  const [isEnd, setIsEnd] = useState(false);
   const cityName = useSelector((state) => state.city?.selectedCity);
   const { data, isLoading } = useGetAlldataQuery({ cityName });
-
+  const isDesktop = useMediaQuery("(min-width:600px)");
   const [slides, setSlides] = useState([]);
+  const handleClick = (slide) => {
+    if (slide?.EventMasterid) {
+      slide.IsPremium
+        ? navigate(`/navratri/${slide.EventMasterid}`)
+        : navigate(`/event/${slide.EventMasterid}`);
+    } else if (slide?.link) {
+      window.open(slide.link, "_blank", "noopener,noreferrer");
+    }
+  };
 
   useEffect(() => {
     if (data) {
@@ -49,6 +58,7 @@ export default function Mainslider() {
             link,
             type,
             EventMasterid: item.EventMasterid || 0,
+            IsPremium: item.IsPremium === true || item.IsPremium === "true",
           };
         });
 
@@ -60,8 +70,6 @@ export default function Mainslider() {
       setSlides([]);
     }
   }, [data, cityName]);
-
-  const isDesktop = useMediaQuery("(min-width:600px)");
 
   if (isLoading) {
     return (
@@ -182,9 +190,7 @@ export default function Mainslider() {
                   {slide.EventMasterid !== 0 ? (
                     <Box
                       component="div"
-                      onClick={() => {
-                        navigate(`/event/${slide.EventMasterid}`);
-                      }}
+                      onClick={() => handleClick(slide)}
                       sx={{ cursor: "pointer" }}
                     >
                       {content}

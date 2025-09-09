@@ -18,7 +18,6 @@ export default function MobileImageSlider() {
   const { data, isLoading } = useGetAlldataQuery({ cityName });
   const [slides, setSlides] = useState([]);
 
-
   useEffect(() => {
     if (data) {
       const storySection = data.find(
@@ -36,9 +35,10 @@ export default function MobileImageSlider() {
             id: item.DetailsId,
             url: item.StoryVideo,
             type,
-            eventId: item.EventMasterid,
-            timing: item.StoryTiming || 3,
-            isPremium: item.IsPremium || false,
+            EventMasterid: item.EventMasterid || 0,
+            link: item.StoryLink || "",
+            timing: Number(item.StoryTiming) || 3,
+            IsPremium: item.IsPremium === true || item.IsPremium === "true", // ✅ always boolean
           };
         });
         setSlides(parsedSlides);
@@ -51,10 +51,12 @@ export default function MobileImageSlider() {
   if (!isMobile || isLoading || !slides.length) return null;
 
   const handleClick = (slide) => {
-    if (slide?.eventId) {
-      slide.isPremium
-        ? navigate(`/navratri/${slide.eventId}`)
-        : navigate(`/event/${slide.eventId}`);
+    if (slide?.EventMasterid) {
+      slide.IsPremium
+        ? navigate(`/navratri/${slide.EventMasterid}`)
+        : navigate(`/event/${slide.EventMasterid}`);
+    } else if (slide?.link) {
+      window.open(slide.link, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -70,27 +72,12 @@ export default function MobileImageSlider() {
           disableOnInteraction: false,
         }}
         style={{ width: "100%", height: "100%" }}
-        onProgress={(swiper) => {
-          swiper.slides.forEach((slide) => {
-            const img = slide.querySelector(".foreground-img");
-            if (img) {
-              const slideProgress = slide.progress; // -1 to 1
-              const scale = 1 + Math.min(Math.abs(slideProgress) * 0.2, 0.2);
-              img.style.transform = `scale(${scale})`;
-            }
-          });
-        }}
-        onSetTransition={(swiper, speed) => {
-          swiper.slides.forEach((slide) => {
-            const img = slide.querySelector(".foreground-img");
-            if (img) {
-              img.style.transition = `transform ${speed}ms ease`;
-            }
-          });
-        }}
       >
         {slides.map((slide, i) => (
-          <SwiperSlide key={slide.id} onClick={() => handleClick(slide)}>
+          <SwiperSlide
+            key={slide.id}
+            data-swiper-autoplay={slide.timing * 1000}
+          >
             <Box
               sx={{
                 position: "relative",
@@ -102,7 +89,9 @@ export default function MobileImageSlider() {
                 justifyContent: "center",
                 py: 2,
                 px: 2,
+                cursor: "pointer",
               }}
+              onClick={() => handleClick(slide)}
             >
               {/* Background blur (only for images) */}
               {slide.type === "image" && (
@@ -129,14 +118,11 @@ export default function MobileImageSlider() {
                   component="img"
                   src={slide.url}
                   alt={`slide-${i}`}
-                  className="foreground-img"
                   sx={{
                     position: "relative",
                     width: "100%",
                     height: "100%",
                     objectFit: "contain",
-                    transformOrigin: "center center",
-                    transition: "transform 0.6s ease",
                     zIndex: 1,
                   }}
                 />
@@ -144,7 +130,6 @@ export default function MobileImageSlider() {
                 <Box
                   component="video"
                   src={slide.url}
-                  className="foreground-img"
                   autoPlay
                   muted
                   loop
@@ -154,8 +139,6 @@ export default function MobileImageSlider() {
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-                    transformOrigin: "center center",
-                    transition: "transform 0.6s ease",
                     zIndex: 1,
                   }}
                 />

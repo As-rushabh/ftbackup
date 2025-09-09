@@ -61,13 +61,13 @@ const AppBreadcrumbs = () => {
 
   const hiddenExactPaths = [
     "/",
-    "/about",
+    "/pages/about-us",
     "/blog",
     "/explore",
     "/list-your-events",
     "/your-orders",
     "/discounts-offers",
-    "/list-your-show",
+    "/pages/list-your-show",
     "/search",
     "/payment-success",
   ];
@@ -134,7 +134,8 @@ const AppBreadcrumbs = () => {
               if (
                 pathnames[0] === "artist" ||
                 pathnames[0] === "organizer" ||
-                pathnames[0] === "sponsor"
+                pathnames[0] === "sponsor" ||
+                pathnames[0] === "pages"
               ) {
                 if (index === pathnames.length - 1) {
                   return (

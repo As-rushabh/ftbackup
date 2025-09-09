@@ -227,7 +227,7 @@ export default function Navbar() {
       icon: <TravelExploreOutlinedIcon fontSize="small" />,
     },
     {
-      to: "/about",
+      to: "/pages/about-us",
       label: "About Us",
       icon: <InfoOutlinedIcon fontSize="small" />,
     },
@@ -237,7 +237,7 @@ export default function Navbar() {
       icon: <ArticleOutlinedIcon fontSize="small" />,
     },
     {
-      to: "/list-your-show",
+      to: "/pages/list-your-show",
       label: "List Your Show",
       icon: <LocalActivityIcon fontSize="small" />,
     },
@@ -663,7 +663,8 @@ export default function Navbar() {
         {navItems
           .filter(
             (item) =>
-              item.to !== "/discounts-offers" && item.to !== "/list-your-show"
+              item.to !== "/discounts-offers" &&
+              item.to !== "/pages/list-your-show"
           )
           .map((item) => (
             <NavLink
@@ -737,7 +738,7 @@ export default function Navbar() {
       {/* RIGHT SIDE: Listyourshow and Offers */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
         <NavLink
-          to="/list-your-show"
+          to="/pages/list-your-show"
           style={{ textDecoration: "none" }}
           children={({ isActive }) => (
             <Box sx={{ ...linkStyle, ...(isActive ? activeLinkStyle : {}) }}>
