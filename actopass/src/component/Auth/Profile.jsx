@@ -113,6 +113,7 @@ export default function Profile() {
   const autoSaveField = async (field, value) => {
     try {
       setIsLoading(true);
+
       const payload = buildPayload({ [field]: value });
       await updateMobileNumber(payload).unwrap();
 
@@ -120,9 +121,30 @@ export default function Profile() {
       dispatch(setUser(freshUser));
       localStorage.setItem("user", JSON.stringify(freshUser));
 
-      enqueueSnackbar(`${field} updated successfully!`, { variant: "success" });
+      // Friendly label mapping
+      const fieldLabels = {
+        Profile_Image_Base64: "Profile picture",
+        FullName: "Full name",
+        Gender: "Gender",
+        DOB: "Birthday",
+        CityId: "City",
+      };
+
+      enqueueSnackbar(`${fieldLabels[field] || field} updated successfully!`, {
+        variant: "success",
+      });
     } catch (err) {
-      enqueueSnackbar(`Failed to update ${field}`, { variant: "error" });
+      const fieldLabels = {
+        Profile_Image_Base64: "Profile picture",
+        FullName: "Full name",
+        Gender: "Gender",
+        DOB: "Birthday",
+        CityId: "City",
+      };
+
+      enqueueSnackbar(`Failed to update ${fieldLabels[field] || field}`, {
+        variant: "error",
+      });
     } finally {
       setIsLoading(false);
     }

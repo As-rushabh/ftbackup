@@ -43,15 +43,17 @@ export default function EventInfoCard({
           backgroundColor: "#fff",
           border: `1px solid ${theme.palette.divider}`,
           position: "relative",
-          display: { xs: "none", sm: "none", md: "block" }, 
+          display: { xs: "none", sm: "none", md: "block" },
         }}
       >
         <Stack spacing={2}>
           {/* Event Date */}
           <Stack direction="row" spacing={1} alignItems="center">
             <CalendarMonth fontSize="small" color="primary" />
-            <Typography variant="body2" fontWeight={500}>
-              {EventDaysType === "single" || !EventEndDate
+            <Typography variant="body2" fontWeight={500}>           
+              {EventDaysType === "single" ||
+              !EventEndDate ||
+              EventStartDate === EventEndDate
                 ? EventStartDate
                 : `${EventStartDate} - ${EventEndDate}`}
             </Typography>
