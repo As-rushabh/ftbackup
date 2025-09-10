@@ -391,7 +391,7 @@ export default function LoginModal() {
               variant="body2"
               sx={{ fontWeight: 500, color: "primary.primary" }}
             >
-              Experience the best in Movies and Events
+              Join now and never miss your favorite events.
             </Typography>
           </Box>
 

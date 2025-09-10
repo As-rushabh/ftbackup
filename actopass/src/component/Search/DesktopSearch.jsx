@@ -24,7 +24,7 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import { useSearchEventsAndCitiesQuery } from "../../Redux/Apislice/Search";
 import { useThemeColors } from "../../utils/ThemeContext";
-import { fbTrack } from "../../utils/facebook";
+import { trackEvent } from "../../utils/facebook";
 
 export default function DesktopSearch({ navigate }) {
   const [keyword, setKeyword] = useState("");
@@ -35,7 +35,6 @@ export default function DesktopSearch({ navigate }) {
   const { data, isLoading } = useSearchEventsAndCitiesQuery(
     {
       pageIndex: 1,
-      pageSize: 6,
       searchBy: keyword,
     },
     { skip: !keyword }
@@ -75,17 +74,17 @@ export default function DesktopSearch({ navigate }) {
   const handleClickAway = () => {
     setShowResults(false);
   };
+  // facebook init pixel
+  useEffect(() => {
+    if (keyword.trim() && results.length > 0) {
+      trackEvent("Search", {
+        search_string: keyword,
+        content_category: "Event search",
+        num_results: results.length,
+      });
+    }
+  }, [results, keyword]);
 
-  // const handleSearchmeta = (keyword) => {
-  //   // facebook init pixel
-  //   fbTrack("Search", {
-  //     content_keyword: keyword,
-  //     content_category: "Event search",
-  //   });
-  // };
-  // useEffect(() => {
-  //   handleSearchmeta(keyword);
-  // }, [keyword]);
   return (
     <ClickAwayListener onClickAway={handleClickAway}>
       <Box
@@ -308,7 +307,8 @@ export default function DesktopSearch({ navigate }) {
                           fontWeight: 600,
                         }}
                       >
-                        View All Results ({results.length})
+                        View All Results (
+                        {data?.data?.TotalCount || results.length})
                       </Button>
                     </Box>
                   </>

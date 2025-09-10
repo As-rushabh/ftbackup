@@ -52,7 +52,7 @@ import {
   setBookingData,
   setBookingFlowData,
 } from "../../Redux/Slice/bookingSlice";
-import { fbTrack } from "../../utils/facebook";
+import { trackEvent } from "../../utils/facebook";
 const steps = ["Venue", "Date & Time", "Tickets"];
 
 export default function BookingFlow() {
@@ -477,9 +477,27 @@ export default function BookingFlow() {
 
   const handleInitialProceed = () => {
     // facebook init pixel
-    // fbTrack("InitiateCheckout", {
-    //   content_category: "Event Initiate Checkout",
-    // });
+
+    trackEvent("InitiateCheckout", {
+      value: totalAmount || 0,
+      currency: "INR",
+      num_items: totalTickets,
+      contents: Object.entries(selectedTickets).map(([ticketKey, qty]) => {
+        const ticket = ticketData.find((t) => `${t.Ticket_ID}` === ticketKey);
+        return {
+          id: ticket?.TicketTypeid || ticketKey,
+          name: ticket?.name,
+          quantity: qty,
+          item_price: ticket?.price || 0,
+        };
+      }),
+
+      content_category: "Event selection",
+      ...(user?.FullName && { user_name: user.FullName }),
+      ...(user?.Email && { email: user.Email }),
+      ...(user?.MobileNo && { mobile: user.MobileNo }),
+    });
+
     if (eventData?.EventMasterQuestionShow?.toString() === "true") {
       setShowQuestionForm(true);
     } else {

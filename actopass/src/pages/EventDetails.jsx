@@ -68,7 +68,7 @@ import { useDispatch } from "react-redux";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { setBookingFlowData } from "../Redux/Slice/bookingSlice";
 import EventMediaSlider from "../component/EventDetails/EventMediaSlider";
-import { fbTrack } from "../utils/facebook";
+import { trackEvent } from "../utils/facebook";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -137,13 +137,6 @@ function AboutEvent({ text }) {
   );
 }
 
-// const bookNowEvent = () => {
-//   // facebook init pixel
-//   // fbTrack("AddToCart", {
-//   //   content_category: "Event Initiate Checkout",
-//   // });
-// };
-
 export default function EventDetails() {
   const themes = useTheme();
   const isMobile = useMediaQuery(themes.breakpoints.down("sm"));
@@ -177,7 +170,8 @@ export default function EventDetails() {
   }, [isMdOrLg]);
 
   const { eventMasterId } = useParams();
-
+  const [clickedAdd, setClickedAdd] = useState(false);
+  const [selectedOption, setSelectedOption] = useState("");
   const navigate = useNavigate();
   const [isExpanded, setIsExpanded] = useState(false);
   const [open, setOpen] = useState(false);
@@ -190,21 +184,52 @@ export default function EventDetails() {
     (state) => state.tracking
   );
   const [trackVisitor] = useTrackVisitorMutation();
-  const handleBookClick = () => {
-    const { IsComoboBook, IsSessionPass, IsSingelDayBook } = Eventmaster || {};
+  const { EventName } = Eventmaster || {};
+  const handleBookClick = (eventData) => {
+    const {
+      IsComoboBook,
+      IsSessionPass,
+      IsSingelDayBook,
+      EventName,
+      EventMasterid,
+      MinumPrice,
+    } = eventData || {};
+
     const enabledOptions = [
       IsSingelDayBook && "Single Day Pass",
       IsComoboBook && "Combo Pass",
       IsSessionPass && "Session Pass",
     ].filter(Boolean);
 
-    // bookNowEvent();
     if (enabledOptions.length === 1) {
-      handleSelect(enabledOptions[0]);
+      const selected = enabledOptions[0];
+      handleSelect(selected);
+      setClickedAdd(true);
     } else {
       setOption(true);
     }
   };
+  // facebook init pixel
+  useEffect(() => {
+    if (!clickedAdd) return;
+
+    if (selectedOption && EventName && eventMasterId) {
+      trackEvent("AddToCart", {
+        content_category: "Event Booking",
+        content_ids: [eventMasterId],
+        content_name: EventName,
+        ticket_type: selectedOption,
+        value: Number(MinumPrice) || 0,
+        currency: "INR",
+        content_type: "product",
+        ...(user?.FullName && { user_name: user.FullName }),
+        ...(user?.Email && { email: user.Email }),
+        ...(user?.MobileNo && { mobile: user.MobileNo }),
+      });
+    }
+
+    setClickedAdd(false);
+  }, [clickedAdd]);
 
   useEffect(() => {
     if (!Eventmaster?.OrganizerLoginid) return;
@@ -245,6 +270,23 @@ export default function EventDetails() {
     Mobile_LoginId,
   ]);
 
+  // facebook init pixel
+  const trackViewContent = () => {
+    if (!eventMasterId || !EventName) return;
+    trackEvent("ViewContent", {
+      content_ids: [eventMasterId],
+      content_name: EventName,
+      content_type: "product",
+    });
+  };
+
+  // fire once when event data is ready
+  useEffect(() => {
+    if (EventName) {
+      trackViewContent();
+    }
+  }, [EventName]);
+
   const buildEventData = () => ({
     OrganizerLoginid: Eventmaster?.OrganizerLoginid,
     EventId: Eventmaster?.EventMasterid,
@@ -272,6 +314,7 @@ export default function EventDetails() {
   const eventData = buildEventData();
 
   const handleSelect = (option) => {
+    setSelectedOption(option);
     const eventData = {
       ...buildEventData(),
       selectedPass: option,
@@ -319,7 +362,6 @@ export default function EventDetails() {
   }
 
   const {
-    EventName,
     EventMainImage,
     EventDescription,
     EventStartDate,
@@ -719,7 +761,7 @@ export default function EventDetails() {
                   IsComoboBook: Eventmaster?.IsComoboBook,
                   IsSessionPass: Eventmaster?.IsSessionPass,
                 }}
-                onBookNowClick={handleBookClick}
+                onBookNowClick={() => handleBookClick(Eventmaster)}
               />
 
               <TicketOptionDialog
@@ -748,7 +790,7 @@ export default function EventDetails() {
               IsComoboBook: Eventmaster?.IsComoboBook,
               IsSessionPass: Eventmaster?.IsSessionPass,
             }}
-            onBookNowClick={handleBookClick}
+            onBookNowClick={() => handleBookClick(Eventmaster)}
           />
         </Box>
       </Container>

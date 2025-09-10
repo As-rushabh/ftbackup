@@ -10,37 +10,65 @@
   <link rel="dns-prefetch" href="https://api64.ipify.org">
   <link rel="dns-prefetch" href="https://checkout-static-next.razorpay.com">
   <link rel="dns-prefetch" href="https://api.razorpay.com">
-  <link rel="icon" type="image/svg+xml" href="./src/images/Logo/logoicon.webp" />
+  <link rel="icon" type="image/svg+xml" href="/logoicon.webp" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Online Events - Best Ticketing Platform in India – FastTicket</title>
+  <!-- Facebook Pixel -->
   <script>
     !(function (f, b, e, v, n, t, s) {
-      if (f.fbq) return;
-      n = f.fbq = function () {
-        n.callMethod
-          ? n.callMethod.apply(n, arguments)
-          : n.queue.push(arguments);
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
       };
       if (!f._fbq) f._fbq = n;
-      n.push = n;
-      n.loaded = !0;
-      n.version = "2.0";
-      n.queue = [];
-      t = b.createElement(e);
-      t.async = !0;
-      t.src = "https://connect.facebook.net/en_US/fbevents.js";
-      s = b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t, s);
-    })(window, document, "script");
-
-    fbq('init', '912366031079560');
-
+      n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    })(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    // fbq("init", "912366031079560");
+    fbq("track", "PageView");
   </script>
+  <!-- Snapchat Pixel -->
+  <script type="text/javascript">
+    (function (e, t, n) {
+      if (e.snaptr) return; var a = e.snaptr = function () {
+        a.handleRequest ? a.handleRequest.apply(a, arguments) : a.queue.push(arguments)
+      };
+      a.queue = [];
+      var s = 'script';
+      r = t.createElement(s);
+      r.async = !0;
+      r.src = n;
+      var u = t.getElementsByTagName(s)[0];
+      u.parentNode.insertBefore(r, u);
+    })(window, document, 'https://sc-static.net/scevent.min.js');
 
+    snaptr('init', 'a7b90bc2-dd8e-40a1-abf3-71811e4de897', {});
+    snaptr('track', 'PageView');
+  </script>
+  <!-- Google Tag Manager -->
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-K9H23W9W');
+  </script>
 
 </head>
 
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9H23W9W" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>

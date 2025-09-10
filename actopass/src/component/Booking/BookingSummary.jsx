@@ -53,7 +53,7 @@ import { getIpAddress } from "../../utils/UseIp";
 import { useHandleRazorpayPayment } from "./useHandleRazorpayPayment";
 import { useBookingSuccessTrackingMutation } from "../../Redux/Apislice/paymentApi";
 import ProceedButton from "./ProceedButton";
-import { fbTrack } from "../../utils/facebook";
+import { trackEvent } from "../../utils/facebook";
 
 const BookingSummary = () => {
   const [phone, setPhone] = useState("");
@@ -253,8 +253,6 @@ const BookingSummary = () => {
     : 0;
 
   const finalTotal = Math.max(0, basePrice - discountAmount);
-  console.log("finalTotal:", finalTotal);
-
   const Rupee = ({ amount, fontSize = 12 }) => (
     <Box component="span" sx={{ display: "inline-flex", alignItems: "center" }}>
       <CurrencyRupeeIcon sx={{ fontSize, verticalAlign: "middle", mr: 0.2 }} />
@@ -468,7 +466,6 @@ const BookingSummary = () => {
         PaymentGatWayType,
         BookTicket_Tempids,
       } = availabilityRes;
-      console.log("availabilityRes", availabilityRes);
 
       const paymentData = {
         mobileNumber: storedPhone || phone,
@@ -491,8 +488,6 @@ const BookingSummary = () => {
       try {
         if (PaymentGatWayType === "Phonepes") {
           const res = await createPayment(paymentData).unwrap();
-          console.log("Phonepe payment response:", res);
-
           if (res?.redirectUrl) {
             window.location.replace(res.redirectUrl);
           } else {
@@ -526,13 +521,7 @@ const BookingSummary = () => {
             //       : "single",
             // });
             if (finalTotal === 0) {
-              // facebook init pixel
-              // fbTrack("Purchase", {
-              //   content_category: "Event Purchase Done",
-              // });
-
               try {
-                debugger;
                 const trackingPayload = {
                   BookTicket_Tempid: (
                     BookTicket_Tempid || BookTicket_Tempids
@@ -546,18 +535,19 @@ const BookingSummary = () => {
                       ? "Season"
                       : "single",
                 };
-                console.log("trackingPayload", trackingPayload);
-
                 const Finaltrack = await trackBooking(trackingPayload).unwrap();
-                console.log("Finaltrack", Finaltrack);
                 if (Finaltrack?.StatusCode === "1") {
                   window.location.href = `/payment-success?status=success&BookTicket_Tempid=${
                     BookTicket_Tempid || BookTicket_Tempids
-                  }&passType=${trackingPayload.BookTicket_Type}`;
+                  }&passType=${
+                    trackingPayload.BookTicket_Type
+                  }&amount=${finalTotal}&txnId=${Transcation_OrderId}`;
                 } else {
                   window.location.href = `/payment-success?status=failure&BookTicket_Tempid=${
                     BookTicket_Tempid || BookTicket_Tempids
-                  }&passType=${trackingPayload.BookTicket_Type}`;
+                  }&passType=${
+                    trackingPayload.BookTicket_Type
+                  }&amount=${finalTotal}&txnId=${Transcation_OrderId}`;
                 }
               } catch (err) {
                 console.error(" Tracking error:", err);
@@ -566,7 +556,9 @@ const BookingSummary = () => {
                 });
                 window.location.href = `/payment-success?status=failure&BookTicket_Tempid=${
                   BookTicket_Tempid || BookTicket_Tempids
-                }&passType=${trackingPayload.BookTicket_Type}`;
+                }&passType=${
+                  trackingPayload.BookTicket_Type
+                }&amount=${finalTotal}&txnId=${Transcation_OrderId}`;
               }
             } else {
               await handleRazorpayPayment({
@@ -586,13 +578,6 @@ const BookingSummary = () => {
                     ? "Season"
                     : "single",
               });
-              
-              // facebook init pixel
-              // fbTrack("Purchase", {
-              //   content_category: "Event Purchase Done",
-              //   payment_id: response.razorpay_payment_id,
-              //   order_id: response.razorpay_order_id,
-              // });
             }
           } catch (error) {
             enqueueSnackbar(error.message || "Payment failed", {
@@ -636,10 +621,24 @@ const BookingSummary = () => {
   }, [isAuthenticated, shouldProceed]);
   const onProceedClick = () => {
     // facebook init pixel
-    // fbTrack("AddPaymentInfo", {
-    //   // search_string: keyword,
-    //   content_category: "Event add payment info",
-    // });
+    if (typeof window.fbq === "function") {
+      trackEvent("AddPaymentInfo", {
+        value: finalTotal || 0,
+        currency: "INR",
+        num_items: bookingData?.TotalTicketQty,
+        contents: bookingData?.SubDeatils?.map((ticket) => ({
+          id: ticket.TicketTypeid,
+          quantity: ticket.quantity,
+          item_price: ticket.ticketPrice,
+        })),
+        content_category: "Event Processing",
+        ...(user?.FullName && { user_name: user.FullName }),
+        ...(user?.Email && { email: user.Email }),
+        ...(user?.MobileNo && { mobile: user.MobileNo }),
+      });
+    } else {
+      console.warn("FB Pixel not ready: AddPaymentInfo skipped");
+    }
 
     if (isAuthenticated) {
       handleProceedToPay();

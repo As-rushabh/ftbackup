@@ -14,19 +14,31 @@ import successAnim from "../../images/Paymentsuccess.json";
 import ErrorIcon from "@mui/icons-material/Error";
 import { useNavigate, useLocation } from "react-router-dom";
 import { images } from "../image";
-
+import { trackEvent } from "../../utils/facebook";
+import { useSelector } from "react-redux";
 const RozerpayFinal = () => {
   const [status, setStatus] = useState("loading");
   const [open, setOpen] = useState(true);
   const navigate = useNavigate();
   const location = useLocation();
-
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
   useEffect(() => {
     const query = new URLSearchParams(location.search);
     const statusParam = query.get("status");
-
+    const amount = query.get("amount");
+    const txnId = query.get("txnId");
     if (statusParam === "success") {
       setStatus("success");
+      //  Fire FB Purchase Pixel
+      trackEvent("Purchase", {
+        content_category: "Event Purchase",
+        value: Number(amount) || 0,
+        currency: "INR",
+        transaction_id: txnId || undefined,
+        ...(user?.FullName && { user_name: user.FullName }),
+        ...(user?.Email && { email: user.Email }),
+        ...(user?.MobileNo && { mobile: user.MobileNo }),
+      });
       setTimeout(() => navigate("/your-orders", { replace: true }), 5000);
     } else if (statusParam === "failed") {
       setStatus("failed");

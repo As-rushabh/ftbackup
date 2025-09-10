@@ -423,11 +423,6 @@ export default function TicketDetail() {
                     <Typography variant="body2" sx={{ fontSize: 16 }}>
                       Expired
                     </Typography>
-                    {ticket.BloodType && (
-                      <Typography variant="caption" sx={{ mt: 0.5 }}>
-                        Blood Type: {ticket.BloodType}
-                      </Typography>
-                    )}
                   </Box>
                 )}
               </Box>

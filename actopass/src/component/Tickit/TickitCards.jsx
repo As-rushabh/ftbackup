@@ -15,8 +15,7 @@ import {
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import { HiOutlineTicket } from "react-icons/hi";
-
-import { TbTicket } from "react-icons/tb";
+import { TbTicket, TbTrash } from "react-icons/tb";
 import { theme } from "../../utils/Fonts";
 import { generateSlug } from "../../utils/generateSlug";
 function TicketCard({ ticket }) {
@@ -36,14 +35,16 @@ function TicketCard({ ticket }) {
     TicketType,
     EventMasterid,
     TotalAvailableTicketQty,
+    IsDelete,
   } = ticket;
   const slug = generateSlug(EventName);
   const handleViewBooking = () => {
-    navigate(`ticket-details/${BookTicketid}/${slug}`, {
-      state: { ticketType: TicketType, EventMasterid: EventMasterid },
-    });
+    if (!IsDelete) {
+      navigate(`ticket-details/${BookTicketid}/${slug}`, {
+        state: { ticketType: TicketType, EventMasterid: EventMasterid },
+      });
+    }
   };
-
 
   return (
     <Container sx={{ mt: 4, px: 0 }}>
@@ -60,6 +61,8 @@ function TicketCard({ ticket }) {
           position: "relative",
           gap: { xs: 0, md: 2 },
           flexWrap: { xs: "wrap", md: "nowrap" },
+          opacity: IsDelete ? 0.6 : 1,
+          pointerEvents: IsDelete ? "none" : "auto",
           "&::before, &::after": {
             content: '""',
             position: "absolute",
@@ -90,8 +93,8 @@ function TicketCard({ ticket }) {
             width: {
               xs: "45%",
               md: "25%",
+              position: "relative",
             },
-
           }}
         >
           <CardMedia
@@ -105,6 +108,30 @@ function TicketCard({ ticket }) {
               borderRadius: 2,
             }}
           />
+          {/* Deleted Overlay */}
+          {IsDelete && (
+            <Box
+              sx={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                bgcolor: "rgba(0,0,0,0.5)",
+                color: "#fff",
+                px: 2,
+                py: 1,
+                borderRadius: "8px",
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+              }}
+            >
+              <TbTrash size={20} />
+              <Typography variant="body2" fontWeight={600}>
+                Deleted
+              </Typography>
+            </Box>
+          )}
         </Box>
         {/* <Box sx={{ width: "max-content", border: "2px dashed #e5e5e5ff"}}>
         </Box> */}
@@ -141,19 +168,13 @@ function TicketCard({ ticket }) {
                   {EventDate === "Session Pass" ? "Season Pass" : EventDate} |{" "}
                   {EventTime}
                 </Typography>
-                <Typography
-                  variant="body2"
-                  noWrap
-                  color="text.secondary"
-
-                >
+                <Typography variant="body2" noWrap color="text.secondary">
                   {EventAddress}
                 </Typography>
                 <Typography
                   variant="body2"
                   noWrap
                   sx={{
-                  
                     display: { xs: "block", md: "block" },
                   }}
                 >
@@ -164,12 +185,8 @@ function TicketCard({ ticket }) {
                 sx={{ display: { xs: "block", md: "block" } }}
                 textAlign={{ xs: "left", sm: "right" }}
               >
-                <Typography
-                  variant="body2"
-                  noWrap
-          
-                >
-                  M-Ticket
+                <Typography variant="body2" noWrap>
+                  E-Ticket
                 </Typography>
               </Box>
             </Box>
@@ -194,12 +211,7 @@ function TicketCard({ ticket }) {
                       gap={2}
                       width="100%"
                     >
-                      <Box
-                        width="65%"
-                        display="flex"
-                        alignItems="center"
-                        gap={1}
-                      >
+                      <Box display="flex" alignItems="center" gap={1}>
                         <HiOutlineTicket size={18} />
                         <Typography
                           noWrap
@@ -222,11 +234,9 @@ function TicketCard({ ticket }) {
                       <Typography
                         variant="body2"
                         noWrap
-                        width="25%"
                         textAlign="right"
                         sx={{
                           color: "#555",
-            
                         }}
                       >
                         <strong>{item.BookingTicketQty} Tickets</strong>
@@ -261,30 +271,30 @@ function TicketCard({ ticket }) {
                 display="flex"
                 alignItems="center"
                 noWrap
-  
               >
                 <CurrencyRupeeIcon sx={{ fontSize: 16 }} />
                 {FinalAmount.toFixed(2)}
               </Typography>
             </Box>
 
-            <Box
-              mt={1}
-              textAlign="center"
-              sx={{ display: { xs: "none", md: "block" } }}
-            >
-              <Chip
-                label={`Available ticket quantity: ${TotalAvailableTicketQty}`}
-                variant="body2"
-                size="small"
-                sx={{
-                  backgroundColor: theme.palette.primary.light,
-                  color: theme.palette.primary.main,
-                  fontWeight: 500,
-              
-                }}
-              />
-            </Box>
+            {/* Available tickets */}
+            {!IsDelete && (
+              <Box
+                mt={1}
+                textAlign="center"
+                sx={{ display: { xs: "none", md: "block" } }}
+              >
+                <Chip
+                  label={`Available ticket quantity: ${TotalAvailableTicketQty}`}
+                  size="small"
+                  sx={{
+                    backgroundColor: theme.palette.primary.light,
+                    color: theme.palette.primary.main,
+                    fontWeight: 500,
+                  }}
+                />
+              </Box>
+            )}
           </CardContent>
         </Box>
         <Box
@@ -306,21 +316,22 @@ function TicketCard({ ticket }) {
       </Card>
 
       {/* Footer Booking Info */}
-      <Grid
-        container
-        size={{ md: 12 }}
-        spacing={2}
-        sx={{ py: 0.5, mt: 1 }}
-        alignItems="flex-start"
-        justifyContent="space-between"
-      >
+      {!IsDelete && (
         <Grid
-          size={{ xs: 12, sm: 12, md: 12 }}
-          display="flex"
-          gap={2}
-          justifyContent="flex-end"
+          container
+          size={{ md: 12 }}
+          spacing={2}
+          sx={{ py: 0.5, mt: 1 }}
+          alignItems="flex-start"
+          justifyContent="space-between"
         >
-          {/* <Grid size={{ xs: 12, sm: 4 }}>
+          <Grid
+            size={{ xs: 12, sm: 12, md: 12 }}
+            display="flex"
+            gap={2}
+            justifyContent="flex-end"
+          >
+            {/* <Grid size={{ xs: 12, sm: 4 }}>
             <Typography variant="caption" color="text.secondary">
               Booking Date & Time
             </Typography>
@@ -336,7 +347,7 @@ function TicketCard({ ticket }) {
               Credit/Debit Card
             </Typography>
           </Grid> */}
-          {/* <Grid size={{ xs: 3, sm: 4, md: 6 }}>
+            {/* <Grid size={{ xs: 3, sm: 4, md: 6 }}>
             <Typography variant="body2" color="text.secondary">
               Booking ID
             </Typography>
@@ -344,39 +355,39 @@ function TicketCard({ ticket }) {
               {BookTicketid}
             </Typography>
           </Grid> */}
-          <Grid size={{ xs: 8, sm: 8, md: 6 }}>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-
-                mb: 1.5,
-              }}
-            >
-              <Button
-                variant="outlined"
-                color="error"
+            <Grid size={{ xs: 8, sm: 8, md: 6 }}>
+              <Box
                 sx={{
-                  backgroundColor: "white",
-                  px: 2,
-                  py: 1,
-                  fontSize: "15px",
-                  gap: 1,
-                  borderRadius: "8px",
-                  
-                  border: "1px solid #007aff",
-                  color: "#007aff",
+                  display: "flex",
+                  justifyContent: "flex-end",
+
+                  mb: 1.5,
                 }}
-                onClick={handleViewBooking}
               >
-                <TbTicket size={20} color="#007aff" />
-             
-                View Booking Info
-              </Button>
-            </Box>
+                <Button
+                  variant="outlined"
+                  color="error"
+                  sx={{
+                    backgroundColor: "white",
+                    px: 2,
+                    py: 1,
+                    fontSize: "15px",
+                    gap: 1,
+                    borderRadius: "8px",
+
+                    border: "1px solid #007aff",
+                    color: "#007aff",
+                  }}
+                  onClick={handleViewBooking}
+                >
+                  <TbTicket size={20} color="#007aff" />
+                  View Booking Info
+                </Button>
+              </Box>
+            </Grid>
           </Grid>
         </Grid>
-      </Grid>
+      )}
     </Container>
   );
 }

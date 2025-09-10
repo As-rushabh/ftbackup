@@ -6,7 +6,7 @@ import { setTrackingData } from "./Redux/Slice/trackingSlice";
 import { v4 as uuidv4 } from "uuid";
 import { getIpAddress } from "./utils/UseIp";
 import { HelmetProvider } from "react-helmet-async";
-import { fbTrack } from "./utils/facebook";
+import { trackEvent } from "./utils/facebook";
 export default function App() {
   const dispatch = useDispatch();
   const { isAuthenticated, user } = useSelector((state) => state.auth);
@@ -28,10 +28,11 @@ export default function App() {
     };
     updateTracking();
   }, []);
-  // useEffect(() => {
+
   // facebook init pixel
-  //   fbTrack("PageView");
-  // }, [location]);
+  useEffect(() => {
+    trackEvent("PageView");
+  }, [location]);
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const storedAuth = localStorage.getItem("isAuthenticated");

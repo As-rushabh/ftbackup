@@ -32,22 +32,21 @@ export const useHandleRazorpayPayment = () => {
               enqueueSnackbar("Payment failed or cancelled", {
                 variant: "error",
               });
-              window.location.href = `/payment-success?status=failed`;
+              window.location.href = `/payment-success?status=failed&amount=${amount}&txnId=${Transcation_OrderId}`;
               return;
             }
 
-        
             setIsVerifying(true);
 
             setTimeout(() => {
               setIsVerifying(false);
-              window.location.href = `/payment-success?status=success&BookTicket_Tempid=${BookTicket_Tempid}&passType=${passType}`;
-            }, 3000); 
+              window.location.href = `/payment-success?status=success&BookTicket_Tempid=${BookTicket_Tempid}&passType=${passType}&amount=${amount}&txnId=${response.razorpay_payment_id}`;
+            }, 3000);
           } catch (err) {
             enqueueSnackbar("Handler error: " + err.message, {
               variant: "error",
             });
-            window.location.href = `/payment-success?status=failed`;
+            window.location.href = `/payment-success?status=failed&amount=${amount}&txnId=${Transcation_OrderId}`;
           }
         },
       };

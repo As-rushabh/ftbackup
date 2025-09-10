@@ -81,7 +81,7 @@ import { useTrackVisitorMutation } from "../../Redux/Apislice/visitorsTracking";
 import { setTrackingId } from "../../Redux/Slice/trackingSlice";
 import PopupButton from "../../component/Navratri/PopupButton";
 import EventMediaSlider from "../../component/EventDetails/EventMediaSlider";
-import { fbTrack } from "../../utils/facebook";
+import { trackEvent } from "../../utils/facebook";
 function EventChip({ icon, label }) {
   return (
     <Chip
@@ -129,6 +129,8 @@ export default function Navratridetails() {
     "Book Your Dandiya Now",
   ];
 
+  const [selectedOption, setSelectedOption] = useState("");
+  const [clickedAdd, setClickedAdd] = useState(false);
   const { eventMasterId } = useParams();
   const navigate = useNavigate();
   const [isExpanded, setIsExpanded] = useState(false);
@@ -170,19 +172,16 @@ export default function Navratridetails() {
     EventMaster_multipleImage,
   } = Eventmaster;
 
-  // //  ViewContent (product detail page)
-  // const handleViewContent = () => {
-  //   // facebook init pixel
-  //   fbTrack("ViewContent", {
-  //     content_ids: [eventMasterId],
-  //     content_name: EventName,
-  //     content_type: "Event",
-  //   });
-  // };
-  // // Call on data load
-  // useEffect(() => {
-  //   handleViewContent();
-  // }, []);
+  // facebook init pixel
+  useEffect(() => {
+    if (EventName && eventMasterId) {
+      trackEvent("ViewContent", {
+        content_ids: [eventMasterId],
+        content_name: EventName,
+        content_type: "product",
+      });
+    }
+  }, [EventName, eventMasterId]);
 
   const ticketSection = data?.data?.find(
     (section) => section?.SectionName === "TicketDateTime"
@@ -232,6 +231,7 @@ export default function Navratridetails() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [isMdOrLg]);
   const [trackVisitor] = useTrackVisitorMutation();
+
   const handleBookClick = () => {
     const { IsComoboBook, IsSessionPass, IsSingelDayBook } = Eventmaster || {};
     const enabledOptions = [
@@ -240,11 +240,31 @@ export default function Navratridetails() {
       IsSessionPass && "Session Pass",
     ].filter(Boolean);
     if (enabledOptions.length === 1) {
-      handleSelect(enabledOptions[0]);
+      const selected = enabledOptions[0];
+      handleSelect(selected);
+      setClickedAdd(true);
     } else {
       setOption(true);
     }
   };
+  // facebook init pixel
+  useEffect(() => {
+    if (selectedOption && EventName && eventMasterId) {
+      trackEvent("AddToCart", {
+        content_category: "Event Navaratri",
+        content_ids: [eventMasterId],
+        content_name: EventName,
+        ticket_type: selectedOption,
+        value: Number(MinumPrice) || 0,
+        currency: "INR",
+        content_type: "product",
+        ...(user?.FullName && { user_name: user.FullName }),
+        ...(user?.Email && { email: user.Email }),
+        ...(user?.MobileNo && { mobile: user.MobileNo }),
+      });
+      setClickedAdd(false);
+    }
+  }, [selectedOption, EventName, eventMasterId, MinumPrice]);
 
   useEffect(() => {
     if (!Eventmaster?.OrganizerLoginid) return;
@@ -286,6 +306,7 @@ export default function Navratridetails() {
   ]);
 
   const handleSelect = (option) => {
+    setSelectedOption(option);
     const eventData = {
       ...buildEventData(),
       selectedPass: option,
@@ -771,7 +792,7 @@ export default function Navratridetails() {
                           IsComoboBook: Eventmaster?.IsComoboBook,
                           IsSessionPass: Eventmaster?.IsSessionPass,
                         }}
-                        onBookNowClick={handleBookClick}
+                        onBookNowClick={() => handleBookClick(Eventmaster)}
                         sx={{ width: "100%", maxWidth: "100%", m: "0 auto" }}
                       />
 
@@ -845,7 +866,7 @@ export default function Navratridetails() {
               IsComoboBook: Eventmaster?.IsComoboBook,
               IsSessionPass: Eventmaster?.IsSessionPass,
             }}
-            onBookNowClick={handleBookClick}
+            onBookNowClick={() => handleBookClick(Eventmaster)}
           />
         </Box>
         {/* Map Section */}
@@ -908,7 +929,7 @@ export default function Navratridetails() {
               IsComoboBook: Eventmaster?.IsComoboBook,
               IsSessionPass: Eventmaster?.IsSessionPass,
             }}
-            onBookNowClick={handleBookClick}
+            onBookNowClick={() => handleBookClick(Eventmaster)}
           />
           <TicketOptionDialog
             open={openOption}

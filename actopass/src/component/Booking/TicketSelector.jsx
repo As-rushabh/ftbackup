@@ -183,7 +183,7 @@ const TicketSelector = ({
         const ticketKey = getTicketKey(ticket);
         const quantity = selectedTickets[ticketKey] || 0;
         const isAdded = quantity > 0;
-
+        const isSoldOut = ticket.available <= 0;
         return (
           <Box
             key={ticketKey}
@@ -195,11 +195,11 @@ const TicketSelector = ({
             px={{ xs: 1.5, sm: 2 }}
             py={{ xs: 1, sm: 1.5 }}
             borderRadius={3}
-            bgcolor={
-              quantity > 0
-                ? `linear-gradient(135deg, ${theme.palette.primary.light}33, ${theme.palette.primary.dark}22)`
-                : theme.palette.background.paper
-            }
+            // bgcolor={
+            //   quantity > 0
+            //     ? `linear-gradient(135deg, ${theme.palette.primary.light}33, ${theme.palette.primary.dark}22)`
+            //     : theme.palette.background.paper
+            // }
             border={
               quantity > 0
                 ? `2px solid ${theme.palette.primary.main}`
@@ -214,6 +214,11 @@ const TicketSelector = ({
               transform: quantity > 0 ? "scale(1.015)" : "scale(1)",
               transition: "all 0.3s ease-in-out",
             }}
+            bgcolor={
+              isSoldOut
+                ? theme.palette.action.disabledBackground
+                : theme.palette.background.paper
+            }
           >
             {/* Left */}
             <Box flexGrow={1} pr={{ xs: 0, sm: 2 }}>
@@ -221,6 +226,7 @@ const TicketSelector = ({
                 variant="h6"
                 fontWeight="bold"
                 fontSize={{ xs: "0.95rem", sm: "1rem" }}
+                color={isSoldOut ? "text.disabled" : "text.primary"}
               >
                 {ticket?.name?.toUpperCase()}
               </Typography>
@@ -236,7 +242,7 @@ const TicketSelector = ({
                 <Typography
                   variant="body1"
                   fontWeight={600}
-                  color="text.primary"
+                  color={isSoldOut ? "text.disabled" : "text.primary"}
                   display="flex"
                   alignItems="center"
                   fontSize={{ xs: "0.9rem", sm: "1rem" }}
@@ -486,13 +492,10 @@ const TicketSelector = ({
               py={{ xs: 1, sm: 1.5 }}
               borderRadius={2}
               sx={{
-                border: ticket.isSoldOut ? "1px solid #f2abab" : "none",
-                boxShadow: ticket.isSoldOut
-                  ? "0 2px 10px rgba(255, 0, 0, 0.3)"
-                  : "none",
+                border: isSoldOut ? "1px solid #f2abab" : "none",
               }}
             >
-              {ticket.isSoldOut ? (
+              {isSoldOut ? (
                 <Typography color="error" fontWeight={600}>
                   Sold Out
                 </Typography>

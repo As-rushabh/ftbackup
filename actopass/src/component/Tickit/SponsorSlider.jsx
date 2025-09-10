@@ -1,4 +1,12 @@
-import { Box, Typography, Card, CardMedia, IconButton, useTheme, useMediaQuery } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Card,
+  CardMedia,
+  IconButton,
+  useTheme,
+  useMediaQuery,
+} from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -41,12 +49,12 @@ export default function SponsorSlider({
         <Swiper
           modules={[Navigation, Autoplay]}
           spaceBetween={24}
-          slidesPerView={1} // Default for very small screens
+          slidesPerView={1}
           autoplay={{ delay: 2500, disableOnInteraction: false }}
           loop={true}
           breakpoints={{
-            0: { slidesPerView: 1 }, // For all small screens by default
-            500: { slidesPerView: 1 }, // Force 1 slide for ≤ 500px
+            0: { slidesPerView: 1 },
+            500: { slidesPerView: 1 },
             640: { slidesPerView: 2 },
             768: { slidesPerView: 3 },
             1024: { slidesPerView: 4 },
@@ -61,19 +69,19 @@ export default function SponsorSlider({
                   overflow: "hidden",
                   boxShadow: "0 6px 18px rgba(0,0,0,0.12)",
                   transition: "all 0.3s ease",
-                  cursor: "pointer",
+                  // cursor: "pointer",
                   "&:hover": {
                     transform: "translateY(-6px) scale(1.03)",
                     boxShadow: "0 10px 22px rgba(148,47,250,0.25)",
                   },
                 }}
-                onClick={() =>
-                  navigate(
-                    `/sponsor/${banner.EventMaster_Bannerid}/${generateSlug(
-                      banner.BannerTitle || "sponsor-details"
-                    )}`
-                  )
-                }
+                // onClick={() =>
+                //   navigate(
+                //     `/sponsor/${banner.EventMaster_Bannerid}/${generateSlug(
+                //       banner.BannerTitle || "sponsor-details"
+                //     )}`
+                //   )
+                // }
               >
                 <CardMedia
                   component="img"
