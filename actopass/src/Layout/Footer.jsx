@@ -27,7 +27,7 @@ export default function Footer() {
     { label: "Terms & Conditions", path: "/pages/terms-of-service" },
     { label: "Return Policy", path: "/pages/return-policy" },
     { label: "Privacy Policy", path: "/pages/privacy-policy" },
-    { label: "Organisers Terms", path: "/pages/organisers-terms" },
+    { label: "Organizers Terms", path: "/pages/organisers-terms" },
     { label: "List Your Show", path: "/pages/list-your-show" },
   ];
   const { footerBg, headerText, isNavratri, linkHover } = useThemeColors();

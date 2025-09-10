@@ -31,7 +31,7 @@ const AppBreadcrumbs = () => {
     terms: "Terms & Conditions",
     "privacy-policy": "Privacy Policy",
     "return-policy": "Return Policy",
-    "organisers-terms": "Organisers Terms",
+    "organisers-terms": "Organizers Terms",
     services: "Services",
     rfid: "RFID",
     venue: "Venue",

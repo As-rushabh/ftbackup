@@ -26,7 +26,7 @@ export default function MarketingSection() {
             variant={isMobile ? "h6" : "h5"}
             sx={{ my: 2, fontWeight: 600 }}
           >
-            Trusted by Event Organisers Across India
+            Trusted by Event Organizers Across India
           </Typography>
           <Typography
             variant={isMobile ? "body1" : "body1"}
@@ -87,7 +87,7 @@ export default function MarketingSection() {
               }}
             >
               <Typography variant="h6" sx={{ my: 2 }}>
-                Why Organisers Choose FastTicket
+                Why Organizers Choose FastTicket
               </Typography>
               <Typography variant="body1" sx={{ my: 2, color: "#F6F6F6" }}>
                 It's zero hassle from ticket sales to scanning, everything in
@@ -109,7 +109,7 @@ export default function MarketingSection() {
               }}
             >
               <Typography variant="h6" sx={{ my: 2 }}>
-                Key Functionalities Organisers Get with FastTicket
+                Key Functionalities Organizers Get with FastTicket
               </Typography>
               <Box component="ul" sx={{ listStyle: "none", p: 0, mb: "20px" }}>
                 {[

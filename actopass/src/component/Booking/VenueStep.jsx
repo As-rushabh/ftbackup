@@ -135,9 +135,12 @@ const VenueStep = ({
                           color="text.secondary"
                           sx={{ mb: 0.5, pl: 3.5 }}
                         >
-                          {venue.EventFromDate === venue.EventToDate
-                            ? venue.EventFromDate
-                            : `${venue.EventFromDate} to ${venue.EventToDate}`}{" "}
+                          {venue.EventFromDate &&
+                          venue.EventFromDate.trim() !== ""
+                            ? venue.EventFromDate === venue.EventToDate
+                              ? venue.EventToDate
+                              : `${venue.EventFromDate} to ${venue.EventToDate}`
+                            : venue.EventToDate}{" "}
                           | {venue.Event_Time_Duration}
                         </Typography>
 
@@ -200,10 +203,14 @@ const VenueStep = ({
                           color="text.secondary"
                           sx={{ mb: 0.5 }}
                         >
-                          {venue.EventFromDate === venue.EventToDate
-                            ? venue.EventFromDate
-                            : `${venue.EventFromDate} to ${venue.EventToDate}`}{" "}<br sx={{ display: {xs: "block", md: "none" } }} />
-                          | {venue.Event_Time_Duration}
+                          {venue.EventFromDate &&
+                          venue.EventFromDate.trim() !== ""
+                            ? venue.EventFromDate === venue.EventToDate
+                              ? venue.EventToDate
+                              : `${venue.EventFromDate} to ${venue.EventToDate}`
+                            : venue.EventToDate}
+                          <br sx={{ display: { xs: "block", md: "none" } }} />|{" "}
+                          {venue.Event_Time_Duration}
                         </Typography>
 
                         {/* Row 3: Address */}
